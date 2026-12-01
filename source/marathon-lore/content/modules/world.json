@@ -4753,7 +4753,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/log4.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/B_stls_record_log2.opus",
+                    "src":"/marathon-lore/assets/audio/B_stls_record_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
