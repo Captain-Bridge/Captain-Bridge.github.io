@@ -5,6 +5,8 @@
   const state = {
     data: null,
     currentPage: 1,
+    pageSize: 0,
+    pageAnchor: 0,
   };
 
   const els = {
@@ -72,14 +74,14 @@
     return Number.isInteger(parsed) && parsed > 0 ? parsed : 1;
   }
 
-  function setPageInUrl(page) {
+  function setPageInUrl(page, historyMethod) {
     const url = new URL(window.location.href);
     if (page <= 1) {
       url.searchParams.delete("page");
     } else {
       url.searchParams.set("page", String(page));
     }
-    if (url.href !== window.location.href) window.history.pushState({}, "", url);
+    if (url.href !== window.location.href) window.history[historyMethod](window.history.state, "", url);
   }
 
   function getPrimaryImage(item) {
@@ -203,17 +205,19 @@
       .join("");
   }
 
-  function renderPage(updateHistory = true) {
-    const items = state.data?.items || [];
-    const itemsPerPage = state.data?.itemsPerPage || 8;
-    const totalPages = Math.max(1, Math.ceil(items.length / itemsPerPage));
+  function getPageSize() {
+    const columns = Number(getComputedStyle(els.grid).getPropertyValue("--news-grid-columns")) || 1;
+    const target = state.data.itemsPerPage || 8;
+    return Math.ceil(target / columns) * columns;
+  }
 
-    if (state.currentPage > totalPages) {
-      state.currentPage = totalPages;
-    }
+  function getTotalPages() {
+    return Math.max(1, Math.ceil(state.data.items.length / state.pageSize));
+  }
 
-    const start = (state.currentPage - 1) * itemsPerPage;
-    const pageItems = items.slice(start, start + itemsPerPage);
+  function renderPage() {
+    const start = (state.currentPage - 1) * state.pageSize;
+    const pageItems = state.data.items.slice(start, start + state.pageSize);
 
     if (els.grid) {
       els.grid.innerHTML = pageItems.map(createCard).join("");
@@ -227,8 +231,14 @@
       els.pageState.textContent = `第 ${state.currentPage} 页`;
     }
 
-    renderPagination(totalPages);
-    if (updateHistory) setPageInUrl(state.currentPage);
+    renderPagination(getTotalPages());
+  }
+
+  function goToPage(page, updateHistory = true) {
+    state.currentPage = Math.min(page, getTotalPages());
+    state.pageAnchor = (state.currentPage - 1) * state.pageSize;
+    renderPage();
+    if (updateHistory) setPageInUrl(state.currentPage, "pushState");
   }
 
   async function loadData() {
@@ -239,7 +249,7 @@
 
     const data = await response.json();
     state.data = data;
-    state.currentPage = Math.max(1, getPageFromUrl());
+    state.pageSize = getPageSize();
 
     if (els.totalCount) {
       els.totalCount.textContent = `${data.count} 篇`;
@@ -266,29 +276,22 @@
     }
 
     renderFeature(data.items[0]);
-    renderPage(false);
+    goToPage(getPageFromUrl(), false);
   }
 
   function bindEvents() {
     if (els.paginationPrev) {
       els.paginationPrev.addEventListener("click", () => {
         if (state.currentPage <= 1) return;
-        state.currentPage -= 1;
-        renderPage();
+        goToPage(state.currentPage - 1);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
 
     if (els.paginationNext) {
       els.paginationNext.addEventListener("click", () => {
-        const itemsPerPage = state.data?.itemsPerPage || 8;
-        const totalPages = Math.max(
-          1,
-          Math.ceil((state.data?.items?.length || 0) / itemsPerPage)
-        );
-        if (state.currentPage >= totalPages) return;
-        state.currentPage += 1;
-        renderPage();
+        if (!state.data || state.currentPage >= getTotalPages()) return;
+        goToPage(state.currentPage + 1);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
@@ -299,8 +302,7 @@
         if (!target) return;
         const page = Number.parseInt(target.getAttribute("data-page"), 10);
         if (!Number.isInteger(page)) return;
-        state.currentPage = page;
-        renderPage();
+        goToPage(page);
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
     }
@@ -308,8 +310,16 @@
 
   window.addEventListener('popstate', () => {
     if (!state.data) return;
-    state.currentPage = getPageFromUrl();
-    renderPage(false);
+    goToPage(getPageFromUrl(), false);
+  });
+  window.addEventListener("resize", () => {
+    if (!state.data) return;
+    const pageSize = getPageSize();
+    if (pageSize === state.pageSize) return;
+    state.pageSize = pageSize;
+    state.currentPage = Math.floor(state.pageAnchor / pageSize) + 1;
+    renderPage();
+    setPageInUrl(state.currentPage, "replaceState");
   });
   bindEvents();
 

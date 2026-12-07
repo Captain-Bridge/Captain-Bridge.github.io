@@ -114,6 +114,15 @@ try {
         if (name === 'lore' && requests.some(url => /content\/modules\//.test(url))) errors.push('Lore home eagerly fetched category modules');
         if (name === 'news' && requests.some(url => /marathon-news\.json/.test(url))) errors.push('News fetched full article data');
         if (ready && name === 'news') {
+          const pagination = await evaluate(`(() => {
+            const grid = document.querySelector('.news-grid');
+            return {
+              columns: getComputedStyle(grid).gridTemplateColumns.split(' ').length,
+              cards: grid.children.length,
+              hasNext: !document.querySelector('[data-pagination-next]').disabled,
+            };
+          })()`);
+          if (pagination.hasNext && pagination.cards % pagination.columns !== 0) errors.push(`News page ends in a partial row: ${JSON.stringify(pagination)}`);
           const feature = await evaluate(`(() => {
             const card = document.querySelector('.feature-strip');
             const cover = card.querySelector('.feature-media').getBoundingClientRect();
@@ -235,10 +244,28 @@ try {
             await fs.writeFile(path.join(output, `${name}-detail-${width}.png`), Buffer.from(shot.data, 'base64'));
           }
           if (name === 'news') {
+            const cardLinks = `[...document.querySelectorAll('.article-title a')].map(link => link.href)`;
+            const firstPage = await evaluate(cardLinks);
             await evaluate(`document.querySelector('[data-pagination-next]').click()`);
             if (!await waitFor(`location.search.includes('page=2')`)) errors.push('News next page failed');
+            const secondPage = await evaluate(cardLinks);
+            if (secondPage.some(url => firstPage.includes(url))) errors.push('News cards repeat across successive pages');
+            if (width === 1440) {
+              const anchor = JSON.stringify(secondPage[0]);
+              await client.send('Emulation.setDeviceMetricsOverride', { width: 950, height: 1000, deviceScaleFactor: 1, mobile: false });
+              if (!await waitFor(`document.querySelectorAll('.article-card').length === 8 && (${cardLinks}).includes(${anchor})`)) errors.push('News pagination lost its place after switching to two columns');
+              await client.send('Emulation.setDeviceMetricsOverride', { width, height: 1000, deviceScaleFactor: 1, mobile: false });
+              if (!await waitFor(`JSON.stringify(${cardLinks}) === ${JSON.stringify(JSON.stringify(secondPage))}`)) errors.push('News pagination did not restore the same cards after resizing back');
+            }
             await evaluate('history.back()');
             if (!await waitFor(`!location.search.includes('page=2') && document.querySelector('[data-page-state]').textContent.includes('1')`)) errors.push('News browser back failed');
+            await evaluate(`document.querySelector('[data-pagination-pages] [data-page]:last-child').click()`);
+            const lastPageFits = await evaluate(`(() => {
+              const total = parseInt(document.querySelector('[data-total-count]').textContent, 10);
+              const expected = total % ${firstPage.length} || ${firstPage.length};
+              return document.querySelector('[data-pagination-next]').disabled && (${cardLinks}).length === expected;
+            })()`);
+            if (!lastPageFits) errors.push('News last page does not contain exactly the remaining cards');
           }
           if (name === 'classic') {
             for (const index of [1, 2]) {
