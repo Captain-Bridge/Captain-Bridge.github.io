@@ -59,7 +59,7 @@ const failures = [];
 const report = [];
 const routes = [
   ['home', '/', '.shell'], ['news', '/news/', '.article-card'],
-  ['article', '/news/articles/marathon-update-1-1-9-6/', '.story-content'],
+  ['article', '/news/articles/marathon-update-1-1-0/', '.story-content'],
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
   ['lore-detail', '/marathon-lore/#marathon-lore/loot/weapon/secret_collection/biotoxic_disinjector/__variant_b', '.detail-copy'],
   ['lore-recording', '/marathon-lore/#marathon-lore/world/perimeter/perimeter_collection/vacuum_tree/vacuum_tree_log1', '.detail-copy.terminal'],
@@ -73,7 +73,7 @@ const routes = [
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
 ];
 try {
-  for (const width of [320, 360, 390, 768, 844, 1440]) {
+  for (const width of [320, 360, 390, 768, 844, 1100, 1440]) {
     for (const [name, route, selector] of routes.filter(([name]) => !process.env.CHECK_ROUTES || process.env.CHECK_ROUTES.split(',').includes(name))) {
       const target = await fetch(`${cdp}/json/new?about:blank`, { method: 'PUT' }).then(response => response.json());
       const client = await connect(target.webSocketDebuggerUrl);
@@ -113,6 +113,19 @@ try {
         if (width < 1000 && (layout.video || requests.some(url => /\.mp4(?:$|[?])/.test(url)))) errors.push('Mobile requested a background video');
         if (name === 'lore' && requests.some(url => /content\/modules\//.test(url))) errors.push('Lore home eagerly fetched category modules');
         if (name === 'news' && requests.some(url => /marathon-news\.json/.test(url))) errors.push('News fetched full article data');
+        if (ready && name === 'news') {
+          const feature = await evaluate(`(() => {
+            const card = document.querySelector('.feature-strip');
+            const cover = card.querySelector('.feature-media').getBoundingClientRect();
+            const copy = card.querySelector('.feature-copy').getBoundingClientRect();
+            const frame = card.getBoundingClientRect();
+            return {
+              coversCopy: innerWidth <= 1000 ? cover.bottom > copy.top + 1 : cover.right > copy.left + 1,
+              fits: cover.width > 0 && cover.height > 0 && cover.right <= frame.right + 1 && copy.right <= frame.right + 1,
+            };
+          })()`);
+          if (feature.coversCopy || !feature.fits) errors.push(`Featured news cover and copy do not fit their layout: ${JSON.stringify(feature)}`);
+        }
         if (await evaluate(`Boolean(document.querySelector('main')?.innerText.includes('undefined'))`)) errors.push('Rendered an undefined data field');
         if (ready && (name === 'lore-detail' || name === 'lore-ranked')) {
           const menus = await evaluate(`(() => {
@@ -139,7 +152,7 @@ try {
         if (ready && name === 'lore-recording') {
           await evaluate(`document.querySelector('.detail-stage-body').scrollIntoView({block:'start'})`);
           await delay(100);
-          if (width === 1440) {
+          if (width > 1000) {
             const before = await evaluate(`(() => {const copy=document.querySelector('.detail-copy'); const r=copy.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+100,top:copy.scrollTop,imageTop:document.querySelector('.visual-media').getBoundingClientRect().top,page:scrollY}})()`);
             await client.send('Input.dispatchMouseEvent', { type: 'mouseWheel', x: before.x, y: before.y, deltaX: 0, deltaY: 420 });
             await delay(250);
@@ -164,7 +177,7 @@ try {
             await evaluate(`document.querySelector('.detail-ticker-top').scrollIntoView({block:'start'})`);
           }
         }
-        if (width === 390 || width === 1440) {
+        if (width === 390 || width === 1440 || (width === 1100 && name === 'news')) {
           await evaluate(`Promise.race([Promise.all([...document.images].filter(image=>{const r=image.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}).map(image=>image.decode().catch(()=>{}))),new Promise(resolve=>setTimeout(resolve,4000))])`);
           const shot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
           await fs.writeFile(path.join(output, `${name}-${width}.png`), Buffer.from(shot.data, 'base64'));
@@ -256,6 +269,35 @@ try {
               await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
               if (pinchBefore === await evaluate(`document.querySelector('#map-transform').style.transform`)) errors.push('Map pinch did not zoom');
             }
+          }
+        }
+        if (ready && name === 'article') {
+          const isReachable = selector => `(() => {
+            const control = document.querySelector(${JSON.stringify(selector)});
+            if (!control) return false;
+            const rect = control.getBoundingClientRect();
+            return control.contains(document.elementFromPoint(rect.left + rect.width / 2, rect.top + rect.height / 2));
+          })()`;
+          const back = '.site-news-back';
+          const toggle = '.site-menu-toggle';
+          const sectionLink = '.site-navigation a[href="/marathon-lore/"]';
+          await evaluate('scrollTo({top: (document.documentElement.scrollHeight - innerHeight) / 2, behavior: "instant"})');
+          if (!await evaluate(`scrollY > innerHeight / 2 && ${isReachable(back)}`)) errors.push('Back to news is inaccessible halfway through the article');
+          if (width <= 1000) {
+            if (!await evaluate(isReachable(toggle))) errors.push('Mobile navigation toggle is inaccessible halfway through the article');
+            await evaluate(`document.querySelector('${toggle}').click()`);
+          }
+          if (!await evaluate(isReachable(sectionLink))) errors.push('Encyclopedia link is inaccessible halfway through the article');
+          if (width <= 1000) {
+            await evaluate(`document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true}))`);
+            if (!await evaluate(`document.activeElement.matches('${toggle}') && document.activeElement.getAttribute('aria-expanded') === 'false'`)) errors.push('Mobile article navigation did not close and restore focus');
+          }
+          if (width === 390) {
+            await evaluate(`document.querySelector('${back}').click()`);
+            if (!await waitFor(`location.pathname === '/news/' && Boolean(document.querySelector('.article-card'))`)) errors.push('Article back link did not return to the news list');
+          } else if (width === 1440) {
+            await evaluate(`document.querySelector(${JSON.stringify(sectionLink)}).click()`);
+            if (!await waitFor(`location.pathname === '/marathon-lore/' && Boolean(document.querySelector('[data-kind="category"]'))`)) errors.push('Article navigation did not open the encyclopedia');
           }
         }
         report.push({ name, width, ready, layout, errors });

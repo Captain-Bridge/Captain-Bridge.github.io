@@ -291,10 +291,23 @@
 .site-design.site-news .feature-panel { display: block; padding: 0; margin-bottom: 42px; border: 0; background: none; }
 .site-design.site-news .section-head { margin-bottom: 20px; padding: 18px 0; border-top: 1px solid #35473c; }
 .site-design.site-news .section-head h2 { margin: 0; font-size: 20px; color: #f0f3ed; }
-.site-design.site-news .feature-strip { display: grid; grid-template-columns: 1.2fr 1fr; gap: 0; border: 1px solid #35473c; background: #101813; }
-.site-design.site-news .feature-media { aspect-ratio: 16/10; height: 100%; border: 0; background: #121b15; }
-.site-design.site-news .feature-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-.site-design.site-news .feature-copy { padding: 34px; gap: 16px; }
+.site-design.site-news .feature-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 0;
+  border: 1px solid #35473c;
+  background: #101813;
+}
+.site-design.site-news .feature-media {
+  position: relative;
+  align-self: stretch;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border: 0;
+  background: #121b15;
+}
+.site-design.site-news .feature-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.site-design.site-news .feature-copy { padding: 34px; gap: 16px; overflow-wrap: anywhere; }
 .site-design.site-news .feature-copy h2 { color: #f0f3ed; font-size: clamp(25px, 2.4vw, 36px); line-height: 1.5; }
 .site-design.site-news .feature-copy p { color: #aeb9b0; font-size: 14px; }
 .site-design.site-news .article-kicker { align-self: flex-start; color: #aeb9b0; font: 10px/1.5 Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; border: 0; border-left: 2px solid #35473c; padding: 0 10px; background: transparent; min-height: 0; }
@@ -314,9 +327,33 @@
 .site-design.site-news .pagination { padding-top: 28px; border-top: 1px solid #35473c; color: #aeb9b0; }
 .site-design.site-news .pagination-nav, .site-design.site-news .page-button { border-color: #35473c; background: transparent; color: #aeb9b0; min-height: 44px; }
 .site-design.site-news .page-button.is-current { background: #121b15; color: #f0f3ed; border-color: #667d6c; }
+html:has(.site-header--news-article) {
+  --news-reading-header-height: 52px;
+  scroll-padding-top: calc(var(--news-reading-header-height) + 12px);
+}
+.site-design.site-news.site-article { overflow-y: visible; }
+.site-header.site-header--news-article {
+  position: sticky;
+  top: 0;
+  min-height: var(--news-reading-header-height);
+}
+.site-news-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: inherit;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-news-back:hover { text-decoration: underline; }
+.site-design.site-news .site-header--news-article :focus-visible { outline-color: #080b09; }
+.site-header--news-article .site-navigation a::after { bottom: 6px; }
 .site-design.site-news.site-article .news-shell { display: block; max-width: 1160px; padding-top: 28px; }
 .site-design.site-news.site-article .news-sidebar { display: none; }
-.site-design.site-news.site-article .topbar { display: flex; justify-content: space-between; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #35473c; }
+.site-design.site-news.site-article .topbar { display: flex; justify-content: flex-end; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #35473c; }
+.site-design.site-news.site-article .topbar-group:has(> .chip[href="/news/"]:only-child) { display: none; }
 .site-design.site-news.site-article .chip, .site-design.site-news.site-article .language-button { border: 1px solid #35473c; background: transparent; color: #aeb9b0; min-height: 38px; font-size: 12px; }
 .site-design.site-news.site-article .language-button[aria-pressed="true"] { background: #121b15; color: #f0f3ed; }
 .site-design.site-news .story-header { padding: 36px 0; border: 0; background: none; }
@@ -457,7 +494,9 @@
   .site-design.marathon-lore-page .tag-search-input { font-size: 16px; }
   .site-design.marathon-lore-page .action-key, .site-design.site-news .action-link, .site-design.site-news.site-article .language-button { min-height: 44px; }
   .site-design.site-store .store-grid { --store-grid-columns: 2; }.site-design.site-store .store-detail-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }.site-design.site-store .store-detail-info { padding: 26px; }
-  .site-design.site-news .news-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }.site-design.site-news .feature-strip { grid-template-columns: 1fr; }.site-design.site-news .feature-media { aspect-ratio: 21/9; }
+  .site-design.site-news .news-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .site-design.site-news .feature-strip { grid-template-columns: minmax(0, 1fr); }
+  .site-design.site-news .feature-media { aspect-ratio: 21 / 9; }
   .site-design.site-news .story-grid { grid-template-columns: minmax(0,1fr); }.site-design.site-news .story-secondary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
   .site-design.site-map .map-layout { grid-template-columns: minmax(0,1fr); }.site-design.site-map .map-sidebar { max-height: none; }.site-design.site-map .map-panel { padding: 10px; }
   .site-design.site-map .map-filter-bar { display: flex; flex-direction: row; overflow-x: auto; }.site-design.site-map .map-filter-utility-row { display: flex; flex: 0 0 auto; }.site-design.site-map .map-filter-button { flex: 0 0 auto; width: auto; min-width: 0; }
@@ -627,6 +666,14 @@
   .js-enabled .site-navigation { background: #c1fe00; border-color: #080b09; }
   .site-navigation a.is-current { background: #080b09; color: #c1fe00; }
   .site-navigation a { color: #080b09; }
+  html:not(.js-enabled) .site-header--news-article { position: relative; }
+  html:not(.js-enabled):has(.site-header--news-article) { scroll-padding-top: 12px; }
+  .js-enabled .site-header--news-article .site-navigation {
+    top: 100%;
+    max-height: calc(100dvh - var(--news-reading-header-height));
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+  }
 }
 @media (max-width: 700px) {
   .site-header { padding-inline: 18px; }.site-brand small { font-size: 8px; }
