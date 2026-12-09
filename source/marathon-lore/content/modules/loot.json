@@ -1,31 +1,23 @@
 {
   "id": "loot",
   "title": "掠夺",
-  "count": "85 / 85",
   "icon": "/marathon-lore/assets/images/icons/loot.svg",
   "summary": "装备、掉落与收藏条目。",
   "sections": [
     {
       "id": "weapon",
       "title": "武器",
-      "count": "32 / 32",
       "icon": "/marathon-lore/assets/images/icons/weapon.svg",
       "nodes": [
         {
           "id": "assault_rifle",
           "title": "突击步枪",
-          "count": "4 / 4",
           "children": [
             {
               "id": "M77",
               "title": "M77突击步枪",
               "count": "已完成",
               "summary": "在一次疾行中，使用瞄准镜在65+米以外以及不使用瞄准镜在25米以内完成消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "突击步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/M77_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/M77.md",
@@ -36,11 +28,6 @@
               "title": "奔袭突击步枪",
               "count": "已完成",
               "summary": "在一次疾行中，使用腰射和精准伤害完成消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "突击步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/overrun_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/overrun.md",
@@ -51,11 +38,6 @@
               "title": "冲击重型突击步枪",
               "count": "已完成",
               "summary": "在25+米以外完成一次精准消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "突击步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/impact_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/impact.md",
@@ -66,11 +48,6 @@
               "title": "V75 SCAR",
               "count": "已完成",
               "summary": "在武器未过热的情况下快速完成2次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "突击步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/V75_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V75.md",
@@ -81,18 +58,12 @@
         {
           "id": "machine_gun",
           "title": "机枪",
-          "count": "3 / 3",
           "children": [
             {
               "id": "conquest_LMG",
               "title": "征服轻机枪",
               "count": "已完成",
               "summary": "在蹲伏时连续完成2次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "机枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/conquest_LMG_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/conquest_LMG.md",
@@ -103,11 +74,6 @@
               "title": "复仇者轻机枪",
               "count": "已完成",
               "summary": "在一次疾行中，在瞄准期间且激活护盾的情况下完成5次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "机枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/retaliator_LMG_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/retaliator_LMG.md",
@@ -118,11 +84,6 @@
               "title": "爆破重机枪",
               "count": "已完成",
               "summary": "在不进行填装的情况下完成3次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "机枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/demolition_HMG_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/demolition_HMG.md",
@@ -133,18 +94,12 @@
         {
           "id": "precision_rifle",
           "title": "精密步枪",
-          "count": "7 / 7",
           "children": [
             {
               "id": "hardline_PR",
               "title": "铁律精密步枪",
               "count": "已完成",
               "summary": "在30+米以外完成一次精准消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "精密步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/hardline_PR_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/hardline_PR.md",
@@ -155,11 +110,6 @@
               "title": "连击者重型精密步枪",
               "count": "已完成",
               "summary": "在30+米以外完成一次精准消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "精密步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/repeater_HPR_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/repeater_HPR.md",
@@ -170,11 +120,6 @@
               "title": "V66 瞭望",
               "count": "已完成",
               "summary": "使用充能射击完成一次精准消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "精密步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/V66_Lookout_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V66_Lookout.md",
@@ -185,11 +130,6 @@
               "title": "风行者M1T",
               "count": "已完成",
               "summary": "在15米内没有敌对目标的情况下完成一次精准消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "精密步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/stryder_M1T_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/stryder_M1T.md",
@@ -200,11 +140,6 @@
               "title": "双击重型战斗步枪",
               "count": "已完成",
               "summary": "在7秒内完成2次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "精密步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/twin_tap_HBR_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/twin_tap_HBR.md",
@@ -215,11 +150,6 @@
               "title": "BR33连发步枪",
               "count": "已完成",
               "summary": "在腰射时完成一次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "精密步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/BR33_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/BR33.md",
@@ -230,18 +160,12 @@
         {
           "id": "pistols",
           "title": "手枪",
-          "count": "4 / 4",
           "children": [
             {
               "id": "CE_tactical_sidearm",
               "title": "近战战术手枪",
               "count": "已完成",
               "summary": "在切换至该武器后短时间内击败一个敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "手枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/CE_tactical_sidearm_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/CE_tactical_sidearm.md",
@@ -252,11 +176,6 @@
               "title": "V11重拳",
               "count": "已完成",
               "summary": "通过一发充能射击击败一个敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "手枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/V11_punch_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V11_punch.md",
@@ -267,11 +186,6 @@
               "title": "马格南巨极",
               "count": "已完成",
               "summary": "在不进行填装的情况下通过精准伤害快速连续击败2个敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "手枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/magnum_MC_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/magnum_MC.md",
@@ -282,11 +196,6 @@
               "title": "D54战斗手枪",
               "count": "已完成",
               "summary": "在切换武器后短时间内使用D54战斗手枪击败敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "手枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/D54_battle_pistol_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/D54_battle_pistol.md",
@@ -297,18 +206,12 @@
         {
           "id": "rail_gun",
           "title": "电磁炮",
-          "count": "2 / 2",
           "children": [
             {
               "id": "V00_ZEUS_RG",
               "title": "V00 ZEUS电磁炮",
               "count": "已完成",
               "summary": "在30+米以外完成一次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "电磁炮"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/V00_ZEUS_RG_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V00_ZEUS_RG.md",
@@ -319,11 +222,6 @@
               "title": "ARES电磁炮",
               "count": "已完成",
               "summary": "在30+米以外完成一次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "电磁炮"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/ARES_RG_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/ARES_RG.md",
@@ -334,18 +232,12 @@
         {
           "id": "shotgun",
           "title": "霰弹枪",
-          "count": "3 / 3",
           "children": [
             {
               "id": "WSTR_combat_shotgun",
               "title": "WSTR战斗霰弹枪",
               "count": "已完成",
               "summary": "在不进行填装的情况下消灭2个敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "霰弹枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/WSTR_combat_shotgun_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/WSTR_combat_shotgun.md",
@@ -356,11 +248,6 @@
               "title": "米斯利亚2442",
               "count": "已完成",
               "summary": "在滑行后短时间内击败一个敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "霰弹枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/misriah_2442_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/misriah_2442.md",
@@ -371,11 +258,6 @@
               "title": "V85断路器",
               "count": "已完成",
               "summary": "在完全充能时击败一个敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "霰弹枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/V85_circuit_breaker_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V85_circuit_breaker.md",
@@ -386,18 +268,12 @@
         {
           "id": "sniper_rifles",
           "title": "狙击步枪",
-          "count": "3 / 3",
           "children": [
             {
               "id": "longshot",
               "title": "远征",
               "count": "已完成",
               "summary": "在50+米以外完成一次精准消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "狙击步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/longshot_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/longshot.md",
@@ -408,11 +284,6 @@
               "title": "边界",
               "count": "已完成",
               "summary": "在50+米以外完成一次精准消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "狙击步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/outland_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/outland.md",
@@ -423,11 +294,6 @@
               "title": "V99聚能步枪",
               "count": "已完成",
               "summary": "在完全充能时完成一次精准消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "狙击步枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/V99_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V99.md",
@@ -438,18 +304,12 @@
         {
           "id": "submachine_guns",
           "title": "冲锋枪",
-          "count": "5 / 5",
           "children": [
             {
               "id": "BRRT_SMG",
               "title": "BRRT冲锋枪",
               "count": "已完成",
               "summary": "在腰射时快速连续完成2次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "冲锋枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/BRRT_SMG_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/BRRT_SMG.md",
@@ -460,11 +320,6 @@
               "title": "铜斑蛇速射",
               "count": "已完成",
               "summary": "在填装后短时间内完成一次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "冲锋枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/copperhead_RF_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/copperhead_RF.md",
@@ -475,11 +330,6 @@
               "title": "恶霸冲锋枪",
               "count": "已完成",
               "summary": "在被敌对目标包围时完成一次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "冲锋枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/bully_SMG_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/bully_SMG.md",
@@ -490,11 +340,6 @@
               "title": "V22伏特放射器",
               "count": "已完成",
               "summary": "在武器未过热的情况下快速连续完成2次消灭",
-              "meta": [
-                "掠夺",
-                "武器",
-                "冲锋枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/V22_Volt_thrower_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V22_Volt_thrower.md",
@@ -505,11 +350,6 @@
               "title": "KKV_9SD",
               "count": "已完成",
               "summary": "使用KKV_9SD在10米内击败敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "冲锋枪"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/KKV_9SD_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/KKV_9SD.md",
@@ -520,18 +360,12 @@
         {
           "id": "melee",
           "title": "近战",
-          "count": "1 / 1",
           "children": [
             {
               "id": "knife",
               "title": "多功能匕首",
               "count": "已完成",
               "summary": "从背后击败一名敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "近战"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/knife_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/knife.md",
@@ -542,18 +376,12 @@
         {
           "id": "secret_collection",
           "title": "秘藏",
-          "count": "1 / 1",
           "children": [
             {
               "id": "biotoxic_disinjector",
               "title": "生物毒素分离注射器",
               "count": "已完成",
               "summary": "在低温档案室的一次疾行中，使用生物毒素分离注射器的每种射击模式各击杀14名敌对目标。",
-              "meta": [
-                "掠夺",
-                "武器",
-                "近战"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/biotoxic_disinjector_icon.webp",
               "bodyFile": null,
@@ -566,24 +394,17 @@
     {
       "id": "combat_tools",
       "title": "战斗实用工具",
-      "count": "19 / 19",
       "icon": "/marathon-lore/assets/images/icons/combat_tools.svg",
       "nodes": [
         {
           "id": "equipment",
           "title": "装备",
-          "count": "5 / 5",
           "children": [
             {
               "id": "grenade",
               "title": "幸运聚爆",
               "count": "已完成",
               "summary": "在一次疾行中使用破片手雷击败2名敌对目标。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "装备"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -602,11 +423,6 @@
               "title": "贪心不足",
               "count": "已完成",
               "summary": "用陷阱包击倒一名疾行者。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "装备"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -625,11 +441,6 @@
               "title": "冰霜地雷",
               "count": "已完成",
               "summary": "使用冰霜地雷",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "装备"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -648,11 +459,6 @@
               "title": "信号弹",
               "count": "已完成",
               "summary": "使用信号弹",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "装备"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -671,11 +477,6 @@
               "title": "矢量手雷",
               "count": "已完成",
               "summary": "使用矢量手雷",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "装备"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -694,11 +495,6 @@
               "title": "骇入手雷",
               "count": "已完成",
               "summary": "使用骇入手雷",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "装备"
-              ],
               "icon": "None"
             },
             {
@@ -706,11 +502,6 @@
               "title": "飞刀",
               "count": "已完成",
               "summary": "使用飞刀",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "装备"
-              ],
               "icon": "None"
             }
           ]
@@ -718,18 +509,12 @@
         {
           "id": "consumables",
           "title": "消耗品",
-          "count": "12 / 12",
           "children": [
             {
               "id": "repair_kit",
               "title": "修补包",
               "count": "已完成",
               "summary": "使用修补包。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -748,11 +533,6 @@
               "title": "护盾电池",
               "count": "已完成",
               "summary": "使用护盾电池。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -771,11 +551,6 @@
               "title": "万能药工具包",
               "count": "已完成",
               "summary": "使用万能药工具包。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -794,11 +569,6 @@
               "title": "操作系统调试",
               "count": "已完成",
               "summary": "使用操作系统调试。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -817,11 +587,6 @@
               "title": "机械包",
               "count": "已完成",
               "summary": "使用机械包。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -840,11 +605,6 @@
               "title": "杀毒包",
               "count": "已完成",
               "summary": "使用杀毒包。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -863,11 +623,6 @@
               "title": "心肺复苏",
               "count": "已完成",
               "summary": "使用心肺复苏。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -886,11 +641,6 @@
               "title": "能量增幅",
               "count": "已完成",
               "summary": "使用能量增幅。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -909,11 +659,6 @@
               "title": "自我复活",
               "count": "已完成",
               "summary": "使用自我复活。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -932,11 +677,6 @@
               "title": "信号干扰器",
               "count": "已完成",
               "summary": "使用信号干扰器。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -955,11 +695,6 @@
               "title": "增幅主要技能",
               "count": "已完成",
               "summary": "在能量增幅生效期间使用你的外壳的主要技能。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -978,11 +713,6 @@
               "title": "阻断型干扰器",
               "count": "已完成",
               "summary": "在信号干扰器激活时击败一个敌对目标。",
-              "meta": [
-                "掠夺",
-                "战斗实用工具",
-                "消耗品"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -1003,24 +733,17 @@
     {
       "id": "items",
       "title": "已获取的物品",
-      "count": "15 / 15",
       "icon": "/marathon-lore/assets/images/icons/items.svg",
       "nodes": [
         {
           "id": "recycle",
           "title": "回收",
-          "count": "15 / 15",
           "children": [
             {
               "id": "standard_recycling_resources",
               "title": "标准回收资源",
               "count": "已完成",
               "summary": "携带任意标准非怪奇回收资源撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -1039,11 +762,6 @@
               "title": "强化回收资源",
               "count": "已完成",
               "summary": "携带任意强化非怪奇回收资源撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -1062,11 +780,6 @@
               "title": "豪华回收资源",
               "count": "已完成",
               "summary": "携带任意豪华非怪奇回收资源撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -1085,11 +798,6 @@
               "title": "UESC服从矩阵",
               "count": "已完成",
               "summary": "携带UESC服从矩阵撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/UESC_obeys_matrix_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/UESC_obeys_matrix.md",
@@ -1111,11 +819,6 @@
               "title": "预测框架",
               "count": "已完成",
               "summary": "携带预测框架撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/prediction_framework_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/prediction_framework.md",
@@ -1137,11 +840,6 @@
               "title": "弹道涡轮",
               "count": "已完成",
               "summary": "携带弹道涡轮撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/ballistic_turbine_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/ballistic_turbine.md",
@@ -1163,11 +861,6 @@
               "title": "反射线圈",
               "count": "已完成",
               "summary": "携带反射线圈撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/reflective_coil_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/reflective_coil.md",
@@ -1189,11 +882,6 @@
               "title": "生物透镜种子",
               "count": "已完成",
               "summary": "携带生物透镜种子撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/biological_lens_seeds_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/biological_lens_seeds.md",
@@ -1215,11 +903,6 @@
               "title": "神经绝缘体",
               "count": "已完成",
               "summary": "携带神经绝缘体撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/neural_insulator_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/neural_insulator.md",
@@ -1241,11 +924,6 @@
               "title": "酶复制器",
               "count": "已完成",
               "summary": "携带酶复制器撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/enzyme_replicator_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/enzyme_replicator.md",
@@ -1267,11 +945,6 @@
               "title": "外壳ID",
               "count": "已完成",
               "summary": "携带外壳ID撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/shell_ID_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/shell_ID.md",
@@ -1293,11 +966,6 @@
               "title": "外星合金",
               "count": "已完成",
               "summary": "携带外星合金撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/alien_alloy_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/alien_alloy.md",
@@ -1319,11 +987,6 @@
               "title": "危害胶囊",
               "count": "已完成",
               "summary": "携带危害胶囊撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/hazard_capsule_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/hazard_capsule.md",
@@ -1345,11 +1008,6 @@
               "title": "突触立方",
               "count": "已完成",
               "summary": "携带突触立方撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/synaptic_cube_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/synaptic_cube.md",
@@ -1371,11 +1029,6 @@
               "title": "编译者神经节",
               "count": "已完成",
               "summary": "携带编译者神经节撤离。",
-              "meta": [
-                "掠夺",
-                "已获取的物品",
-                "回收"
-              ],
               "icon": "badge",
               "iconImage":"/marathon-lore/content/docs/loot/items/compiler's_ganglion_icon.webp",
               "bodyFile":"/marathon-lore/content/docs/loot/items/compiler's_ganglion.md",
@@ -1399,24 +1052,17 @@
     {
       "id": "cradle",
       "title": "摇篮",
-      "count": "21 / 21",
       "icon": "/marathon-lore/assets/images/icons/cradle.svg",
       "nodes": [
         {
           "id": "welcome_center",
           "title": "迎宾中心",
-          "count": "4 / 4",
           "children": [
             {
               "id": "cradle_material_converted",
               "title": "摇篮：物质，已转换",
               "count": "已完成",
               "summary": "将任意物品转换为摇篮经验值。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "迎宾中心"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -1435,11 +1081,6 @@
               "title": "摇篮：定制架构",
               "count": "已完成",
               "summary": "从摇篮中解锁一项特性。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "迎宾中心"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -1458,11 +1099,6 @@
               "title": "摇篮：二次考量",
               "count": "已完成",
               "summary": "重置摇篮。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "迎宾中心"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -1481,11 +1117,6 @@
               "title": "摇篮：全面发展",
               "count": "已完成",
               "summary": "将织虫能量分配到各个类别。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "迎宾中心"
-              ],
               "icon": "None",
               "logs": [
                 {
@@ -1504,18 +1135,12 @@
         {
           "id": "mastery",
           "title": "精通",
-          "count": "10 / 10",
           "children": [
             {
               "id": "master_of_weaving_insects",
               "title": "织虫大师",
               "count": "已完成",
               "summary": "完成所有摇篮精通挑战。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/master_of_weaving_insects_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/master_of_weaving_insects.md",
@@ -1526,11 +1151,6 @@
               "title": "彼之蜜糖···",
               "count": "已完成",
               "summary": "转换一件尊享稀有度物品。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/that_honey_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/that_honey.md",
@@ -1541,11 +1161,6 @@
               "title": "蠕虫世界",
               "count": "已完成",
               "summary": "摇篮等级达到60。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/worm_world_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/worm_world.md",
@@ -1556,11 +1171,6 @@
               "title": "喧嚣摇篮",
               "count": "已完成",
               "summary": "摇篮等级达到70。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "None"
             },
             {
@@ -1568,11 +1178,6 @@
               "title": "织造梦想",
               "count": "已完成",
               "summary": "完全完成4只织虫。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "None"
             },
             {
@@ -1580,11 +1185,6 @@
               "title": "养虫优先，冲突靠边",
               "count": "已完成",
               "summary": "转换武器或武器模组。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "None"
             },
             {
@@ -1592,11 +1192,6 @@
               "title": "精神食粮",
               "count": "已完成",
               "summary": "转换植入物或核心。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "None"
             },
             {
@@ -1604,11 +1199,6 @@
               "title": "包袋回收",
               "count": "已完成",
               "summary": "转换背包。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "None"
             },
             {
@@ -1616,11 +1206,6 @@
               "title": "彼之砒霜···",
               "count": "已完成",
               "summary": "转换回收资源。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "None"
             },
             {
@@ -1628,11 +1213,6 @@
               "title": "有机虫食",
               "count": "已完成",
               "summary": "转换装备或消耗品。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "精通"
-              ],
               "icon": "None"
             }
           ] 
@@ -1640,18 +1220,12 @@
         {
           "id": "cradle_reset",
           "title": "尊享",
-          "count": "7 / 7",
           "children": [
             {
               "id": "reset_1",
               "title": "摇篮尊享1",
               "count": "1 / 1",
               "summary": "在任意赛季重置你的摇篮。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "尊享"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_triage_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_triage.md",
@@ -1662,11 +1236,6 @@
               "title": "摇篮尊享2",
               "count": "2 / 2",
               "summary": "在任意赛季重置你的摇篮。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "尊享"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_destroyer_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_destroyer.md",
@@ -1677,11 +1246,6 @@
               "title": "摇篮尊享3",
               "count": "3 / 3",
               "summary": "在任意赛季重置你的摇篮。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "尊享"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_recon_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_recon.md",
@@ -1692,11 +1256,6 @@
               "title": "摇篮尊享4",
               "count": "4 / 4",
               "summary": "在任意赛季重置你的摇篮。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "尊享"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_riot_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_riot.md",
@@ -1707,11 +1266,6 @@
               "title": "摇篮尊享5",
               "count": "5 / 5",
               "summary": "在任意赛季重置你的摇篮。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "尊享"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_assassin_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_assassin.md",
@@ -1722,11 +1276,6 @@
               "title": "摇篮尊享6",
               "count": "6 / 6",
               "summary": "在任意赛季重置你的摇篮。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "尊享"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_thief_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_thief.md",
@@ -1737,11 +1286,6 @@
               "title": "摇篮尊享7",
               "count": "已完成",
               "summary": "重置摇篮7次且摇篮等级到达70。",
-              "meta": [
-                "掠夺",
-                "摇篮",
-                "尊享"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_title_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_title.md",

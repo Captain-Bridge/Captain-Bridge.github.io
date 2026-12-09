@@ -787,7 +787,7 @@ async function syncStateFromHash() {
 function metaList(items = []) {
   return `
     <div class="meta-list">
-      ${items.map(item => `<a class="meta-chip" href="#/marathon-lore/tags/${encodeURIComponent(item)}">${item}</a>`).join('')}
+      ${items.map(item => `<a class="meta-chip" href="#/marathon-lore/tags/${encodeURIComponent(item)}">${escapeHtml(item)}</a>`).join('')}
     </div>
   `;
 }
@@ -1773,7 +1773,7 @@ function entriesView() {
 		              ${panel.contentItems.map(item => {
 		                const nextPath = [...panel.folderContext.path, item.id];
 		                const folder = isFolderNode(item);
-		                const count = item.count || (folder ? `${getNodeChildren(item).length} 项` : '');
+		                const count = item.count ?? (folder ? `${getNodeChildren(item).length} 项` : '');
                     const isMixedEntry = !folder && item.hasVariantA && item.hasVariantB;
                     const defaultKind = folder ? 'folder' : 'entry';
                     const defaultVariant = folder ? '' : (item.hasVariantA ? 'a' : 'b');

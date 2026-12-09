@@ -40,11 +40,12 @@ function buildTagIndex(categoryData) {
           const entry = normalizeEntryRecord(node);
           if (!entry) continue;
 
-          const logs = getLogs(entry);
-          const records = entry.hasVariantA ? logs : [entry.variantB || entry];
+          const records = [...getLogs(entry)];
+          if (entry.variantB || !records.length) records.push(entry.variantB || entry);
 
           for (const log of records) {
             if (!log) continue;
+            const entryVariant = log === entry.variantB || log === entry ? 'b' : 'a';
             const tags = normalizeTagList(log.meta);
             for (const tag of tags) {
               const key = getTagKey(tag);
@@ -68,7 +69,7 @@ function buildTagIndex(categoryData) {
                 entryTitle: entry.title,
                 logId: log.id || null,
                 logTitle: log.title || entry.title,
-                entryVariant: entry.hasVariantA ? 'a' : 'b',
+                entryVariant,
                 resultKind: 'log',
                 bodyFile: log.bodyFile || null,
                 image: log.image || null,

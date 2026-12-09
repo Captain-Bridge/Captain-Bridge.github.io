@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkContent } from '../tools/check-content.mjs';
 import { checkLinks } from '../tools/check-links.mjs';
-import { buildTagIndex, packTagIndex, unpackTagIndex, collectLoreEntries } from '../source/js/archive-data.mjs';
+import { buildTagIndex, packTagIndex, unpackTagIndex, collectLoreEntries, getNodeChildren, getSectionItems, isDetailNode } from '../source/js/archive-data.mjs';
 import { markdownToHtml, escapeHtml } from '../source/js/archive-markdown.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -27,11 +27,12 @@ test('built HTML links and asset URLs resolve with exact filename case', async (
 });
 
 test('compact tag index preserves every tag, result and its ordering', async () => {
-  const index = await json('source/marathon-lore/content/index.json');
-  const categories = await Promise.all(index.map(category => json('source' + category.module)));
+  const index = await json('public/marathon-lore/content/index.json');
+  const categories = await Promise.all(index.map(category => json('public' + category.module)));
   const tags = buildTagIndex(categories);
   const compact = packTagIndex(tags);
   assert.deepEqual(unpackTagIndex(compact), tags);
+  assert.deepEqual(await json('public/marathon-lore/content/tag-index.json'), compact);
   assert.ok(JSON.stringify(compact).length < JSON.stringify(tags).length * 0.6);
   const urls = categories.flatMap(collectLoreEntries).map(entry => entry.url);
   assert.equal(new Set(urls).size, urls.length, 'Entry routes must be unique');
@@ -87,6 +88,62 @@ test('built lore pages include full readable content, links and sitemap entries'
   }
   assert.ok(count > 500);
   assert.doesNotMatch(sitemap, /<lastmod>/, 'Build timestamps must not masquerade as content dates');
+});
+
+test('built lore counts follow the content tree and preserve leaf metadata', async () => {
+  const index = await json('public/marathon-lore/content/index.json');
+
+  function checkNodes(sourceNodes, builtNodes) {
+    assert.equal(builtNodes.length, sourceNodes.length);
+    for (const [i, node] of sourceNodes.entries()) {
+      const built = builtNodes[i];
+      const children = getNodeChildren(node);
+      if (!children.length) {
+        const emptyFolder = !isDetailNode(node) && [node.children, node.nodes, node.entries].some(Array.isArray);
+        assert.equal(built.count, emptyFolder ? '0 项' : node.count, node.id);
+        assert.deepEqual(built.logs, node.logs, node.id);
+        continue;
+      }
+      assert.equal(built.count, `${children.length} 项`, node.id);
+      checkNodes(children, getNodeChildren(built));
+    }
+  }
+
+  for (const item of index) {
+    const [source, built] = await Promise.all([json('source' + item.module), json('public' + item.module)]);
+    const entries = collectLoreEntries(source);
+    assert.equal(item.count, `${entries.length} 条`, item.id);
+    assert.equal(built.count, item.count, item.id);
+    assert.equal(built.sections.length, source.sections.length);
+    for (const [i, section] of source.sections.entries()) {
+      const sectionEntries = entries.filter(record => record.section === section);
+      assert.equal(built.sections[i].count, `${sectionEntries.length} 条`, section.id);
+      checkNodes(getSectionItems(section), getSectionItems(built.sections[i]));
+    }
+  }
+});
+
+test('built lore tags use the content sources and keep log results separate', async () => {
+  const career = await json('public/marathon-lore/content/modules/career.json');
+  const title = collectLoreEntries(career).find(({ entry }) => entry.id === 'masterpiece').entry;
+  assert.deepEqual(title.meta, ['生涯', '称号', '侦察大师']);
+
+  for (const [module, id, expected] of [
+    ['season', 'season-level-five', ['赛季', '疾行者等级', '当前版本']],
+    ['force', 'cyac_randal', ['阵营', '赛博艾克米', '阵营配装']],
+    ['force', 'Universal_Language_1', ['阵营', '阿拉克尼', '目标合约']],
+    ['loot', 'biotoxic_disinjector', ['掠夺', '武器', '秘藏']],
+  ]) {
+    const category = await json(`public/marathon-lore/content/modules/${module}.json`);
+    const record = collectLoreEntries(category).find(({ entry }) => entry.id === id);
+    assert.deepEqual(record.entry.meta, expected);
+  }
+
+  const tags = buildTagIndex([career]);
+  const details = tags.find(group => group.tag === '生涯').items;
+  assert.ok(details.some(item => item.entryId === 'escape_make_me' && item.entryVariant === 'b'));
+  const logs = tags.find(group => group.tag === '疾行者指南').items;
+  assert.ok(logs.some(item => item.entryId === 'escape_make_me' && item.entryVariant === 'a'));
 });
 
 test('decorative video never creates an eager media request', async () => {

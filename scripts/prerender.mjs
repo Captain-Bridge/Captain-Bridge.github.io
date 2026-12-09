@@ -481,7 +481,7 @@ export async function prerender(root) {
   // 2. 百科
   tasks.push(
     (async () => {
-      const body = await buildLore(sourceDir);
+      const body = await buildLore(publicDir);
       return inject(path.join(publicDir, 'marathon-lore/index.html'), body);
     })()
   );

@@ -1,19 +1,16 @@
 {
   "id": "career",
   "title": "生涯",
-  "count": "130 / 130",
   "icon": "/marathon-lore/assets/images/icons/career.svg",
   "sections": [
     {
       "id": "bungie_rewards",
       "title": "BUNGIE奖励",
-      "count": "8 / 8",
       "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
       "nodes": [
         {
           "id": "season-two-nightfall",
           "title": "第二赛季：暮夜",
-          "count": "4 / 4",
           "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
           "children": [
             {
@@ -25,11 +22,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "达到疾行者等级100并领取“恶名远扬”称号。",
-              "meta": [
-                "生涯",
-                "BUNGIE奖励",
-                "第二赛季：暮夜"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/bungie_rewards/season_two_nightfall/Notorious_Gang.md",
               "image": "/marathon-lore/content/docs/career/bungie_rewards/season_two_nightfall/Notorious_Gang.webp"
             },
@@ -42,11 +34,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "作为刺客、毁灭者、侦察、哨兵、盗贼、救援和暴徒成功撤离。",
-              "meta": [
-                "生涯",
-                "BUNGIE奖励",
-                "第二赛季：暮夜"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/bungie_rewards/season_two_nightfall/runner_revival.md",
               "image": "/marathon-lore/content/docs/career/bungie_rewards/season_two_nightfall/runner_revival.webp"
             },
@@ -59,11 +46,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在排名模式种达到至臻III",
-              "meta": [
-                "生涯",
-                "BUNGIE奖励",
-                "第二赛季：暮夜"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/bungie_rewards/season_two_nightfall/road_to_top.md",
               "image": "/marathon-lore/content/docs/career/bungie_rewards/season_two_nightfall/road_to_top.webp"
             },
@@ -76,11 +58,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "成功从低温档案室撤离。",
-              "meta": [
-                "生涯",
-                "BUNGIE奖励",
-                "第二赛季：暮夜"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/bungie_rewards/season_two_nightfall/from_frost.md",
               "image": "/marathon-lore/content/docs/career/bungie_rewards/season_two_nightfall/from_frost.webp"
             }
@@ -89,7 +66,6 @@
         {
           "id": "symbisis",
           "title": "共生",
-          "count": "4 / 4",
           "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
           "children": [
             {
@@ -101,11 +77,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "使用鲁克框架，与一名非本队的疾行者一起撤离10次。",
-              "meta": [
-                "生涯",
-                "BUNGIE奖励",
-                "共生"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/bungie_rewards/symbisis/friendlyship.md",
               "image": "/marathon-lore/content/docs/career/bungie_rewards/symbisis/friendlyship.webp"
             },
@@ -118,11 +89,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "从远征模式撤离7次。",
-              "meta": [
-                "生涯",
-                "BUNGIE奖励",
-                "共生"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/bungie_rewards/symbisis/runner_cooperate_protocol.md",
               "image": "/marathon-lore/content/docs/career/bungie_rewards/symbisis/runner_cooperate_protocol.webp"
             },
@@ -135,11 +101,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "消灭外围区域的100个UESC单位。",
-              "meta": [
-                "生涯",
-                "BUNGIE奖励",
-                "共生"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/bungie_rewards/symbisis/Targeted_Growth.md",
               "image": "/marathon-lore/content/docs/career/bungie_rewards/symbisis/Targeted_Growth.webp"
             },
@@ -152,11 +113,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "单次使用天顶之刃搭配毕肖框架期间消灭3名敌对目标。",
-              "meta": [
-                "生涯",
-                "BUNGIE奖励",
-                "共生"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/bungie_rewards/symbisis/Triple_Zenith_Strike.md",
               "image": "/marathon-lore/content/docs/career/bungie_rewards/symbisis/Triple_Zenith_Strike.webp"
             }
@@ -167,13 +123,11 @@
     {
       "id": "season-rank",
       "title": "疾行者等级",
-      "count": "4 / 4",
       "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
       "nodes": [
         {
           "id": "achievements",
           "title": "里程碑",
-          "count": "5 / 5",
           "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
           "children": [
             {
@@ -185,11 +139,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在任意赛季达到赛季等级100。",
-              "meta": [
-                "生涯",
-                "疾行者等级",
-                "里程碑"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/achievement/恶名远扬.md",
               "image": "/marathon-lore/content/docs/career/season-rank/achievement/恶名远扬.webp"
             },
@@ -202,11 +151,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在第一赛季达到赛季等级100。",
-              "meta": [
-                "生涯",
-                "疾行者等级",
-                "里程碑"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/achievement/百年老手.md",
               "image": "/marathon-lore/content/docs/career/season-rank/achievement/百年老手.webp"
             },
@@ -219,11 +163,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在第二赛季达到赛季等级100。",
-              "meta": [
-                "生涯",
-                "疾行者等级",
-                "里程碑"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/achievement/百年老手II.md",
               "image": "/marathon-lore/content/docs/career/season-rank/achievement/百年老手II.webp"
             },
@@ -236,11 +175,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在第二赛季达到赛季等级100。",
-              "meta": [
-                "生涯",
-                "疾行者等级",
-                "里程碑"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/achievement/百年老手III.md",
               "image": "/marathon-lore/content/docs/career/season-rank/achievement/百年老手III.webp"
             },
@@ -253,11 +187,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在共生版本达到赛季等级100。",
-              "meta": [
-                "生涯",
-                "疾行者等级",
-                "里程碑"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/achievement/百年老手III.md",
               "image": "/marathon-lore/content/docs/career/season-rank/achievement/百年老手III.webp"
             }
@@ -268,13 +197,11 @@
     {
       "id": "symbisis",
       "title": "共生",
-      "count": "4 / 4",
       "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
       "nodes": [
         {
           "id": "intelligence",
           "title": "情报",
-          "count": "4 / 4",
           "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
           "children": [
             {
@@ -286,11 +213,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "消灭外围区域下方的虱虫女王",
-              "meta": [
-                "生涯",
-                "共生",
-                "情报"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tauciti_tick.md",
               "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tauciti_tick.webp"
             },
@@ -301,12 +223,7 @@
               "icon": "None",
               "variant": "b",
               "accent": "blue",
-              "summary": "成功完成3次疾行后，可重置或继续远征模式连续疾行。",
-              "meta": [
-                "生涯",
-                "共生",
-                "情报"
-              ]
+              "summary": "成功完成3次疾行后，可重置或继续远征模式连续疾行。"
             },
             {
               "id": "Expedition_UESC_killer",
@@ -315,12 +232,7 @@
               "icon": "None",
               "variant": "b",
               "accent": "blue",
-              "summary": "在远征模式中消灭UESC单位。",
-              "meta": [
-                "生涯",
-                "共生",
-                "情报"
-              ]
+              "summary": "在远征模式中消灭UESC单位。"
             },
             {
               "id": "seasonal_goal",
@@ -329,12 +241,7 @@
               "icon": "None",
               "variant": "b",
               "accent": "blue",
-              "summary": "完成百科的赛季目标部分的挑战。",
-              "meta": [
-                "生涯",
-                "共生",
-                "情报"
-              ]
+              "summary": "完成百科的赛季目标部分的挑战。"
             }
           ]
         }
@@ -343,13 +250,11 @@
     {
       "id": "mastery",
       "title": "精通技艺",
-      "count": "16 / 16",
       "icon": "/marathon-lore/assets/images/icons/mastery.svg",
       "nodes": [
         {
           "id": "welcome-center",
           "title": "迎宾中心",
-          "count": "10 / 10",
           "icon": "/marathon-lore/assets/images/icons/mastery.svg",
           "children": [
             {
@@ -361,11 +266,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成首次发射",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mastery/welcome_center/runner_initiate.md",
               "image": "/marathon-lore/content/docs/career/mastery/welcome_center/runner_initiate.webp"
             },
@@ -376,12 +276,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "完成赛博艾克米合约“欢迎来到天仓五[1/2]”。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ]
+              "summary": "完成赛博艾克米合约“欢迎来到天仓五[1/2]”。"
             },
             {
               "id": "welcome_to_tau_ceti_2",
@@ -390,12 +285,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "完成赛博艾克米合约“欢迎来到天仓五[2/2]”。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ]
+              "summary": "完成赛博艾克米合约“欢迎来到天仓五[2/2]”。"
             },
             {
               "id": "escape_make_me",
@@ -403,11 +293,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "成功撤离",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mastery/welcome_center/escape_make_me_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mastery/welcome_center/escape_make_me.md",
               "image": "/marathon-lore/content/docs/career/mastery/welcome_center/escape_make_me.webp",
@@ -429,11 +314,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "被消灭后撤离失败。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mastery/welcome_center/this_is_marathon_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mastery/welcome_center/this_is_marathon.md",
               "image": "/marathon-lore/content/docs/career/mastery/welcome_center/this_is_marathon.webp",
@@ -455,11 +335,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "被击倒或消灭后完成重启。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mastery/welcome_center/far_from_end_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mastery/welcome_center/far_from_end.md",
               "image": "/marathon-lore/content/docs/career/mastery/welcome_center/far_from_end.webp",
@@ -481,11 +356,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "使用一次高级修补包。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mastery/welcome_center/patching_up_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mastery/welcome_center/patching_up.md",
               "image": "/marathon-lore/content/docs/career/mastery/welcome_center/patching_up.webp",
@@ -507,11 +377,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "击败一名疾行者。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mastery/welcome_center/half_mec_requiem_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mastery/welcome_center/half_mec_requiem.md",
               "image": "/marathon-lore/content/docs/career/mastery/welcome_center/half_mec_requiem.webp",
@@ -535,11 +400,6 @@
               "variant": "a",
               "accent": "green",
               "summary": "购买一次阵营升级。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ],
               "logs": [
                 {
                   "id": "upgrade",
@@ -558,11 +418,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "在军械库中购买一把奔袭突击步枪。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "迎宾中心"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mastery/welcome_center/low_profile_tools_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mastery/welcome_center/low_profile_tools.md",
               "image": "/marathon-lore/content/docs/career/mastery/welcome_center/low_profile_tools.webp",
@@ -583,7 +438,6 @@
         {
           "id": "legendary",
           "title": "传说",
-          "count": "6 / 6",
           "icon": "/marathon-lore/assets/images/icons/mastery.svg",
           "children": [
             {
@@ -595,11 +449,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "账户总资产达到至少100万信用点。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "传说"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mastery/legendary/opportunist.md",
               "image": "/marathon-lore/content/docs/career/mastery/legendary/投机分子.webp"
             },
@@ -612,11 +461,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "携带一件尊享货品撤离。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "传说"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mastery/legendary/VIP.md",
               "image": "/marathon-lore/content/docs/career/mastery/legendary/VIP.webp"
             },
@@ -629,11 +473,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在两个武器栏都装备WSTR战斗霰弹枪时撤离。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "传说"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mastery/legendary/quadruple_threat.md",
               "image": "/marathon-lore/content/docs/career/mastery/legendary/quadruple_threat.webp"
             },
@@ -646,11 +485,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "同时获得所有阵营的VIP等级。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "传说"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mastery/legendary/diplomat.md",
               "image": "/marathon-lore/content/docs/career/mastery/legendary/diplomat.webp"
             },
@@ -663,11 +497,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在被击倒的情况下撤离。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "传说"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mastery/legendary/struggle_escape.md",
               "image": "/marathon-lore/content/docs/career/mastery/legendary/struggle_escape.webp"
             },
@@ -680,11 +509,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "被消灭并重启，然后成功撤离。",
-              "meta": [
-                "生涯",
-                "精通技艺",
-                "传说"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mastery/legendary/runner_never_dies.md",
               "image": "/marathon-lore/content/docs/career/mastery/legendary/runner_never_dies.webp"
             }
@@ -695,13 +519,11 @@
     {
       "id": "titles",
       "title": "称号",
-      "count": "67 / 67",
       "icon": "/marathon-lore/assets/images/icons/title.svg",
       "nodes": [
         {
           "id": "spy_master",
           "title": "侦察大师",
-          "count": "8 / 8",
           "icon": "/marathon-lore/assets/images/icons/title.svg",
           "children": [
             {
@@ -713,11 +535,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有侦察大师挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "侦察大师"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/masterpiece.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/masterpiece.webp"
             },
@@ -730,11 +547,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有侦察大师挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "侦察大师"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/gaming_burnout.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/gaming_burnout.webp"
             },
@@ -747,11 +559,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在一次疾行中通过近战伤害消灭25名敌对目标。",
-              "meta": [
-                "生涯",
-                "称号",
-                "侦察大师"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/totaly_assassinated.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/totaly_assassinated.webp"
             },
@@ -764,11 +571,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "不使用任何治疗消耗品，从低温档案室撤离。",
-              "meta": [
-                "生涯",
-                "称号",
-                "侦察大师"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/injured_extraction.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/injured_extraction.webp"
             },
@@ -781,11 +583,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "使用手雷消灭一名UESC看守者。",
-              "meta": [
-                "生涯",
-                "称号",
-                "侦察大师"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/jurisdiction_annihilation.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/jurisdiction_annihilation.webp"
             },
@@ -798,11 +595,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在一次疾行中消灭3名鲁克。",
-              "meta": [
-                "生涯",
-                "称号",
-                "侦察大师"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/beat_rook.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/beat_rook.webp"
             },
@@ -815,11 +607,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在一次疾行中消灭7名低温档案室的敌对疾行者。",
-              "meta": [
-                "生涯",
-                "称号",
-                "侦察大师"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/seven_colum.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/seven_colum.webp"
             },
@@ -832,11 +619,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在噩梦尽头掠夺载具。",
-              "meta": [
-                "生涯",
-                "称号",
-                "侦察大师"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/beyond_curtain.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/beyond_curtain.webp"
             }
@@ -845,7 +627,6 @@
         {
           "id": "archivist",
           "title": "档案员",
-          "count": "9 / 9",
           "icon": "/marathon-lore/assets/images/icons/title.svg",
           "children": [
             {
@@ -857,11 +638,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有档案员挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "档案员"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/archivist/archivist_masterpiece.md",
               "image": "/marathon-lore/content/docs/career/titles/archivist/archivist_masterpiece.webp"
             },
@@ -874,11 +650,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成外围区域收藏品挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "档案员"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/archivist/perimeter_info.md",
               "image": "/marathon-lore/content/docs/career/titles/archivist/perimeter_info.webp"
             },
@@ -891,11 +662,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成恐怖沼泽收藏品挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "档案员"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/archivist/dire_mush_info.md",
               "image": "/marathon-lore/content/docs/career/titles/archivist/dire_mush_info.webp"
             },
@@ -908,11 +674,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成前哨收藏品挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "档案员"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/archivist/out_post_info.md",
               "image": "/marathon-lore/content/docs/career/titles/archivist/out_post_info.webp"
             },
@@ -925,11 +686,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成低温档案室收藏品挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "档案员"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/archivist/CR_info.md",
               "image": "/marathon-lore/content/docs/career/titles/archivist/CR_info.webp"
             },
@@ -974,7 +730,6 @@
         {
           "id": "tomb_raider",
           "title": "盗墓者",
-          "count": "8 / 8",
           "icon": "/marathon-lore/assets/images/icons/title.svg",
           "children": [
             {
@@ -986,11 +741,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有盗墓者挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "盗墓者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/tomb_raider/tomb_raider_masterpiece.md",
               "image": "/marathon-lore/content/docs/career/titles/tomb_raider/tomb_raider_masterpiece.webp"
             },
@@ -1003,11 +753,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在一次疾行中获得的战利品价值超过10000。",
-              "meta": [
-                "生涯",
-                "称号",
-                "盗墓者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/tomb_raider/big_deal.md",
               "image": "/marathon-lore/content/docs/career/titles/tomb_raider/big_deal.webp"
             },
@@ -1018,12 +763,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "在受损物品上使用物质固定剂以去除效果。",
-              "meta": [
-                "生涯",
-                "称号",
-                "盗墓者"
-              ]
+              "summary": "在受损物品上使用物质固定剂以去除效果。"
             },
             {
               "id": "high_end_robbery",
@@ -1034,11 +774,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "打开尊享上锁房间。",
-              "meta": [
-                "生涯",
-                "称号",
-                "盗墓者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/tomb_raider/high_end_robbery.md",
               "image": "/marathon-lore/content/docs/career/titles/tomb_raider/high_end_robbery.webp"
             },
@@ -1051,11 +786,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在一次疾行中，通过唯物主义者获取7种不同的回收资源。",
-              "meta": [
-                "生涯",
-                "称号",
-                "盗墓者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/tomb_raider/collector.md",
               "image": "/marathon-lore/content/docs/career/titles/tomb_raider/collector.webp"
             },
@@ -1068,11 +798,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "携带一个卓越或尊享钥匙模板撤离。",
-              "meta": [
-                "生涯",
-                "称号",
-                "盗墓者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/tomb_raider/locksmith.md",
               "image": "/marathon-lore/content/docs/career/titles/tomb_raider/locksmith.webp"
             },
@@ -1083,12 +808,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "携带尊享回收资源撤离。",
-              "meta": [
-                "生涯",
-                "称号",
-                "盗墓者"
-              ]
+              "summary": "携带尊享回收资源撤离。"
             },
             {
               "id": "emotional_value",
@@ -1099,11 +819,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "出售一件至少被携带撤离过3次的持久物品。",
-              "meta": [
-                "生涯",
-                "称号",
-                "盗墓者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/tomb_raider/emotional_value.md",
               "image": "/marathon-lore/content/docs/career/titles/tomb_raider/emotional_value.webp"
             }
@@ -1112,7 +827,6 @@
         {
           "id": "CR_expert",
           "title": "低温专家",
-          "count": "11 / 11",
           "icon": "/marathon-lore/assets/images/icons/title.svg",
           "children": [
             {
@@ -1124,11 +838,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有低温专家挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/CR_expert/CR_expert_masterpiece.md",
               "image": "/marathon-lore/content/docs/career/titles/CR_expert/CR_expert_masterpiece.webp"
             },
@@ -1141,11 +850,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在低温档案室使用ZEUS电磁炮击杀UESC指挥官。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/CR_expert/frosty_fusion.md",
               "image": "/marathon-lore/content/docs/career/titles/CR_expert/frosty_fusion.webp"
             },
@@ -1158,11 +862,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在低温档案室消灭一名编译者后撤离。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/CR_expert/compiler_requiem.md",
               "image": "/marathon-lore/content/docs/career/titles/CR_expert/compiler_requiem.webp"
             },
@@ -1175,11 +874,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在低温档案室使用混合武器消灭10名敌对目标。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/CR_expert/curiosity_bloom.md",
               "image": "/marathon-lore/content/docs/career/titles/CR_expert/curiosity_bloom.webp"
             },
@@ -1192,11 +886,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在低温档案室使用破片手雷摧毁一个通风口格栅。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/CR_expert/blasting_ventilation_core.md",
               "image": "/marathon-lore/content/docs/career/titles/CR_expert/blasting_ventilation_core.webp"
             },
@@ -1207,12 +896,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "在低温档案室找到一个隐藏的储藏箱。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ]
+              "summary": "在低温档案室找到一个隐藏的储藏箱。"
             },
             {
               "id": "security_threat_level_III",
@@ -1221,12 +905,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "在低温档案室执行3级安全扫描。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ]
+              "summary": "在低温档案室执行3级安全扫描。"
             },
             {
               "id": "no_battery_attached",
@@ -1235,12 +914,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "在低温档案室使用电池。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ]
+              "summary": "在低温档案室使用电池。"
             },
             {
               "id": "security_threat_level_V",
@@ -1249,12 +923,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "在低温档案室获得5级安全通行卡。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ]
+              "summary": "在低温档案室获得5级安全通行卡。"
             },
             {
               "id": "open_the_door",
@@ -1263,12 +932,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "访问低温档案室的5级安全舱门。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ]
+              "summary": "访问低温档案室的5级安全舱门。"
             },
             {
               "id": "get_in_if_wanna_kill",
@@ -1277,19 +941,13 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "在一次疾行中消灭低温档案室的100名UESC单位。",
-              "meta": [
-                "生涯",
-                "称号",
-                "低温专家"
-              ]
+              "summary": "在一次疾行中消灭低温档案室的100名UESC单位。"
             }
           ]
         },
         {
           "id": "regional_warden",
           "title": "区域典狱官",
-          "count": "8 / 8",
           "icon": "/marathon-lore/assets/images/icons/title.svg",
           "children": [
             {
@@ -1301,11 +959,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有档案员挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "区域典狱官"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/regional_warden_masterpiece.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/regional_warden_masterpiece.webp"
             },
@@ -1318,11 +971,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "作为团队的最后一名幸村成员击败3名疾行者。",
-              "meta": [
-                "生涯",
-                "称号",
-                "区域典狱官"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/mark_on_triple_star.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/mark_on_triple_star.webp"
             },
@@ -1335,11 +983,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "使用消音武器在自身不被消灭的情况下击败3名敌对目标。",
-              "meta": [
-                "生涯",
-                "称号",
-                "区域典狱官"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/hidden_strike.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/hidden_strike.webp"
             },
@@ -1349,11 +992,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "在一次疾行中，将消灭过你的疾行者击败",
-              "meta": [
-                "生涯",
-                "称号",
-                "区域典狱官"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/titles/regional_warden/luminous_double_star_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/luminous_double_star.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/luminous_double_star.webp"
@@ -1367,11 +1005,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在消灭至少9名疾行者后，通过最终撤离完成撤离。",
-              "meta": [
-                "生涯",
-                "称号",
-                "区域典狱官"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/god_will_judge_the_dead.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/god_will_judge_the_dead.webp"
             },
@@ -1384,11 +1017,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在一次疾行中，使用近战攻击和手雷各击败一名疾行者",
-              "meta": [
-                "生涯",
-                "称号",
-                "区域典狱官"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/tough_or_hot.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/tough_or_hot.webp"
             },
@@ -1401,11 +1029,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在已激活撤离区域内使用终结技击倒一名倒地的疾行者。",
-              "meta": [
-                "生涯",
-                "称号",
-                "区域典狱官"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/all_for_nothing.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/all_for_nothing.webp"
             },
@@ -1418,11 +1041,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "使用鲁克框架，通过精准狙击伤害击败一名敌对疾行者。",
-              "meta": [
-                "生涯",
-                "称号",
-                "区域典狱官"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/rook_VS_Tauciti_checkmate.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/rook_VS_Tauciti_checkmate.webp"
             }
@@ -1431,7 +1049,6 @@
         {
           "id": "pioneer",
           "title": "先行者",
-          "count": "12 / 12",
           "icon": "/marathon-lore/assets/images/icons/title.svg",
           "children": [
             {
@@ -1443,11 +1060,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有先行者挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/pioneer/pioneer_masterpiece.md",
               "image": "/marathon-lore/content/docs/career/titles/pioneer/pioneer_masterpiece.webp"
             },
@@ -1458,12 +1070,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "选择鲁克游玩时，与另一名疾行者共享撤离点。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "选择鲁克游玩时，与另一名疾行者共享撤离点。"
             },
             {
               "id": "fire_covered",
@@ -1472,12 +1079,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "辅助队友完成UESC消灭。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "辅助队友完成UESC消灭。"
             },
             {
               "id": "combination_punch",
@@ -1486,12 +1088,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "辅助队友完成疾行者消灭。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "辅助队友完成疾行者消灭。"
             },
             {
               "id": "i_got_u",
@@ -1500,12 +1097,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "复活队友。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "复活队友。"
             },
             {
               "id": "Subcontractor",
@@ -1514,12 +1106,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "辅助队友完成合约目标。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "辅助队友完成合约目标。"
             },
             {
               "id": "Resident_contributors",
@@ -1528,12 +1115,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "在不同疾行中辅助队友完成合约目标。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "在不同疾行中辅助队友完成合约目标。"
             },
             {
               "id": "Sword with Hero",
@@ -1542,12 +1124,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "让队友使用你借出的武器消灭UESC单位。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "让队友使用你借出的武器消灭UESC单位。"
             },
             {
               "id": "raid_team",
@@ -1556,12 +1133,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "在外围区域，和一名队友骇入并掠夺一个警戒中的UESC容器。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "在外围区域，和一名队友骇入并掠夺一个警戒中的UESC容器。"
             },
             {
               "id": "strength_in_numbers",
@@ -1570,12 +1142,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "和一名队友击败外围区域的看守者。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "和一名队友击败外围区域的看守者。"
             },
             {
               "id": "divide_spoils",
@@ -1584,12 +1151,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "和一名队友打开一个UESC封锁容器。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "和一名队友打开一个UESC封锁容器。"
             },
             {
               "id": "strange_cargo",
@@ -1598,19 +1160,13 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "和一名队友携带时间碎片撤离。",
-              "meta": [
-                "生涯",
-                "称号",
-                "先行者"
-              ]
+              "summary": "和一名队友携带时间碎片撤离。"
             }
           ]
         },
         {
           "id": "night_hunter",
           "title": "夜行猎手",
-          "count": "11 / 11",
           "icon": "/marathon-lore/assets/images/icons/title.svg",
           "children": [
             {
@@ -1622,11 +1178,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有夜行猎手挑战",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/night_hunter/night_hunter_masterpiece.md",
               "image": "/marathon-lore/content/docs/career/titles/night_hunter/night_hunter_masterpiece.webp"
             },
@@ -1639,11 +1190,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "通过电梯进入上层设施的综合设施控制区。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/night_hunter/high_profile_route.md",
               "image": "/marathon-lore/content/docs/career/titles/night_hunter/high_profile_route.webp"
             },
@@ -1656,11 +1202,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "通过操作维护访问面板进入上层设施的综合设施控制区。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/night_hunter/silent_route.md",
               "image": "/marathon-lore/content/docs/career/titles/night_hunter/silent_route.webp"
             },
@@ -1671,12 +1212,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "使用地堡中的撤离面板激活撤离点。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ]
+              "summary": "使用地堡中的撤离面板激活撤离点。"
             },
             {
               "id": "hitchhike",
@@ -1687,11 +1223,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在未通过地堡激活撤离点的情况下撤离。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/night_hunter/hitchhike.md",
               "image": "/marathon-lore/content/docs/career/titles/night_hunter/hitchhike.webp"
             },
@@ -1704,11 +1235,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "激活恐怖沼泽（夜间）的每一类UESC网络信号塔。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/night_hunter/expropriator.md",
               "image": "/marathon-lore/content/docs/career/titles/night_hunter/expropriator.webp"
             },
@@ -1719,12 +1245,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "掠夺危害物运输无人机。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ]
+              "summary": "掠夺危害物运输无人机。"
             },
             {
               "id": "stargazer",
@@ -1735,11 +1256,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "进入恐怖沼泽（夜间）综合设施控制区的观察实验室。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/night_hunter/stargazer.md",
               "image": "/marathon-lore/content/docs/career/titles/night_hunter/stargazer.webp"
             },
@@ -1749,12 +1265,7 @@
               "icon": "None",
               "count": "已完成",
               "accent": "blue",
-              "summary": "使用UESC认证。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ]
+              "summary": "使用UESC认证。"
             },
             {
               "id": "ICU",
@@ -1765,11 +1276,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在恐怖沼泽（夜间）装备暗视瞄具击败敌对目标。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/night_hunter/ICU.md",
               "image": "/marathon-lore/content/docs/career/titles/night_hunter/ICU.webp"
             },
@@ -1782,11 +1288,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在恐怖沼泽（夜间）击败收矢量手雷或矢量弹影响的敌对目标。",
-              "meta": [
-                "生涯",
-                "称号",
-                "夜行猎手"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/titles/night_hunter/marsh_party.md",
               "image": "/marathon-lore/content/docs/career/titles/night_hunter/marsh_party.webp"
             }
@@ -1797,13 +1298,11 @@
     {
       "id": "mode",
       "title": "模式",
-      "count": "9 / 9",
       "icon": "/marathon-lore/assets/images/icons/mastery.svg",
       "nodes": [
         {
           "id": "Expedition",
           "title": "远征",
-          "count": "4 / 4",
           "icon": "/marathon-lore/assets/images/icons/mastery.svg",
           "children": [
             {
@@ -1815,11 +1314,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在单轮连续疾行中成功撤离12次。",
-              "meta": [
-                "生涯",
-                "模式",
-                "远征"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mode/Expedition/twelve_runs.md",
               "image": "/marathon-lore/content/docs/career/mode/Expedition/twelve_runs.webp"
             },
@@ -1829,11 +1323,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "在远征模式中完成挑战疾行活动。",
-              "meta": [
-                "生涯",
-                "模式",
-                "远征"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mode/Expedition/challenges_accepted_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mode/Expedition/challenges_accepted.md",
               "image": "/marathon-lore/content/docs/career/mode/Expedition/challenges_accepted.webp"
@@ -1844,11 +1333,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "在远征模式中完成团队目标。",
-              "meta": [
-                "生涯",
-                "模式",
-                "远征"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mode/Expedition/goal_accomplished_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mode/Expedition/goal_accomplished.md",
               "image": "/marathon-lore/content/docs/career/mode/Expedition/goal_accomplished.webp"
@@ -1859,11 +1343,6 @@
               "icon": "badge",
               "count": "已完成",
               "summary": "在远征模式中获得10阶得分后，完成一轮连续疾行。",
-              "meta": [
-                "生涯",
-                "模式",
-                "远征"
-              ],
               "iconImage": "/marathon-lore/content/docs/career/mode/Expedition/double_digit_club_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/career/mode/Expedition/double_digit_club.md",
               "image": "/marathon-lore/content/docs/career/mode/Expedition/double_digit_club.webp"
@@ -1873,7 +1352,6 @@
         {
           "id": "team_death_match",
           "title": "死斗",
-          "count": "5 / 5",
           "icon": "/marathon-lore/assets/images/icons/mastery.svg",
           "children": [
             {
@@ -1883,12 +1361,7 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "完成一场死斗",
-              "meta": [
-                "生涯",
-                "模式",
-                "死斗"
-              ]
+              "summary": "完成一场死斗"
             },
             {
               "id": "lethel_rate",
@@ -1899,11 +1372,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在死斗中，击杀数超过死亡数。",
-              "meta": [
-                "生涯",
-                "模式",
-                "死斗"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mode/team_death_match/lethel_rate.md",
               "image": "/marathon-lore/content/docs/career/mode/team_death_match/lethel_rate.webp"
             },
@@ -1916,11 +1384,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在死斗中赢得比赛。",
-              "meta": [
-                "生涯",
-                "模式",
-                "死斗"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mode/team_death_match/ritual_victory.md",
               "image": "/marathon-lore/content/docs/career/mode/team_death_match/ritual_victory.webp"
             },
@@ -1933,11 +1396,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在死斗中，击杀曾击杀你的疾行者。",
-              "meta": [
-                "生涯",
-                "模式",
-                "死斗"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mode/team_death_match/eye_for_an_eye.md",
               "image": "/marathon-lore/content/docs/career/mode/team_death_match/eye_for_an_eye.webp"
             },
@@ -1950,11 +1408,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "在死斗中，通过精准伤害击倒敌对疾行者。",
-              "meta": [
-                "生涯",
-                "模式",
-                "死斗"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/mode/team_death_match/dome_terminator.md",
               "image": "/marathon-lore/content/docs/career/mode/team_death_match/dome_terminator.webp"
             }

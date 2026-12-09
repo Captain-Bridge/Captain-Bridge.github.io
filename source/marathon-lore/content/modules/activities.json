@@ -1,20 +1,17 @@
 {
   "id": "activities",
   "title": "活动",
-  "count": "4 / 4",
   "icon": "/marathon-lore/assets/images/icons/activities.svg",
   "summary": "不定期更新的活动。",
   "sections": [
    {
       "id": "year_1",
       "title": "第一年",
-      "count": "4 / 4",
       "icon": "/marathon-lore/assets/images/icons/activities.svg",
       "nodes": [
         {
           "id": "vault_breaker",
           "title": "破库者",
-          "count": "4 / 4",
           "children": [
             {
               "id": "vault_breaker",
@@ -23,11 +20,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_icon.webp",
               "summary": "游玩破库者",
-              "meta": [
-                "活动",
-                "第一年",
-                "破库者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker.md",
               "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker.webp"
             },
@@ -38,11 +30,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_learner_icon.webp",
               "summary": "在破库者活动中破解保险库01或保险库02并成功撤离。",
-              "meta": [
-                "活动",
-                "第一年",
-                "破库者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_learner.md",
               "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_learner.webp"
             },
@@ -53,11 +40,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_qualified_icon.webp",
               "summary": "在破库者活动中破解保险库03或保险库05并成功撤离。",
-              "meta": [
-                "活动",
-                "第一年",
-                "破库者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_qualified.md",
               "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_qualified.webp"
             },
@@ -68,11 +50,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_master_icon.webp",
               "summary": "在破库者活动中破解保险库7并成功撤离。",
-              "meta": [
-                "活动",
-                "第一年",
-                "破库者"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_master.md",
               "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_master.webp"
             }
@@ -81,7 +58,6 @@
         {
           "id": "crew_up",
           "title": "组队",
-          "count": "6 / 6",
           "children": [
             {
               "id": "Code_Redeemer",
@@ -90,11 +66,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer_icon.webp",
               "summary": "在bung.ie/crewup激活“组队”代码",
-              "meta": [
-                "活动",
-                "第一年",
-                "组队"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer.md",
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer.webp"
             },
@@ -105,11 +76,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal_icon.webp",
               "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，完成团队目标。",
-              "meta": [
-                "活动",
-                "第一年",
-                "组队"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal.md",
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal.webp"
             },
@@ -120,11 +86,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together_icon.webp",
               "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队撤离。",
-              "meta": [
-                "活动",
-                "第一年",
-                "组队"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together.md",
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together.webp"
             },
@@ -135,11 +96,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership_icon.webp",
               "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，收集闪刷加成。",
-              "meta": [
-                "活动",
-                "第一年",
-                "组队"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership.md",
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership.webp"
             },
@@ -150,11 +106,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery_icon.webp",
               "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，成功完成远征中的挑战疾行。",
-              "meta": [
-                "活动",
-                "第一年",
-                "组队"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery.md",
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery.webp"
             },
@@ -165,11 +116,6 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team_icon.webp",
               "summary": "在一次元整的挑战疾行期间，与一名值得信赖的疾行者（疾行者连接）组队，消灭虱虫女王。",
-              "meta": [
-                "活动",
-                "第一年",
-                "组队"
-              ],
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team.md",
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team.webp"
             }

@@ -1,20 +1,17 @@
 {
   "id": "force",
   "title": "阵营",
-  "count": "128 / 128",
   "icon": "/marathon-lore/assets/images/icons/forces.svg",
   "summary": "组织、势力与关系脉络。",
   "sections": [
     {
       "id": "cyac",
       "title": "赛博艾克米",
-      "count": "15 / 15",
       "icon": "/marathon-lore/assets/images/icons/cyac.svg",
       "nodes": [
         {
           "id": "cyac_trans",
           "title": "通讯",
-          "count": "1 / 1",
           "children": [
             {
               "id": "link_cyac",
@@ -22,11 +19,6 @@
               "count": "已完成",
               "summary": "建立链接至赛博艾克米代理：ONI。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "通讯"
-              ],
               "logs": [
                 {
                   "id": "cyac_log",
@@ -44,18 +36,12 @@
         {
           "id": "cyac_level",
           "title": "等级",
-          "count": "5 / 5",
           "children": [
             {
               "id": "cyac_II",
               "title": "赛博艾克米II",
               "count": "已完成",
               "summary": "达到赛博艾克米声望等级2。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_II_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_II.md",
@@ -66,11 +52,6 @@
               "title": "赛博艾克米X",
               "count": "已完成",
               "summary": "达到赛博艾克米声望等级10。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_X_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_X.md",
@@ -81,11 +62,6 @@
               "title": "赛博艾克米XX",
               "count": "已完成",
               "summary": "达到赛博艾克米声望等级20。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_XX_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_XX.md",
@@ -96,11 +72,6 @@
               "title": "赛博艾克米VIP",
               "count": "已完成",
               "summary": "达到赛博艾克米VIP声望。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_VIP.md",
@@ -111,11 +82,6 @@
               "title": "早鸟VIP",
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到赛博艾克米VIP声望。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_early_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_early_VIP.md",
@@ -126,18 +92,12 @@
         {
           "id": "cyac_level_up",
           "title": "升级",
-          "count": "1 / 1",
           "children": [
             {
               "id": "cyac_level_up",
               "title": "赛博艾克米已升级",
               "count": "已完成",
               "summary": "获取赛博艾克米巅峰升级：宝藏_猎人。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "升级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_level_up_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_level_up.md",
@@ -148,18 +108,12 @@
         {
           "id": "sponsor_kit",
           "title": "阵营配装",
-          "count": "8 / 8",
           "children": [
             {
               "id": "cyac_randal",
               "title": "赛博艾克米赞助暴徒",
               "count": "已完成",
               "summary": "在使用赛博艾克米赞助包和暴徒外壳后撤离。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_randal_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_randal.md",
@@ -170,11 +124,6 @@
               "title": "赛博艾克米赞助救援",
               "count": "已完成",
               "summary": "在使用赛博艾克米赞助包和救援外壳后撤离。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_triage_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_triage.md",
@@ -185,11 +134,6 @@
               "title": "赛博艾克米赞助毁灭者",
               "count": "已完成",
               "summary": "在使用赛博艾克米赞助包和毁灭者外壳后撤离。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_destroyer_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_destroyer.md",
@@ -200,11 +144,6 @@
               "title": "赛博艾克米赞助刺客",
               "count": "已完成",
               "summary": "在使用赛博艾克米赞助包和刺客外壳后撤离。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_assassin_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_assassin.md",
@@ -215,11 +154,6 @@
               "title": "赛博艾克米赞助盗贼",
               "count": "已完成",
               "summary": "在使用赛博艾克米赞助包和盗贼外壳后撤离。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_thief_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_thief.md",
@@ -230,11 +164,6 @@
               "title": "赛博艾克米赞助侦察",
               "count": "已完成",
               "summary": "在使用赛博艾克米赞助包和侦察外壳后撤离。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_recon_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_recon.md",
@@ -245,11 +174,6 @@
               "title": "赛博艾克米赞助哨兵",
               "count": "已完成",
               "summary": "在使用赛博艾克米赞助包和哨兵外壳后撤离。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_sentinel.md",
@@ -260,11 +184,6 @@
               "title": "赛博艾克米赞助毕肖",
               "count": "已完成",
               "summary": "在使用赛博艾克米赞助包和毕肖外壳后撤离。",
-              "meta": [
-                "阵营",
-                "赛博艾克米",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_bishop_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_bishop.md",
@@ -277,13 +196,11 @@
     {
       "id": "nv",
       "title": "纽卡洛里",
-      "count": "29 / 29",
       "icon": "/marathon-lore/assets/images/icons/nv.svg",
       "nodes": [
         {
           "id": "nv_trans",
           "title": "通讯",
-          "count": "1 / 1",
           "children": [
             {
               "id": "link_nv",
@@ -291,11 +208,6 @@
               "count": "已完成",
               "summary": "建立链接至纽卡洛里代理：盖乌斯。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "通讯"
-              ],
               "logs": [
                 {
                   "id": "nv_log",
@@ -313,7 +225,6 @@
         {
           "id": "contract",
           "title": "合约",
-          "count": "11 / 11",
           "children": [
             {
               "id": "data_reconstruct_1",
@@ -321,11 +232,6 @@
               "count": "已完成",
               "summary": "完成数据重构[1/3]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "agricultural_inspection",
@@ -352,11 +258,6 @@
               "count": "已完成",
               "summary": "完成数据重构[2/3]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "seed_bank",
@@ -384,11 +285,6 @@
               "count": "已完成",
               "summary": "完成数据重构[3/3]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "maintaince_log_druis",
@@ -423,11 +319,6 @@
               "count": "已完成",
               "summary": "完成演化压力[1/4]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "code_snippet_cerberus",
@@ -448,11 +339,6 @@
               "count": "已完成",
               "summary": "完成演化压力[3/4]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "laboratory_report_new_infectious_diseases",
@@ -478,11 +364,6 @@
               "count": "已完成",
               "summary": "完成演化压力[4/4]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "field_application_C_Song",
@@ -518,11 +399,6 @@
               "count": "已完成",
               "summary": "完成范式偏转[1/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "field_application_C_Song_1",
@@ -549,11 +425,6 @@
               "count": "已完成",
               "summary": "完成范式偏转[2/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "UESC_isolation_standards",
@@ -574,11 +445,6 @@
               "count": "已完成",
               "summary": "完成范式偏转[3/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "broadcast_caruso",
@@ -604,11 +470,6 @@
               "count": "已完成",
               "summary": "完成范式偏转[4/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "medical_artificial_intelligence_residue",
@@ -629,11 +490,6 @@
               "count": "已完成",
               "summary": "完成范式偏转[5/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "soundscape",
@@ -657,18 +513,12 @@
         {
           "id": "goal_contract",
           "title": "目标合约",
-          "count": "3 / 3",
           "children": [
             {
               "id": "hard_data",
               "title": "硬数据",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：硬数据。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "目标合约"
-              ],
               "icon": "None"
             },
             {
@@ -676,11 +526,6 @@
               "title": "不可抗力",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：不可抗力。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "目标合约"
-              ],
               "icon": "None"
             },
             {
@@ -688,11 +533,6 @@
               "title": "犯罪事实",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：犯罪事实。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "目标合约"
-              ],
               "icon": "None"
             }
           ]
@@ -700,18 +540,12 @@
         {
           "id": "nv_level",
           "title": "等级",
-          "count": "5 / 5",
           "children": [
             {
               "id": "nv_II",
               "title": "纽卡洛里II",
               "count": "已完成",
               "summary": "达到纽卡洛里声望等级2。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_II_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_II.md",
@@ -722,11 +556,6 @@
               "title": "纽卡洛里X",
               "count": "已完成",
               "summary": "达到纽卡洛里声望等级10。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_X_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_X.md",
@@ -737,11 +566,6 @@
               "title": "纽卡洛里XX",
               "count": "已完成",
               "summary": "达到纽卡洛里声望等级20。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_XX_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_XX.md",
@@ -752,11 +576,6 @@
               "title": "纽卡洛里VIP",
               "count": "已完成",
               "summary": "达到纽卡洛里VIP声望。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_VIP.md",
@@ -767,11 +586,6 @@
               "title": "早鸟VIP",
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到纽卡洛里VIP声望。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_early_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_early_VIP.md",
@@ -782,18 +596,12 @@
         {
           "id": "nv_level_up",
           "title": "升级",
-          "count": "1 / 1",
           "children": [
             {
               "id": "nv_level_up",
               "title": "纽卡洛里已升级",
               "count": "已完成",
               "summary": "获取纽卡洛里巅峰升级：宝藏_猎人。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "升级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_level_up_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_level_up.md",
@@ -804,18 +612,12 @@
         {
           "id": "sponsor_kit",
           "title": "阵营配装",
-          "count": "8 / 8",
           "children": [
             {
               "id": "nv_randal",
               "title": "纽卡洛里赞助暴徒",
               "count": "已完成",
               "summary": "在使用纽卡洛里赞助包和暴徒外壳后撤离。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_randal_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_randal.md",
@@ -826,11 +628,6 @@
               "title": "纽卡洛里赞助救援",
               "count": "已完成",
               "summary": "在使用纽卡洛里赞助包和救援外壳后撤离。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_triage_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_triage.md",
@@ -841,11 +638,6 @@
               "title": "纽卡洛里赞助毁灭者",
               "count": "已完成",
               "summary": "在使用纽卡洛里赞助包和毁灭者外壳后撤离。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_destroyer_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_destroyer.md",
@@ -856,11 +648,6 @@
               "title": "纽卡洛里赞助刺客",
               "count": "已完成",
               "summary": "在使用纽卡洛里赞助包和刺客外壳后撤离。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_assassin_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_assassin.md",
@@ -871,11 +658,6 @@
               "title": "纽卡洛里赞助盗贼",
               "count": "已完成",
               "summary": "在使用纽卡洛里赞助包和盗贼外壳后撤离。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_thief_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_thief.md",
@@ -886,11 +668,6 @@
               "title": "纽卡洛里赞助侦察",
               "count": "已完成",
               "summary": "在使用纽卡洛里赞助包和侦察外壳后撤离。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_recon_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_recon.md",
@@ -901,11 +678,6 @@
               "title": "纽卡洛里赞助哨兵",
               "count": "已完成",
               "summary": "在使用纽卡洛里赞助包和哨兵外壳后撤离。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_sentinel.md",
@@ -916,11 +688,6 @@
               "title": "纽卡洛里赞助毕肖",
               "count": "已完成",
               "summary": "在使用纽卡洛里赞助包和毕肖外壳后撤离。",
-              "meta": [
-                "阵营",
-                "纽卡洛里",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_bishop_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_bishop.md",
@@ -933,13 +700,11 @@
     {
       "id": "terex",
       "title": "特莱克斯",
-      "count": "27 / 27",
       "icon": "/marathon-lore/assets/images/icons/terex.svg",
       "nodes": [
         {
           "id": "terex_trans",
           "title": "通讯",
-          "count": "1 / 1",
           "children": [
             {
               "id": "link_terex",
@@ -947,11 +712,6 @@
               "count": "已完成",
               "summary": "建立链接至特莱克斯代理：伏尔甘。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "通讯"
-              ],
               "logs": [
                 {
                   "id": "terex_log",
@@ -969,7 +729,6 @@
         {
           "id": "contract",
           "title": "合约",
-          "count": "10 / 10",
           "children": [
             {
               "id": "equitable_distribution_1",
@@ -977,11 +736,6 @@
               "count": "已完成",
               "summary": "完成公平分配[1/4]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "tau_ceti_status_report",
@@ -1004,11 +758,6 @@
               "count": "已完成",
               "summary": "完成公平分配[2/4]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "list_of_UESC_drones",
@@ -1046,11 +795,6 @@
               "count": "已完成",
               "summary": "完成公平分配[3/4]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "recording_of_council_meeting",
@@ -1090,11 +834,6 @@
               "count": "已完成",
               "summary": "完成投资回报率[1/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "colonial_proclamation",
@@ -1133,11 +872,6 @@
               "count": "已完成",
               "summary": "完成投资回报率[3/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "UESC_communication_interference_from_runner",
@@ -1164,11 +898,6 @@
               "count": "已完成",
               "summary": "完成投资回报率[5/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "application_for_extension_of_anomaly_task_force",
@@ -1191,11 +920,6 @@
               "count": "已完成",
               "summary": "完成无规冲突[1/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "UESC_report_anomaly",
@@ -1215,11 +939,6 @@
               "count": "已完成",
               "summary": "完成无规冲突[3/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "anomaly_record",
@@ -1245,11 +964,6 @@
               "count": "已完成",
               "summary": "完成无规冲突[4/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "UESC_report_combat_protocal",
@@ -1270,11 +984,6 @@
               "count": "已完成",
               "summary": "完成无规冲突[5/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "terex_UESC_communication",
@@ -1302,7 +1011,6 @@
         {
           "id": "limited_contract",
           "title": "目标合约",
-          "count": "2 / 2",
           "children": [
             {
               "id": "proof_of_concept",
@@ -1313,11 +1021,6 @@
               "iconImage": "/marathon-lore/content/docs/forces/terex/contract/proof_of_concept_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/proof_of_concept.md",
               "image": "/marathon-lore/content/docs/forces/terex/contract/proof_of_concept.webp",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "目标合约"
-              ],
               "logs": [
                 {
                   "id": "scan_results",
@@ -1341,11 +1044,6 @@
               "iconImage": "/marathon-lore/content/docs/forces/terex/contract/market_interference_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/market_interference.md",
               "image": "/marathon-lore/content/docs/forces/terex/contract/market_interference.webp",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "目标合约"
-              ],
               "logs": [
                 {
                   "id": "performance_report",
@@ -1365,18 +1063,12 @@
         {
           "id": "terex_level",
           "title": "等级",
-          "count": "5 / 5",
           "children": [
             {
               "id": "terex_II",
               "title": "特莱克斯II",
               "count": "已完成",
               "summary": "达到特莱克斯声望等级2。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_II_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_II.md",
@@ -1387,11 +1079,6 @@
               "title": "特莱克斯X",
               "count": "已完成",
               "summary": "达到特莱克斯声望等级10。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_X_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_X.md",
@@ -1402,11 +1089,6 @@
               "title": "特莱克斯XX",
               "count": "已完成",
               "summary": "达到特莱克斯声望等级20。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_XX_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_XX.md",
@@ -1417,11 +1099,6 @@
               "title": "特莱克斯VIP",
               "count": "已完成",
               "summary": "达到特莱克斯VIP声望。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_VIP.md",
@@ -1432,11 +1109,6 @@
               "title": "早鸟VIP",
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到特莱克斯VIP声望。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_early_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_early_VIP.md",
@@ -1447,18 +1119,12 @@
         {
           "id": "terex_level_up",
           "title": "升级",
-          "count": "1 / 1",
           "children": [
             {
               "id": "terex_level_up",
               "title": "特莱克斯已升级",
               "count": "已完成",
               "summary": "获取特莱克斯巅峰升级：宝藏_猎人。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "升级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_level_up_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_level_up.md",
@@ -1469,18 +1135,12 @@
         {
           "id": "sponsor_kit",
           "title": "阵营配装",
-          "count": "8 / 8",
           "children": [
             {
               "id": "terex_randal",
               "title": "特莱克斯赞助暴徒",
               "count": "已完成",
               "summary": "在使用特莱克斯赞助包和暴徒外壳后撤离。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_randal_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_randal.md",
@@ -1491,11 +1151,6 @@
               "title": "特莱克斯赞助救援",
               "count": "已完成",
               "summary": "在使用特莱克斯赞助包和救援外壳后撤离。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_triage_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_triage.md",
@@ -1506,11 +1161,6 @@
               "title": "特莱克斯赞助毁灭者",
               "count": "已完成",
               "summary": "在使用特莱克斯赞助包和毁灭者外壳后撤离。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_destroyer_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_destroyer.md",
@@ -1521,11 +1171,6 @@
               "title": "特莱克斯赞助刺客",
               "count": "已完成",
               "summary": "在使用特莱克斯赞助包和刺客外壳后撤离。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_assassin_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_assassin.md",
@@ -1536,11 +1181,6 @@
               "title": "特莱克斯赞助盗贼",
               "count": "已完成",
               "summary": "在使用特莱克斯赞助包和盗贼外壳后撤离。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_thief_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_thief.md",
@@ -1551,11 +1191,6 @@
               "title": "特莱克斯赞助侦察",
               "count": "已完成",
               "summary": "在使用特莱克斯赞助包和侦察外壳后撤离。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_recon_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_recon.md",
@@ -1566,11 +1201,6 @@
               "title": "特莱克斯赞助哨兵",
               "count": "已完成",
               "summary": "在使用特莱克斯赞助包和哨兵外壳后撤离。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_sentinel.md",
@@ -1581,11 +1211,6 @@
               "title": "特莱克斯赞助毕肖",
               "count": "已完成",
               "summary": "在使用特莱克斯赞助包和毕肖外壳后撤离。",
-              "meta": [
-                "阵营",
-                "特莱克斯",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_bishop_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_bishop.md",
@@ -1598,13 +1223,11 @@
     {
       "id": "mida",
       "title": "米达",
-      "count": "29 / 29",
       "icon": "/marathon-lore/assets/images/icons/mida.svg",
       "nodes": [
         {
           "id": "mida_trans",
           "title": "通讯",
-          "count": "1 / 1",
           "children": [
             {
               "id": "link_mida",
@@ -1612,11 +1235,6 @@
               "count": "已完成",
               "summary": "建立链接至米达代理：_甘特里。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "通讯"
-              ],
               "logs": [
                 {
                   "id": "mida_log",
@@ -1634,7 +1252,6 @@
         {
           "id": "contract",
           "title": "合约",
-          "count": "12 / 12",
           "children": [
             {
               "id": "protect_destroy_2",
@@ -1642,11 +1259,6 @@
               "count": "已完成",
               "summary": "完成保护/毁灭[2/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "work_instruction_135239",
@@ -1668,11 +1280,6 @@
               "count": "已完成",
               "summary": "完成保护/毁灭[3/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "personnel_file_oren",
@@ -1697,11 +1304,6 @@
               "count": "已完成",
               "summary": "完成疾行/藏身[1/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "message_oren_1",
@@ -1727,11 +1329,6 @@
               "count": "已完成",
               "summary": "完成疾行/藏身[2/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "message_oren_2",
@@ -1757,11 +1354,6 @@
               "count": "已完成",
               "summary": "完成疾行/藏身[3/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "kerberos_code_fragment",
@@ -1781,11 +1373,6 @@
               "count": "已完成",
               "summary": "完成疾行/藏身[5/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "monitoring_records",
@@ -1812,11 +1399,6 @@
               "count": "已完成",
               "summary": "完成疾行/藏身[6/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "personal_diary_orien",
@@ -1855,11 +1437,6 @@
               "count": "已完成",
               "summary": "完成信任/谎言[2/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "post_analysis",
@@ -1881,11 +1458,6 @@
               "count": "已完成",
               "summary": "完成信任/谎言[3/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "unknown_sample_file",
@@ -1904,11 +1476,6 @@
               "count": "已完成",
               "summary": "完成信任/谎言[4/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "UESC_communication_combat_report",
@@ -1935,11 +1502,6 @@
               "count": "已完成",
               "summary": "完成信任/谎言[5/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "UESC_communication_unstable_sample",
@@ -1966,11 +1528,6 @@
               "count": "已完成",
               "summary": "完成信任/谎言[6/6]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "米达",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "mida_annoucement",
@@ -1994,7 +1551,6 @@
         {
           "id": "limited_contract",
           "title": "目标合约",
-          "count": "2 / 2",
           "children": [
             {
               "id": "burn_reveal",
@@ -2005,11 +1561,6 @@
               "iconImage": "/marathon-lore/content/docs/forces/mida/contract/burn_reveal_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/burn_reveal.md",
               "image": "/marathon-lore/content/docs/forces/mida/contract/burn_reveal.webp",
-              "meta": [
-                "阵营",
-                "米达",
-                "目标合约"
-              ],
               "logs": [
                 {
                   "id": "experimental_log",
@@ -2033,11 +1584,6 @@
               "iconImage": "/marathon-lore/content/docs/forces/mida/contract/comfortable_maze_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/comfortable_maze.md",
               "image": "/marathon-lore/content/docs/forces/mida/contract/comfortable_maze.webp",
-              "meta": [
-                "阵营",
-                "米达",
-                "目标合约"
-              ],
               "logs": [
                 {
                   "id": "arrchne_proposal",
@@ -2056,18 +1602,12 @@
         {
           "id": "mida_level",
           "title": "等级",
-          "count": "5 / 5",
           "children": [
             {
               "id": "mida_II",
               "title": "米达II",
               "count": "已完成",
               "summary": "达到米达声望等级2。",
-              "meta": [
-                "阵营",
-                "米达",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_II_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_II.md",
@@ -2078,11 +1618,6 @@
               "title": "米达X",
               "count": "已完成",
               "summary": "达到米达声望等级10。",
-              "meta": [
-                "阵营",
-                "米达",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_X_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_X.md",
@@ -2093,11 +1628,6 @@
               "title": "米达XX",
               "count": "已完成",
               "summary": "达到米达声望等级20。",
-              "meta": [
-                "阵营",
-                "米达",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_XX_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_XX.md",
@@ -2108,11 +1638,6 @@
               "title": "米达VIP",
               "count": "已完成",
               "summary": "达到米达VIP声望。",
-              "meta": [
-                "阵营",
-                "米达",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_VIP.md",
@@ -2123,11 +1648,6 @@
               "title": "早鸟VIP",
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到米达VIP声望。",
-              "meta": [
-                "阵营",
-                "米达",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_early_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_early_VIP.md",
@@ -2138,18 +1658,12 @@
         {
           "id": "mida_level_up",
           "title": "升级",
-          "count": "1 / 1",
           "children": [
             {
               "id": "mida_level_up",
               "title": "米达已升级",
               "count": "已完成",
               "summary": "获取米达巅峰升级：宝藏_猎人。",
-              "meta": [
-                "阵营",
-                "米达",
-                "升级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_level_up_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_level_up.md",
@@ -2160,18 +1674,12 @@
         {
           "id": "sponsor_kit",
           "title": "阵营配装",
-          "count": "8 / 8",
           "children": [
             {
               "id": "mida_randal",
               "title": "米达赞助暴徒",
               "count": "已完成",
               "summary": "在使用米达赞助包和暴徒外壳后撤离。",
-              "meta": [
-                "阵营",
-                "米达",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_randal_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_randal.md",
@@ -2182,11 +1690,6 @@
               "title": "米达赞助救援",
               "count": "已完成",
               "summary": "在使用米达赞助包和救援外壳后撤离。",
-              "meta": [
-                "阵营",
-                "米达",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_triage_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_triage.md",
@@ -2197,11 +1700,6 @@
               "title": "米达赞助毁灭者",
               "count": "已完成",
               "summary": "在使用米达赞助包和毁灭者外壳后撤离。",
-              "meta": [
-                "阵营",
-                "米达",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_destroyer_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_destroyer.md",
@@ -2212,11 +1710,6 @@
               "title": "米达赞助刺客",
               "count": "已完成",
               "summary": "在使用米达赞助包和刺客外壳后撤离。",
-              "meta": [
-                "阵营",
-                "米达",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_assassin_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_assassin.md",
@@ -2227,11 +1720,6 @@
               "title": "米达赞助盗贼",
               "count": "已完成",
               "summary": "在使用米达赞助包和盗贼外壳后撤离。",
-              "meta": [
-                "阵营",
-                "米达",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_thief_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_thief.md",
@@ -2242,11 +1730,6 @@
               "title": "米达赞助侦察",
               "count": "已完成",
               "summary": "在使用米达赞助包和侦察外壳后撤离。",
-              "meta": [
-                "阵营",
-                "米达",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_recon_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_recon.md",
@@ -2257,11 +1740,6 @@
               "title": "米达赞助哨兵",
               "count": "已完成",
               "summary": "在使用米达赞助包和哨兵外壳后撤离。",
-              "meta": [
-                "阵营",
-                "米达",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_sentinel.md",
@@ -2272,11 +1750,6 @@
               "title": "米达赞助毕肖",
               "count": "已完成",
               "summary": "在使用米达赞助包和毕肖外壳后撤离。",
-              "meta": [
-                "阵营",
-                "米达",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_bishop_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_bishop.md",
@@ -2289,13 +1762,11 @@
     {
       "id": "arrchne",
       "title": "阿拉克尼",
-      "count": "19 / 19",
       "icon": "/marathon-lore/assets/images/icons/arrchne.svg",
       "nodes": [
         {
           "id": "arrchne_trans",
           "title": "通讯",
-          "count": "1 / 1",
           "children": [
             {
               "id": "link_arrchne",
@@ -2303,11 +1774,6 @@
               "count": "已完成",
               "summary": "建立链接至阿拉克尼代理：查特。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "通讯"
-              ],
               "logs": [
                 {
                   "id": "arrchne_log",
@@ -2325,73 +1791,46 @@
         {
           "id": "goal_contract",
           "title": "目标合约",
-          "count": "4 / 4",
           "children": [
             {
               "id": "Universal_Language_1",
               "title": "宇宙语言[1/5]",
               "count": "已完成",
               "summary": "完成宇宙语言[1/5]。",
-              "icon": "None",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "合约"
-              ]
+              "icon": "None"
             },
             {
               "id": "Universal_Language_5",
               "title": "宇宙语言[5/5]",
               "count": "已完成",
               "summary": "完成宇宙语言[5/5]。",
-              "icon": "None",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "合约"
-              ]
+              "icon": "None"
             },
             {
               "id": "The_Vanished_Truth_1",
               "title": "已逝的真理[1/5]",
               "count": "已完成",
               "summary": "完成已逝的真理[1/5]。",
-              "icon": "None",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "合约"
-              ]
+              "icon": "None"
             },
             {
               "id": "The_Vanished_Truth_5",
               "title": "已逝的真理[5/5]",
               "count": "已完成",
               "summary": "完成已逝的真理[5/5]。",
-              "icon": "None",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "合约"
-              ]
+              "icon": "None"
             }
           ]
         },
         {
           "id": "arrchne_level",
           "title": "等级",
-          "count": "5 / 5",
           "children": [
             {
               "id": "arrchne_II",
               "title": "阿拉克尼II",
               "count": "已完成",
               "summary": "达到阿拉克尼声望等级2。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_II_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_II.md",
@@ -2402,11 +1841,6 @@
               "title": "阿拉克尼X",
               "count": "已完成",
               "summary": "达到阿拉克尼声望等级10。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_X_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_X.md",
@@ -2417,11 +1851,6 @@
               "title": "阿拉克尼XX",
               "count": "已完成",
               "summary": "达到阿拉克尼声望等级20。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_XX_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_XX.md",
@@ -2432,11 +1861,6 @@
               "title": "阿拉克尼VIP",
               "count": "已完成",
               "summary": "达到阿拉克尼VIP声望。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_VIP.md",
@@ -2447,11 +1871,6 @@
               "title": "早鸟VIP",
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到阿拉克尼VIP声望。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_early_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_early_VIP.md",
@@ -2462,18 +1881,12 @@
         {
           "id": "arrchne_level_up",
           "title": "升级",
-          "count": "1 / 1",
           "children": [
             {
               "id": "arrchne_level_up",
               "title": "阿拉克尼已升级",
               "count": "已完成",
               "summary": "获取阿拉克尼巅峰升级：宝藏_猎人。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "升级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_level_up_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_level_up.md",
@@ -2484,18 +1897,12 @@
         {
           "id": "sponsor_kit",
           "title": "阵营配装",
-          "count": "8 / 8",
           "children": [
             {
               "id": "arrchne_randal",
               "title": "阿拉克尼赞助暴徒",
               "count": "已完成",
               "summary": "在使用阿拉克尼赞助包和暴徒外壳后撤离。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_randal_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_randal.md",
@@ -2506,11 +1913,6 @@
               "title": "阿拉克尼赞助救援",
               "count": "已完成",
               "summary": "在使用阿拉克尼赞助包和救援外壳后撤离。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_triage_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_triage.md",
@@ -2521,11 +1923,6 @@
               "title": "阿拉克尼赞助毁灭者",
               "count": "已完成",
               "summary": "在使用阿拉克尼赞助包和毁灭者外壳后撤离。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_destroyer_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_destroyer.md",
@@ -2536,11 +1933,6 @@
               "title": "阿拉克尼赞助刺客",
               "count": "已完成",
               "summary": "在使用阿拉克尼赞助包和刺客外壳后撤离。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_assassin_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_assassin.md",
@@ -2551,11 +1943,6 @@
               "title": "阿拉克尼赞助盗贼",
               "count": "已完成",
               "summary": "在使用阿拉克尼赞助包和盗贼外壳后撤离。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_thief_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_thief.md",
@@ -2566,11 +1953,6 @@
               "title": "阿拉克尼赞助侦察",
               "count": "已完成",
               "summary": "在使用阿拉克尼赞助包和侦察外壳后撤离。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_recon_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_recon.md",
@@ -2581,11 +1963,6 @@
               "title": "阿拉克尼赞助哨兵",
               "count": "已完成",
               "summary": "在使用阿拉克尼赞助包和哨兵外壳后撤离。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_sentinel.md",
@@ -2596,11 +1973,6 @@
               "title": "阿拉克尼赞助毕肖",
               "count": "已完成",
               "summary": "在使用阿拉克尼赞助包和毕肖外壳后撤离。",
-              "meta": [
-                "阵营",
-                "阿拉克尼",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_bishop_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_bishop.md",
@@ -2613,13 +1985,11 @@
     {
       "id": "sekiguchi",
       "title": "关口",
-      "count": "21 / 21 ",
       "icon": "/marathon-lore/assets/images/icons/sekiguchi.svg",
       "nodes": [
         {
           "id": "sekiguchi_trans",
           "title": "通讯",
-          "count": "1 / 1",
           "children": [
             {
               "id": "link_sekiguchi",
@@ -2627,11 +1997,6 @@
               "count": "已完成",
               "summary": "建立链接至关口代理：诺娜。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "通讯"
-              ],
               "logs": [
                 {
                   "id": "sekiguchi_log",
@@ -2649,7 +2014,6 @@
         {
           "id": "contract",
           "title": "合约",
-          "count": "7 / 7",
           "children": [
             {
               "id": "parasitic_relationship_1",
@@ -2657,11 +2021,6 @@
               "count": "已完成",
               "summary": "完成寄生关系[1/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "code_snippet_optimization",
@@ -2683,11 +2042,6 @@
               "count": "已完成",
               "summary": "完成寄生关系[2/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "death_and_strange_women",
@@ -2711,11 +2065,6 @@
               "count": "已完成",
               "summary": "完成寄生关系[3/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "special_research",
@@ -2737,11 +2086,6 @@
               "count": "已完成",
               "summary": "完成寄生关系[5/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "code_snippet_pseudo_organism",
@@ -2763,11 +2107,6 @@
               "count": "已完成",
               "summary": "完成协同进化[1/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "war_and_weaver",
@@ -2802,11 +2141,6 @@
               "count": "已完成",
               "summary": "完成协同进化[4/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "metabolic_reading",
@@ -2828,11 +2162,6 @@
               "count": "已完成",
               "summary": "完成协同进化[5/5]。",
               "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ],
               "logs": [
                 {
                   "id": "inter_enterprise_transmission",
@@ -2856,49 +2185,32 @@
         {
           "id": "goal_contract",
           "title": "目标合约",
-          "count": "2 / 2",
           "children": [
             {
               "id": "Material_Consultation",
               "title": "材料咨询",
               "count": "已完成",
               "summary": "完成材料咨询。",
-              "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ]
+              "icon": "None"
             },
             {
               "id": "self_assessment",
               "title": "自我评估",
               "count": "已完成",
               "summary": "完成自我评估。",
-              "icon": "None",
-              "meta": [
-                "阵营",
-                "关口",
-                "合约"
-              ]
+              "icon": "None"
             }
           ]
         },
         {
           "id": "sekiguchi_level",
           "title": "等级",
-          "count": "5 / 5",
           "children": [
             {
               "id": "sekiguchi_II",
               "title": "关口II",
               "count": "已完成",
               "summary": "达到关口声望等级2。",
-              "meta": [
-                "阵营",
-                "关口",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_II_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_II.md",
@@ -2909,11 +2221,6 @@
               "title": "关口X",
               "count": "已完成",
               "summary": "达到关口声望等级10。",
-              "meta": [
-                "阵营",
-                "关口",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_X_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_X.md",
@@ -2924,11 +2231,6 @@
               "title": "关口XX",
               "count": "已完成",
               "summary": "达到关口声望等级20。",
-              "meta": [
-                "阵营",
-                "关口",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_XX_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_XX.md",
@@ -2939,11 +2241,6 @@
               "title": "关口VIP",
               "count": "已完成",
               "summary": "达到关口VIP声望。",
-              "meta": [
-                "阵营",
-                "关口",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_VIP.md",
@@ -2954,11 +2251,6 @@
               "title": "早鸟VIP",
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到关口VIP声望。",
-              "meta": [
-                "阵营",
-                "关口",
-                "等级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_early_VIP_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_early_VIP.md",
@@ -2969,18 +2261,12 @@
         {
           "id": "sekiguchi_level_up",
           "title": "升级",
-          "count": "1 / 1",
           "children": [
             {
               "id": "sekiguchi_level_up",
               "title": "关口已升级",
               "count": "已完成",
               "summary": "获取关口巅峰升级：宝藏_猎人。",
-              "meta": [
-                "阵营",
-                "关口",
-                "升级"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_level_up_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_level_up.md",
@@ -2991,18 +2277,12 @@
         {
           "id": "sponsor_kit",
           "title": "阵营配装",
-          "count": "8 / 8",
           "children": [
             {
               "id": "sekiguchi_randal",
               "title": "关口赞助暴徒",
               "count": "已完成",
               "summary": "在使用关口赞助包和暴徒外壳后撤离。",
-              "meta": [
-                "阵营",
-                "关口",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_randal_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_randal.md",
@@ -3013,11 +2293,6 @@
               "title": "关口赞助救援",
               "count": "已完成",
               "summary": "在使用关口赞助包和救援外壳后撤离。",
-              "meta": [
-                "阵营",
-                "关口",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_triage_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_triage.md",
@@ -3028,11 +2303,6 @@
               "title": "关口赞助毁灭者",
               "count": "已完成",
               "summary": "在使用关口赞助包和毁灭者外壳后撤离。",
-              "meta": [
-                "阵营",
-                "关口",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_destroyer_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_destroyer.md",
@@ -3043,11 +2313,6 @@
               "title": "关口赞助刺客",
               "count": "已完成",
               "summary": "在使用关口赞助包和刺客外壳后撤离。",
-              "meta": [
-                "阵营",
-                "关口",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_assassin_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_assassin.md",
@@ -3058,11 +2323,6 @@
               "title": "关口赞助盗贼",
               "count": "已完成",
               "summary": "在使用关口赞助包和盗贼外壳后撤离。",
-              "meta": [
-                "阵营",
-                "关口",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_thief_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_thief.md",
@@ -3073,11 +2333,6 @@
               "title": "关口赞助侦察",
               "count": "已完成",
               "summary": "在使用关口赞助包和侦察外壳后撤离。",
-              "meta": [
-                "阵营",
-                "关口",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_recon_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_recon.md",
@@ -3088,11 +2343,6 @@
               "title": "关口赞助哨兵",
               "count": "已完成",
               "summary": "在使用关口赞助包和哨兵外壳后撤离。",
-              "meta": [
-                "阵营",
-                "关口",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_sentinel.md",
@@ -3103,11 +2353,6 @@
               "title": "关口赞助毕肖",
               "count": "已完成",
               "summary": "在使用关口赞助包和毕肖外壳后撤离。",
-              "meta": [
-                "阵营",
-                "关口",
-                "赞助包"
-              ],
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_bishop_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_bishop.md",

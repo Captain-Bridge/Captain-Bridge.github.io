@@ -1,19 +1,16 @@
 {
   "id": "season",
   "title": "赛季",
-  "count": "97 / 97",
   "icon": "/marathon-lore/assets/images/icons/career.svg",
   "sections": [
     {
       "id": "season-rank",
       "title": "疾行者等级",
-      "count": "9 / 9",
       "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
       "nodes": [
         {
           "id": "season-one",
           "title": "当前版本",
-          "count": "9 / 9",
           "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
           "children": [
             {
@@ -25,11 +22,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级5。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-white.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_white.webp"
             },
@@ -42,11 +34,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级10。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-green.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_green.webp"
             },
@@ -59,11 +46,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级15。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-green.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_green.webp"
             },
@@ -76,11 +58,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级20。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-green.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_green.webp"
             },
@@ -93,11 +70,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级30。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-blue.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_blue.webp"
             },
@@ -110,11 +82,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级40。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-blue.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_blue.webp"
             },
@@ -127,11 +94,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级50。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-blue.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_blue.webp"
             },
@@ -144,11 +106,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级75。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-purple.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_purple.webp"
             },
@@ -161,11 +118,6 @@
               "variant": "b",
               "accent": "blue",
               "summary": "当前赛季期间，达到赛季等级100。",
-              "meta": [
-                "生涯",
-                "赛季等级",
-                "第一赛季"
-              ],
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-golden.md",
               "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_golden.webp"
             }

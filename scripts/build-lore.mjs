@@ -1,28 +1,69 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { buildTagIndex, collectLoreEntries, packTagIndex } from '../source/js/archive-data.mjs';
+import { buildTagIndex, collectLoreEntries, getNodeChildren, getSectionItems, getTagKey, isDetailNode, normalizeTagList, packTagIndex } from '../source/js/archive-data.mjs';
 import { escapeHtml as esc, markdownToHtml, markdownToParagraphs, stripHtmlTags } from '../source/js/archive-markdown.mjs';
 
 const siteUrl = 'https://marathon.uesc.top';
+
+function uniqueTags(values) {
+  const tags = new Map();
+  for (const tag of normalizeTagList(values)) {
+    const key = getTagKey(tag);
+    if (!tags.has(key)) tags.set(key, tag);
+  }
+  return [...tags.values()];
+}
+
+function bodyTags(text) {
+  const lastLine = text.trimEnd().split(/\r?\n/).at(-1).trim();
+  return normalizeTagList(lastLine.match(/^标签：(.+)$/)?.[1].split('；'));
+}
+
+async function buildNodeMetadata(nodes, pathTags, readBody) {
+  await Promise.all(nodes.map(async node => {
+    if (isDetailNode(node)) {
+      node.meta = uniqueTags([...pathTags, ...bodyTags(await readBody(node.bodyFile))]);
+      return;
+    }
+    const children = getNodeChildren(node);
+    if (![node.children, node.nodes, node.entries].some(Array.isArray)) return;
+    node.count = `${children.length} 项`;
+    await buildNodeMetadata(children, [...pathTags, node.title], readBody);
+  }));
+}
+
 export async function buildLore(root) {
   const source = path.join(root, 'source');
   const output = path.join(root, 'public');
+  const bodies = new Map();
+  function readBody(file) {
+    if (!file) return '';
+    if (!bodies.has(file)) bodies.set(file, fs.readFile(path.join(source, file), 'utf8'));
+    return bodies.get(file);
+  }
   const index = JSON.parse(await fs.readFile(path.join(source, 'marathon-lore/content/index.json'), 'utf8'));
-  const categories = await Promise.all(index.map(async category => ({
-    ...category,
-    ...JSON.parse(await fs.readFile(path.join(source, category.module), 'utf8')),
-  })));
-  const tags = buildTagIndex(categories);
+  const modules = await Promise.all(index.map(async item => {
+    const data = JSON.parse(await fs.readFile(path.join(source, item.module), 'utf8'));
+    const category = { ...item, ...data };
+    const entries = collectLoreEntries(category);
+    const count = `${entries.length} 条`;
+    for (const section of category.sections || []) {
+      const sectionEntries = entries.filter(record => record.section === section);
+      section.count = `${sectionEntries.length} 条`;
+      await buildNodeMetadata(getSectionItems(section), [category.title, section.title], readBody);
+    }
+    await fs.writeFile(path.join(output, item.module), JSON.stringify({ ...data, count }));
+    return { indexItem: { ...item, count }, category, entries };
+  }));
+  const tags = buildTagIndex(modules.map(({ category }) => category));
   await fs.writeFile(path.join(output, 'marathon-lore/content/tag-index.json'), JSON.stringify(packTagIndex(tags)));
-  await fs.writeFile(path.join(output, 'marathon-lore/content/index.json'), JSON.stringify(index.map((item, i) => ({
-    ...item, count: categories[i].count || `${collectLoreEntries(categories[i]).length} 条目`,
-  }))));
-  let count = 0;
-  for (const record of categories.flatMap(collectLoreEntries)) {
+  await fs.writeFile(path.join(output, 'marathon-lore/content/index.json'), JSON.stringify(modules.map(({ indexItem }) => indexItem)));
+  const entries = modules.flatMap(module => module.entries);
+  for (const record of entries) {
     const { category, section, entry, nodePath, url } = record;
     async function body(file, terminal = false) {
       if (!file) return '';
-      const text = await fs.readFile(path.join(source, file), 'utf8');
+      const text = await readBody(file);
       if (/\.txt$/i.test(file)) return `<pre>${esc(text)}</pre>`;
       return terminal ? markdownToParagraphs(text).join('\n') : markdownToHtml(text);
     }
@@ -64,12 +105,11 @@ ${image(entry)}${await body(entry.bodyFile)}${entry.note ? `<p>${esc(entry.note)
     const dir = path.join(output, decodeURIComponent(url));
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, 'index.html'), html);
-    count++;
   }
   // A visible directory exposes real entry links to users and crawlers.
-  const catalog = categories.map(category => `<section><h2>${esc(category.title)}</h2><ul>${collectLoreEntries(category).map(record => `<li><a href="${esc(record.url)}">${esc(record.entry.title)}</a></li>`).join('')}</ul></section>`).join('');
+  const catalog = modules.map(({ category, entries }) => `<section><h2>${esc(category.title)}</h2><ul>${entries.map(record => `<li><a href="${esc(record.url)}">${esc(record.entry.title)}</a></li>`).join('')}</ul></section>`).join('');
   const dir = path.join(output, 'marathon-lore/entries');
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>百科条目目录 - 马拉松中文站</title><meta name="description" content="浏览全部马拉松中文百科条目及日志正文。"><link rel="stylesheet" href="/css/community-theme.css"><link rel="stylesheet" href="/css/lore-article.css"></head><body class="lore-article-page"><main class="lore-article"><a href="/marathon-lore/">返回互动百科</a><h1>百科条目目录</h1>${catalog}</main></body></html>`);
-  console.log(`Lore: ${count} static entry pages and ${tags.length} tags.`);
+  console.log(`Lore: ${entries.length} static entry pages and ${tags.length} tags.`);
 }

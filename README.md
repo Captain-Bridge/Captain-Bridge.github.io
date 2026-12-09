@@ -52,6 +52,8 @@ npm run check:browser
 - 新闻源仍维护在 `source/news/data/marathon-news.json`；构建生成列表专用的 `news-index.json`，浏览列表时不下载完整正文。
 - 百科只加载当前分类；标签页使用构建生成的压缩索引。新增内容后重新构建，即可更新标签、静态条目页和 sitemap。
 - 百科与商店共用 `source/js/archive-app.js`、数据及 Markdown 模块，以及 `source/css/archive.css`。原来的脚本和样式路径保留为兼容入口。
+- 百科的分类和分区在构建时统计其下可打开的详情条目，文件夹统计直属子项。只有最底层条目的 `count` 需要在有状态或进度文案时手动填写。
+- 百科树最底层条目的 `meta` 由构建根据目录名称和正文末尾的「标签：」行生成。日志标签继续使用正文同步脚本。
 - `source/css/mobile.css` 在页面样式之后加载，负责手机导航、内容滚动、触控尺寸和地图筛选区。背景视频通过 `data-src` 延迟加载，手机、触控设备、减少动态效果或节流模式下不下载。
 - JS/CSS 版本号由构建内容自动生成，替代手工日期版本号。sitemap 不再将构建时间当作页面修改日期。
 - 经典终端图片优先使用无损 WebP。BMP 原件保留在源码中；存在 WebP 副本时，构建不再复制 BMP。重新生成终端目录后，可安装 Pillow 并运行 `python tools/convert-classic-bmp.py` 更新图片和引用。
