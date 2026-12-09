@@ -8,7 +8,7 @@
     {
       "id": "vandal",
       "title": "暴徒",
-      "count": "9 / 9",
+      "count": "14 / 14",
       "icon": "/marathon-lore/assets/images/icons/vandal.svg",
       "nodes": [
         {
@@ -95,7 +95,7 @@
         {
           "id": "mastery",
           "title": "精通",
-          "count": "6 / 6",
+          "count": "11 / 11",
           "children": [
             {
               "id": "watch_it",
@@ -166,6 +166,61 @@
                 "暴徒",
                 "精通"
               ]
+            },
+            {
+              "id": "warden_hunter_vandal",
+              "title": "看守者猎人：暴徒",
+              "count": "已完成",
+              "summary": "使用暴徒外壳消灭一个UESC看守者。",
+              "meta": [
+                "疾行者",
+                "暴徒",
+                "精通"
+              ]
+            },
+            {
+              "id": "Praetorian_hunter_vandal",
+              "title": "禁卫军猎人：暴徒",
+              "count": "已完成",
+              "summary": "使用暴徒外壳消灭一名异常禁卫军。",
+              "meta": [
+                "疾行者",
+                "暴徒",
+                "精通"
+              ]
+            },
+            {
+              "id": "tick_queen_hunter_vandal",
+              "title": "虱虫女王猎人：暴徒",
+              "count": "已完成",
+              "summary": "使用暴徒外壳消灭一个虱虫女王。",
+              "meta": [
+                "疾行者",
+                "暴徒",
+                "精通"
+              ]
+            },
+            {
+              "id": "compiler_hunter_vandal",
+              "title": "编译者猎人：暴徒",
+              "count": "已完成",
+              "summary": "使用暴徒外壳消灭一个编译者。",
+              "meta": [
+                "疾行者",
+                "暴徒",
+                "精通"
+              ]
+            },
+            {
+              "id": "Prestige_hunter_vandal",
+              "title": "尊享掠夺者：暴徒",
+              "count": "已完成",
+              "summary": "使用暴徒外壳携带一件尊享物品撤离。",
+              "meta": [
+                "疾行者",
+                "暴徒",
+                "精通"
+              ]
             }
           ]
         }
@@ -174,7 +229,7 @@
     {
       "id": "triage",
       "title": "救援",
-      "count": "9 / 9",
+      "count": "14 / 14",
       "icon": "/marathon-lore/assets/images/icons/triage.svg",
       "nodes": [
         {
@@ -261,7 +316,7 @@
         {
           "id": "mastery",
           "title": "精通",
-          "count": "6 / 6",
+          "count": "11 / 11",
           "children": [
             {
               "id": "triage_mastery",
@@ -332,6 +387,61 @@
                 "救援",
                 "精通"
               ]
+            },
+            {
+              "id": "warden_hunter_triage",
+              "title": "看守者猎人：救援",
+              "count": "已完成",
+              "summary": "使用救援外壳消灭一个UESC看守者。",
+              "meta": [
+                "疾行者",
+                "救援",
+                "精通"
+              ]
+            },
+            {
+              "id": "Praetorian_hunter_triage",
+              "title": "禁卫军猎人：救援",
+              "count": "已完成",
+              "summary": "使用救援外壳消灭一名异常禁卫军。",
+              "meta": [
+                "疾行者",
+                "救援",
+                "精通"
+              ]
+            },
+            {
+              "id": "tick_queen_hunter_triage",
+              "title": "虱虫女王猎人：救援",
+              "count": "已完成",
+              "summary": "使用救援外壳消灭一个虱虫女王。",
+              "meta": [
+                "疾行者",
+                "救援",
+                "精通"
+              ]
+            },
+            {
+              "id": "compiler_hunter_triage",
+              "title": "编译者猎人：救援",
+              "count": "已完成",
+              "summary": "使用救援外壳消灭一个编译者。",
+              "meta": [
+                "疾行者",
+                "救援",
+                "精通"
+              ]
+            },
+            {
+              "id": "Prestige_hunter_triage",
+              "title": "尊享掠夺者：救援",
+              "count": "已完成",
+              "summary": "使用救援外壳携带一件尊享物品撤离。",
+              "meta": [
+                "疾行者",
+                "救援",
+                "精通"
+              ]
             }
           ]
         }
@@ -340,7 +450,7 @@
     {
       "id": "destroyer",
       "title": "毁灭者",
-      "count": "9 / 9",
+      "count": "14 / 14",
       "icon": "/marathon-lore/assets/images/icons/destroyer.svg",
       "nodes": [
         {
@@ -427,7 +537,7 @@
         {
           "id": "mastery",
           "title": "精通",
-          "count": "6 / 6",
+          "count": "11 / 11",
           "children": [
             {
               "id": "destroyer_mastery",
@@ -498,6 +608,61 @@
                 "毁灭者",
                 "精通"
               ]
+            },
+            {
+              "id": "warden_hunter_Destroyer",
+              "title": "看守者猎人：毁灭者",
+              "count": "已完成",
+              "summary": "使用毁灭者外壳消灭一个UESC看守者。",
+              "meta": [
+                "疾行者",
+                "毁灭者",
+                "精通"
+              ]
+            },
+            {
+              "id": "Praetorian_hunter_Destroyer",
+              "title": "禁卫军猎人：毁灭者",
+              "count": "已完成",
+              "summary": "使用毁灭者外壳消灭一名异常禁卫军。",
+              "meta": [
+                "疾行者",
+                "毁灭者",
+                "精通"
+              ]
+            },
+            {
+              "id": "tick_queen_hunter_Destroyer",
+              "title": "虱虫女王猎人：毁灭者",
+              "count": "已完成",
+              "summary": "使用毁灭者外壳消灭一个虱虫女王。",
+              "meta": [
+                "疾行者",
+                "毁灭者",
+                "精通"
+              ]
+            },
+            {
+              "id": "compiler_hunter_Destroyer",
+              "title": "编译者猎人：毁灭者",
+              "count": "已完成",
+              "summary": "使用毁灭者外壳消灭一个编译者。",
+              "meta": [
+                "疾行者",
+                "毁灭者",
+                "精通"
+              ]
+            },
+            {
+              "id": "Prestige_hunter_Destroyer",
+              "title": "尊享掠夺者：毁灭者",
+              "count": "已完成",
+              "summary": "使用毁灭者外壳携带一件尊享物品撤离。",
+              "meta": [
+                "疾行者",
+                "毁灭者",
+                "精通"
+              ]
             }
           ]
         }
@@ -506,7 +671,7 @@
     {
       "id": "assassin",
       "title": "刺客",
-      "count": "9 / 9",
+      "count": "14 / 14",
       "icon": "/marathon-lore/assets/images/icons/assassin.svg",
       "nodes": [
         {
@@ -593,7 +758,7 @@
         {
           "id": "mastery",
           "title": "精通",
-          "count": "6 / 6",
+          "count": "11 / 11",
           "children": [
             {
               "id": "assassin_mastery",
@@ -664,6 +829,61 @@
                 "刺客",
                 "精通"
               ]
+            },
+            {
+              "id": "warden_hunter_Assassin",
+              "title": "看守者猎人：刺客",
+              "count": "已完成",
+              "summary": "使用刺客外壳消灭一个UESC看守者。",
+              "meta": [
+                "疾行者",
+                "刺客",
+                "精通"
+              ]
+            },
+            {
+              "id": "Praetorian_hunter_Assassin",
+              "title": "禁卫军猎人：刺客",
+              "count": "已完成",
+              "summary": "使用刺客外壳消灭一名异常禁卫军。",
+              "meta": [
+                "疾行者",
+                "刺客",
+                "精通"
+              ]
+            },
+            {
+              "id": "tick_queen_hunter_Assassin",
+              "title": "虱虫女王猎人：刺客",
+              "count": "已完成",
+              "summary": "使用刺客外壳消灭一个虱虫女王。",
+              "meta": [
+                "疾行者",
+                "刺客",
+                "精通"
+              ]
+            },
+            {
+              "id": "compiler_hunter_Assassin",
+              "title": "编译者猎人：刺客",
+              "count": "已完成",
+              "summary": "使用刺客外壳消灭一个编译者。",
+              "meta": [
+                "疾行者",
+                "刺客",
+                "精通"
+              ]
+            },
+            {
+              "id": "Prestige_hunter_Assassin",
+              "title": "尊享掠夺者：刺客",
+              "count": "已完成",
+              "summary": "使用刺客外壳携带一件尊享物品撤离。",
+              "meta": [
+                "疾行者",
+                "刺客",
+                "精通"
+              ]
             }
           ]
         }
@@ -672,7 +892,7 @@
     {
       "id": "thief",
       "title": "盗贼",
-      "count": "9 / 9",
+      "count": "14 / 14",
       "icon": "/marathon-lore/assets/images/icons/thief.svg",
       "nodes": [
         {
@@ -759,7 +979,7 @@
         {
           "id": "mastery",
           "title": "精通",
-          "count": "6 / 6",
+          "count": "11 / 11",
           "children": [
             {
               "id": "thief_mastery",
@@ -830,6 +1050,61 @@
                 "盗贼",
                 "精通"
               ]
+            },
+            {
+              "id": "warden_hunter_thief",
+              "title": "看守者猎人：盗贼",
+              "count": "已完成",
+              "summary": "使用盗贼外壳消灭一个UESC看守者。",
+              "meta": [
+                "疾行者",
+                "盗贼",
+                "精通"
+              ]
+            },
+            {
+              "id": "Praetorian_hunter_thief",
+              "title": "禁卫军猎人：盗贼",
+              "count": "已完成",
+              "summary": "使用盗贼外壳消灭一名异常禁卫军。",
+              "meta": [
+                "疾行者",
+                "盗贼",
+                "精通"
+              ]
+            },
+            {
+              "id": "tick_queen_hunter_thief",
+              "title": "虱虫女王猎人：盗贼",
+              "count": "已完成",
+              "summary": "使用盗贼外壳消灭一个虱虫女王。",
+              "meta": [
+                "疾行者",
+                "盗贼",
+                "精通"
+              ]
+            },
+            {
+              "id": "compiler_hunter_thief",
+              "title": "编译者猎人：盗贼",
+              "count": "已完成",
+              "summary": "使用盗贼外壳消灭一个编译者。",
+              "meta": [
+                "疾行者",
+                "盗贼",
+                "精通"
+              ]
+            },
+            {
+              "id": "Prestige_hunter_thief",
+              "title": "尊享掠夺者：盗贼",
+              "count": "已完成",
+              "summary": "使用盗贼外壳携带一件尊享物品撤离。",
+              "meta": [
+                "疾行者",
+                "盗贼",
+                "精通"
+              ]
             }
           ]
         }
@@ -838,7 +1113,7 @@
     {
       "id": "recon",
       "title": "侦察",
-      "count": "9 / 9",
+      "count": "14 / 14",
       "icon": "/marathon-lore/assets/images/icons/recon.svg",
       "nodes": [
         {
@@ -925,7 +1200,7 @@
         {
           "id": "mastery",
           "title": "精通",
-          "count": "6 / 6",
+          "count": "11 / 11",
           "children": [
             {
               "id": "recon_mastery",
@@ -991,6 +1266,61 @@
               "title": "无处可藏",
               "count": "已完成",
               "summary": "在目标锁定装置激活时使用追踪无人机集中一个敌对目标。",
+              "meta": [
+                "疾行者",
+                "侦察",
+                "精通"
+              ]
+            },
+            {
+              "id": "warden_hunter_recon",
+              "title": "看守者猎人：侦察",
+              "count": "已完成",
+              "summary": "使用侦察外壳消灭一个UESC看守者。",
+              "meta": [
+                "疾行者",
+                "侦察",
+                "精通"
+              ]
+            },
+            {
+              "id": "Praetorian_hunter_recon",
+              "title": "禁卫军猎人：侦察",
+              "count": "已完成",
+              "summary": "使用侦察外壳消灭一名异常禁卫军。",
+              "meta": [
+                "疾行者",
+                "侦察",
+                "精通"
+              ]
+            },
+            {
+              "id": "tick_queen_hunter_recon",
+              "title": "虱虫女王猎人：侦察",
+              "count": "已完成",
+              "summary": "使用侦察外壳消灭一个虱虫女王。",
+              "meta": [
+                "疾行者",
+                "侦察",
+                "精通"
+              ]
+            },
+            {
+              "id": "compiler_hunter_recon",
+              "title": "编译者猎人：侦察",
+              "count": "已完成",
+              "summary": "使用侦察外壳消灭一个编译者。",
+              "meta": [
+                "疾行者",
+                "侦察",
+                "精通"
+              ]
+            },
+            {
+              "id": "Prestige_hunter_recon",
+              "title": "尊享掠夺者：侦察",
+              "count": "已完成",
+              "summary": "使用侦察外壳携带一件尊享物品撤离。",
               "meta": [
                 "疾行者",
                 "侦察",
@@ -1160,7 +1490,7 @@
     {
       "id": "sentinel",
       "title": "哨兵",
-      "count": "9 / 9",
+      "count": "14 / 14",
       "icon": "/marathon-lore/assets/images/icons/sentinel.svg",
       "nodes": [
         {
@@ -1247,7 +1577,7 @@
         {
           "id": "mastery",
           "title": "精通",
-          "count": "6 / 6",
+          "count": "11 / 11",
           "children": [
             {
               "id": "sentinel_mastery",
@@ -1316,6 +1646,249 @@
               "meta": [
                 "疾行者",
                 "哨兵",
+                "精通"
+              ]
+            },
+            {
+              "id": "warden_hunter_sentinal",
+              "title": "看守者猎人：哨兵",
+              "count": "已完成",
+              "summary": "使用哨兵外壳消灭一个UESC看守者。",
+              "meta": [
+                "疾行者",
+                "哨兵",
+                "精通"
+              ]
+            },
+            {
+              "id": "Praetorian_hunter_sentinal",
+              "title": "禁卫军猎人：哨兵",
+              "count": "已完成",
+              "summary": "使用哨兵外壳消灭一名异常禁卫军。",
+              "meta": [
+                "疾行者",
+                "哨兵",
+                "精通"
+              ]
+            },
+            {
+              "id": "tick_queen_hunter_sentinal",
+              "title": "虱虫女王猎人：哨兵",
+              "count": "已完成",
+              "summary": "使用哨兵外壳消灭一个虱虫女王。",
+              "meta": [
+                "疾行者",
+                "哨兵",
+                "精通"
+              ]
+            },
+            {
+              "id": "compiler_hunter_sentinal",
+              "title": "编译者猎人：哨兵",
+              "count": "已完成",
+              "summary": "使用哨兵外壳消灭一个编译者。",
+              "meta": [
+                "疾行者",
+                "哨兵",
+                "精通"
+              ]
+            },
+            {
+              "id": "Prestige_hunter_sentinal",
+              "title": "尊享掠夺者：哨兵",
+              "count": "已完成",
+              "summary": "使用哨兵外壳携带一件尊享物品撤离。",
+              "meta": [
+                "疾行者",
+                "哨兵",
+                "精通"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bishop",
+      "title": "毕肖 ",
+      "count": "14 / 14",
+      "icon": "/marathon-lore/assets/images/icons/sentinel.svg",
+      "nodes": [
+        {
+          "id": "welcome_center",
+          "title": "迎宾中心",
+          "count": "3 / 3",
+          "children": [
+            {
+              "id": "bishop_extraction",
+              "title": "毕肖撤离",
+              "count": "已完成",
+              "summary": "使用毕肖外壳撤离。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "迎宾中心"
+              ],
+              "iconImage": "/marathon-lore/content/docs/runner/bishop/bishop_extraction_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.md",
+              "image": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.webp"
+            },
+            {
+              "id": "mainly_bishop",
+              "title": "主要毕肖",
+              "count": "已完成",
+              "summary": "使用毕肖外壳的主要技能：天顶之刃。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "迎宾中心"
+              ],
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/runner/bishop/mainly_bishop_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/runner/bishop/mainly_bishop.md",
+              "image": "/marathon-lore/content/docs/runner/bishop/mainly_bishop.webp"
+            },
+            {
+              "id": "tatical_bishop",
+              "title": "战术毕肖",
+              "count": "已完成",
+              "summary": "使用毕肖外壳的战术技能：骇入苦无。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "迎宾中心"
+              ],
+              "icon": "None"
+            }
+          ]
+        },
+        {
+          "id": "mastery",
+          "title": "精通",
+          "count": "11 / 11",
+          "children": [
+            {
+              "id": "bishop_mastery",
+              "title": "毕肖大师",
+              "count": "已完成",
+              "summary": "完成所有毕肖精通挑战。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ],
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/runner/bishop/bishop_mastery_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_mastery.md",
+              "image": "/marathon-lore/content/docs/runner/bishop/bishop_mastery.webp"
+            },
+            {
+              "id": "bishop_mastery_1",
+              "title": "长对角线",
+              "count": "已完成",
+              "summary": "远距离使用苦无，通过精准伤害消灭一名敌对目标。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "bishop_mastery_2",
+              "title": "制胜交换",
+              "count": "已完成",
+              "summary": "使用毕肖技能消灭鲁克。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "bishop_mastery_3",
+              "title": "翻腾之刃",
+              "count": "已完成",
+              "summary": "在一次天顶之刃激活期间消灭5名敌对目标。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "bishop_mastery_4",
+              "title": "穿刺者",
+              "count": "已完成",
+              "summary": "使用穿刺连续快速消灭3名敌对目标。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "bishop_mastery_5",
+              "title": "高空骇入",
+              "count": "已完成",
+              "summary": "在垂直发射期间，使用骇入苦无消灭一名敌对目标。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "warden_hunter_bishop",
+              "title": "看守者猎人：毕肖",
+              "count": "已完成",
+              "summary": "使用毕肖外壳消灭一个UESC看守者。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "Praetorian_hunter_bishop",
+              "title": "禁卫军猎人：毕肖",
+              "count": "已完成",
+              "summary": "使用毕肖外壳消灭一名异常禁卫军。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "tick_queen_hunter_bishop",
+              "title": "虱虫女王猎人：毕肖",
+              "count": "已完成",
+              "summary": "使用毕肖外壳消灭一个虱虫女王。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "compiler_hunter_bishop",
+              "title": "编译者猎人：毕肖",
+              "count": "已完成",
+              "summary": "使用毕肖外壳消灭一个编译者。",
+              "meta": [
+                "疾行者",
+                "毕肖",
+                "精通"
+              ]
+            },
+            {
+              "id": "Prestige_hunter_bishop",
+              "title": "尊享掠夺者：毕肖",
+              "count": "已完成",
+              "summary": "使用毕肖外壳携带一件尊享物品撤离。",
+              "meta": [
+                "疾行者",
+                "毕肖",
                 "精通"
               ]
             }

@@ -566,7 +566,7 @@
     {
       "id": "combat_tools",
       "title": "战斗实用工具",
-      "count": "17 / 17",
+      "count": "19 / 19",
       "icon": "/marathon-lore/assets/images/icons/combat_tools.svg",
       "nodes": [
         {
@@ -688,6 +688,30 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "hack_nade",
+              "title": "骇入手雷",
+              "count": "已完成",
+              "summary": "使用骇入手雷",
+              "meta": [
+                "掠夺",
+                "战斗实用工具",
+                "装备"
+              ],
+              "icon": "None"
+            },
+            {
+              "id": "thrown_knife",
+              "title": "飞刀",
+              "count": "已完成",
+              "summary": "使用飞刀",
+              "meta": [
+                "掠夺",
+                "战斗实用工具",
+                "装备"
+              ],
+              "icon": "None"
             }
           ]
         },

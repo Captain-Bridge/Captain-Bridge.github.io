@@ -1,5 +1,12 @@
 [
   {
+    "id": "season",
+    "title": "赛季",
+    "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
+    "summary": "赛季等级、里程碑与回归奖励。",
+    "module": "/marathon-lore/content/modules/season.json"
+  },
+  {
     "id": "career",
     "title": "生涯",
     "icon": "/marathon-lore/assets/images/icons/career.svg",

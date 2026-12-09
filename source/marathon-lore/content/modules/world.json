@@ -62,7 +62,7 @@
         {
           "id": "perimeter_explore",
           "title": "探索",
-          "count": "6 / 6",
+          "count": "8 / 8",
           "children": [
             {
               "id": "explore_perimeter",
@@ -193,13 +193,37 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "central_Burrow",
+              "title": "发现区域：地洞",
+              "count": "已完成",
+              "icon": "None",
+              "summary": "打开外围区域地洞的容器。",
+              "meta": [
+                "世界",
+                "外围区域",
+                "探索"
+              ]
+            },
+            {
+              "id": "central_Reservoir",
+              "title": "发现区域：储水库",
+              "count": "已完成",
+              "icon": "None",
+              "summary": "打开外围区域储水库的容器。",
+              "meta": [
+                "世界",
+                "外围区域",
+                "探索"
+              ]
             }
           ]
         },
         {
           "id": "perimeter_collection",
           "title": "收藏品",
-          "count": "8 / 8",
+          "count": "13 / 13",
           "children": [
             {
               "id": "complaint_log",
@@ -802,6 +826,81 @@
                   ]
                 }
               ]
+            },
+            {
+              "id": "mycelial_fragments",
+              "title": "菌丝碎片",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_icon.webp",
+              "summary": "携带菌丝碎片撤离。",
+              "meta": [
+                "世界",
+                "外围区域",
+                "收藏品"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments.md",
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments.webp"
+            },
+            {
+              "id": "Fungal_Infiltration",
+              "title": "真菌渗透",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_icon.webp",
+              "summary": "携带真菌渗透撤离。",
+              "meta": [
+                "世界",
+                "外围区域",
+                "收藏品"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.md",
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.webp"
+            },
+            {
+              "id": "project_beyond",
+              "title": "超越计划",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_icon.webp",
+              "summary": "携带超越计划撤离。",
+              "meta": [
+                "世界",
+                "外围区域",
+                "收藏品"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond.md",
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond.webp"
+            },
+            {
+              "id": "health_records",
+              "title": "健康记录",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_icon.webp",
+              "summary": "携带健康记录撤离。",
+              "meta": [
+                "世界",
+                "外围区域",
+                "收藏品"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records.md",
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records.webp"
+            },
+            {
+              "id": "tick_secrets",
+              "title": "虱虫秘闻",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_icon.webp",
+              "summary": "携带虱虫秘闻撤离。",
+              "meta": [
+                "世界",
+                "外围区域",
+                "收藏品"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets.md",
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets.webp"
             }
           ]
         }
@@ -3982,7 +4081,7 @@
     {
       "id": "cryo_archive",
       "title": "低温档案室",
-      "count": "33 / 33",
+      "count": "34 / 34",
       "icon": "/marathon-lore/assets/images/icons/cryo_archive.svg",
       "nodes": [
         {
@@ -5217,7 +5316,7 @@
         {
           "id": "sphet_killer",
           "title": "疾行者",
-          "count": "6 / 6",
+          "count": "7 / 7",
           "children": [
             {
               "id": "sphet_killer_vandal",
@@ -5225,7 +5324,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_vandal_icon.webp",
-              "summary": "使用暴徒外壳消灭一名编译者并从低温档案室撤离。",
+              "summary": "在撤离模式中，使用暴徒外壳消灭一名编译者并从低温档案室撤离。",
               "meta": [
                 "世界",
                 "低温档案室",
@@ -5240,7 +5339,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_triage_icon.webp",
-              "summary": "使用救援外壳消灭一名编译者并从低温档案室撤离。",
+              "summary": "在撤离模式中，使用救援外壳消灭一名编译者并从低温档案室撤离。",
               "meta": [
                 "世界",
                 "低温档案室",
@@ -5255,7 +5354,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_destroyer_icon.webp",
-              "summary": "使用毁灭者外壳消灭一名编译者并从低温档案室撤离。",
+              "summary": "在撤离模式中，使用毁灭者外壳消灭一名编译者并从低温档案室撤离。",
               "meta": [
                 "世界",
                 "低温档案室",
@@ -5270,7 +5369,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_assassin_icon.webp",
-              "summary": "使用刺客外壳消灭一名编译者并从低温档案室撤离。",
+              "summary": "在撤离模式中，使用刺客外壳消灭一名编译者并从低温档案室撤离。",
               "meta": [
                 "世界",
                 "低温档案室",
@@ -5285,7 +5384,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_thief_icon.webp",
-              "summary": "使用盗贼外壳消灭一名编译者并从低温档案室撤离。",
+              "summary": "在撤离模式中，使用盗贼外壳消灭一名编译者并从低温档案室撤离。",
               "meta": [
                 "世界",
                 "低温档案室",
@@ -5300,7 +5399,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_recon_icon.webp",
-              "summary": "使用侦察外壳消灭一名编译者并从低温档案室撤离。",
+              "summary": "在撤离模式中，使用侦察外壳消灭一名编译者并从低温档案室撤离。",
               "meta": [
                 "世界",
                 "低温档案室",
@@ -5308,8 +5407,22 @@
               ],
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_recon.md",
               "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_recon.webp"
-            }
-            
+            },
+            {
+              "id": "sphet_killer_sentinel",
+              "title": "斯费特杀手：哨兵",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_sentinel_icon.webp",
+              "summary": "在撤离模式中，使用哨兵外壳消灭一名编译者并从低温档案室撤离。",
+              "meta": [
+                "世界",
+                "低温档案室",
+                "疾行者"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_sentinel.md",
+              "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_sentinel.webp"
+            }            
           ]
         }
       ]

@@ -77,7 +77,104 @@
               "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_master.webp"
             }
           ]
-        }        
+        },
+        {
+          "id": "crew_up",
+          "title": "组队",
+          "count": "6 / 6",
+          "children": [
+            {
+              "id": "Code_Redeemer",
+              "title": "代码兑换者",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer_icon.webp",
+              "summary": "在bung.ie/crewup激活“组队”代码",
+              "meta": [
+                "活动",
+                "第一年",
+                "组队"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer.md",
+              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer.webp"
+            },
+            {
+              "id": "team_goal",
+              "title": "小队目标",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal_icon.webp",
+              "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，完成团队目标。",
+              "meta": [
+                "活动",
+                "第一年",
+                "组队"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal.md",
+              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal.webp"
+            },
+            {
+              "id": "Escape_Together",
+              "title": "联手逃脱",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together_icon.webp",
+              "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队撤离。",
+              "meta": [
+                "活动",
+                "第一年",
+                "组队"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together.md",
+              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together.webp"
+            },
+            {
+              "id": "powerful_partnership",
+              "title": "强强联手",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership_icon.webp",
+              "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，收集闪刷加成。",
+              "meta": [
+                "活动",
+                "第一年",
+                "组队"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership.md",
+              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership.webp"
+            },
+            {
+              "id": "successful_Robbery",
+              "title": "成功盗劫",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery_icon.webp",
+              "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，成功完成远征中的挑战疾行。",
+              "meta": [
+                "活动",
+                "第一年",
+                "组队"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery.md",
+              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery.webp"
+            },
+            {
+              "id": "Extinction_team",
+              "title": "灭绝团队",
+              "count": "已完成",
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team_icon.webp",
+              "summary": "在一次元整的挑战疾行期间，与一名值得信赖的疾行者（疾行者连接）组队，消灭虱虫女王。",
+              "meta": [
+                "活动",
+                "第一年",
+                "组队"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team.md",
+              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team.webp"
+            }
+          ]
+        }      
       ]
     }
   ]

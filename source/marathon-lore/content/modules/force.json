@@ -8,7 +8,7 @@
     {
       "id": "cyac",
       "title": "赛博艾克米",
-      "count": "14 / 14",
+      "count": "15 / 15",
       "icon": "/marathon-lore/assets/images/icons/cyac.svg",
       "nodes": [
         {
@@ -147,8 +147,8 @@
         },
         {
           "id": "sponsor_kit",
-          "title": "赞助包",
-          "count": "7 / 7",
+          "title": "阵营配装",
+          "count": "8 / 8",
           "children": [
             {
               "id": "cyac_randal",
@@ -254,6 +254,21 @@
               "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_sentinel.md",
               "image": "/marathon-lore/content/docs/forces/cyac/cyac_sentinel.webp"
+            },
+            {
+              "id": "cyac_bishop",
+              "title": "赛博艾克米赞助毕肖",
+              "count": "已完成",
+              "summary": "在使用赛博艾克米赞助包和毕肖外壳后撤离。",
+              "meta": [
+                "阵营",
+                "赛博艾克米",
+                "赞助包"
+              ],
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_bishop_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_bishop.md",
+              "image": "/marathon-lore/content/docs/forces/cyac/cyac_bishop.webp"
             }
           ]
         }
@@ -262,7 +277,7 @@
     {
       "id": "nv",
       "title": "纽卡洛里",
-      "count": "25 / 25",
+      "count": "29 / 29",
       "icon": "/marathon-lore/assets/images/icons/nv.svg",
       "nodes": [
         {
@@ -640,6 +655,49 @@
           ]
         },
         {
+          "id": "goal_contract",
+          "title": "目标合约",
+          "count": "3 / 3",
+          "children": [
+            {
+              "id": "hard_data",
+              "title": "硬数据",
+              "count": "已完成",
+              "summary": "完成纽卡洛里目标合约：硬数据。",
+              "meta": [
+                "阵营",
+                "纽卡洛里",
+                "目标合约"
+              ],
+              "icon": "None"
+            },
+            {
+              "id": "force_majeure",
+              "title": "不可抗力",
+              "count": "已完成",
+              "summary": "完成纽卡洛里目标合约：不可抗力。",
+              "meta": [
+                "阵营",
+                "纽卡洛里",
+                "目标合约"
+              ],
+              "icon": "None"
+            },
+            {
+              "id": "Facts_of_the_crime",
+              "title": "犯罪事实",
+              "count": "已完成",
+              "summary": "完成纽卡洛里目标合约：犯罪事实。",
+              "meta": [
+                "阵营",
+                "纽卡洛里",
+                "目标合约"
+              ],
+              "icon": "None"
+            }
+          ]
+        },
+        {
           "id": "nv_level",
           "title": "等级",
           "count": "5 / 5",
@@ -745,8 +803,8 @@
         },
         {
           "id": "sponsor_kit",
-          "title": "赞助包",
-          "count": "7 / 7",
+          "title": "阵营配装",
+          "count": "8 / 8",
           "children": [
             {
               "id": "nv_randal",
@@ -852,6 +910,21 @@
               "iconImage": "/marathon-lore/content/docs/forces/nv/nv_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_sentinel.md",
               "image": "/marathon-lore/content/docs/forces/nv/nv_sentinel.webp"
+            },
+            {
+              "id": "nv_bishop",
+              "title": "纽卡洛里赞助毕肖",
+              "count": "已完成",
+              "summary": "在使用纽卡洛里赞助包和毕肖外壳后撤离。",
+              "meta": [
+                "阵营",
+                "纽卡洛里",
+                "赞助包"
+              ],
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_bishop_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_bishop.md",
+              "image": "/marathon-lore/content/docs/forces/nv/nv_bishop.webp"
             }
           ]
         }
@@ -860,7 +933,7 @@
     {
       "id": "terex",
       "title": "特莱克斯",
-      "count": "26 / 26",
+      "count": "27 / 27",
       "icon": "/marathon-lore/assets/images/icons/terex.svg",
       "nodes": [
         {
@@ -1228,7 +1301,7 @@
         },
         {
           "id": "limited_contract",
-          "title": "限定合约",
+          "title": "目标合约",
           "count": "2 / 2",
           "children": [
             {
@@ -1243,7 +1316,7 @@
               "meta": [
                 "阵营",
                 "特莱克斯",
-                "限定合约"
+                "目标合约"
               ],
               "logs": [
                 {
@@ -1271,7 +1344,7 @@
               "meta": [
                 "阵营",
                 "特莱克斯",
-                "限定合约"
+                "目标合约"
               ],
               "logs": [
                 {
@@ -1395,8 +1468,8 @@
         },
         {
           "id": "sponsor_kit",
-          "title": "赞助包",
-          "count": "7 / 7",
+          "title": "阵营配装",
+          "count": "8 / 8",
           "children": [
             {
               "id": "terex_randal",
@@ -1502,6 +1575,21 @@
               "iconImage": "/marathon-lore/content/docs/forces/terex/terex_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_sentinel.md",
               "image": "/marathon-lore/content/docs/forces/terex/terex_sentinel.webp"
+            },
+            {
+              "id": "terex_bishop",
+              "title": "特莱克斯赞助毕肖",
+              "count": "已完成",
+              "summary": "在使用特莱克斯赞助包和毕肖外壳后撤离。",
+              "meta": [
+                "阵营",
+                "特莱克斯",
+                "赞助包"
+              ],
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_bishop_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_bishop.md",
+              "image": "/marathon-lore/content/docs/forces/terex/terex_bishop.webp"
             }
           ]
         }
@@ -1510,7 +1598,7 @@
     {
       "id": "mida",
       "title": "米达",
-      "count": "28 / 28",
+      "count": "29 / 29",
       "icon": "/marathon-lore/assets/images/icons/mida.svg",
       "nodes": [
         {
@@ -1905,7 +1993,7 @@
         },
         {
           "id": "limited_contract",
-          "title": "限定合约",
+          "title": "目标合约",
           "count": "2 / 2",
           "children": [
             {
@@ -1920,7 +2008,7 @@
               "meta": [
                 "阵营",
                 "米达",
-                "限定合约"
+                "目标合约"
               ],
               "logs": [
                 {
@@ -1948,7 +2036,7 @@
               "meta": [
                 "阵营",
                 "米达",
-                "限定合约"
+                "目标合约"
               ],
               "logs": [
                 {
@@ -2071,8 +2159,8 @@
         },
         {
           "id": "sponsor_kit",
-          "title": "赞助包",
-          "count": "7 / 7",
+          "title": "阵营配装",
+          "count": "8 / 8",
           "children": [
             {
               "id": "mida_randal",
@@ -2178,6 +2266,21 @@
               "iconImage": "/marathon-lore/content/docs/forces/mida/mida_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_sentinel.md",
               "image": "/marathon-lore/content/docs/forces/mida/mida_sentinel.webp"
+            },
+            {
+              "id": "mida_bishop",
+              "title": "米达赞助毕肖",
+              "count": "已完成",
+              "summary": "在使用米达赞助包和毕肖外壳后撤离。",
+              "meta": [
+                "阵营",
+                "米达",
+                "赞助包"
+              ],
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_bishop_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_bishop.md",
+              "image": "/marathon-lore/content/docs/forces/mida/mida_bishop.webp"
             }
           ]
         }
@@ -2186,7 +2289,7 @@
     {
       "id": "arrchne",
       "title": "阿拉克尼",
-      "count": "14 / 14",
+      "count": "19 / 19",
       "icon": "/marathon-lore/assets/images/icons/arrchne.svg",
       "nodes": [
         {
@@ -2215,6 +2318,61 @@
                     "疾行者指南"
                   ]
                 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "goal_contract",
+          "title": "目标合约",
+          "count": "4 / 4",
+          "children": [
+            {
+              "id": "Universal_Language_1",
+              "title": "宇宙语言[1/5]",
+              "count": "已完成",
+              "summary": "完成宇宙语言[1/5]。",
+              "icon": "None",
+              "meta": [
+                "阵营",
+                "阿拉克尼",
+                "合约"
+              ]
+            },
+            {
+              "id": "Universal_Language_5",
+              "title": "宇宙语言[5/5]",
+              "count": "已完成",
+              "summary": "完成宇宙语言[5/5]。",
+              "icon": "None",
+              "meta": [
+                "阵营",
+                "阿拉克尼",
+                "合约"
+              ]
+            },
+            {
+              "id": "The_Vanished_Truth_1",
+              "title": "已逝的真理[1/5]",
+              "count": "已完成",
+              "summary": "完成已逝的真理[1/5]。",
+              "icon": "None",
+              "meta": [
+                "阵营",
+                "阿拉克尼",
+                "合约"
+              ]
+            },
+            {
+              "id": "The_Vanished_Truth_5",
+              "title": "已逝的真理[5/5]",
+              "count": "已完成",
+              "summary": "完成已逝的真理[5/5]。",
+              "icon": "None",
+              "meta": [
+                "阵营",
+                "阿拉克尼",
+                "合约"
               ]
             }
           ]
@@ -2325,8 +2483,8 @@
         },
         {
           "id": "sponsor_kit",
-          "title": "赞助包",
-          "count": "7 / 7",
+          "title": "阵营配装",
+          "count": "8 / 8",
           "children": [
             {
               "id": "arrchne_randal",
@@ -2432,6 +2590,21 @@
               "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_sentinel.md",
               "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_sentinel.webp"
+            },
+            {
+              "id": "arrchne_bishop",
+              "title": "阿拉克尼赞助毕肖",
+              "count": "已完成",
+              "summary": "在使用阿拉克尼赞助包和毕肖外壳后撤离。",
+              "meta": [
+                "阵营",
+                "阿拉克尼",
+                "赞助包"
+              ],
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_bishop_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_bishop.md",
+              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_bishop.webp"
             }
           ]
         }
@@ -2681,6 +2854,37 @@
           ]
         },
         {
+          "id": "goal_contract",
+          "title": "目标合约",
+          "count": "2 / 2",
+          "children": [
+            {
+              "id": "Material_Consultation",
+              "title": "材料咨询",
+              "count": "已完成",
+              "summary": "完成材料咨询。",
+              "icon": "None",
+              "meta": [
+                "阵营",
+                "关口",
+                "合约"
+              ]
+            },
+            {
+              "id": "self_assessment",
+              "title": "自我评估",
+              "count": "已完成",
+              "summary": "完成自我评估。",
+              "icon": "None",
+              "meta": [
+                "阵营",
+                "关口",
+                "合约"
+              ]
+            }
+          ]
+        },
+        {
           "id": "sekiguchi_level",
           "title": "等级",
           "count": "5 / 5",
@@ -2786,8 +2990,8 @@
         },
         {
           "id": "sponsor_kit",
-          "title": "赞助包",
-          "count": "7 / 7",
+          "title": "阵营配装",
+          "count": "8 / 8",
           "children": [
             {
               "id": "sekiguchi_randal",
@@ -2893,6 +3097,21 @@
               "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_sentinel_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_sentinel.md",
               "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_sentinel.webp"
+            },
+            {
+              "id": "sekiguchi_bishop",
+              "title": "关口赞助毕肖",
+              "count": "已完成",
+              "summary": "在使用关口赞助包和毕肖外壳后撤离。",
+              "meta": [
+                "阵营",
+                "关口",
+                "赞助包"
+              ],
+              "icon": "badge",
+              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_bishop_icon.webp",
+              "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_bishop.md",
+              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_bishop.webp"
             }
           ]
         }
