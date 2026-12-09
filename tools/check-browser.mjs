@@ -62,6 +62,7 @@ const routes = [
   ['article', '/news/articles/marathon-update-1-1-0/', '.story-content'],
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
   ['lore-detail', '/marathon-lore/#marathon-lore/loot/weapon/secret_collection/biotoxic_disinjector/__variant_b', '.detail-copy'],
+  ['lore-title', '/marathon-lore/#marathon-lore/career/titles/spy_master/masterpiece/__variant_b', '.visual-media img'],
   ['lore-recording', '/marathon-lore/#marathon-lore/world/perimeter/perimeter_collection/vacuum_tree/vacuum_tree_log1', '.detail-copy.terminal'],
   ['lore-ranked', '/marathon-lore/#marathon-lore/career/rating/rank', '.entry-card'],
   ['lore-static', '/marathon-lore/entry/loot/weapon/secret_collection/biotoxic_disinjector/', '.lore-article h1'],
@@ -110,6 +111,26 @@ try {
         const layout = await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,body:document.body.scrollWidth,video:performance.getEntriesByType('resource').filter(r=>/\\.mp4(?:$|[?])/.test(r.name)).length,text:document.body.innerText.slice(0,180)})`);
         if (!ready) errors.push(`Did not render ${selector}`);
         if (layout.scroll > width + 1 || layout.body > width + 1) errors.push(`Horizontal page overflow: ${JSON.stringify(layout)}`);
+        if (ready && name === 'lore-title') {
+          if (!await waitFor(`document.querySelector('.visual-media img').naturalWidth > 0`)) {
+            errors.push('Lore title image did not load');
+          } else {
+            const fits = await evaluate(`(() => {
+              const stage = document.querySelector('.detail-stage-body');
+              const pane = stage.querySelector('.visual-pane');
+              const image = pane.querySelector('img');
+              const stageRect = stage.getBoundingClientRect();
+              const paneRect = pane.getBoundingClientRect();
+              const imageRect = image.getBoundingClientRect();
+              return paneRect.right <= stageRect.right + 1 &&
+                imageRect.width > 0 && imageRect.height > 0 &&
+                imageRect.left >= paneRect.left - 1 && imageRect.right <= paneRect.right + 1 &&
+                imageRect.bottom <= paneRect.bottom + 1 &&
+                Math.abs(imageRect.height - imageRect.width * image.naturalHeight / image.naturalWidth) < 1;
+            })()`);
+            if (!fits) errors.push('Lore title image is clipped or distorted');
+          }
+        }
         if (width < 1000 && (layout.video || requests.some(url => /\.mp4(?:$|[?])/.test(url)))) errors.push('Mobile requested a background video');
         if (name === 'lore' && requests.some(url => /content\/modules\//.test(url))) errors.push('Lore home eagerly fetched category modules');
         if (name === 'news' && requests.some(url => /marathon-news\.json/.test(url))) errors.push('News fetched full article data');

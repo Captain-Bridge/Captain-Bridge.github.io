@@ -2427,15 +2427,6 @@ function bind() {
     if (image.complete && image.naturalWidth > 0) syncDetailAspect();
   });
 
-  appView.querySelectorAll('.detail-stage-body.variant-b .visual-media img').forEach(image => {
-    const syncVariantBAspect = () => {
-      if (!image.naturalWidth || !image.naturalHeight) return;
-      image.closest('.visual-pane')?.style.setProperty('--detail-image-aspect', image.naturalWidth / image.naturalHeight);
-    };
-    image.addEventListener('load', syncVariantBAspect, { once: true });
-    if (image.complete && image.naturalWidth > 0) syncVariantBAspect();
-  });
-
   appView.querySelectorAll('[data-preview-body-file]').forEach(node => {
     node.addEventListener('mouseenter', () => {
       void showPreviewTooltip(node, node.dataset.previewBodyFile || '');

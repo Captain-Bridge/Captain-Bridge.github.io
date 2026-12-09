@@ -183,7 +183,18 @@
 .site-design.marathon-lore-page .detail-copy, .site-design.marathon-lore-page .detail-copy.terminal { max-height: none; padding: 28px; overflow-wrap: anywhere; background: #101813; color: #f0f3ed; font-size: 16px; line-height: 1.9; }
 .site-design.marathon-lore-page .detail-copy h2 { color: #f0f3ed; font-size: 25px; }
 .site-design.marathon-lore-page .detail-copy blockquote { margin: 16px 0; padding: 12px 18px; background: #101813; border-left: 2px solid #35473c; color: #aeb9b0; }
-.site-design.marathon-lore-page .visual-pane { padding: 18px; min-width: 0; background: #101813; border: 0; max-height: 620px; }
+.site-design.marathon-lore-page .visual-pane {
+  --visual-pane-padding: 18px;
+  --visual-pane-max-height: 620px;
+  padding: var(--visual-pane-padding);
+  min-width: 0;
+  max-height: var(--visual-pane-max-height);
+  background: #101813;
+  border: 0;
+}
+.site-design.marathon-lore-page .detail-stage-body.variant-b .visual-media img {
+  max-height: calc(var(--visual-pane-max-height) - 2 * var(--visual-pane-padding));
+}
 /* Let native scrolling reach the page at panel edges, including short entries. */
 .site-design.marathon-lore-page .detail-copy,
 .site-design.marathon-lore-page .visual-pane,
