@@ -4,6 +4,752 @@
   "icon": "/marathon-lore/assets/images/icons/career.svg",
   "sections": [
     {
+      "id": "seasonal_goal",
+      "title": "赛季目标",
+      "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
+      "nodes": [
+        {
+          "id": "level_one",
+          "title": "1阶",
+          "children": [
+            {
+              "id": "level_one_runner",
+              "title": "1阶疾行者",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_one_runner_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成1阶挑战。",
+              "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_one_runner.md",
+              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_one_runner.webp"
+            },
+            {
+              "id": "level_one_1",
+              "title": "完成团队目标",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在远征期间完成团队目标。这会奖励补给储藏箱、闪刷加成和疾行者经验值。每完成一项目标，储藏箱价值会随之提升。"
+            },
+            {
+              "id": "level_one_2",
+              "title": "消灭UESC单位",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "消灭UESC单位。爆头对UESC单位造成的伤害比对疾行者更高。"
+            },
+            {
+              "id": "level_one_3",
+              "title": "完成合约",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成任意阵营提供的五个合约，可提升你的等级并获得奖励。达到新等级后可解锁购买升级，它们对你今后的所有疾行产生影响。"
+            },
+            {
+              "id": "level_one_4",
+              "title": "外围区域撤离",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "从外围区域撤离。"
+            },
+            {
+              "id": "level_one_5",
+              "title": "升级赛博艾克米配装",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "升级赛博艾克米配装，以提升你的初始装备。"
+            },
+            {
+              "id": "level_one_6",
+              "title": "物质转换器",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "为摇篮的织虫将材料转化为能量。更高品质物品可产生更多能量。"
+            },
+            {
+              "id": "level_one_7",
+              "title": "织虫赋能",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在摇篮中分配足够的能量，以解锁任意两项特性。摇篮可从大厅访问。"
+            },
+            {
+              "id": "level_one_8",
+              "title": "高价值撤离",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "一次疾行中，携带价值2500信用点及以上的战利品撤离。稀有度越高的战利品价值越高。"
+            },
+            {
+              "id": "level_one_9",
+              "title": "4阶连续疾行",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "领取4阶或更高阶级的连续疾行奖励。增加你的连续疾行得分以提升奖励阶级。"
+            },
+            {
+              "id": "level_one_10",
+              "title": "升级配装",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在升级界面解锁任意阵营的配装升级。配装覆盖不计入此目标。"
+            },
+            {
+              "id": "level_one_11",
+              "title": "获取信用点",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "通过携带货品撤离、完成合约、提升疾行者等级等方式获取信用点。"
+            },
+            {
+              "id": "level_one_12",
+              "title": "携带回收资源撤离",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "携带回收资源从疾行撤离，可获取信用点。回收资源可解锁疾行者和配装提升。"
+            },
+            {
+              "id": "level_one_13",
+              "title": "携带货品撤离",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "携带货品从疾行撤离，可获取信用点。货品会在撤离时自动出售。"
+            },
+            {
+              "id": "level_one_14",
+              "title": "欢迎来到竞技场",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "进行死斗"
+            }
+          ]
+        },
+        {
+          "id": "level_two",
+          "title": "2阶",
+          "children": [
+            {
+              "id": "level_two_goal",
+              "title": "2阶目标",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_two_goal_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成2阶挑战。",
+              "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_two_goal.md",
+              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_two_goal.webp"
+            },
+            {
+              "id": "level_two_1",
+              "title": "完成优先合约",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成优先合约。优先合约提供高品质奖励。"
+            },
+            {
+              "id": "level_two_2",
+              "title": "优化配装",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "解锁永久性配装升级。覆盖不计入此目标。"
+            },
+            {
+              "id": "level_two_3",
+              "title": "UESC症结",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "使用近战武器消灭UESC单位。"
+            },
+            {
+              "id": "level_two_4",
+              "title": "获取数据卡",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在疾行中寻找并收集数据卡。数据卡会立即为你的全体团队提供信用点。"
+            },
+            {
+              "id": "level_two_5",
+              "title": "消灭虱虫巢穴",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "使用武器在天仓五各处摧毁虱虫巢穴。使用[V17火焰放射器++]可奖励额外进度。"
+            },
+            {
+              "id": "level_two_6",
+              "title": "闪刷加成",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "从远征中发现的闪刷加成储藏箱中获取闪刷加成。"
+            },
+            {
+              "id": "level_two_7",
+              "title": "完成目标合约",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成阵营代表提供的目标合约。目标合约提供高品质奖励，并可揭开天仓五的秘密。"
+            },
+            {
+              "id": "level_two_8",
+              "title": "外壳测试",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "适用所有初始外壳（毁灭者、暴徒、救援、侦察兵、刺客和盗贼）从疾行中撤离。"
+            },
+            {
+              "id": "level_two_9",
+              "title": "6阶奖励",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "领取6阶连续疾行奖励。"
+            },
+            {
+              "id": "level_two_10",
+              "title": "系统重置",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "使用清理消耗品。大多数持续影响疾行者的负面效果都可通过使用机械包或操作系统调试来消除。"
+            }
+          ]
+        },
+        {
+          "id": "level_three",
+          "title": "3阶",
+          "children": [
+            {
+              "id": "level_three_challenger",
+              "title": "3阶挑战者",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_three_challenger_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成3阶挑战。",
+              "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_three_challenger.md",
+              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_three_challenger.webp"
+            },
+            {
+              "id": "level_three_1",
+              "title": "清除毒气",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "使用危害复写卡清除房间内的毒气。"
+            },
+            {
+              "id": "level_three_2",
+              "title": "补给投放",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "呼叫UESC补给投放，并掠夺其留下的补给投放。"
+            },
+            {
+              "id": "level_three_3",
+              "title": "锁箱",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "跟随红色烟雾弹，找到并使用锁箱钥匙打开锁箱。"
+            },
+            {
+              "id": "level_three_4",
+              "title": "管控资源",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "消灭响应管控资源警报的UESC部队，然后掠夺已解锁的容器。"
+            },
+            {
+              "id": "level_three_5",
+              "title": "轻型弹药击杀",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "使用轻型弹药武器消灭敌对目标。"
+            },
+            {
+              "id": "level_three_6",
+              "title": "重型爆头",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "使用重型弹药武器造成精准伤害，消灭敌对目标。精准命中可产生更高伤害和抖动。"
+            },
+            {
+              "id": "level_three_7",
+              "title": "全副配装",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "解锁永久性配装升级。覆盖不计入此目标进度。"
+            },
+            {
+              "id": "level_three_8",
+              "title": "外壳亲和",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "使用同一个外壳成功撤离。"
+            },
+            {
+              "id": "level_three_9",
+              "title": "UESC认证",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在恐怖沼泽（夜间）进行需要UESC认证的操作。"
+            }
+          ]
+        },
+        {
+          "id": "level_four",
+          "title": "4阶",
+          "children": [
+            {
+              "id": "level_four_achiever",
+              "title": "T4成就者",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_four_achiever_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成4阶挑战。",
+              "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_four_achiever.md",
+              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_four_achiever.webp"
+            },
+            {
+              "id": "level_four_1",
+              "title": "保持充能",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "使用伏特武器在不填装的情况下快速消灭敌人。"
+            },
+            {
+              "id": "level_four_2",
+              "title": "已提供访问密钥",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "用钥匙打开天仓五所有上锁房间。"
+            },
+            {
+              "id": "level_four_3",
+              "title": "外围区域过滤",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成外围区域的过滤事件。"
+            },
+            {
+              "id": "level_four_4",
+              "title": "护航盗匪",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成前哨或恐怖沼泽的护航队事件并掠夺容器。"
+            },
+            {
+              "id": "level_four_5",
+              "title": "首领猎人",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "消灭一名UESC看守者、禁卫军和虱虫女王。"
+            },
+            {
+              "id": "level_four_6",
+              "title": "王牌猎人",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "用使用MIPS或伏特电芯弹药的武器消灭精英UESC敌对目标。"
+            },
+            {
+              "id": "level_four_7",
+              "title": "8阶连续疾行。",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "领取8阶或更高阶级的远征连续疾行奖励。"
+            },
+            {
+              "id": "level_four_8",
+              "title": "6阶连续疾行",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "领取6阶或更高阶级的远征连续疾行奖励。"
+            },
+            {
+              "id": "level_four_9",
+              "title": "虫食II",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在摇篮中将一项属性提升至最高，为织虫完全赋能。"
+            },
+            {
+              "id": "level_four_10",
+              "title": "优先顺序",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成优先或目标合约。"
+            }
+          ]
+        },
+        {
+          "id": "level_five",
+          "title": "5阶",
+          "children": [
+            {
+              "id": "level_five_expert",
+              "title": "T5专家",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_five_expert_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完成5阶挑战。",
+              "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_five_expert.md",
+              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_five_expert.webp"
+            },
+            {
+              "id": "level_five_1",
+              "title": "星际编译",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在除低温档案室以外的任何地点消灭一名编译者。"
+            },
+            {
+              "id": "level_five_2",
+              "title": "非常重要",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在任意阵营中达到VIP等级。"
+            },
+            {
+              "id": "level_five_3",
+              "title": "综合总控",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "成功突袭恐怖沼泽（夜间）综合设施控制区。"
+            },
+            {
+              "id": "level_five_4",
+              "title": "齐全配装",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "解锁任意阵营的配装升级。配装覆盖不计入此目标。"
+            },
+            {
+              "id": "level_five_5",
+              "title": "魔术戏法",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "完全充能所有织虫，然后将摇篮重置为新的进化形态。"
+            },
+            {
+              "id": "level_five_6",
+              "title": "9阶连续疾行",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "领取9阶或更高阶级的连续疾行奖励。"
+            },
+            {
+              "id": "level_five_7",
+              "title": "拥抱仪式",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "进行死斗。"
+            },
+            {
+              "id": "level_five_8",
+              "title": "荣耀追击",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在死斗中赢得比赛。"
+            },
+            {
+              "id": "level_five_9",
+              "title": "猎头高手",
+              "icon": "None",
+              "count": "已完成",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "通过精准伤害击倒敌对疾行者。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rewards",
+      "title": "奖励",
+      "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
+      "nodes": [
+        {
+          "id": "weekly_sign_in",
+          "title": "每周登录",
+          "children": [
+            {
+              "id": "weekly_rewards_1",
+              "title": "每周奖励1",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第1周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_1.md",
+              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+            },
+            {
+              "id": "weekly_rewards_2",
+              "title": "每周奖励2",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/green_chest_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第2周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_2.md",
+              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+            },
+            {
+              "id": "weekly_rewards_3",
+              "title": "每周奖励3",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第3周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_3.md",
+              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+            },
+            {
+              "id": "weekly_rewards_4",
+              "title": "每周奖励4",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/green_chest_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第4周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_4.md",
+              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+            },
+            {
+              "id": "weekly_rewards_5",
+              "title": "每周奖励5",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第5周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_5.md",
+              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+            },
+            {
+              "id": "weekly_rewards_6",
+              "title": "每周奖励6",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/blue_chest_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第6周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_6.md",
+              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+            },
+            {
+              "id": "weekly_rewards_7",
+              "title": "每周奖励7",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第7周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_7.md",
+              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+            },
+            {
+              "id": "weekly_rewards_8",
+              "title": "每周奖励8",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/blue_chest_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第8周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_8.md",
+              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+            },
+            {
+              "id": "weekly_rewards_9",
+              "title": "每周奖励9",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第9周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_9.md",
+              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+            },
+            {
+              "id": "weekly_rewards_10",
+              "title": "每周奖励10",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/purple_chest_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第10周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_10.md",
+              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+            },
+            {
+              "id": "weekly_rewards_11",
+              "title": "每周奖励11",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第11周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_11.md",
+              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+            },
+            {
+              "id": "weekly_rewards_12",
+              "title": "每周奖励12",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/purple_chest_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第12周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_10.md",
+              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+            },
+            {
+              "id": "weekly_rewards_13",
+              "title": "每周奖励13",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/gold_chest_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第13周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_13.md",
+              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+            },
+            {
+              "id": "weekly_rewards_14",
+              "title": "每周奖励14",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "在当前版本第14周或之后登录。",
+              "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_14.md",
+              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "season-rank",
       "title": "疾行者等级",
       "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
