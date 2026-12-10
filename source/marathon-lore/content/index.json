@@ -2,7 +2,7 @@
   {
     "id": "season",
     "title": "赛季",
-    "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
+    "icon": "/marathon-lore/assets/images/icons/season.svg",
     "summary": "赛季等级、里程碑与回归奖励。",
     "module": "/marathon-lore/content/modules/season.json"
   },

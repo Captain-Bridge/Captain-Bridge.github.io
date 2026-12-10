@@ -1161,7 +1161,7 @@
     {
       "id": "bishop",
       "title": "毕肖 ",
-      "icon": "/marathon-lore/assets/images/icons/sentinel.svg",
+      "icon": "/marathon-lore/assets/images/icons/bishop.svg",
       "nodes": [
         {
           "id": "welcome_center",

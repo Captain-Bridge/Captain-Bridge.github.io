@@ -6,7 +6,7 @@
     {
       "id": "bungie_rewards",
       "title": "BUNGIE奖励",
-      "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
+      "icon": "/marathon-lore/assets/images/icons/seventh_column.svg",
       "nodes": [
         {
           "id": "season-two-nightfall",
@@ -197,7 +197,7 @@
     {
       "id": "symbisis",
       "title": "共生",
-      "icon": "/marathon-lore/assets/images/icons/season_rank.svg",
+      "icon": "/marathon-lore/assets/images/icons/season.svg",
       "nodes": [
         {
           "id": "intelligence",
@@ -1298,7 +1298,7 @@
     {
       "id": "mode",
       "title": "模式",
-      "icon": "/marathon-lore/assets/images/icons/mastery.svg",
+      "icon": "/marathon-lore/assets/images/icons/mode.svg",
       "nodes": [
         {
           "id": "Expedition",

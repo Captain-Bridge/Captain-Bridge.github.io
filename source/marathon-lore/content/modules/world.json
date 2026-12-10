@@ -5089,8 +5089,8 @@
           ]
         },
         {
-          "id": "Tauceti_animal_plant",
-          "title": "天仓五动植物",
+          "id": "Tauceti_animal",
+          "title": "天仓五野生动物",
           "children": [
             {
               "id": "louse_lair",
@@ -5102,8 +5102,26 @@
                 {
                   "id": "louse_lair",
                   "title": "威胁：虱虫",
-                  "bodyFile": "/marathon-lore/content/docs/world/threats/UESC/louse_lair.md",
-                  "image": "/marathon-lore/content/docs/world/threats/UESC/louse_lair.webp",
+                  "bodyFile": "/marathon-lore/content/docs/world/threats/Tauceti_animal/louse_lair.md",
+                  "image": "/marathon-lore/content/docs/world/threats/Tauceti_animal/louse_lair.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "tick_queen",
+              "title": "虱虫女王",
+              "count": "已完成",
+              "icon": "None",
+              "summary": "消灭一名虱虫女王",
+              "logs": [
+                {
+                  "id": "perimeter_tick_queen",
+                  "title": "外围区域：虱虫女王",
+                  "bodyFile": "/marathon-lore/content/docs/world/threats/Tauceti_animal/perimeter_tick_queen.md",
+                  "image": "/marathon-lore/content/docs/world/threats/Tauceti_animal/perimeter_tick_queen.webp",
                   "meta": [
                     "疾行者指南"
                   ]
@@ -5126,8 +5144,8 @@
                 {
                   "id": "compiler",
                   "title": "编译者",
-                  "bodyFile": "/marathon-lore/content/docs/world/threats/UESC/compiler.md",
-                  "image": "/marathon-lore/content/docs/world/threats/UESC/compiler.webp",
+                  "bodyFile": "/marathon-lore/content/docs/world/threats/unknown_source/compiler.md",
+                  "image": "/marathon-lore/content/docs/world/threats/unknown_source/compiler.webp",
                   "meta": [
                     "疾行者指南"
                   ]
@@ -5144,8 +5162,8 @@
                 {
                   "id": "anomaly_shell",
                   "title": "异常巨壳",
-                  "bodyFile": "/marathon-lore/content/docs/world/threats/UESC/anomaly_shell.md",
-                  "image": "/marathon-lore/content/docs/world/threats/UESC/anomaly_shell.webp",
+                  "bodyFile": "/marathon-lore/content/docs/world/threats/unknown_source/anomaly_shell.md",
+                  "image": "/marathon-lore/content/docs/world/threats/unknown_source/anomaly_shell.webp",
                   "meta": [
                     "疾行者指南"
                   ]
@@ -5162,8 +5180,26 @@
                 {
                   "id": "anomaly_echo",
                   "title": "异常余响概览",
-                  "bodyFile": "/marathon-lore/content/docs/world/threats/UESC/anomaly_echo.md",
-                  "image": "/marathon-lore/content/docs/world/threats/UESC/anomaly_echo.webp",
+                  "bodyFile": "/marathon-lore/content/docs/world/threats/unknown_source/anomaly_echo.md",
+                  "image": "/marathon-lore/content/docs/world/threats/unknown_source/anomaly_echo.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "anomaly_Praetorian",
+              "title": "异常禁卫军",
+              "count": "已完成",
+              "icon": "None",
+              "summary": "消灭一名异常禁卫军。",
+              "logs": [
+                {
+                  "id": "anomaly_Praetorian",
+                  "title": "异常禁卫军概览",
+                  "bodyFile": "/marathon-lore/content/docs/world/threats/unknown_source/anomaly_Praetorian.md",
+                  "image": "/marathon-lore/content/docs/world/threats/unknown_source/anomaly_Praetorian.webp",
                   "meta": [
                     "疾行者指南"
                   ]
@@ -5267,6 +5303,42 @@
                   "title": "时间碎片",
                   "bodyFile": "/marathon-lore/content/docs/world/activity/anomaly_extract.md",
                   "image": "/marathon-lore/content/docs/world/activity/anomaly_extract.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "filtration",
+              "title": "过滤",
+              "count": "已完成",
+              "icon": "None",
+              "summary": "稳定储水库的水过滤系统。",
+              "logs": [
+                {
+                  "id": "filtration",
+                  "title": "过滤",
+                  "bodyFile": "/marathon-lore/content/docs/world/activity/filtration.md",
+                  "image": "/marathon-lore/content/docs/world/activity/filtration.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "spore_rain",
+              "title": "孢子雨",
+              "count": "已完成",
+              "icon": "None",
+              "summary": "在孢子雨事件期间采集孢子样本，并将其存入样本分析仪。",
+              "logs": [
+                {
+                  "id": "spore_rain",
+                  "title": "孢子雨",
+                  "bodyFile": "/marathon-lore/content/docs/world/activity/spore_rain.md",
+                  "image": "/marathon-lore/content/docs/world/activity/spore_rain.webp",
                   "meta": [
                     "疾行者指南"
                   ]
@@ -5453,6 +5525,30 @@
                   "title": "UESC封锁",
                   "bodyFile": "/marathon-lore/content/docs/world/activity/UESC_net_tower.md",
                   "image": "/marathon-lore/content/docs/world/activity/UESC_net_tower.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "unknown_source",
+          "title": "未知来源",
+          "children": [
+            {
+              "id": "Tauceti_compiler",
+              "title": "天仓五IV编译者",
+              "count": "已完成",
+              "icon": "None",
+              "summary": "在天仓五IV消灭一名编译者。",
+              "logs": [
+                {
+                  "id": "wander_compiler",
+                  "title": "漫游编译者",
+                  "bodyFile": "/marathon-lore/content/docs/world/activity/wander_compiler.md",
+                  "image": "/marathon-lore/content/docs/world/activity/wander_compiler.webp",
                   "meta": [
                     "疾行者指南"
                   ]
