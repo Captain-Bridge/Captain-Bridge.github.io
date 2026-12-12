@@ -1174,7 +1174,18 @@
               "summary": "使用毕肖外壳撤离。",
               "iconImage": "/marathon-lore/content/docs/runner/bishop/bishop_extraction_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.webp"
+              "image": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.webp",
+              "logs": [
+                {
+                  "id": "bishop_shell",
+                  "title": "毕肖框架",
+                  "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_shell.md",
+                  "image": "/marathon-lore/content/docs/runner/bishop/bishop_shell.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             },
             {
               "id": "mainly_bishop",
@@ -1184,14 +1195,36 @@
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/bishop/mainly_bishop_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/bishop/mainly_bishop.md",
-              "image": "/marathon-lore/content/docs/runner/bishop/mainly_bishop.webp"
+              "image": "/marathon-lore/content/docs/runner/bishop/mainly_bishop.webp",
+              "logs": [
+                {
+                  "id": "bishop_mainly",
+                  "title": "毕肖：天顶之刃",
+                  "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_mainly.md",
+                  "image": "/marathon-lore/content/docs/runner/bishop/bishop_mainly.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             },
             {
-              "id": "tatical_bishop",
+              "id": "bishop_tatical",
               "title": "战术毕肖",
               "count": "已完成",
               "summary": "使用毕肖外壳的战术技能：骇入苦无。",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "bishop_tatical",
+                  "title": "毕肖：骇入苦无",
+                  "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_tatical.md",
+                  "image": "/marathon-lore/content/docs/runner/bishop/bishop_tatical.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             }
           ]
         },

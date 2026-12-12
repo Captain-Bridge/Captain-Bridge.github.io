@@ -762,7 +762,67 @@
               "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_icon.webp",
               "summary": "携带菌丝碎片撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments.webp"
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments.webp",
+              "logs": [
+                {
+                  "id": "mycelial_fragments_01",
+                  "title": "储水库监控1",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_01.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
+                  "meta": [
+                    "德莱厄斯",
+                    "真菌",
+                    "新卡斯卡迪亚",
+                    "外围区域"
+                  ]
+                },
+                {
+                  "id": "mycelial_fragments_02",
+                  "title": "事件：水污染",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_02.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
+                  "meta": [
+                    "真菌",
+                    "纳拉",
+                    "新卡斯卡迪亚",
+                    "储水库"
+                  ]
+                },
+                {
+                  "id": "mycelial_fragments_03",
+                  "title": "储水库监控2",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_03.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
+                  "meta": [
+                    "德莱厄斯",
+                    "真菌",
+                    "新卡斯卡迪亚",
+                    "外围区域"
+                  ]
+                },
+                {
+                  "id": "mycelial_fragments_04",
+                  "title": "事件：洗眼站15",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_04.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
+                  "meta": [
+                    "食品复水",
+                    "真菌",
+                    "新卡斯卡迪亚"
+                  ]
+                },
+                {
+                  "id": "mycelial_fragments_05",
+                  "title": "菌丝声化",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_05.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
+                  "meta": [
+                    "真菌",
+                    "新卡斯卡迪亚",
+                    "外围区域"
+                  ]
+                }
+              ]
             },
             {
               "id": "Fungal_Infiltration",
@@ -772,7 +832,62 @@
               "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_icon.webp",
               "summary": "携带真菌渗透撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.webp"
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.webp",
+              "logs": [
+                {
+                  "id": "Fungal_Infiltration_01",
+                  "title": "水污染调查",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_01.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_log.webp",
+                  "meta": [
+                    "新卡斯卡迪亚"
+                  ]
+                },
+                {
+                  "id": "Fungal_Infiltration_02",
+                  "title": "分类讨论",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_02.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_log.webp",
+                  "meta": [
+                    "农业",
+                    "社区",
+                    "论坛",
+                    "真菌",
+                    "新卡斯卡迪亚"
+                  ]
+                },
+                {
+                  "id": "Fungal_Infiltration_03",
+                  "title": "疑似纵火",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_03.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_log.webp",
+                  "meta": [
+                    "纵火",
+                    "犯罪",
+                    "紧急报告",
+                    "新卡斯卡迪亚"
+                  ]
+                },
+                {
+                  "id": "Fungal_Infiltration_04",
+                  "title": "内部生态生物学报告",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_04.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_log.webp",
+                  "meta": [
+                    "真菌",
+                    "新卡斯卡迪亚"
+                  ]
+                },
+                {
+                  "id": "Fungal_Infiltration_05",
+                  "title": "健康疗程",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_05.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_log.webp",
+                  "meta": [
+                    "lore"
+                  ]
+                }
+              ]
             },
             {
               "id": "project_beyond",
@@ -782,7 +897,83 @@
               "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_icon.webp",
               "summary": "携带超越计划撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond.webp"
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond.webp",
+              "logs": [
+                {
+                  "id": "project_beyond_01",
+                  "title": "个人日志15052",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_01.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
+                  "meta": [
+                    "加布里埃尔",
+                    "真菌",
+                    "燃烧弹",
+                    "新卡斯卡迪亚",
+                    "D · 里德",
+                    "科学指挥部",
+                    "天仓五IV"
+                  ]
+                },
+                {
+                  "id": "project_beyond_02",
+                  "title": "材料申请",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_02.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
+                  "meta": [
+                    "刻耳柏洛斯",
+                    "框架",
+                    "燃烧",
+                    "奥瑞恩",
+                    "d · 里德",
+                    "uesc"
+                  ]
+                },
+                {
+                  "id": "project_beyond_03",
+                  "title": "个人日志15102",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_03.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
+                  "meta": [
+                    "巴斯申",
+                    "伊卡洛斯",
+                    "马拉松号",
+                    "新卡斯卡迪亚",
+                    "D · 里德",
+                    "科学指挥部",
+                    "天仓五IV"
+                  ]
+                },
+                {
+                  "id": "project_beyond_04",
+                  "title": "FARSAT报告",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_04.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
+                  "meta": [
+                    "亚瑟",
+                    "巴斯申",
+                    "farsat",
+                    "加利亚",
+                    "伊卡洛斯",
+                    "新卡斯卡迪亚",
+                    "天仓五"
+                  ]
+                },
+                {
+                  "id": "project_beyond_05",
+                  "title": "个人日志15192",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_05.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
+                  "meta": [
+                    "传染病",
+                    "真菌",
+                    "新卡斯卡迪亚",
+                    "D · 里德",
+                    "逆转速生1号",
+                    "科学指挥部",
+                    "天仓五IV"
+                  ]
+                }
+              ]
             },
             {
               "id": "health_records",
@@ -792,7 +983,73 @@
               "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_icon.webp",
               "summary": "携带健康记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records.webp"
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records.webp",
+              "logs": [
+                {
+                  "id": "health_records_01",
+                  "title": "健康记录[DREE]",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_01.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "meta": [
+                    "外星人",
+                    "加布里埃尔",
+                    "乔伊",
+                    "莉莉丝",
+                    "新卡斯卡迪亚",
+                    "D · 里德"
+                  ]
+                },
+                {
+                  "id": "health_records_02",
+                  "title": "健康记录[DREE]",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_02.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "meta": [
+                    "传染病",
+                    "乔伊",
+                    "新卡斯卡迪亚",
+                    "D · 里德",
+                    "隔离"
+                  ]
+                },
+                {
+                  "id": "health_records_03",
+                  "title": "健康检查[UNK1]",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_03.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "meta": [
+                    "传染病",
+                    "乔伊",
+                    "新卡斯卡迪亚",
+                    "隔离区",
+                    "未知"
+                  ]
+                },
+                {
+                  "id": "health_records_04",
+                  "title": "情感支持：比喻",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_04.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "meta": [
+                    "德莱厄斯",
+                    "乔伊",
+                    "新卡斯卡迪亚"
+                  ]
+                },
+                {
+                  "id": "health_records_05",
+                  "title": "健康记录[JOY]",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_05.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "meta": [
+                    "德莱厄斯",
+                    "杜兰德尔",
+                    "乔伊",
+                    "新卡斯卡迪亚",
+                    "狂暴"
+                  ]
+                }
+              ]
             },
             {
               "id": "tick_secrets",
@@ -802,7 +1059,69 @@
               "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_icon.webp",
               "summary": "携带虱虫秘闻撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets.webp"
+              "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets.webp",
+              "logs": [
+                {
+                  "id": "tick_secrets_01",
+                  "title": "虱虫信息请求",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_01.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
+                  "meta": [
+                    "德莱厄斯",
+                    "虱虫",
+                    "新卡斯卡迪亚"
+                  ]
+                },
+                {
+                  "id": "tick_secrets_02",
+                  "title": "虱虫沟通研究请求",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_02.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
+                  "meta": [
+                    "社区外展项目",
+                    "动物评估部门",
+                    "新卡斯卡迪亚",
+                    "虱虫"
+                  ]
+                },
+                {
+                  "id": "tick_secrets_03",
+                  "title": "健康疗程",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_03.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
+                  "meta": [
+                    "乔伊",
+                    "虱虫",
+                    "新卡斯卡迪亚"
+                  ]
+                },
+                {
+                  "id": "tick_secrets_04",
+                  "title": "外来生物基因实验",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_04.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
+                  "meta": [
+                    "行为",
+                    "外来生物",
+                    "基因改造",
+                    "基因测序",
+                    "虱虫奶",
+                    "新卡斯卡迪亚",
+                    "虱虫"
+                  ]
+                },
+                {
+                  "id": "tick_secrets_05",
+                  "title": "虱虫外勤记录",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_05.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
+                  "meta": [
+                    "德莱厄斯",
+                    "虱虫",
+                    "新卡斯卡迪亚"
+                  ]
+                }
+              ]
             }
           ]
         }
