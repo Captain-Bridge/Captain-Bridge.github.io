@@ -155,14 +155,36 @@
               "title": "发现区域：地洞",
               "count": "已完成",
               "icon": "None",
-              "summary": "打开外围区域地洞的容器。"
+              "summary": "打开外围区域地洞的容器。",
+              "logs": [
+                {
+                  "id": "central_Burrow",
+                  "title": "外围区域：地洞",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/explore/central_Burrow.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/explore/central_Burrow.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             },
             {
               "id": "central_Reservoir",
               "title": "发现区域：储水库",
               "count": "已完成",
               "icon": "None",
-              "summary": "打开外围区域储水库的容器。"
+              "summary": "打开外围区域储水库的容器。",
+              "logs": [
+                {
+                  "id": "central_Reservoir",
+                  "title": "外围区域：储水库",
+                  "bodyFile": "/marathon-lore/content/docs/world/perimeter/explore/central_Reservoir.md",
+                  "image": "/marathon-lore/content/docs/world/perimeter/explore/central_Reservoir.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             }
           ]
         },

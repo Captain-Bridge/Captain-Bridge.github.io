@@ -519,21 +519,60 @@
               "title": "硬数据",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：硬数据。",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "Overnight_Results",
+                  "title": "隔夜结果",
+                  "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/Overnight_Results.md",
+                  "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
+                  "meta": [
+                    "真菌",
+                    "新卡斯卡迪亚",
+                    "天仓五IV"
+                  ]
+                }
+              ]
             },
             {
               "id": "force_majeure",
               "title": "不可抗力",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：不可抗力。",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "UESC_Fungal_Observation",
+                  "title": "UESC真菌观察",
+                  "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/UESC_Fungal_Observation.md",
+                  "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
+                  "meta": [
+                    "真菌",
+                    "天仓五iv",
+                    "uesc"
+                  ]
+                }
+              ]
             },
             {
               "id": "Facts_of_the_crime",
               "title": "犯罪事实",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：犯罪事实。",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "sample_report",
+                  "title": "样本报告",
+                  "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/sample_report.md",
+                  "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
+                  "meta": [
+                    "真菌",
+                    "天仓五iv",
+                    "uesc"
+                  ]
+                }
+              ]
             }
           ]
         },
@@ -2191,14 +2230,43 @@
               "title": "材料咨询",
               "count": "已完成",
               "summary": "完成材料咨询。",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "The_King_Who_Wished_to_Conquer_the_Mountains",
+                  "title": "想要征服高山的国王",
+                  "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/contract/The_King_Who_Wished_to_Conquer_the_Mountains.md",
+                  "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
+                  "meta": [
+                    "马拉松",
+                    "诺娜",
+                    "关口基因",
+                    "外壳"
+                  ]
+                }
+              ]
             },
             {
               "id": "self_assessment",
               "title": "自我评估",
               "count": "已完成",
               "summary": "完成自我评估。",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "shell_evaluate",
+                  "title": "外壳评估",
+                  "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/contract/shell_evaluate.md",
+                  "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
+                  "meta": [
+                    "真菌",
+                    "诺娜",
+                    "oni",
+                    "疾行者",
+                    "外壳"
+                  ]
+                }
+              ]
             }
           ]
         },

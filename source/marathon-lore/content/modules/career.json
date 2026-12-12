@@ -292,63 +292,66 @@
                 {
                   "id": "expedition_01",
                   "title": "远征(1/5)",
-                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_01.md",
-                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
-                    "新卡斯卡迪亚",
-                    "卫生",
-                    "虱虫"
+                    "刻耳柏洛斯",
+                    "闪刷加成",
+                    "奥瑞恩",
+                    "天仓五IV",
+                    "uesc"
                   ]
                 },
                 {
                   "id": "expedition_02",
                   "title": "远征(2/5)",
-                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_02.md",
-                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
-                    "新卡斯卡迪亚",
-                    "卫生",
-                    "虱虫"
+                    "刻耳柏洛斯",
+                    "闪刷加成",
+                    "奥瑞恩",
+                    "天仓五IV",
+                    "uesc"
                   ]
                 },
                 {
                   "id": "expedition_03",
                   "title": "远征(3/5)",
-                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_03.md",
-                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
-                    "封锁失效",
-                    "新卡斯卡迪亚",
-                    "虱虫",
-                    "工作事故"
+                    "刻耳柏洛斯",
+                    "闪刷加成",
+                    "奥瑞恩",
+                    "天仓五IV",
+                    "uesc"
                   ]
                 },
                 {
                   "id": "expedition_04",
                   "title": "远征(4/5)",
-                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_04.md",
-                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
-                    "意外死亡",
-                    "封锁失效",
-                    "法律调查",
-                    "巨型生物",
-                    "新卡斯卡迪亚",
-                    "虱虫"
+                    "刻耳柏洛斯",
+                    "闪刷加成",
+                    "奥瑞恩",
+                    "天仓五IV",
+                    "uesc"
                   ]
                 },
                 {
                   "id": "expedition_05",
                   "title": "远征(5/5)",
-                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_05.md",
-                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
-                    "意外死亡",
-                    "德莱厄斯",
-                    "法律调查问询",
-                    "巨型生物",
-                    "新卡斯卡迪亚",
-                    "虱虫"
+                    "刻耳柏洛斯",
+                    "闪刷加成",
+                    "奥瑞恩",
+                    "天仓五IV",
+                    "uesc"
                   ]
                 }
               ]
@@ -360,7 +363,79 @@
               "icon": "None",
               "variant": "b",
               "accent": "blue",
-              "summary": "在远征模式中消灭UESC单位。"
+              "summary": "在远征模式中消灭UESC单位。",
+              "logs": [
+                {
+                  "id": "Expedition_UESC_killer_01",
+                  "title": "天仓五IV回收",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer.webp",
+                  "meta": [
+                    "斗牛士",
+                    "新卡斯卡迪亚",
+                    "天仓五",
+                    "天仓五IV",
+                    "uesc",
+                    "uesc马拉松号"
+                  ]
+                },
+                {
+                  "id": "Expedition_UESC_killer_02",
+                  "title": "UESC行动记录[019]",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer.webp",
+                  "meta": [
+                    "斗牛士",
+                    "新卡斯卡迪亚",
+                    "天仓五",
+                    "天仓五IV",
+                    "uesc",
+                    "uesc马拉松号"
+                  ]
+                },
+                {
+                  "id": "Expedition_UESC_killer_03",
+                  "title": "UESC行动记录[217]",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer.webp",
+                  "meta": [
+                    "斗牛士",
+                    "新卡斯卡迪亚",
+                    "天仓五",
+                    "天仓五IV",
+                    "uesc",
+                    "uesc马拉松号"
+                  ]
+                },
+                {
+                  "id": "Expedition_UESC_killer_04",
+                  "title": "UESC行动记录[422]",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer.webp",
+                  "meta": [
+                    "斗牛士",
+                    "新卡斯卡迪亚",
+                    "天仓五",
+                    "天仓五IV",
+                    "uesc",
+                    "uesc马拉松号"
+                  ]
+                },
+                {
+                  "id": "Expedition_UESC_killer_05",
+                  "title": "UESC行动记录[616]",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer.webp",
+                  "meta": [
+                    "斗牛士",
+                    "新卡斯卡迪亚",
+                    "天仓五",
+                    "天仓五IV",
+                    "uesc",
+                    "uesc马拉松号"
+                  ]
+                }
+              ]
             },
             {
               "id": "seasonal_goal",
@@ -369,7 +444,54 @@
               "icon": "None",
               "variant": "b",
               "accent": "blue",
-              "summary": "完成百科的赛季目标部分的挑战。"
+              "summary": "完成百科的赛季目标部分的挑战。",
+              "logs": [
+                {
+                  "id": "seasonal_goal_01",
+                  "title": "欢迎疾行者",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                },
+                {
+                  "id": "seasonal_goal_02",
+                  "title": "当下伊始",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                },
+                {
+                  "id": "seasonal_goal_03",
+                  "title": "未来之路",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                },
+                {
+                  "id": "seasonal_goal_04",
+                  "title": "阵营概览",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                },
+                {
+                  "id": "seasonal_goal_05",
+                  "title": "拓展视野",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/seasonal_goal/seasonal_goal.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             }
           ]
         }
@@ -1489,7 +1611,18 @@
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
-              "summary": "完成一场死斗"
+              "summary": "完成一场死斗",
+              "logs": [
+                {
+                  "id": "into_arena",
+                  "title": "竞技场：死斗",
+                  "bodyFile": "/marathon-lore/content/docs/career/mode/team_death_match/into_arena.md",
+                  "image": "/marathon-lore/content/docs/career/mode/team_death_match/into_arena.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             },
             {
               "id": "lethel_rate",

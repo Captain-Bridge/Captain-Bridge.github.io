@@ -495,14 +495,36 @@
               "title": "骇入手雷",
               "count": "已完成",
               "summary": "使用骇入手雷",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "hack_nade",
+                  "title": "骇入手雷",
+                  "bodyFile": "/marathon-lore/content/docs/loot/combat_tools/hack_nade.md",
+                  "image": "/marathon-lore/content/docs/loot/combat_tools/hack_nade.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             },
             {
               "id": "thrown_knife",
               "title": "飞刀",
               "count": "已完成",
               "summary": "使用飞刀",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "thrown_knife",
+                  "title": "飞刀",
+                  "bodyFile": "/marathon-lore/content/docs/loot/combat_tools/thrown_knife.md",
+                  "image": "/marathon-lore/content/docs/loot/combat_tools/thrown_knife.webp",
+                  "meta": [
+                    "疾行者指南"
+                  ]
+                }
+              ]
             }
           ]
         },
