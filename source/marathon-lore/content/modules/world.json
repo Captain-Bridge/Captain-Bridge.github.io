@@ -769,6 +769,10 @@
                   "title": "储水库监控1",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_01.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/mycelial_fragments_01.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "德莱厄斯",
                     "真菌",
@@ -793,6 +797,10 @@
                   "title": "储水库监控2",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_03.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/mycelial_fragments_03.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "德莱厄斯",
                     "真菌",
@@ -816,6 +824,10 @@
                   "title": "菌丝声化",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_05.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/mycelial_fragments_05.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "真菌",
                     "新卡斯卡迪亚",
@@ -904,6 +916,10 @@
                   "title": "个人日志15052",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_01.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/project_beyond_01.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "加布里埃尔",
                     "真菌",
@@ -933,6 +949,10 @@
                   "title": "个人日志15102",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_03.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/project_beyond_03.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "巴斯申",
                     "伊卡洛斯",
@@ -963,6 +983,10 @@
                   "title": "个人日志15192",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_05.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/project_beyond_05.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "传染病",
                     "真菌",
@@ -990,6 +1014,10 @@
                   "title": "健康记录[DREE]",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_01.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/health_records_01.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "外星人",
                     "加布里埃尔",
@@ -1004,6 +1032,10 @@
                   "title": "健康记录[DREE]",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_02.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/health_records_02.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "传染病",
                     "乔伊",
@@ -1017,6 +1049,10 @@
                   "title": "健康检查[UNK1]",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_03.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/health_records_03.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "传染病",
                     "乔伊",
@@ -1030,6 +1066,10 @@
                   "title": "情感支持：比喻",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_04.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/health_records_04.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "德莱厄斯",
                     "乔伊",
@@ -1041,6 +1081,10 @@
                   "title": "健康记录[JOY]",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_05.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/health_records_05.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "德莱厄斯",
                     "杜兰德尔",
@@ -1066,6 +1110,10 @@
                   "title": "虱虫信息请求",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_01.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/tick_secrets_01.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "德莱厄斯",
                     "虱虫",
@@ -1089,6 +1137,10 @@
                   "title": "健康疗程",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_03.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/tick_secrets_03.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "乔伊",
                     "虱虫",
@@ -1115,6 +1167,10 @@
                   "title": "虱虫外勤记录",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_05.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/tick_secrets_05.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
                     "德莱厄斯",
                     "虱虫",
