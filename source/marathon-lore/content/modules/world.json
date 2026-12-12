@@ -241,7 +241,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/log1.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/vacuum_tree_log1.opus",
+                    "src": "/marathon-lore/assets/audio/vacuum_tree_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -271,7 +271,7 @@
                     "德莱厄斯",
                     "植物",
                     "乔伊",
-                    "oni",
+                    "ONI",
                     "天仓五IV"
                   ]
                 },
@@ -281,7 +281,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/log4.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/vacuum_tree_log4.opus",
+                    "src": "/marathon-lore/assets/audio/vacuum_tree_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -310,8 +310,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/patent_assets_log.webp",
                   "meta": [
                     "纽卡洛里",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -320,7 +320,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/log2.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/patent_assets_log.webp",
                   "meta": [
-                    "uesc",
+                    "UESC",
                     "usec马拉松号",
                     "特莱克斯外星工业"
                   ]
@@ -335,7 +335,7 @@
                     "赛博艾克米",
                     "杜兰德尔",
                     "特莱克斯外星企业",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -344,8 +344,8 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/log4.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/patent_assets_log.webp",
                   "meta": [
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -369,7 +369,7 @@
                   "meta": [
                     "纽卡洛里",
                     "天仓五IV",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -383,7 +383,7 @@
                     "天仓五IV",
                     "里德",
                     "泰科",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -413,7 +413,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/UAV_carrier/log5.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/UAV_carrier/UAV_carrier_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/UAV_carrier_log5.opus",
+                    "src": "/marathon-lore/assets/audio/UAV_carrier_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -471,7 +471,7 @@
                     "基础设施",
                     "《论人工智能》",
                     "B · 施特劳斯",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -489,7 +489,7 @@
                     "B · 施特劳斯",
                     "特莱克斯",
                     "特莱克斯iv",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -525,13 +525,13 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/log1.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/cheese_burger_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/cheese_burger_log1.opus",
+                    "src": "/marathon-lore/assets/audio/cheese_burger_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "G · 莫瑞恩",
                     "纽卡洛里",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -559,13 +559,13 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/log4.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/cheese_burger_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/cheese_burger_log4.opus",
+                    "src": "/marathon-lore/assets/audio/cheese_burger_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "新卡斯卡迪亚",
                     "纽卡洛里",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -596,7 +596,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/log1.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/evidence_files_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/evidence_files_log1.opus",
+                    "src": "/marathon-lore/assets/audio/evidence_files_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -604,7 +604,7 @@
                     "米达",
                     "B · 施特劳斯",
                     "特莱克斯IV",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -617,7 +617,7 @@
                     "赛博艾克米",
                     "米达",
                     "监控",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -640,7 +640,7 @@
                   "meta": [
                     "火星",
                     "米达",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -659,7 +659,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/log6.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/evidence_files_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/evidence_files_log6.opus",
+                    "src": "/marathon-lore/assets/audio/evidence_files_log6.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -994,7 +994,7 @@
                     "异常点",
                     "亚瑟",
                     "新卡斯卡迪亚",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -1003,7 +1003,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/log2.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/B_Anomaly_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/B_Anomaly_log2.opus",
+                    "src": "/marathon-lore/assets/audio/B_Anomaly_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1016,7 +1016,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/log3.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/B_Anomaly_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/B_Anomaly_log3.opus",
+                    "src": "/marathon-lore/assets/audio/B_Anomaly_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1024,7 +1024,7 @@
                     "传染病",
                     "加布里埃尔",
                     "隔离区",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -1059,7 +1059,7 @@
                     "动物",
                     "T · 卢特罗",
                     "纽卡洛里",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1080,7 +1080,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/log3.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/louse_milk_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/louse_milk_log3.opus",
+                    "src": "/marathon-lore/assets/audio/louse_milk_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1096,7 +1096,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/louse_milk_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/louse_milk_log4.opus",
+                    "src": "/marathon-lore/assets/audio/louse_milk_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1155,7 +1155,7 @@
                     "纽卡洛里",
                     "天仓五IV",
                     "特莱克斯外星工业",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1166,8 +1166,8 @@
                   "meta": [
                     "新卡斯卡迪亚",
                     "天仓五IV",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -1193,7 +1193,7 @@
                     "新卡斯卡迪亚",
                     "关口基因",
                     "天仓五IV",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1235,7 +1235,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/bio_pet_prototype/log5.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/bio_pet_prototype/bio_pet_prototype_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/bio_pet_prototype_log5.opus",
+                    "src": "/marathon-lore/assets/audio/bio_pet_prototype_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1263,7 +1263,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/log1.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/hermit_rations_log1.opus",
+                    "src": "/marathon-lore/assets/audio/hermit_rations_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1324,7 +1324,7 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record_log.webp",
                   "meta": [
                     "亚瑟",
-                    "asi",
+                    "ASI",
                     "巴斯申",
                     "殖民地",
                     "德莱厄斯",
@@ -1334,8 +1334,8 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1345,7 +1345,7 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record_log.webp",
                   "meta": [
                     "亚瑟",
-                    "asi",
+                    "ASI",
                     "巴斯申",
                     "殖民地",
                     "德莱厄斯",
@@ -1355,8 +1355,8 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1366,7 +1366,7 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record_log.webp",
                   "meta": [
                     "亚瑟",
-                    "asi",
+                    "ASI",
                     "巴斯申",
                     "殖民地",
                     "德莱厄斯",
@@ -1376,8 +1376,8 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1387,7 +1387,7 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record_log.webp",
                   "meta": [
                     "亚瑟",
-                    "asi",
+                    "ASI",
                     "巴斯申",
                     "殖民地",
                     "德莱厄斯",
@@ -1397,8 +1397,8 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1408,7 +1408,7 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record_log.webp",
                   "meta": [
                     "亚瑟",
-                    "asi",
+                    "ASI",
                     "巴斯申",
                     "殖民地",
                     "德莱厄斯",
@@ -1418,8 +1418,8 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -1441,7 +1441,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/log1.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/emo_support_toy_log1.opus",
+                    "src": "/marathon-lore/assets/audio/emo_support_toy_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1455,7 +1455,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/log2.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/emo_support_toy_log2.opus",
+                    "src": "/marathon-lore/assets/audio/emo_support_toy_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1469,7 +1469,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/log3.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/emo_support_toy_log3.opus",
+                    "src": "/marathon-lore/assets/audio/emo_support_toy_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1482,7 +1482,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/emo_support_toy_log4.opus",
+                    "src": "/marathon-lore/assets/audio/emo_support_toy_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1495,7 +1495,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/log5.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/emo_support_toy_log5.opus",
+                    "src": "/marathon-lore/assets/audio/emo_support_toy_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1596,7 +1596,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/log1.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/broken_ai_log_log1.opus",
+                    "src": "/marathon-lore/assets/audio/broken_ai_log_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1610,7 +1610,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/log2.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/broken_ai_log_log2.opus",
+                    "src": "/marathon-lore/assets/audio/broken_ai_log_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1618,7 +1618,7 @@
                     "德莱厄斯",
                     "事件",
                     "系统安全",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1627,7 +1627,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/log3.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/broken_ai_log_log3.opus",
+                    "src": "/marathon-lore/assets/audio/broken_ai_log_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1636,7 +1636,7 @@
                     "德莱厄斯",
                     "狂暴",
                     "系统安全",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1645,7 +1645,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/broken_ai_log_log4.opus",
+                    "src": "/marathon-lore/assets/audio/broken_ai_log_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1662,7 +1662,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/log5.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/broken_ai_log_log5.opus",
+                    "src": "/marathon-lore/assets/audio/broken_ai_log_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1891,7 +1891,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/log2.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/sklk_research_log2.opus",
+                    "src": "/marathon-lore/assets/audio/sklk_research_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1908,7 +1908,7 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "meta": [
                     "斯克拉克鸟",
-                    "a · 米勒",
+                    "A · 米勒",
                     "隔离区"
                   ]
                 },
@@ -1918,7 +1918,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/sklk_research_log4.opus",
+                    "src": "/marathon-lore/assets/audio/sklk_research_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1934,7 +1934,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/log5.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/sklk_research_log5.opus",
+                    "src": "/marathon-lore/assets/audio/sklk_research_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1966,9 +1966,9 @@
                     "指挥部理事会",
                     "事件",
                     "新卡斯卡迪亚",
-                    "d · 里德",
+                    "D · 里德",
                     "安全指挥部",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1977,10 +1977,10 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/log2.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide_log.webp",
                   "meta": [
-                    "m · 哈桑",
+                    "M · 哈桑",
                     "新卡斯卡迪亚",
-                    "d · 里德",
-                    "uesc"
+                    "D · 里德",
+                    "UESC"
                   ]
                 },
                 {
@@ -1989,7 +1989,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/log3.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide_log.webp",
                   "meta": [
-                    "m · 哈桑"
+                    "M · 哈桑"
                   ]
                 },
                 {
@@ -1998,14 +1998,14 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/event_refactoring_guide_log4.opus",
+                    "src": "/marathon-lore/assets/audio/event_refactoring_guide_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "M · 哈桑",
                     "乔伊",
                     "新卡斯卡迪亚",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -2017,7 +2017,7 @@
                     "传染病",
                     "隔离区",
                     "恐怖沼泽",
-                    "uesc",
+                    "UESC",
                     "[隐藏]",
                     "特别计划"
                   ]
@@ -2042,7 +2042,7 @@
                   "meta": [
                     "加布里埃尔",
                     "新卡斯卡迪亚",
-                    "j · 博雷克林",
+                    "J · 博雷克林",
                     "隔离区"
                   ]
                 },
@@ -2091,7 +2091,7 @@
                     "gc38",
                     "隔离区",
                     "缓解",
-                    "天仓五iv",
+                    "天仓五 IV",
                     "新卡斯卡迪亚"
                   ]
                 }
@@ -2113,7 +2113,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/log1.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/V_record_log1.opus",
+                    "src": "/marathon-lore/assets/audio/V_record_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2127,7 +2127,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/log2.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/V_record_log2.opus",
+                    "src": "/marathon-lore/assets/audio/V_record_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2141,7 +2141,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/log3.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/V_record_log3.opus",
+                    "src": "/marathon-lore/assets/audio/V_record_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2155,7 +2155,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/V_record_log4.opus",
+                    "src": "/marathon-lore/assets/audio/V_record_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2169,7 +2169,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/log5.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/V_record_log5.opus",
+                    "src": "/marathon-lore/assets/audio/V_record_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2207,7 +2207,7 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/dead_end/dead_end_log.webp",
                   "meta": [
                     "疾行者",
-                    "天仓五iv",
+                    "天仓五 IV",
                     "救援",
                     "死亡",
                     "重启+",
@@ -2238,7 +2238,7 @@
                     "恐怖沼泽",
                     "数据墙",
                     "飞控设施",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -2250,8 +2250,8 @@
                     "特莱克斯",
                     "疾行者",
                     "侦察",
-                    "e · 卡龙",
-                    "天仓五iv"
+                    "E · 卡龙",
+                    "天仓五 IV"
                   ]
                 }
               ]
@@ -2273,12 +2273,12 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/log1.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/cyac_runner_service_log1.opus",
+                    "src": "/marathon-lore/assets/audio/cyac_runner_service_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "赛博艾克米",
-                    "oni",
+                    "ONI",
                     "疾行者",
                     "天仓五"
                   ]
@@ -2289,12 +2289,12 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/log2.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/cyac_runner_service_log2.opus",
+                    "src": "/marathon-lore/assets/audio/cyac_runner_service_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "赛博艾克米",
-                    "oni",
+                    "ONI",
                     "疾行者",
                     "天仓五"
                   ]
@@ -2322,7 +2322,7 @@
                     "疾行者",
                     "特莱克斯",
                     "伏尔甘",
-                    "e · 卡龙",
+                    "E · 卡龙",
                     "中美洲联邦共和国暨大哥伦比亚",
                     "火卫一特区",
                     "联合伽利略卫星",
@@ -2360,9 +2360,9 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_log.webp",
                   "meta": [
                     "奥瑞恩",
-                    "c · 苏莱拉",
-                    "天仓五iv",
-                    "uesc"
+                    "C · 苏莱拉",
+                    "天仓五 IV",
+                    "UESC"
                   ]
                 },
                 {
@@ -2371,7 +2371,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/log2.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/UESC_service_log2.opus",
+                    "src": "/marathon-lore/assets/audio/UESC_service_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2379,7 +2379,7 @@
                     "奥瑞恩",
                     "疾行者",
                     "天仓五",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -2388,7 +2388,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/log3.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_log.webp",
                   "meta": [
-                    "uesc",
+                    "UESC",
                     "疾行者",
                     "公告",
                     "企业",
@@ -2407,15 +2407,15 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/UESC_service_log4.opus",
+                    "src": "/marathon-lore/assets/audio/UESC_service_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "T · 凯莱蒂",
                     "奥瑞恩",
                     "天仓五",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -2424,15 +2424,15 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/log5.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/UESC_service_log5.opus",
+                    "src": "/marathon-lore/assets/audio/UESC_service_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "T · 凯莱蒂",
                     "奥瑞恩",
                     "天仓五",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -2539,8 +2539,8 @@
                     "新卡斯卡迪亚",
                     "研究",
                     "科学指挥部",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -2616,8 +2616,8 @@
                     "恐怖沼泽",
                     "新卡斯卡迪亚",
                     "外围区域",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -2845,14 +2845,14 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/log1.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/record_general_reed_log1.opus",
+                    "src": "/marathon-lore/assets/audio/record_general_reed_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "新卡斯卡迪亚",
                     "D · 里德",
                     "天仓五IV",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -2861,7 +2861,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/log2.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/record_general_reed_log2.opus",
+                    "src": "/marathon-lore/assets/audio/record_general_reed_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2870,7 +2870,7 @@
                     "prd",
                     "D · 里德",
                     "天仓五IV",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -2879,7 +2879,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/log3.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/record_general_reed_log3.opus",
+                    "src": "/marathon-lore/assets/audio/record_general_reed_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2897,7 +2897,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/log4.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/record_general_reed_log4.opus",
+                    "src": "/marathon-lore/assets/audio/record_general_reed_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2915,14 +2915,14 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/log5.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/record_general_reed_log5.opus",
+                    "src": "/marathon-lore/assets/audio/record_general_reed_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "新卡斯卡迪亚",
                     "D · 里德",
                     "天仓五IV",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -2945,8 +2945,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/cut_off_twins/cut_off_twins_log.webp",
                   "meta": [
                     "违禁品",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -2957,7 +2957,7 @@
                   "meta": [
                     "违禁品",
                     "新卡斯卡迪亚",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -2968,7 +2968,7 @@
                   "meta": [
                     "违禁品",
                     "新卡斯卡迪亚",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -2979,7 +2979,7 @@
                   "meta": [
                     "违禁品",
                     "新卡斯卡迪亚",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -2988,13 +2988,13 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/cut_off_twins/log5.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/cut_off_twins/cut_off_twins_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/cut_off_twins_log5.opus",
+                    "src": "/marathon-lore/assets/audio/cut_off_twins_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "违禁品",
                     "新卡斯卡迪亚",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -3016,7 +3016,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/folk_stories/log1.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/folk_stories/folk_stories_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/folk_stories_log1.opus",
+                    "src": "/marathon-lore/assets/audio/folk_stories_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3081,7 +3081,7 @@
                   "meta": [
                     "低温休眠",
                     "新卡斯卡迪亚",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3090,7 +3090,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/log2.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/welcome_pack_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/welcome_pack_log2.opus",
+                    "src": "/marathon-lore/assets/audio/welcome_pack_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3098,7 +3098,7 @@
                     "新卡斯卡迪亚",
                     "B · 施特劳斯",
                     "天仓五IV",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3111,7 +3111,7 @@
                     "M · 哈桑",
                     "乔伊",
                     "新卡斯卡迪亚",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3120,7 +3120,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/log4.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/welcome_pack_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/welcome_pack_log4.opus",
+                    "src": "/marathon-lore/assets/audio/welcome_pack_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3128,7 +3128,7 @@
                     "新卡斯卡迪亚",
                     "D · 里德",
                     "天仓五IV",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3140,7 +3140,7 @@
                     "低温休眠",
                     "新卡斯卡迪亚",
                     "prd",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -3177,8 +3177,8 @@
                     "人工智能",
                     "狂暴",
                     "狂暴第二阶段",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3211,7 +3211,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/col_security_report/log5.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/col_security_report/col_security_report_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/col_security_report_log5.opus",
+                    "src": "/marathon-lore/assets/audio/col_security_report_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3356,7 +3356,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/log2.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/truth_worm_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/truth_worm_log2.opus",
+                    "src": "/marathon-lore/assets/audio/truth_worm_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3367,7 +3367,7 @@
                     "米达",
                     "新卡斯卡迪亚",
                     "D · 里德",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -3385,7 +3385,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/log4.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/truth_worm_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/truth_worm_log4.opus",
+                    "src": "/marathon-lore/assets/audio/truth_worm_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3399,8 +3399,8 @@
                     "新卡斯卡迪亚",
                     "D · 里德",
                     "安全部队",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3433,7 +3433,7 @@
                   "meta": [
                     "新卡斯卡迪亚",
                     "监控",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -3442,7 +3442,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/log2.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/monitor_device_log2.opus",
+                    "src": "/marathon-lore/assets/audio/monitor_device_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3450,7 +3450,7 @@
                     "新卡斯卡迪亚",
                     "隔离区",
                     "监控",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -3459,7 +3459,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/log3.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/monitor_device_log3.opus",
+                    "src": "/marathon-lore/assets/audio/monitor_device_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3474,13 +3474,13 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/log4.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/monitor_device_log4.opus",
+                    "src": "/marathon-lore/assets/audio/monitor_device_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "加布里埃尔",
                     "隔离",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -3513,7 +3513,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/log1.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/share_nightmare_log1.opus",
+                    "src": "/marathon-lore/assets/audio/share_nightmare_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3523,7 +3523,7 @@
                     "火星",
                     "噩梦",
                     "D · 里德",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3532,7 +3532,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/log2.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/share_nightmare_log2.opus",
+                    "src": "/marathon-lore/assets/audio/share_nightmare_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3547,7 +3547,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/log3.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/share_nightmare_log3.opus",
+                    "src": "/marathon-lore/assets/audio/share_nightmare_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3562,7 +3562,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/log4.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/share_nightmare_log4.opus",
+                    "src": "/marathon-lore/assets/audio/share_nightmare_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3603,13 +3603,13 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/log1.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/archive_announcement_log1.opus",
+                    "src": "/marathon-lore/assets/audio/archive_announcement_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "低温休眠",
                     "新卡斯卡迪亚",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3618,7 +3618,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/log2.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/archive_announcement_log2.opus",
+                    "src": "/marathon-lore/assets/audio/archive_announcement_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3633,7 +3633,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/log3.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/archive_announcement_log3.opus",
+                    "src": "/marathon-lore/assets/audio/archive_announcement_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3646,13 +3646,13 @@
                   "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/log4.md",
                   "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/archive_announcement_log4.opus",
+                    "src": "/marathon-lore/assets/audio/archive_announcement_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "噩梦",
                     "prd",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -3866,14 +3866,14 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/log1.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/expedition_list_log1.opus",
+                    "src": "/marathon-lore/assets/audio/expedition_list_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "人工智能",
                     "M · 哈桑",
                     "B · 施特劳斯",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3882,12 +3882,12 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/log2.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/expedition_list_log2.opus",
+                    "src": "/marathon-lore/assets/audio/expedition_list_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "V · 科尔",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3896,11 +3896,11 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/log3.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/expedition_list_log3.opus",
+                    "src": "/marathon-lore/assets/audio/expedition_list_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3909,12 +3909,12 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/log4.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/expedition_list_log4.opus",
+                    "src": "/marathon-lore/assets/audio/expedition_list_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "L · 卡鲁索",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3923,12 +3923,12 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/log5.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/expedition_list_log5.opus",
+                    "src": "/marathon-lore/assets/audio/expedition_list_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "地球",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3937,13 +3937,13 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/log6.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/expedition_list_log6.opus",
+                    "src": "/marathon-lore/assets/audio/expedition_list_log6.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "M · 哈桑",
                     "D · 里德",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -3965,10 +3965,10 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/log1.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/uesc_marathon_model_log.webp",
                   "meta": [
-                    "c · 迪 · 洛克萨斯",
+                    "C · 迪 · 洛克萨斯",
                     "马拉松计划",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -3977,12 +3977,12 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/log2.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/uesc_marathon_model_log.webp",
                   "meta": [
-                    "c · 迪 · 洛克萨斯",
+                    "C · 迪 · 洛克萨斯",
                     "杜兰德尔",
                     "家庭套件",
                     "赫尔墨斯",
                     "利拉",
-                    "特莱克斯ix-a",
+                    "特莱克斯 IX-A",
                     "特莱克斯外星工业",
                     "泰科"
                   ]
@@ -3994,11 +3994,11 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/uesc_marathon_model_log.webp",
                   "meta": [
                     "火卫二",
-                    "c · 迪 · 洛克萨斯",
+                    "C · 迪 · 洛克萨斯",
                     "马拉松计划",
                     "天仓五",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4013,9 +4013,9 @@
                     "锚点镇",
                     "亚瑟",
                     "巴斯申",
-                    "l · 卡鲁索",
+                    "L · 卡鲁索",
                     "德莱厄斯",
-                    "c · 迪 · 洛克萨斯",
+                    "C · 迪 · 洛克萨斯",
                     "杜兰德尔",
                     "壁炉镇",
                     "伊卡洛斯",
@@ -4023,9 +4023,9 @@
                     "莉莉丝",
                     "纳拉",
                     "新卡斯卡迪亚",
-                    "d · 里德",
+                    "D · 里德",
                     "泰科",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4038,16 +4038,16 @@
                     "亚瑟",
                     "巴斯申",
                     "德莱厄斯",
-                    "c · 迪 · 洛克萨斯",
+                    "C · 迪 · 洛克萨斯",
                     "杜兰德尔",
                     "伊卡洛斯",
                     "莉莉丝",
                     "纳拉",
                     "新卡斯卡迪亚",
                     "特莱克斯外星工业",
-                    "特莱克斯x-a",
+                    "特莱克斯 X-A",
                     "泰科",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -4070,7 +4070,7 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection_log.webp",
                   "meta": [
                     "低温休眠",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4080,7 +4080,7 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection_log.webp",
                   "meta": [
                     "低温休眠",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4090,7 +4090,7 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection_log.webp",
                   "meta": [
                     "低温休眠",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4099,14 +4099,14 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/log4.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/cryo_protection_log4.opus",
+                    "src": "/marathon-lore/assets/audio/cryo_protection_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "低温休眠",
                     "乔伊",
                     "新卡斯卡迪亚",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -4136,8 +4136,8 @@
                     "第一英里",
                     "奥瑞恩",
                     "疾行者",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4154,7 +4154,7 @@
                     "奥瑞恩",
                     "疾行者",
                     "天仓五IV",
-                    "uesc马拉松号",
+                    "UESC马拉松号",
                     "冬日漫步"
                   ]
                 },
@@ -4173,8 +4173,8 @@
                     "低温档案室",
                     "奥瑞恩",
                     "疾行者",
-                    "天仓五iv",
-                    "uesc马拉松号",
+                    "天仓五 IV",
+                    "UESC马拉松号",
                     "保险库07",
                     "冬日漫步"
                   ]
@@ -4196,8 +4196,8 @@
                     "奥瑞恩",
                     "疾行者",
                     "对象01",
-                    "天仓五iv",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4217,7 +4217,7 @@
                     "疾行者",
                     "对象01",
                     "天仓五IV",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -4310,7 +4310,7 @@
                     "家庭套件",
                     "利拉",
                     "狂暴",
-                    "b · 施特劳斯",
+                    "B · 施特劳斯",
                     "天仓五",
                     "泰科"
                   ]
@@ -4321,7 +4321,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/log2.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/B_stls_record_log2.opus",
+                    "src": "/marathon-lore/assets/audio/B_stls_record_log2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4342,7 +4342,7 @@
                   "meta": [
                     "反思",
                     "苏格拉底",
-                    "b · 施特劳斯"
+                    "B · 施特劳斯"
                   ]
                 },
                 {
@@ -4351,7 +4351,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/log4.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/B_stls_record_log4.opus",
+                    "src": "/marathon-lore/assets/audio/B_stls_record_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4372,7 +4372,7 @@
                   "meta": [
                     "接触事件",
                     "入侵",
-                    "b · 施特劳斯"
+                    "B · 施特劳斯"
                   ]
                 }
               ]
@@ -4456,10 +4456,10 @@
                     "杜兰德尔",
                     "H.Prime",
                     "赫尔墨斯",
-                    "idea",
+                    "IDEA",
                     "利拉",
                     "泰科",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4470,11 +4470,11 @@
                   "meta": [
                     "人工智能",
                     "杜兰德尔",
-                    "idea",
+                    "IDEA",
                     "利拉",
                     "狂暴",
                     "泰科",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4485,11 +4485,11 @@
                   "meta": [
                     "人工智能",
                     "杜兰德尔",
-                    "idea",
+                    "IDEA",
                     "利拉",
                     "狂暴",
                     "泰科",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4498,7 +4498,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/encrypted_bulletin/log4.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/encrypted_bulletin/encrypted_bulletin_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/encrypted_bulletin_log4.opus",
+                    "src": "/marathon-lore/assets/audio/encrypted_bulletin_log4.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4506,7 +4506,7 @@
                     "杜兰德尔",
                     "利拉",
                     "泰科",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4517,11 +4517,11 @@
                   "meta": [
                     "人工智能",
                     "杜兰德尔",
-                    "idea",
+                    "IDEA",
                     "利拉",
                     "狂暴",
                     "泰科",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -4543,14 +4543,14 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/log1.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/U_pike_log1.opus",
+                    "src": "/marathon-lore/assets/audio/U_pike_log1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "低温休眠",
                     "里德",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4559,7 +4559,7 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/log2.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_log.webp",
                   "meta": [
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4568,15 +4568,15 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/log3.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/U_pike_log3.opus",
+                    "src": "/marathon-lore/assets/audio/U_pike_log3.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "人工智能",
                     "低温休眠",
                     "杜兰德尔",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4587,7 +4587,7 @@
                   "meta": [
                     "杜兰德尔",
                     "加布里埃尔",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -4596,15 +4596,15 @@
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/log5.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_log.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/U_pike_log5.opus",
+                    "src": "/marathon-lore/assets/audio/U_pike_log5.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "人工智能",
                     "低温休眠",
                     "杜兰德尔",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -4829,7 +4829,7 @@
               "summary": "在撤离模式中，使用哨兵外壳消灭一名编译者并从低温档案室撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_sentinel.md",
               "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_sentinel.webp"
-            }            
+            }
           ]
         }
       ]

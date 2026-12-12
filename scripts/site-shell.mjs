@@ -1,17 +1,15 @@
 const links = [
   ['/', '首页'], ['/marathon-lore/', '百科'], ['/news/', '最近消息'],
-  ['/map/perimeter/', '互动地图'], ['/factions/', '阵营'], ['/store/', '商店'],
-  ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
+  ['/store/', '商店'], ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
 ];
 const pages = {
-  lore: '百科', news: '最近消息', map: '互动地图',
-  factions: '阵营', store: '商店', classic: '经典马拉松终端',
+  lore: '百科', news: '最近消息', store: '商店', classic: '经典马拉松终端',
 };
 export function applySiteShell(html, route) {
-  const section = route === '/' ? 'home' : route.startsWith('/marathon-lore/') ? 'lore' : route.startsWith('/news/') ? 'news' : route.startsWith('/map/') ? 'map' : route.startsWith('/Classic-marathon/') ? 'classic' : route.split('/')[1];
+  const section = route === '/' ? 'home' : route.startsWith('/marathon-lore/') ? 'lore' : route.startsWith('/news/') ? 'news' : route.startsWith('/Classic-marathon/') ? 'classic' : route.split('/')[1];
   const isNewsArticle = route.startsWith('/news/articles/');
   const isArticle = isNewsArticle || route.startsWith('/marathon-lore/entry/');
-  const active = href => href === '/' ? route === '/' : href.startsWith('/map/') ? section === 'map' : route.startsWith(href);
+  const active = href => href === '/' ? route === '/' : route.startsWith(href);
   const headerLink = isNewsArticle
     ? `<a class="site-news-back" href="/news/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>返回新闻列表</a>`
     : `<a class="site-brand" href="/" aria-label="Marathon 中文站首页"><img src="/marathon-lore/assets/images/icons/marathon-brand-mark.webp" alt="" width="34" height="34"><span><strong>MARATHON</strong><small>《失落星船：马拉松》中文站</small></span></a>`;
@@ -23,11 +21,9 @@ export function applySiteShell(html, route) {
 </header>`;
   const footer = `<footer class="archive-footer"><a class="footer-wordmark" href="/">MARATHON</a><div><p>天际的某处，他们在等待。</p></div><a class="footer-contact" href="/about/">社区内容 <span aria-hidden="true">↗</span></a></footer>`;
   let intro = '';
-  if (pages[section] && !isArticle && route !== '/map/' && route !== '/marathon-lore/entries/') {
-    const title = section === 'map'
-      ? html.match(/<title[^>]*>([^<]+)<\/title>/i)?.[1]?.split(' - ')[0] || pages.map
-      : pages[section];
-    intro = `<section class="page-intro${['map', 'factions', 'classic'].includes(section) ? ' page-intro-compact' : ''}" aria-labelledby="page-title"><h1 id="page-title">${title}</h1></section>`;
+  if (pages[section] && !isArticle && route !== '/marathon-lore/entries/') {
+    const title = pages[section];
+    intro = `<section class="page-intro${section === 'classic' ? ' page-intro-compact' : ''}" aria-labelledby="page-title"><h1 id="page-title">${title}</h1></section>`;
   }
   html = html.replace(/<nav\b[^>]*class=["']community-nav["'][^>]*>[\s\S]*?<\/nav>/gi, '');
   // Decorative full-page videos belong to the old interface; game content and

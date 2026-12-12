@@ -11,8 +11,6 @@
 // 覆盖模块：
 //   - /news/            新闻列表（60 条，带站内详情链接）
 //   - /marathon-lore/   百科（6 模块 × 全部条目的标题 + 摘要 + 标签）
-//   - /factions/        阵营（6 阵营的升级节点说明）
-//   - /map/{map}/       互动地图（5 张地图的 POI 名称与描述）
 //   - /store/           商店目录摘要
 //   - /Classic-marathon/ 经典终端目录摘要
 //   - /news/articles/*/ 新闻详情页（SEO meta 增强）
@@ -162,65 +160,7 @@ async function buildLore(sourceDir) {
 }
 
 // ---------------------------------------------------------------
-// 3. 阵营 /factions/
-// ---------------------------------------------------------------
-async function buildFactions(sourceDir) {
-  const catalog = await readJson(path.join(sourceDir, 'factions/data.json'));
-  const factions = catalog && Array.isArray(catalog.factions) ? catalog.factions : [];
-  if (!factions.length) return '';
-
-  const sections = [];
-  for (const f of factions) {
-    const dataPath = f?.dataPath || (f?.id ? `/factions/factions/${f.id}.json` : null);
-    if (!dataPath) continue;
-    const rel = dataPath.replace(/^\/factions\//, '');
-    const detail = await readJson(path.join(sourceDir, 'factions', rel));
-    const nodes = Array.isArray(detail?.nodes) ? detail.nodes : [];
-
-    const rows = [];
-    for (const node of nodes) {
-      const levels = Array.isArray(node?.levels) ? node.levels : [];
-      for (const lv of levels) {
-        const bits = [lv?.describe, lv?.unlockName ? `解锁：${lv.unlockName}` : '', lv?.summary]
-          .filter(Boolean)
-          .join('，');
-        if (bits) rows.push(`  <li>${esc(bits)}</li>`);
-      }
-    }
-
-    const agent = detail?.agent ? `（${esc(detail.agent)}）` : '';
-    sections.push(
-      `<section>\n<h3>${esc(f.title)}${agent}</h3>\n${rows.length ? `<ul>\n${rows.join('\n')}\n</ul>` : '<p>暂无升级数据。</p>'}\n</section>`
-    );
-  }
-
-  if (!sections.length) return '';
-  return `<h2>阵营升级一览</h2>\n<p>${esc(catalog?.summary || '')}</p>\n${sections.join('\n')}`;
-}
-
-// ---------------------------------------------------------------
-// 4. 互动地图 /map/{map}/
-// ---------------------------------------------------------------
-const MAP_PAGES = ['perimeter', 'dire-marsh', 'dire-marsh-night', 'outpost', 'cryo-archive'];
-
-async function buildMap(sourceDir, mapId) {
-  const data = await readJson(path.join(sourceDir, 'map', mapId, `${mapId}.json`));
-  if (!data) return '';
-  const pois = Array.isArray(data.pois) ? data.pois : [];
-  const rows = pois
-    .map((p) => {
-      const desc = String(p?.description || '').trim();
-      return desc
-        ? `  <li><strong>${esc(p.title || p.id)}</strong> — ${esc(desc)}</li>`
-        : `  <li>${esc(p.title || p.id)}</li>`;
-    })
-    .join('\n');
-
-  return `<h2>${esc(data.title || mapId)} 地图点位</h2>\n${rows ? `<ul>\n${rows}\n</ul>` : '<p>暂无点位数据。</p>'}`;
-}
-
-// ---------------------------------------------------------------
-// 5. 商店目录 /store/
+// 3. 商店目录 /store/
 // ---------------------------------------------------------------
 async function buildStore(sourceDir) {
   const data = await readJson(path.join(sourceDir, 'store/content/modules/store.json'));
@@ -296,16 +236,14 @@ function buildArticleMeta(item) {
 const LANDING_SEO = {
   '/': {
     title: '《失落星船：马拉松》中文站 - Escape Will Make Me God',
-    description: '《失落星船：马拉松》中文资料站，收录新闻、百科、阵营、互动地图、商店与经典 Marathon 终端。',
+    description: '《失落星船：马拉松》中文资料站，收录新闻、百科、商店与经典 Marathon 终端。',
     type: 'WebSite',
   },
   '/news/': { title: '最新消息 - 《失落星船：马拉松》中文站', description: '按时间整理 Bungie Marathon 官方新闻、赛季更新、补丁说明与开发者消息。', type: 'CollectionPage' },
   '/marathon-lore/': { title: '百科 - 《失落星船：马拉松》中文站', description: '《失落星船：马拉松》中文百科，收录世界观、任务、收藏品、装备与赛季资料。', type: 'CollectionPage' },
-  '/factions/': { title: '阵营 - 《失落星船：马拉松》中文站', description: '《失落星船：马拉松》阵营资料，查看各阵营升级节点、解锁奖励与所需材料。', type: 'CollectionPage' },
   '/store/': { title: '商店 - 《失落星船：马拉松》中文站', description: '《失落星船：马拉松》商店目录，查看组合包、武器风格、外壳与档案收藏品。', type: 'CollectionPage' },
   '/about/': { title: '社区内容 - 《失落星船：马拉松》中文站', description: '了解《失落星船：马拉松》中文站、官方入口、站点作者与推荐社区资源。', type: 'CollectionPage' },
   '/Classic-marathon/': { title: '经典 Marathon 终端中文资料 - 《失落星船：马拉松》中文站', description: '浏览 Marathon 1、Marathon 2 与 Marathon Infinity 的章节、终端文本和图像记录。', type: 'CollectionPage' },
-  '/map/': { title: '互动地图入口 - 《失落星船：马拉松》中文站', description: '互动地图入口，默认打开外围区域地图。', type: 'WebPage', noindex: true, canonical: '/map/perimeter/' },
 };
 
 function routeFromPublicFile(publicDir, file) {
@@ -486,24 +424,7 @@ export async function prerender(root) {
     })()
   );
 
-  // 3. 阵营
-  tasks.push(
-    (async () => {
-      const body = await buildFactions(sourceDir);
-      return inject(path.join(publicDir, 'factions/index.html'), body);
-    })()
-  );
-
-  // 4. 地图（5 张）
-  for (const mapId of MAP_PAGES) {
-    tasks.push(
-      (async () => {
-        const body = await buildMap(sourceDir, mapId);
-        return inject(path.join(publicDir, 'map', mapId, 'index.html'), body);
-      })()
-    );
-  }
-  // 5. 商店和经典终端目录
+  // 3. 商店和经典终端目录
   tasks.push((async () => inject(path.join(publicDir, 'store/index.html'), await buildStore(sourceDir)))());
   tasks.push((async () => inject(path.join(publicDir, 'Classic-marathon/index.html'), await buildClassic(sourceDir)))());
 

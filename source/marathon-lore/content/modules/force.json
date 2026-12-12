@@ -239,7 +239,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/agricultural_inspection.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/agricultural_inspection.opus",
+                    "src": "/marathon-lore/assets/audio/agricultural_inspection.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -265,7 +265,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/seed_bank.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/seed_bank.opus",
+                    "src": "/marathon-lore/assets/audio/seed_bank.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -307,7 +307,7 @@
                     "人工智能",
                     "德莱厄斯",
                     "新卡斯卡迪亚",
-                    "oni",
+                    "ONI",
                     "狂暴"
                   ]
                 }
@@ -327,8 +327,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "meta": [
                     "刻耳柏洛斯",
-                    "oni",
-                    "uesc"
+                    "ONI",
+                    "UESC"
                   ]
                 }
               ]
@@ -346,7 +346,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/laboratory_report_new_infectious_diseases.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/laboratory_report_new_infectious_diseases.opus",
+                    "src": "/marathon-lore/assets/audio/laboratory_report_new_infectious_diseases.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -371,7 +371,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/field_application_C_Song.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/field_application_C_Song.opus",
+                    "src": "/marathon-lore/assets/audio/field_application_C_Song.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -406,7 +406,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/field_application_C_Song_1.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/field_application_C_Song_1.opus",
+                    "src": "/marathon-lore/assets/audio/field_application_C_Song_1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -434,7 +434,7 @@
                   "meta": [
                     "传染病",
                     "D · 里德",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -452,14 +452,14 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/broadcast_caruso.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/broadcast_caruso.opus",
+                    "src": "/marathon-lore/assets/audio/broadcast_caruso.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "L · 卡鲁索",
                     "传染病",
                     "新卡斯卡迪亚",
-                    "uesc马拉松号"
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -497,7 +497,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/soundscape.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/broadcast_caruso.opus",
+                    "src": "/marathon-lore/assets/audio/broadcast_caruso.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -745,9 +745,9 @@
                   "meta": [
                     "奥瑞恩",
                     "疾行者",
-                    "天仓五iv",
-                    "uesc",
-                    "uesc马拉松号"
+                    "天仓五 IV",
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -767,7 +767,7 @@
                   "meta": [
                     "异常点",
                     "奥瑞恩",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -776,7 +776,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/UESC_communication_anomaly.md",
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/UESC_communication_anomaly.opus",
+                    "src": "/marathon-lore/assets/audio/UESC_communication_anomaly.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -784,7 +784,7 @@
                     "奥瑞恩",
                     "C · 苏莱拉",
                     "天仓五IV",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -802,7 +802,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/recording_of_council_meeting.md",
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/recording_of_council_meeting.opus",
+                    "src": "/marathon-lore/assets/audio/recording_of_council_meeting.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -811,7 +811,7 @@
                     "V · 科尔",
                     "新卡斯卡迪亚",
                     "D · 里德",
-                    "uesc"
+                    "UESC"
                   ]
                 },
                 {
@@ -851,7 +851,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/oral_email.md",
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/oral_email.opus",
+                    "src": "/marathon-lore/assets/audio/oral_email.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -861,7 +861,7 @@
                     "冲突",
                     "新卡斯卡迪亚",
                     "D · 里德",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -879,7 +879,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/UESC_communication_interference_from_runner.md",
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/UESC_communication_interference_from_runner.opus",
+                    "src": "/marathon-lore/assets/audio/UESC_communication_interference_from_runner.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -887,7 +887,7 @@
                     "疾行者",
                     "C · 苏莱拉",
                     "天仓五IV",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -928,7 +928,7 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "meta": [
                     "异常点",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -946,7 +946,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/anomaly_record.md",
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/anomaly_record.opus",
+                    "src": "/marathon-lore/assets/audio/anomaly_record.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -973,7 +973,7 @@
                   "meta": [
                     "异常点",
                     "刻耳柏洛斯",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -991,7 +991,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/terex_UESC_communication.md",
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/terex_UESC_communication.opus",
+                    "src": "/marathon-lore/assets/audio/terex_UESC_communication.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1000,7 +1000,7 @@
                     "C · 苏莱拉",
                     "天仓五IV",
                     "特莱克斯外星工业",
-                    "uesc",
+                    "UESC",
                     "伏尔甘"
                   ]
                 }
@@ -1269,7 +1269,7 @@
                     "生物制剂",
                     "奥瑞恩",
                     "特莱克斯外星",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -1292,7 +1292,7 @@
                     "火星",
                     "米达",
                     "奥瑞恩",
-                    "uesc",
+                    "UESC",
                     "_甘特里"
                   ]
                 }
@@ -1311,14 +1311,14 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/message_oren_1.md",
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/message_oren_1.opus",
+                    "src": "/marathon-lore/assets/audio/message_oren_1.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "奥瑞恩",
                     "米达",
                     "天仓五IV",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -1336,14 +1336,14 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/message_oren_2.md",
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/message_oren_2.opus",
+                    "src": "/marathon-lore/assets/audio/message_oren_2.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "奥瑞恩",
                     "米达",
                     "天仓五IV",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -1362,7 +1362,7 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "meta": [
                     "刻耳柏洛斯",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -1380,7 +1380,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/monitoring_records.md",
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/monitoring_records.opus",
+                    "src": "/marathon-lore/assets/audio/monitoring_records.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1388,7 +1388,7 @@
                     "奥瑞恩",
                     "米达",
                     "天仓五IV",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -1406,15 +1406,15 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/personal_diary_orien.md",
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/personal_diary_orien.opus",
+                    "src": "/marathon-lore/assets/audio/personal_diary_orien.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "接触事件",
                     "奥瑞恩",
                     "天仓五IV",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 },
                 {
@@ -1425,8 +1425,8 @@
                   "meta": [
                     "接触事件",
                     "D · 里德",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -1446,8 +1446,8 @@
                   "meta": [
                     "接触事件",
                     "D · 里德",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -1483,14 +1483,14 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/UESC_communication_combat_report.md",
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/UESC_communication_combat_report.opus",
+                    "src": "/marathon-lore/assets/audio/UESC_communication_combat_report.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "T · 凯莱蒂",
                     "奥瑞恩",
                     "天仓五IV",
-                    "uesc",
+                    "UESC",
                     "_甘特里"
                   ]
                 }
@@ -1509,15 +1509,15 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/UESC_communication_unstable_sample.md",
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/UESC_communication_unstable_sample.opus",
+                    "src": "/marathon-lore/assets/audio/UESC_communication_unstable_sample.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "冲突",
                     "奥瑞恩",
                     "天仓五IV",
-                    "uesc",
-                    "uesc马拉松号"
+                    "UESC",
+                    "UESC马拉松号"
                   ]
                 }
               ]
@@ -1535,12 +1535,12 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/mida_annoucement.md",
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/mida_annoucement.opus",
+                    "src": "/marathon-lore/assets/audio/mida_annoucement.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
                     "米达",
-                    "uesc",
+                    "UESC",
                     "_甘特里"
                   ]
                 }
@@ -1570,7 +1570,7 @@
                   "meta": [
                     "异常点",
                     "刻耳柏洛斯",
-                    "uesc"
+                    "UESC"
                   ]
                 }
               ]
@@ -2030,8 +2030,8 @@
                   "meta": [
                     "刻耳柏洛斯",
                     "认知危害",
-                    "oni",
-                    "uesc"
+                    "ONI",
+                    "UESC"
                   ]
                 }
               ]
@@ -2049,7 +2049,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/contract/death_and_strange_women.md",
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/death_and_strange_women.opus",
+                    "src": "/marathon-lore/assets/audio/death_and_strange_women.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2094,7 +2094,7 @@
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "meta": [
                     "认知危害",
-                    "oni",
+                    "ONI",
                     "关口基因",
                     "拟生体"
                   ]
@@ -2114,7 +2114,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/contract/war_and_weaver.md",
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/war_and_weaver.opus",
+                    "src": "/marathon-lore/assets/audio/war_and_weaver.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2149,7 +2149,7 @@
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "meta": [
                     "诺娜",
-                    "oni",
+                    "ONI",
                     "关口基因",
                     "拟生体"
                   ]
@@ -2169,7 +2169,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/contract/inter_enterprise_transmission.md",
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "audio": {
-                    "src":"/marathon-lore/assets/audio/inter_enterprise_transmission.opus",
+                    "src": "/marathon-lore/assets/audio/inter_enterprise_transmission.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [

@@ -22,10 +22,15 @@ const newsCovers = await fs.readFile(path.join(sourceDir, 'news/assets/cover-ind
 await checkContent();
 if (path.dirname(publicDir) !== root || path.basename(publicDir) !== 'public') throw new Error('Invalid build output directory');
 await fs.rm(publicDir, { recursive: true, force: true });
+// 阵营（factions/）与互动地图（map/）暂停更新，源资源保留在 source/，
+// 但不再进入构建产物；恢复时删除 PAUSED_SECTIONS 中对应条目即可。
+const PAUSED_SECTIONS = new Set(['factions', 'map']);
 await fs.cp(sourceDir, publicDir, {
   recursive: true,
   filter: async file => {
     const name = path.basename(file);
+    const relative = path.relative(sourceDir, file).replaceAll(path.sep, '/');
+    if (PAUSED_SECTIONS.has(relative.split('/')[0])) return false;
     if (/\.bmp$/i.test(name) && await fs.stat(file.replace(/\.bmp$/i, '.webp')).then(() => true, () => false)) return false;
     return !(/^README(?:\.|$)/i.test(name) || name.endsWith('.sync-report.json') || name === '_data' || name === 'templete.json');
   },
@@ -91,7 +96,7 @@ await checkContent(publicDir);
 // Build-output mtimes describe a build, not a content modification. Omit lastmod
 // until a reliable editorial modification date is available.
 const urls = htmlFiles.map(file => path.relative(publicDir, file).replaceAll(path.sep, '/'))
-  .filter(file => file !== 'map/index.html' && !/(^|\/)404\.html$/.test(file))
+  .filter(file => !/(^|\/)404\.html$/.test(file))
   .map(file => file === 'index.html' ? '/' : '/' + file.replace(/index\.html$/, ''));
 const xmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${xmlEscape(siteUrl + url.split('/').map(encodeURIComponent).join('/'))}</loc></url>`).join('\n')}\n</urlset>\n`;

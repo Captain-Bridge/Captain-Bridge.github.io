@@ -10,8 +10,9 @@
     "check:pages-size": "node tools/check-pages-size.mjs public",
     "clean": "node scripts/clean-static.mjs",
     "convert:png-webp": "python tools/convert-png-to-webp.py",
+    "sync:log-meta": "node scripts/sync-log-meta-from-bodyfile.js",
     "deploy": "npm run build",
-    "preview": "npm run clean && npm run build && npm run check:pages-size && python tools/serve-public.py",
+    "preview": "npm run sync:log-meta && npm run clean && npm run build && npm run check:pages-size && python tools/serve-public.py",
     "serve:public": "python tools/serve-public.py"
   },
   "dependencies": {

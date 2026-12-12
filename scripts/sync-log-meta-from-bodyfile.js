@@ -11,7 +11,12 @@ function readJson(filePath) {
 }
 
 function writeJson(filePath, value) {
-  fs.writeFileSync(filePath, `${JSON.stringify(value, null, 2)}\n`, 'utf8');
+  // 保留原文件的换行风格：模块文件是 CRLF，直接写 \n 会让每次运行把整份
+  // JSON 重写一遍，真正的 meta 变更就被格式 diff 淹没。
+  const existing = fs.existsSync(filePath) ? fs.readFileSync(filePath, 'utf8') : '';
+  const eol = existing.includes('\r\n') ? '\r\n' : '\n';
+  const text = `${JSON.stringify(value, null, 2)}\n`.replace(/\n/g, eol);
+  fs.writeFileSync(filePath, text, 'utf8');
 }
 
 function getBodyFileMeta(bodyFile) {

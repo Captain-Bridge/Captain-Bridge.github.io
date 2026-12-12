@@ -96,7 +96,7 @@ export async function buildLore(root) {
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${siteUrl}/images/share-card.webp">
 <script type="application/ld+json">${jsonLd}</script>
 </head><body class="lore-article-page">
-<nav class="community-nav" aria-label="站点导航"><a href="/">首页</a><a href="/news/">最近消息</a><a href="/store/">商店</a><a href="/map/perimeter/">地图</a><a class="active" href="/marathon-lore/">百科</a><a href="/factions/">阵营</a><a href="/Classic-marathon/">经典终端</a></nav>
+<nav class="community-nav" aria-label="站点导航"><a href="/">首页</a><a href="/news/">最近消息</a><a href="/store/">商店</a><a class="active" href="/marathon-lore/">百科</a><a href="/Classic-marathon/">经典终端</a></nav>
 <main class="lore-article"><nav aria-label="面包屑"><a href="/marathon-lore/">百科</a> / <a href="${esc('/marathon-lore/#marathon-lore/' + encodeURIComponent(category.id))}">${esc(category.title)}</a> / ${esc(section.title)}</nav>
 <article><header><h1>${esc(entry.title)}</h1>${entry.summary ? `<p>${esc(entry.summary)}</p>` : ''}<a class="article-interactive-link" href="${esc(interactive)}">在百科中浏览</a></header>
 ${image(entry)}${await body(entry.bodyFile)}${entry.note ? `<p>${esc(entry.note)}</p>` : ''}${logs.join('\n')}

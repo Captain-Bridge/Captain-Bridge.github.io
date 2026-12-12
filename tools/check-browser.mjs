@@ -68,9 +68,6 @@ const routes = [
   ['lore-static', '/marathon-lore/entry/loot/weapon/secret_collection/biotoxic_disinjector/', '.lore-article h1'],
   ['tags', '/marathon-lore/#marathon-lore/tags', '.tag-item'],
   ['store', '/store/', '.store-card'], ['bundles', '/store/#bundles', '.store-bundle-card'],
-  ['map', '/map/perimeter/', '.map-poi'], ['factions', '/factions/', '.force-node'],
-  ['map-marsh', '/map/dire-marsh/', '.map-poi'], ['map-night', '/map/dire-marsh-night/', '.map-poi'],
-  ['map-outpost', '/map/outpost/', '.map-poi'], ['map-cryo', '/map/cryo-archive/', '.map-poi'],
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
 ];
 try {
@@ -292,30 +289,6 @@ try {
             for (const index of [1, 2]) {
               await evaluate(`document.querySelectorAll('#series-switch button')[${index}].click()`);
               if (!await waitFor(`document.querySelectorAll('#series-switch button')[${index}]?.getAttribute('aria-pressed')==='true' && Boolean(document.querySelector('#terminal-body .doc-section'))`)) errors.push(`Classic series ${index + 1} failed`);
-            }
-          }
-          if (name === 'factions') {
-            await evaluate(`document.querySelectorAll('.force-faction-button')[1].click()`);
-            if (!await waitFor(`document.querySelectorAll('.force-faction-button')[1]?.classList.contains('active') && Boolean(document.querySelector('.force-node'))`)) errors.push('Faction switching failed');
-          }
-          if (name === 'map') {
-            const before = await evaluate(`document.querySelector('#map-transform').style.transform`);
-            await evaluate(`document.querySelector('#map-viewport').scrollIntoView({block:'center'})`);
-            const rect = await evaluate(`(()=>{let r=document.querySelector('#map-viewport').getBoundingClientRect();for(let y=60;y<Math.min(r.height-60,400);y+=30)for(let x=50;x<r.width-60;x+=30){let el=document.elementFromPoint(r.x+x,r.y+y);if(el?.closest('#map-viewport')&&!el.closest('.map-poi'))return {x:r.x+x,y:r.y+y};}return {x:r.x+50,y:r.y+80}})()`);
-            await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: rect.x, y: rect.y, id: 0 }] });
-            await delay(50);
-            await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: rect.x + 45, y: rect.y + 25, id: 0 }] });
-            await delay(50);
-            await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-            if (width === 390 && before === await evaluate(`document.querySelector('#map-transform').style.transform`)) errors.push('Map touch drag did not pan');
-            if (width === 390) {
-              const pinchBefore = await evaluate(`document.querySelector('#map-transform').style.transform`);
-              await client.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: rect.x, y: rect.y, id: 0 }, { x: rect.x + 100, y: rect.y + 80, id: 1 }] });
-              await delay(50);
-              await client.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: rect.x - 10, y: rect.y - 10, id: 0 }, { x: rect.x + 130, y: rect.y + 100, id: 1 }] });
-              await delay(50);
-              await client.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-              if (pinchBefore === await evaluate(`document.querySelector('#map-transform').style.transform`)) errors.push('Map pinch did not zoom');
             }
           }
         }

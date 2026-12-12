@@ -2,7 +2,7 @@
 
 > Escape Will Make Me God
 
-《失落星船：马拉松》（Marathon）中文粉丝站，汇聚百科、新闻、互动地图、阵营与经典终端文本，一站探索 Marathon 的世界。
+《失落星船：马拉松》（Marathon）中文粉丝站，汇聚百科、新闻、商店与经典终端文本，一站探索 Marathon 的世界。
 
 **线上地址**：<https://marathon.uesc.top>
 
@@ -10,12 +10,12 @@
 
 - **首页**（`/`）：深色主题导航页，聚合全站入口
 - **百科**（`/marathon-lore/`）：按分类加载的交互应用，含收藏品、武器、阵营、赛季等文档；`/marathon-lore/entries/` 提供可独立阅读、分享和索引的条目目录
-- **互动地图**（`/map/perimeter/`）：5 张可切换地图（Cryo Archive、Dire Marsh、Dire Marsh Night、Outpost、Perimeter），支持图标标注
 - **新闻**（`/news/`）：从 Bungie 官方源同步的新闻归档，当前 72 篇，支持中英文阅读
 - **商店**（`/store/`）：藏品和组合包目录，与百科共用渲染器
-- **阵营**（`/factions/`）：6 大阵营（赛博艾克米、纽卡洛里、特莱克斯、米达、阿拉克尼、关口）数据与可视化网格
 - **经典终端**（`/Classic-marathon/`）：经典 Marathon 三部曲关卡终端文本（M1 / M2 / M3）
 - **社区内容**（`/about/`）：站点介绍与社区信息
+
+> 互动地图与阵营板块暂停更新：`source/map/`、`source/factions/` 下的资源与页面源码仍保留在仓库中，但构建时不再发布到 `public/`，导航与首页也不提供入口。恢复时从 `scripts/build-static.mjs` 的 `PAUSED_SECTIONS` 中删除对应目录名，并恢复导航/首页链接即可。
 
 ## 技术栈
 
@@ -45,7 +45,7 @@ python tools/serve-public.py --port 4173
 npm run check:browser
 ```
 
-默认检查 320、360、390、768、844 和 1440 像素宽度（844 为手机横屏），覆盖主要入口、新闻详情、百科深链接、标签、商店组合包、地图和经典终端，并验证分页返回、加载失败重试、标签搜索、地图拖动与双指缩放，以及禁用 JavaScript 后的独立条目阅读。截图及报告保存在 `artifacts/browser-check/`。可通过 `PREVIEW_URL` 指定服务地址，通过 `CHROME_PATH` 指定浏览器程序。浏览器模拟不能替代 iOS Safari / Android 真机验收。
+默认检查 320、360、390、768、844 和 1440 像素宽度（844 为手机横屏），覆盖主要入口、新闻详情、百科深链接、标签、商店组合包和经典终端，并验证分页返回、加载失败重试、标签搜索，以及禁用 JavaScript 后的独立条目阅读。截图及报告保存在 `artifacts/browser-check/`。可通过 `PREVIEW_URL` 指定服务地址，通过 `CHROME_PATH` 指定浏览器程序。浏览器模拟不能替代 iOS Safari / Android 真机验收。
 
 ## 内容与性能约定
 
@@ -53,8 +53,8 @@ npm run check:browser
 - 百科只加载当前分类；标签页使用构建生成的压缩索引。新增内容后重新构建，即可更新标签、静态条目页和 sitemap。
 - 百科与商店共用 `source/js/archive-app.js`、数据及 Markdown 模块，以及 `source/css/archive.css`。原来的脚本和样式路径保留为兼容入口。
 - 百科的分类和分区在构建时统计其下可打开的详情条目，文件夹统计直属子项。只有最底层条目的 `count` 需要在有状态或进度文案时手动填写。
-- 百科树最底层条目的 `meta` 由构建根据目录名称和正文末尾的「标签：」行生成。日志标签继续使用正文同步脚本。
-- `source/css/mobile.css` 在页面样式之后加载，负责手机导航、内容滚动、触控尺寸和地图筛选区。背景视频通过 `data-src` 延迟加载，手机、触控设备、减少动态效果或节流模式下不下载。
+- 百科树最底层条目的 `meta` 由构建根据目录名称和正文末尾的「标签：」行生成。日志的 `meta` 不参与构建，由 `scripts/sync-log-meta-from-bodyfile.js` 写回源码 JSON：`npm run preview` 会在构建前自动运行它（`npm run sync:log-meta`），单独刷新时手动执行该命令。注意该脚本会直接修改 `source/marathon-lore/content/modules/*.json`，且找不到「标签：」行时会回落为「疾行者指南」。`npm run build`（CI 部署走的就是这条）不会自动同步。
+- `source/css/mobile.css` 在页面样式之后加载，负责手机导航、内容滚动和触控尺寸。背景视频通过 `data-src` 延迟加载，手机、触控设备、减少动态效果或节流模式下不下载。
 - JS/CSS 版本号由构建内容自动生成，替代手工日期版本号。sitemap 不再将构建时间当作页面修改日期。
 - 经典终端图片优先使用无损 WebP。BMP 原件保留在源码中；存在 WebP 副本时，构建不再复制 BMP。重新生成终端目录后，可安装 Pillow 并运行 `python tools/convert-classic-bmp.py` 更新图片和引用。
 - 缺失正文的「生物毒素分离注射器」目前展示条目摘要；相邻的 `biotoxic_disinjector_icon.md` 内容属于其他条目，未用作替代。补齐正确正文后再设置 `bodyFile`。

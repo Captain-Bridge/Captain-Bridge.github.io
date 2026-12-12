@@ -209,12 +209,76 @@
               "title": "虱虫女王",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/symbisis/intelligence/tauciti_tick_icon.webp",
+              "iconImage": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tauciti_tick_icon.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "消灭外围区域下方的虱虫女王",
-              "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tauciti_tick.md",
-              "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tauciti_tick.webp"
+              "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tauciti_tick.md",
+              "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tauciti_tick.webp",
+              "logs": [
+                {
+                  "id": "tick_queen_01",
+                  "title": "本地巨型生物(1/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
+                  "meta": [
+                    "新卡斯卡迪亚",
+                    "卫生",
+                    "虱虫"
+                  ]
+                },
+                {
+                  "id": "tick_queen_02",
+                  "title": "本地巨型生物(2/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_02.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
+                  "meta": [
+                    "新卡斯卡迪亚",
+                    "卫生",
+                    "虱虫"
+                  ]
+                },
+                {
+                  "id": "tick_queen_03",
+                  "title": "本地巨型生物(3/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_03.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
+                  "meta": [
+                    "封锁失效",
+                    "新卡斯卡迪亚",
+                    "虱虫",
+                    "工作事故"
+                  ]
+                },
+                {
+                  "id": "tick_queen_04",
+                  "title": "本地巨型生物(4/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_04.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
+                  "meta": [
+                    "意外死亡",
+                    "封锁失效",
+                    "法律调查",
+                    "巨型生物",
+                    "新卡斯卡迪亚",
+                    "虱虫"
+                  ]
+                },
+                {
+                  "id": "tick_queen_05",
+                  "title": "本地巨型生物(5/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_05.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
+                  "meta": [
+                    "意外死亡",
+                    "德莱厄斯",
+                    "法律调查问询",
+                    "巨型生物",
+                    "新卡斯卡迪亚",
+                    "虱虫"
+                  ]
+                }
+              ]
             },
             {
               "id": "continuous_run",
@@ -223,7 +287,71 @@
               "icon": "None",
               "variant": "b",
               "accent": "blue",
-              "summary": "成功完成3次疾行后，可重置或继续远征模式连续疾行。"
+              "summary": "成功完成3次疾行后，可重置或继续远征模式连续疾行。",
+              "logs": [
+                {
+                  "id": "expedition_01",
+                  "title": "远征(1/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_01.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "meta": [
+                    "新卡斯卡迪亚",
+                    "卫生",
+                    "虱虫"
+                  ]
+                },
+                {
+                  "id": "expedition_02",
+                  "title": "远征(2/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_02.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "meta": [
+                    "新卡斯卡迪亚",
+                    "卫生",
+                    "虱虫"
+                  ]
+                },
+                {
+                  "id": "expedition_03",
+                  "title": "远征(3/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_03.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "meta": [
+                    "封锁失效",
+                    "新卡斯卡迪亚",
+                    "虱虫",
+                    "工作事故"
+                  ]
+                },
+                {
+                  "id": "expedition_04",
+                  "title": "远征(4/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_04.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "meta": [
+                    "意外死亡",
+                    "封锁失效",
+                    "法律调查",
+                    "巨型生物",
+                    "新卡斯卡迪亚",
+                    "虱虫"
+                  ]
+                },
+                {
+                  "id": "expedition_05",
+                  "title": "远征(5/5)",
+                  "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen_05.md",
+                  "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/tick_queen.webp",
+                  "meta": [
+                    "意外死亡",
+                    "德莱厄斯",
+                    "法律调查问询",
+                    "巨型生物",
+                    "新卡斯卡迪亚",
+                    "虱虫"
+                  ]
+                }
+              ]
             },
             {
               "id": "Expedition_UESC_killer",
