@@ -895,8 +895,14 @@
                   "title": "健康疗程",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_05.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_log.webp",
+                  "audio": {
+                    "src": "/marathon-lore/assets/audio/Fungal_Infiltration_05.opus",
+                    "type": "audio/ogg; codecs=opus"
+                  },
                   "meta": [
-                    "lore"
+                    "真菌",
+                    "乔伊",
+                    "新卡斯卡迪亚"
                   ]
                 }
               ]
