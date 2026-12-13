@@ -1836,7 +1836,22 @@
               "title": "宇宙语言[1/5]",
               "count": "已完成",
               "summary": "完成宇宙语言[1/5]。",
-              "icon": "None"
+              "icon": "None",
+              "logs": [
+                {
+                  "id": "Universal_Language_1",
+                  "title": "阿拉克尼",
+                  "bodyFile": "/marathon-lore/content/docs/forces/arrchne/contract/Universal_Language_1.md",
+                  "image": "/marathon-lore/content/docs/forces/arrchne/contract/arrchne_contract.webp",
+                  "meta": [
+                    "阿拉克尼",
+                    "礼宾员",
+                    "管家",
+                    "断绝者",
+                    "丝囊"
+                  ]
+                }
+              ]
             },
             {
               "id": "Universal_Language_5",
