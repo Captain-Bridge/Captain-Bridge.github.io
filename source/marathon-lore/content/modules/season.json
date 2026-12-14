@@ -27,7 +27,6 @@
             {
               "id": "level_one_1",
               "title": "完成团队目标",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -36,7 +35,6 @@
             {
               "id": "level_one_2",
               "title": "消灭UESC单位",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -45,7 +43,6 @@
             {
               "id": "level_one_3",
               "title": "完成合约",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -54,7 +51,6 @@
             {
               "id": "level_one_4",
               "title": "外围区域撤离",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -63,7 +59,6 @@
             {
               "id": "level_one_5",
               "title": "升级赛博艾克米配装",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -72,7 +67,6 @@
             {
               "id": "level_one_6",
               "title": "物质转换器",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -81,7 +75,6 @@
             {
               "id": "level_one_7",
               "title": "织虫赋能",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -90,7 +83,6 @@
             {
               "id": "level_one_8",
               "title": "高价值撤离",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -99,7 +91,6 @@
             {
               "id": "level_one_9",
               "title": "4阶连续疾行",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -108,7 +99,6 @@
             {
               "id": "level_one_10",
               "title": "升级配装",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -117,7 +107,6 @@
             {
               "id": "level_one_11",
               "title": "获取信用点",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -126,7 +115,6 @@
             {
               "id": "level_one_12",
               "title": "携带回收资源撤离",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -135,7 +123,6 @@
             {
               "id": "level_one_13",
               "title": "携带货品撤离",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -144,7 +131,6 @@
             {
               "id": "level_one_14",
               "title": "欢迎来到竞技场",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -171,7 +157,6 @@
             {
               "id": "level_two_1",
               "title": "完成优先合约",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -180,7 +165,6 @@
             {
               "id": "level_two_2",
               "title": "优化配装",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -189,7 +173,6 @@
             {
               "id": "level_two_3",
               "title": "UESC症结",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -198,7 +181,6 @@
             {
               "id": "level_two_4",
               "title": "获取数据卡",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -207,7 +189,6 @@
             {
               "id": "level_two_5",
               "title": "消灭虱虫巢穴",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -216,7 +197,6 @@
             {
               "id": "level_two_6",
               "title": "闪刷加成",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -225,7 +205,6 @@
             {
               "id": "level_two_7",
               "title": "完成目标合约",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -234,7 +213,6 @@
             {
               "id": "level_two_8",
               "title": "外壳测试",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -243,7 +221,6 @@
             {
               "id": "level_two_9",
               "title": "6阶奖励",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -252,7 +229,6 @@
             {
               "id": "level_two_10",
               "title": "系统重置",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -279,7 +255,6 @@
             {
               "id": "level_three_1",
               "title": "清除毒气",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -288,7 +263,6 @@
             {
               "id": "level_three_2",
               "title": "补给投放",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -297,7 +271,6 @@
             {
               "id": "level_three_3",
               "title": "锁箱",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -306,7 +279,6 @@
             {
               "id": "level_three_4",
               "title": "管控资源",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -315,7 +287,6 @@
             {
               "id": "level_three_5",
               "title": "轻型弹药击杀",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -324,7 +295,6 @@
             {
               "id": "level_three_6",
               "title": "重型爆头",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -333,7 +303,6 @@
             {
               "id": "level_three_7",
               "title": "全副配装",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -342,7 +311,6 @@
             {
               "id": "level_three_8",
               "title": "外壳亲和",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -351,7 +319,6 @@
             {
               "id": "level_three_9",
               "title": "UESC认证",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -378,7 +345,6 @@
             {
               "id": "level_four_1",
               "title": "保持充能",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -387,7 +353,6 @@
             {
               "id": "level_four_2",
               "title": "已提供访问密钥",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -396,7 +361,6 @@
             {
               "id": "level_four_3",
               "title": "外围区域过滤",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -405,7 +369,6 @@
             {
               "id": "level_four_4",
               "title": "护航盗匪",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -414,7 +377,6 @@
             {
               "id": "level_four_5",
               "title": "首领猎人",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -423,7 +385,6 @@
             {
               "id": "level_four_6",
               "title": "王牌猎人",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -431,8 +392,7 @@
             },
             {
               "id": "level_four_7",
-              "title": "8阶连续疾行。",
-              "icon": "None",
+              "title": "8阶连续疾行",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -441,7 +401,6 @@
             {
               "id": "level_four_8",
               "title": "6阶连续疾行",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -450,7 +409,6 @@
             {
               "id": "level_four_9",
               "title": "虫食II",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -459,7 +417,6 @@
             {
               "id": "level_four_10",
               "title": "优先顺序",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -486,7 +443,6 @@
             {
               "id": "level_five_1",
               "title": "星际编译",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -495,7 +451,6 @@
             {
               "id": "level_five_2",
               "title": "非常重要",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -504,7 +459,6 @@
             {
               "id": "level_five_3",
               "title": "综合总控",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -513,7 +467,6 @@
             {
               "id": "level_five_4",
               "title": "齐全配装",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -522,7 +475,6 @@
             {
               "id": "level_five_5",
               "title": "魔术戏法",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -531,7 +483,6 @@
             {
               "id": "level_five_6",
               "title": "9阶连续疾行",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -540,7 +491,6 @@
             {
               "id": "level_five_7",
               "title": "拥抱仪式",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -549,7 +499,6 @@
             {
               "id": "level_five_8",
               "title": "荣耀追击",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -558,7 +507,6 @@
             {
               "id": "level_five_9",
               "title": "猎头高手",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",

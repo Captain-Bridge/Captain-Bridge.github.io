@@ -405,7 +405,6 @@
               "title": "幸运聚爆",
               "count": "已完成",
               "summary": "在一次疾行中使用破片手雷击败2名敌对目标。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "grenade",
@@ -423,7 +422,6 @@
               "title": "贪心不足",
               "count": "已完成",
               "summary": "用陷阱包击倒一名疾行者。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "trap_package",
@@ -441,7 +439,6 @@
               "title": "冰霜地雷",
               "count": "已完成",
               "summary": "使用冰霜地雷",
-              "icon": "None",
               "logs": [
                 {
                   "id": "frost_nade",
@@ -459,7 +456,6 @@
               "title": "信号弹",
               "count": "已完成",
               "summary": "使用信号弹",
-              "icon": "None",
               "logs": [
                 {
                   "id": "flare",
@@ -477,7 +473,6 @@
               "title": "矢量手雷",
               "count": "已完成",
               "summary": "使用矢量手雷",
-              "icon": "None",
               "logs": [
                 {
                   "id": "vector_nade",
@@ -495,7 +490,6 @@
               "title": "骇入手雷",
               "count": "已完成",
               "summary": "使用骇入手雷",
-              "icon": "None",
               "logs": [
                 {
                   "id": "hack_nade",
@@ -513,7 +507,6 @@
               "title": "飞刀",
               "count": "已完成",
               "summary": "使用飞刀",
-              "icon": "None",
               "logs": [
                 {
                   "id": "thrown_knife",
@@ -537,7 +530,6 @@
               "title": "修补包",
               "count": "已完成",
               "summary": "使用修补包。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "repair_kit",
@@ -555,7 +547,6 @@
               "title": "护盾电池",
               "count": "已完成",
               "summary": "使用护盾电池。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "shield_battery",
@@ -573,7 +564,6 @@
               "title": "万能药工具包",
               "count": "已完成",
               "summary": "使用万能药工具包。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "phoniex",
@@ -591,7 +581,6 @@
               "title": "操作系统调试",
               "count": "已完成",
               "summary": "使用操作系统调试。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "operating_system_debugging",
@@ -609,7 +598,6 @@
               "title": "机械包",
               "count": "已完成",
               "summary": "使用机械包。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "mechanical_package",
@@ -627,7 +615,6 @@
               "title": "杀毒包",
               "count": "已完成",
               "summary": "使用杀毒包。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "antivirus_package",
@@ -645,7 +632,6 @@
               "title": "心肺复苏",
               "count": "已完成",
               "summary": "使用心肺复苏。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "cardiopulmonary_resuscitation",
@@ -663,7 +649,6 @@
               "title": "能量增幅",
               "count": "已完成",
               "summary": "使用能量增幅。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "energy_boost",
@@ -681,7 +666,6 @@
               "title": "自我复活",
               "count": "已完成",
               "summary": "使用自我复活。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "self_revive",
@@ -699,7 +683,6 @@
               "title": "信号干扰器",
               "count": "已完成",
               "summary": "使用信号干扰器。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "singal_jam",
@@ -717,7 +700,6 @@
               "title": "增幅主要技能",
               "count": "已完成",
               "summary": "在能量增幅生效期间使用你的外壳的主要技能。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "boot_in_primary_skills",
@@ -735,7 +717,6 @@
               "title": "阻断型干扰器",
               "count": "已完成",
               "summary": "在信号干扰器激活时击败一个敌对目标。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "blocking_jammer",
@@ -766,7 +747,6 @@
               "title": "标准回收资源",
               "count": "已完成",
               "summary": "携带任意标准非怪奇回收资源撤离。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "standard_recycling_resources",
@@ -784,7 +764,6 @@
               "title": "强化回收资源",
               "count": "已完成",
               "summary": "携带任意强化非怪奇回收资源撤离。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "strengthen_recycling_resources",
@@ -802,7 +781,6 @@
               "title": "豪华回收资源",
               "count": "已完成",
               "summary": "携带任意豪华非怪奇回收资源撤离。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "luxury_recycling_resources",
@@ -1085,7 +1063,6 @@
               "title": "摇篮：物质，已转换",
               "count": "已完成",
               "summary": "将任意物品转换为摇篮经验值。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "cradle_overview",
@@ -1103,7 +1080,6 @@
               "title": "摇篮：定制架构",
               "count": "已完成",
               "summary": "从摇篮中解锁一项特性。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "cradle_function",
@@ -1121,7 +1097,6 @@
               "title": "摇篮：二次考量",
               "count": "已完成",
               "summary": "重置摇篮。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "cradle_customization",
@@ -1139,7 +1114,6 @@
               "title": "摇篮：全面发展",
               "count": "已完成",
               "summary": "将织虫能量分配到各个类别。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "cradle_optimization",
@@ -1192,50 +1166,43 @@
               "id": "crowded_cradle",
               "title": "喧嚣摇篮",
               "count": "已完成",
-              "summary": "摇篮等级达到70。",
-              "icon": "None"
+              "summary": "摇篮等级达到70。"
             },
             {
               "id": "weave_dream",
               "title": "织造梦想",
               "count": "已完成",
-              "summary": "完全完成4只织虫。",
-              "icon": "None"
+              "summary": "完全完成4只织虫。"
             },
             {
               "id": "first_worm_leave_confilct",
               "title": "养虫优先，冲突靠边",
               "count": "已完成",
-              "summary": "转换武器或武器模组。",
-              "icon": "None"
+              "summary": "转换武器或武器模组。"
             },
             {
               "id": "spiritual_nourishment",
               "title": "精神食粮",
               "count": "已完成",
-              "summary": "转换植入物或核心。",
-              "icon": "None"
+              "summary": "转换植入物或核心。"
             },
             {
               "id": "bag_recycling",
               "title": "包袋回收",
               "count": "已完成",
-              "summary": "转换背包。",
-              "icon": "None"
+              "summary": "转换背包。"
             },
             {
               "id": "that_poison",
               "title": "彼之砒霜···",
               "count": "已完成",
-              "summary": "转换回收资源。",
-              "icon": "None"
+              "summary": "转换回收资源。"
             },
             {
               "id": "organic_insect_food",
               "title": "有机虫食",
               "count": "已完成",
-              "summary": "转换装备或消耗品。",
-              "icon": "None"
+              "summary": "转换装备或消耗品。"
             }
           ] 
         },

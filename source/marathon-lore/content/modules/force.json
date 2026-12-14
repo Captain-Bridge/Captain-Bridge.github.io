@@ -18,7 +18,6 @@
               "title": "建立链接：赛博艾克米",
               "count": "已完成",
               "summary": "建立链接至赛博艾克米代理：ONI。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "cyac_log",
@@ -207,7 +206,6 @@
               "title": "建立链接：纽卡洛里",
               "count": "已完成",
               "summary": "建立链接至纽卡洛里代理：盖乌斯。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "nv_log",
@@ -231,7 +229,6 @@
               "title": "数据重构[1/3]",
               "count": "已完成",
               "summary": "完成数据重构[1/3]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "agricultural_inspection",
@@ -257,7 +254,6 @@
               "title": "数据重构[2/3]",
               "count": "已完成",
               "summary": "完成数据重构[2/3]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "seed_bank",
@@ -284,7 +280,6 @@
               "title": "数据重构[3/3]",
               "count": "已完成",
               "summary": "完成数据重构[3/3]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "maintaince_log_druis",
@@ -318,7 +313,6 @@
               "title": "演化压力[1/4]",
               "count": "已完成",
               "summary": "完成演化压力[1/4]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "code_snippet_cerberus",
@@ -338,7 +332,6 @@
               "title": "演化压力[3/4]",
               "count": "已完成",
               "summary": "完成演化压力[3/4]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "laboratory_report_new_infectious_diseases",
@@ -363,7 +356,6 @@
               "title": "演化压力[4/4]",
               "count": "已完成",
               "summary": "完成演化压力[4/4]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "field_application_C_Song",
@@ -398,7 +390,6 @@
               "title": "范式偏转[1/5]",
               "count": "已完成",
               "summary": "完成范式偏转[1/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "field_application_C_Song_1",
@@ -424,7 +415,6 @@
               "title": "范式偏转[2/5]",
               "count": "已完成",
               "summary": "完成范式偏转[2/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "UESC_isolation_standards",
@@ -444,7 +434,6 @@
               "title": "范式偏转[3/5]",
               "count": "已完成",
               "summary": "完成范式偏转[3/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "broadcast_caruso",
@@ -469,7 +458,6 @@
               "title": "范式偏转[4/5]",
               "count": "已完成",
               "summary": "完成范式偏转[4/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "medical_artificial_intelligence_residue",
@@ -489,7 +477,6 @@
               "title": "范式偏转[5/5]",
               "count": "已完成",
               "summary": "完成范式偏转[5/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "soundscape",
@@ -497,7 +484,7 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/soundscape.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
-                    "src": "/marathon-lore/assets/audio/broadcast_caruso.opus",
+                    "src": "/marathon-lore/assets/audio/soundscape.opus",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -519,7 +506,6 @@
               "title": "硬数据",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：硬数据。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "Overnight_Results",
@@ -539,7 +525,6 @@
               "title": "不可抗力",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：不可抗力。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "UESC_Fungal_Observation",
@@ -559,7 +544,6 @@
               "title": "犯罪事实",
               "count": "已完成",
               "summary": "完成纽卡洛里目标合约：犯罪事实。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "sample_report",
@@ -750,7 +734,6 @@
               "title": "建立链接：特莱克斯",
               "count": "已完成",
               "summary": "建立链接至特莱克斯代理：伏尔甘。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "terex_log",
@@ -774,7 +757,6 @@
               "title": "公平分配[1/4]",
               "count": "已完成",
               "summary": "完成公平分配[1/4]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "tau_ceti_status_report",
@@ -796,7 +778,6 @@
               "title": "公平分配[2/4]",
               "count": "已完成",
               "summary": "完成公平分配[2/4]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "list_of_UESC_drones",
@@ -833,7 +814,6 @@
               "title": "公平分配[3/4]",
               "count": "已完成",
               "summary": "完成公平分配[3/4]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "recording_of_council_meeting",
@@ -872,7 +852,6 @@
               "title": "投资回报率[1/5]",
               "count": "已完成",
               "summary": "完成投资回报率[1/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "colonial_proclamation",
@@ -910,7 +889,6 @@
               "title": "投资回报率[3/5]",
               "count": "已完成",
               "summary": "完成投资回报率[3/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "UESC_communication_interference_from_runner",
@@ -936,7 +914,6 @@
               "title": "投资回报率[5/5]",
               "count": "已完成",
               "summary": "完成投资回报率[5/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "application_for_extension_of_anomaly_task_force",
@@ -958,7 +935,6 @@
               "title": "无规冲突[1/5]",
               "count": "已完成",
               "summary": "完成无规冲突[1/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "UESC_report_anomaly",
@@ -977,7 +953,6 @@
               "title": "无规冲突[3/5]",
               "count": "已完成",
               "summary": "完成无规冲突[3/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "anomaly_record",
@@ -1002,7 +977,6 @@
               "title": "无规冲突[4/5]",
               "count": "已完成",
               "summary": "完成无规冲突[4/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "UESC_report_combat_protocal",
@@ -1022,7 +996,6 @@
               "title": "无规冲突[5/5]",
               "count": "已完成",
               "summary": "完成无规冲突[5/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "terex_UESC_communication",
@@ -1273,7 +1246,6 @@
               "title": "建立链接：米达",
               "count": "已完成",
               "summary": "建立链接至米达代理：_甘特里。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "mida_log",
@@ -1297,7 +1269,6 @@
               "title": "保护/毁灭[2/5]",
               "count": "已完成",
               "summary": "完成保护/毁灭[2/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "work_instruction_135239",
@@ -1318,7 +1289,6 @@
               "title": "保护/毁灭[3/5]",
               "count": "已完成",
               "summary": "完成保护/毁灭[3/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "personnel_file_oren",
@@ -1342,7 +1312,6 @@
               "title": "疾行/藏身[1/6]",
               "count": "已完成",
               "summary": "完成疾行/藏身[1/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "message_oren_1",
@@ -1367,7 +1336,6 @@
               "title": "疾行/藏身[2/6]",
               "count": "已完成",
               "summary": "完成疾行/藏身[2/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "message_oren_2",
@@ -1392,7 +1360,6 @@
               "title": "疾行/藏身[3/6]",
               "count": "已完成",
               "summary": "完成疾行/藏身[3/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "kerberos_code_fragment",
@@ -1411,7 +1378,6 @@
               "title": "疾行/藏身[5/6]",
               "count": "已完成",
               "summary": "完成疾行/藏身[5/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "monitoring_records",
@@ -1437,7 +1403,6 @@
               "title": "疾行/藏身[6/6]",
               "count": "已完成",
               "summary": "完成疾行/藏身[6/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "personal_diary_orien",
@@ -1475,7 +1440,6 @@
               "title": "信任/谎言[2/6]",
               "count": "已完成",
               "summary": "完成信任/谎言[2/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "post_analysis",
@@ -1496,7 +1460,6 @@
               "title": "信任/谎言[3/6]",
               "count": "已完成",
               "summary": "完成信任/谎言[3/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "unknown_sample_file",
@@ -1514,7 +1477,6 @@
               "title": "信任/谎言[4/6]",
               "count": "已完成",
               "summary": "完成信任/谎言[4/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "UESC_communication_combat_report",
@@ -1540,7 +1502,6 @@
               "title": "信任/谎言[5/6]",
               "count": "已完成",
               "summary": "完成信任/谎言[5/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "UESC_communication_unstable_sample",
@@ -1566,7 +1527,6 @@
               "title": "信任/谎言[6/6]",
               "count": "已完成",
               "summary": "完成信任/谎言[6/6]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "mida_annoucement",
@@ -1812,7 +1772,6 @@
               "title": "建立链接：阿拉克尼",
               "count": "已完成",
               "summary": "建立链接至阿拉克尼代理：查特。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "arrchne_log",
@@ -1836,7 +1795,6 @@
               "title": "宇宙语言[1/5]",
               "count": "已完成",
               "summary": "完成宇宙语言[1/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "Universal_Language_1",
@@ -1857,22 +1815,19 @@
               "id": "Universal_Language_5",
               "title": "宇宙语言[5/5]",
               "count": "已完成",
-              "summary": "完成宇宙语言[5/5]。",
-              "icon": "None"
+              "summary": "完成宇宙语言[5/5]。"
             },
             {
               "id": "The_Vanished_Truth_1",
               "title": "已逝的真理[1/5]",
               "count": "已完成",
-              "summary": "完成已逝的真理[1/5]。",
-              "icon": "None"
+              "summary": "完成已逝的真理[1/5]。"
             },
             {
               "id": "The_Vanished_Truth_5",
               "title": "已逝的真理[5/5]",
               "count": "已完成",
-              "summary": "完成已逝的真理[5/5]。",
-              "icon": "None"
+              "summary": "完成已逝的真理[5/5]。"
             }
           ]
         },
@@ -2050,7 +2005,6 @@
               "title": "建立链接：关口",
               "count": "已完成",
               "summary": "建立链接至关口代理：诺娜。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "sekiguchi_log",
@@ -2074,7 +2028,6 @@
               "title": "寄生关系[1/5]",
               "count": "已完成",
               "summary": "完成寄生关系[1/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "code_snippet_optimization",
@@ -2095,7 +2048,6 @@
               "title": "寄生关系[2/5]",
               "count": "已完成",
               "summary": "完成寄生关系[2/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "death_and_strange_women",
@@ -2118,7 +2070,6 @@
               "title": "寄生关系[3/5]",
               "count": "已完成",
               "summary": "完成寄生关系[3/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "special_research",
@@ -2139,7 +2090,6 @@
               "title": "寄生关系[5/5]",
               "count": "已完成",
               "summary": "完成寄生关系[5/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "code_snippet_pseudo_organism",
@@ -2160,7 +2110,6 @@
               "title": "协同进化[1/5]",
               "count": "已完成",
               "summary": "完成协同进化[1/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "war_and_weaver",
@@ -2194,7 +2143,6 @@
               "title": "协同进化[4/5]",
               "count": "已完成",
               "summary": "完成协同进化[4/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "metabolic_reading",
@@ -2215,7 +2163,6 @@
               "title": "协同进化[5/5]",
               "count": "已完成",
               "summary": "完成协同进化[5/5]。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "inter_enterprise_transmission",
@@ -2245,7 +2192,6 @@
               "title": "材料咨询",
               "count": "已完成",
               "summary": "完成材料咨询。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "The_King_Who_Wished_to_Conquer_the_Mountains",
@@ -2266,7 +2212,6 @@
               "title": "自我评估",
               "count": "已完成",
               "summary": "完成自我评估。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "shell_evaluate",

@@ -284,7 +284,6 @@
               "id": "continuous_run",
               "title": "连续疾行",
               "count": "已完成",
-              "icon": "None",
               "variant": "b",
               "accent": "blue",
               "summary": "成功完成3次疾行后，可重置或继续远征模式连续疾行。",
@@ -358,7 +357,6 @@
               "id": "Expedition_UESC_killer",
               "title": "远征模式UESC杀手",
               "count": "已完成",
-              "icon": "None",
               "variant": "b",
               "accent": "blue",
               "summary": "在远征模式中消灭UESC单位。",
@@ -443,7 +441,6 @@
               "id": "seasonal_goal",
               "title": "赛季目标",
               "count": "已完成",
-              "icon": "None",
               "variant": "b",
               "accent": "blue",
               "summary": "完成百科的赛季目标部分的挑战。",
@@ -524,7 +521,6 @@
             {
               "id": "welcome_to_tau_ceti",
               "title": "欢迎来到天仓五[1/2]",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -533,7 +529,6 @@
             {
               "id": "welcome_to_tau_ceti_2",
               "title": "欢迎来到天仓五[2/2]",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -647,7 +642,6 @@
             {
               "id": "like_a_trillion_dollars",
               "title": "像一万亿美元",
-              "icon": "None",
               "count": "已完成",
               "variant": "a",
               "accent": "green",
@@ -798,7 +792,7 @@
               "iconImage": "/marathon-lore/content/docs/career/titles/spy_master/gaming_burnout_icon.webp",
               "variant": "b",
               "accent": "blue",
-              "summary": "完成所有侦察大师挑战",
+              "summary": "在一个周末内完成所有赛博艾克米低温档案室目标合约。",
               "bodyFile": "/marathon-lore/content/docs/career/titles/spy_master/gaming_burnout.md",
               "image": "/marathon-lore/content/docs/career/titles/spy_master/gaming_burnout.webp"
             },
@@ -944,7 +938,6 @@
             {
               "id": "nv_info",
               "title": "纽卡洛里情报",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -953,7 +946,6 @@
             {
               "id": "terax_info",
               "title": "特莱克斯情报",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -962,7 +954,6 @@
             {
               "id": "mida_info",
               "title": "米达情报",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -971,7 +962,6 @@
             {
               "id": "sekiguchi_info",
               "title": "关口情报",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1011,7 +1001,6 @@
             {
               "id": "waiting_for_repair",
               "title": "等待修缮",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1056,7 +1045,6 @@
             {
               "id": "exquisite_taste",
               "title": "精致品味",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1144,7 +1132,6 @@
             {
               "id": "colonial_spaceship_sale",
               "title": "殖民飞船大甩卖",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1153,7 +1140,6 @@
             {
               "id": "security_threat_level_III",
               "title": "3级安全威胁",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1162,7 +1148,6 @@
             {
               "id": "no_battery_attached",
               "title": "未附电池",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1171,7 +1156,6 @@
             {
               "id": "security_threat_level_V",
               "title": "5级安全威胁",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1180,7 +1164,6 @@
             {
               "id": "open_the_door",
               "title": "“舱”开大门",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1189,7 +1172,6 @@
             {
               "id": "get_in_if_wanna_kill",
               "title": "如欲屠杀，请入内",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1210,7 +1192,7 @@
               "iconImage": "/marathon-lore/content/docs/career/season-rank/achievement/title_purple.webp",
               "variant": "b",
               "accent": "blue",
-              "summary": "完成所有档案员挑战",
+              "summary": "完成所有区域典狱官挑战",
               "bodyFile": "/marathon-lore/content/docs/career/titles/regional_warden/regional_warden_masterpiece.md",
               "image": "/marathon-lore/content/docs/career/titles/regional_warden/regional_warden_masterpiece.webp"
             },
@@ -1318,7 +1300,6 @@
             {
               "id": "meet_new_frends",
               "title": "结识新朋友",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1327,7 +1308,6 @@
             {
               "id": "fire_covered",
               "title": "火力掩护",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1336,7 +1316,6 @@
             {
               "id": "combination_punch",
               "title": "组合拳",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1345,7 +1324,6 @@
             {
               "id": "i_got_u",
               "title": "我罩你",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1354,7 +1332,6 @@
             {
               "id": "Subcontractor",
               "title": "转包商",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1363,7 +1340,6 @@
             {
               "id": "Resident_contributors",
               "title": "常驻贡献者",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1372,7 +1348,6 @@
             {
               "id": "Sword with Hero",
               "title": "宝剑配英雄",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1381,7 +1356,6 @@
             {
               "id": "raid_team",
               "title": "劫掠小队",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1390,7 +1364,6 @@
             {
               "id": "strength_in_numbers",
               "title": "人多力量大",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1399,7 +1372,6 @@
             {
               "id": "divide_spoils",
               "title": "坐地分赃",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1408,7 +1380,6 @@
             {
               "id": "strange_cargo",
               "title": "奇异货物",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1460,7 +1431,6 @@
             {
               "id": "the_only_exit",
               "title": "唯一出口",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1493,7 +1463,6 @@
             {
               "id": "tranmissian_delay",
               "title": "物流延误",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",
@@ -1514,7 +1483,6 @@
             {
               "id": "space_coin",
               "title": "太空币",
-              "icon": "None",
               "count": "已完成",
               "accent": "blue",
               "summary": "使用UESC认证。"
@@ -1609,7 +1577,6 @@
             {
               "id": "into_arena",
               "title": "踏入竞技场",
-              "icon": "None",
               "count": "已完成",
               "variant": "b",
               "accent": "blue",

@@ -38,7 +38,6 @@
               "title": "战术暴徒",
               "count": "已完成",
               "summary": "使用暴徒外壳的战术技能：破坏炮。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "vandal_tatical",
@@ -186,7 +185,6 @@
               "title": "战术救援",
               "count": "已完成",
               "summary": "使用救援外壳的战术技能：医疗无人机。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "triage_tatical",
@@ -258,7 +256,7 @@
               "id": "triage_mastery_4",
               "title": "危难中的伙伴",
               "count": "已完成",
-              "summary": "再一次疾行中，将医疗无人机附着到任意队员身上5次。"
+              "summary": "在一次疾行中，将医疗无人机附着到任意队员身上5次。"
             },
             {
               "id": "triage_mastery_5",
@@ -334,7 +332,6 @@
               "title": "战术毁灭者",
               "count": "已完成",
               "summary": "使用毁灭者外壳的战术技能：防暴路障。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "destroyer_tatical",
@@ -386,9 +383,9 @@
             },
             {
               "id": "destroyer_mastery_1",
-              "title": "在搜索摧毁期间击败一名躲在烟雾中的疾行者。",
+              "title": "寻烟觅敌",
               "count": "已完成",
-              "summary": "通过一次重启+激活同时击中一个敌对目标和一名队员。"
+              "summary": "在搜索摧毁期间击败一名躲在烟雾中的疾行者。"
             },
             {
               "id": "destroyer_mastery_2",
@@ -482,7 +479,6 @@
               "title": "战术刺客",
               "count": "已完成",
               "summary": "使用刺客外壳的战术技能：主动迷彩。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "assassin_tatical",
@@ -630,7 +626,6 @@
               "title": "战术盗贼",
               "count": "已完成",
               "summary": "使用盗贼外壳的战术技能：抓钩装置。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "thief_tatical",
@@ -778,7 +773,6 @@
               "title": "战术侦察",
               "count": "已完成",
               "summary": "使用侦察外壳的战术技能：追踪无人机。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "recon_tatical",
@@ -926,7 +920,6 @@
               "title": "战术鲁克",
               "count": "已完成",
               "summary": "使用鲁克外壳的战术技能：信号遮蔽。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "rook_tatical",
@@ -1044,7 +1037,6 @@
               "title": "战术哨兵",
               "count": "已完成",
               "summary": "使用哨兵外壳的战术技能：陷阱地雷。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "sentinel_tatical",
@@ -1160,7 +1152,7 @@
     },
     {
       "id": "bishop",
-      "title": "毕肖 ",
+      "title": "毕肖",
       "icon": "/marathon-lore/assets/images/icons/bishop.svg",
       "nodes": [
         {
@@ -1213,7 +1205,6 @@
               "title": "战术毕肖",
               "count": "已完成",
               "summary": "使用毕肖外壳的战术技能：骇入苦无。",
-              "icon": "None",
               "logs": [
                 {
                   "id": "bishop_tatical",

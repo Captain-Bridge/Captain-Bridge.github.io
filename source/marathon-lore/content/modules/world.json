@@ -64,7 +64,6 @@
               "id": "tracker",
               "title": "发现区域：拖运站",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开外围区域拖运站的容器。",
               "logs": [
                 {
@@ -82,7 +81,6 @@
               "id": "north_relay",
               "title": "发现区域：北中继站",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开外围区域北中继站的容器。",
               "logs": [
                 {
@@ -100,7 +98,6 @@
               "id": "south_relay",
               "title": "发现区域：南中继站",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开外围区域南中继站的容器。",
               "logs": [
                 {
@@ -118,7 +115,6 @@
               "id": "waterworks",
               "title": "发现区域：水源淡化厂",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开外围区域水源淡化厂的容器。",
               "logs": [
                 {
@@ -136,7 +132,6 @@
               "id": "central_station",
               "title": "发现区域：中心站",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开外围区域中心站的容器。",
               "logs": [
                 {
@@ -154,7 +149,6 @@
               "id": "central_Burrow",
               "title": "发现区域：地洞",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开外围区域地洞的容器。",
               "logs": [
                 {
@@ -172,7 +166,6 @@
               "id": "central_Reservoir",
               "title": "发现区域：储水库",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开外围区域储水库的容器。",
               "logs": [
                 {
@@ -1249,7 +1242,6 @@
               "id": "dire_marsh_algae_pond",
               "title": "发现区域：藻池",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽藻池的容器。",
               "logs": [
                 {
@@ -1267,7 +1259,6 @@
               "id": "dire_marsh_bio_institute",
               "title": "发现区域：生物研究所",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽生物研究所的容器。",
               "logs": [
                 {
@@ -1285,7 +1276,6 @@
               "id": "dire_marsh_integrated_facilities",
               "title": "发现区域：综合设施",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽综合设施的容器。",
               "logs": [
                 {
@@ -1303,7 +1293,6 @@
               "id": "dire_marsh_greenhouse",
               "title": "发现区域：温室",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽温室的容器。",
               "logs": [
                 {
@@ -1321,7 +1310,6 @@
               "id": "dire_marsh_maintenance",
               "title": "发现区域：维护部",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽维护部的容器。",
               "logs": [
                 {
@@ -1339,7 +1327,6 @@
               "id": "dire_marsh_isolation",
               "title": "发现区域：隔离区",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽隔离区的容器。",
               "logs": [
                 {
@@ -1357,7 +1344,6 @@
               "id": "dire_marsh_ai",
               "title": "发现区域：AI上行系统",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽AI上行系统的容器。",
               "logs": [
                 {
@@ -2140,7 +2126,6 @@
               "id": "dmn_algae_pond",
               "title": "发现区域：藻池",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽（夜间）藻池的容器。",
               "logs": [
                 {
@@ -2158,7 +2143,6 @@
               "id": "dmn_bio_institute",
               "title": "发现区域：生物研究所",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽（夜间）生物研究所的容器。",
               "logs": [
                 {
@@ -2176,7 +2160,6 @@
               "id": "dmn_integrated_facilities",
               "title": "发现区域：综合设施",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽（夜间）综合设施的容器。",
               "logs": [
                 {
@@ -2194,7 +2177,6 @@
               "id": "dmn_greenhouse",
               "title": "发现区域：温室",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽（夜间）温室的容器。",
               "logs": [
                 {
@@ -2212,7 +2194,6 @@
               "id": "dmn_maintenance",
               "title": "发现区域：维护部",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽（夜间）维护部的容器。",
               "logs": [
                 {
@@ -2230,7 +2211,6 @@
               "id": "dmn_isolation",
               "title": "发现区域：隔离区",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽（夜间）隔离区的容器。",
               "logs": [
                 {
@@ -2248,7 +2228,6 @@
               "id": "dmn_ai",
               "title": "发现区域：AI上行系统",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开恐怖沼泽（夜间）AI上行系统的容器。",
               "logs": [
                 {
@@ -3147,7 +3126,6 @@
               "id": "out_post_airport",
               "title": "发现区域：机场",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开前哨机场的容器。",
               "logs": [
                 {
@@ -3165,7 +3143,6 @@
               "id": "out_post_dormitory",
               "title": "发现区域：宿舍",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开前哨宿舍的容器。",
               "logs": [
                 {
@@ -3181,9 +3158,8 @@
             },
             {
               "id": "out_post_pinwhell",
-              "title": "发现区域：宿舍",
+              "title": "发现区域：风轮",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开前哨风轮的容器。",
               "logs": [
                 {
@@ -3201,7 +3177,6 @@
               "id": "out_post_process_station",
               "title": "发现区域：处理站",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开前哨处理站的容器。",
               "logs": [
                 {
@@ -4124,7 +4099,6 @@
               "id": "cryo_archive_control",
               "title": "发现区域：控制区",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开低温档案室控制区内的容器。",
               "logs": [
                 {
@@ -4142,7 +4116,6 @@
               "id": "cryo_archive_cargo",
               "title": "发现区域：货舱",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开低温档案室货舱内的容器。",
               "logs": [
                 {
@@ -4160,7 +4133,6 @@
               "id": "cryo_archive_index",
               "title": "发现区域：索引区",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开低温档案室索引区内的容器。",
               "logs": [
                 {
@@ -4178,7 +4150,6 @@
               "id": "cryo_archive_biostock",
               "title": "发现区域：生物储存区",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开低温档案室生物储存区内的容器。",
               "logs": [
                 {
@@ -4196,7 +4167,6 @@
               "id": "cryo_archive_preservation",
               "title": "发现区域：保存区",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开低温档案室保存区内的容器。",
               "logs": [
                 {
@@ -4214,7 +4184,6 @@
               "id": "cryo_archive_steerage",
               "title": "发现区域：统舱",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开低温档案室统舱内的容器。",
               "logs": [
                 {
@@ -4232,7 +4201,6 @@
               "id": "cryo_archive_revival",
               "title": "发现区域：苏醒区",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开低温档案室苏醒区内的容器。",
               "logs": [
                 {
@@ -4600,7 +4568,7 @@
                     "疾行者",
                     "对象01",
                     "天仓五IV",
-                    "UESC马拉松号"
+                    "uesc马拉松号"
                   ]
                 },
                 {
@@ -4620,7 +4588,7 @@
                     "疾行者",
                     "对象01",
                     "天仓五IV",
-                    "UESC马拉松号"
+                    "uesc马拉松号"
                   ]
                 }
               ]
@@ -5022,7 +4990,6 @@
               "id": "vault_07",
               "title": "未知介绍",
               "count": "已完成",
-              "icon": "None",
               "summary": "携带6个独特人工智能子程序撤离并进入档案室07。",
               "logs": [
                 {
@@ -5154,7 +5121,6 @@
               "id": "DNA_access",
               "title": "DNA网络权限：已获取",
               "count": "已完成",
-              "icon": "None",
               "summary": "带着点人工智能子程序01-06撤离"
             }
           ]
@@ -5260,7 +5226,6 @@
               "id": "uesc_casualties",
               "title": "UESC伤亡",
               "count": "已完成",
-              "icon": "None",
               "summary": "已被UESC部队消灭。",
               "logs": [
                 {
@@ -5278,7 +5243,6 @@
               "id": "uesc_noobs",
               "title": "UESC新兵",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败UESC新兵",
               "logs": [
                 {
@@ -5296,7 +5260,6 @@
               "id": "uesc_grenadier",
               "title": "UESC掷雷手",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败UESC掷雷手",
               "logs": [
                 {
@@ -5314,7 +5277,6 @@
               "id": "uesc_grenadier_cmd",
               "title": "UESC掷雷手指挥官",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败UESC掷雷手指挥官。",
               "logs": [
                 {
@@ -5332,7 +5294,6 @@
               "id": "uesc_assult_troops",
               "title": "UESC突击部队",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败UESC突击部队。",
               "logs": [
                 {
@@ -5350,7 +5311,6 @@
               "id": "uesc_assult_troops_cmd",
               "title": "UESC突击指挥官",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败UESC突击指挥官。",
               "logs": [
                 {
@@ -5368,7 +5328,6 @@
               "id": "uesc_ghost",
               "title": "UESC幽灵",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败UESC幽灵。",
               "logs": [
                 {
@@ -5386,7 +5345,6 @@
               "id": "uesc_ghost_cmd",
               "title": "UESC幽灵指挥官",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败一名UESC幽灵指挥官。",
               "logs": [
                 {
@@ -5404,7 +5362,6 @@
               "id": "uesc_recon",
               "title": "UESC侦察兵",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败UESC侦察兵。",
               "logs": [
                 {
@@ -5422,7 +5379,6 @@
               "id": "uesc_recon_cmd",
               "title": "UESC侦察兵指挥官",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败一名UESC侦察兵指挥官。",
               "logs": [
                 {
@@ -5440,7 +5396,6 @@
               "id": "uesc_rocket_drone",
               "title": "UESC火箭无人机",
               "count": "已完成",
-              "icon": "None",
               "summary": "摧毁一架UESC火箭无人机。",
               "logs": [
                 {
@@ -5458,35 +5413,30 @@
               "id": "catch_noob",
               "title": "拍菜鸟",
               "count": "已完成",
-              "icon": "None",
               "summary": "通过近战伤害击败UESC新兵。"
             },
             {
               "id": "sheild_gun",
               "title": "盾枪术",
               "count": "已完成",
-              "icon": "None",
               "summary": "使用已激活护盾模组的机枪击败UESC突击部队。"
             },
             {
               "id": "ghost_within",
               "title": "幽灵缠身",
               "count": "已完成",
-              "icon": "None",
               "summary": "在信号干扰器生效期间击败UESC幽灵。"
             },
             {
               "id": "return_grenade",
               "title": "以雷制雷",
               "count": "已完成",
-              "icon": "None",
               "summary": "使用破片手雷击败UESC掷雷手。"
             },
             {
               "id": "close_range",
               "title": "近距离",
               "count": "已完成",
-              "icon": "None",
               "summary": "从10米或更近距离内击败UESC侦察兵。"
             }
           ]
@@ -5499,7 +5449,6 @@
               "id": "louse_lair",
               "title": "虱虫巢穴",
               "count": "已完成",
-              "icon": "None",
               "summary": "摧毁一个虱虫巢穴。",
               "logs": [
                 {
@@ -5517,7 +5466,6 @@
               "id": "tick_queen",
               "title": "虱虫女王",
               "count": "已完成",
-              "icon": "None",
               "summary": "消灭一名虱虫女王",
               "logs": [
                 {
@@ -5541,7 +5489,6 @@
               "id": "compiler",
               "title": "编译者",
               "count": "已完成",
-              "icon": "None",
               "summary": "消灭一名编译者。",
               "logs": [
                 {
@@ -5559,7 +5506,6 @@
               "id": "anomaly_shell",
               "title": "异常巨壳",
               "count": "已完成",
-              "icon": "None",
               "summary": "消灭一个异常巨壳。",
               "logs": [
                 {
@@ -5577,7 +5523,6 @@
               "id": "anomaly_echo",
               "title": "异常余响",
               "count": "已完成",
-              "icon": "None",
               "summary": "消灭一个异常余响。",
               "logs": [
                 {
@@ -5595,7 +5540,6 @@
               "id": "anomaly_Praetorian",
               "title": "异常禁卫军",
               "count": "已完成",
-              "icon": "None",
               "summary": "消灭一名异常禁卫军。",
               "logs": [
                 {
@@ -5626,7 +5570,6 @@
               "id": "DCON_data_trans",
               "title": "DCON数据传输",
               "count": "已完成",
-              "icon": "None",
               "summary": "使用DCON将物品数据发送至外星。",
               "logs": [
                 {
@@ -5644,7 +5587,6 @@
               "id": "locker",
               "title": "疾行者储藏箱",
               "count": "已完成",
-              "icon": "None",
               "summary": "找到一个储藏箱并打开其中的上锁容器。",
               "logs": [
                 {
@@ -5662,7 +5604,6 @@
               "id": "supply_delivery",
               "title": "补给投放",
               "count": "已完成",
-              "icon": "None",
               "summary": "掠夺一个补给投放容器",
               "logs": [
                 {
@@ -5680,7 +5621,6 @@
               "id": "poison_room",
               "title": "毒素清除",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开一个毒素清除房间内的容器。",
               "logs": [
                 {
@@ -5698,7 +5638,6 @@
               "id": "anomaly_extract",
               "title": "异常撤离",
               "count": "已完成",
-              "icon": "None",
               "summary": "完成一次异常撤离并携带时间碎片撤离。",
               "logs": [
                 {
@@ -5716,7 +5655,6 @@
               "id": "filtration",
               "title": "过滤",
               "count": "已完成",
-              "icon": "None",
               "summary": "稳定储水库的水过滤系统。",
               "logs": [
                 {
@@ -5734,7 +5672,6 @@
               "id": "spore_rain",
               "title": "孢子雨",
               "count": "已完成",
-              "icon": "None",
               "summary": "在孢子雨事件期间采集孢子样本，并将其存入样本分析仪。",
               "logs": [
                 {
@@ -5758,7 +5695,6 @@
               "id": "ghost_warden",
               "title": "驱魂",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败外围区域的看守者。",
               "logs": [
                 {
@@ -5776,7 +5712,6 @@
               "id": "fire_warden",
               "title": "除名令",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败恐怖沼泽的看守者。",
               "logs": [
                 {
@@ -5794,7 +5729,6 @@
               "id": "poison_warden",
               "title": "解毒",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败前哨的看守者。",
               "logs": [
                 {
@@ -5812,7 +5746,6 @@
               "id": "frost_warden",
               "title": "霜冻",
               "count": "已完成",
-              "icon": "None",
               "summary": "击败恐怖沼泽（夜间）的看守者。",
               "logs": [
                 {
@@ -5830,7 +5763,6 @@
               "id": "control_resources",
               "title": "管控资源",
               "count": "已完成",
-              "icon": "None",
               "summary": "骇入并掠夺一个警戒中的UESC容器",
               "logs": [
                 {
@@ -5848,7 +5780,6 @@
               "id": "UESC_intercept",
               "title": "UESC拦截",
               "count": "已完成",
-              "icon": "None",
               "summary": "拦截UESC补给并携带UESC危机物资撤离",
               "logs": [
                 {
@@ -5866,7 +5797,6 @@
               "id": "UESC_trans_drone",
               "title": "UESC运输无人机",
               "count": "已完成",
-              "icon": "None",
               "summary": "击落一架UESC运输无人机的货物并掠夺",
               "logs": [
                 {
@@ -5884,7 +5814,6 @@
               "id": "convoy_drone",
               "title": "护航队无人机",
               "count": "已完成",
-              "icon": "None",
               "summary": "控制并掠夺一架UESC护航队无人机",
               "logs": [
                 {
@@ -5902,7 +5831,6 @@
               "id": "UESC_blockade",
               "title": "UESC封锁",
               "count": "已完成",
-              "icon": "None",
               "summary": "打开一个UESC封锁容器。",
               "logs": [
                 {
@@ -5920,7 +5848,6 @@
               "id": "UESC_net_tower",
               "title": "UESC网络信号塔",
               "count": "已完成",
-              "icon": "None",
               "summary": "与一座UESC网络信号塔交互。",
               "logs": [
                 {
@@ -5944,7 +5871,6 @@
               "id": "Tauceti_compiler",
               "title": "天仓五IV编译者",
               "count": "已完成",
-              "icon": "None",
               "summary": "在天仓五IV消灭一名编译者。",
               "logs": [
                 {
