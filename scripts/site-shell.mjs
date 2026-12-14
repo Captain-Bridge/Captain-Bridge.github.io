@@ -1,10 +1,15 @@
 const links = [
   ['/', '首页'], ['/marathon-lore/', '百科'], ['/news/', '最近消息'],
-  ['/store/', '商店'], ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
+  ['/flash-boosts/', '闪刷加成'], ['/store/', '商店'], ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
 ];
 const pages = {
   lore: '百科', news: '最近消息', store: '商店', classic: '经典马拉松终端',
 };
+const flashBoostRelatedRoutes = new Set([
+  '/marathon-lore/entry/career/symbisis/intelligence/continuous_run/',
+  '/news/articles/dev-deep-dive-expedition-phase-1/',
+  '/news/articles/marathon-update-1-3-0/',
+]);
 export function applySiteShell(html, route) {
   const section = route === '/' ? 'home' : route.startsWith('/marathon-lore/') ? 'lore' : route.startsWith('/news/') ? 'news' : route.startsWith('/Classic-marathon/') ? 'classic' : route.split('/')[1];
   const isNewsArticle = route.startsWith('/news/articles/');
@@ -38,6 +43,9 @@ export function applySiteShell(html, route) {
   html = html.replace(/<main\b([^>]*)>/i, (_, attributes) => /\bid=/.test(attributes) ? `<main${attributes} tabindex="-1">` : `<main id="site-main"${attributes} tabindex="-1">`);
   // Encyclopedia main already has an application ID used by legacy scripts.
   if (html.includes('id="lore-app"')) html = html.replace('href="#site-main"', 'href="#lore-app"');
+  if (flashBoostRelatedRoutes.has(route)) {
+    html = html.replace('</main>', '<aside class="expedition-tool-link"><a class="text-link" href="/flash-boosts/">查询闪刷加成与预览配装 <span aria-hidden="true">↗</span></a></aside>\n</main>');
+  }
   html = html.replace('</body>', `${footer}\n</body>`);
   html = html.replace('</head>', '<link rel="stylesheet" href="/css/site.css">\n<script src="/js/site-ui.js" defer></script>\n</head>');
   return html;

@@ -67,6 +67,7 @@ const routes = [
   ['lore-ranked', '/marathon-lore/#marathon-lore/career/rating/rank', '.entry-card'],
   ['lore-static', '/marathon-lore/entry/loot/weapon/secret_collection/biotoxic_disinjector/', '.lore-article h1'],
   ['tags', '/marathon-lore/#marathon-lore/tags', '.tag-item'],
+  ['flash-boosts', '/flash-boosts/', '.boost-card'],
   ['store', '/store/', '.store-card'], ['bundles', '/store/#bundles', '.store-bundle-card'],
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
 ];
@@ -289,6 +290,79 @@ try {
             for (const index of [1, 2]) {
               await evaluate(`document.querySelectorAll('#series-switch button')[${index}].click()`);
               if (!await waitFor(`document.querySelectorAll('#series-switch button')[${index}]?.getAttribute('aria-pressed')==='true' && Boolean(document.querySelector('#terminal-body .doc-section'))`)) errors.push(`Classic series ${index + 1} failed`);
+            }
+          }
+        }
+        if (ready && name === 'flash-boosts') {
+          const search = (value) => evaluate(`(() => {
+            const input = document.querySelector('#boost-search');
+            input.value = ${JSON.stringify(value)};
+            input.dispatchEvent(new Event('input', { bubbles: true }));
+          })()`);
+          if (!await evaluate("document.querySelectorAll('.boost-card').length === 82 && document.querySelector('.site-navigation [aria-current=page]').pathname === '/flash-boosts/'")) {
+            errors.push('Flash Boosts initial catalog or active navigation is wrong');
+          }
+          await search('撕裂弹药');
+          if (!await evaluate("document.querySelectorAll('.boost-card').length === 1 && document.querySelector('.boost-card h3').textContent === '裂片弹'")) {
+            errors.push('Flash Boosts search omitted the original translation alias');
+          }
+          await evaluate("document.querySelector('[data-add=shredder-rounds]').click()");
+          if (width <= 900) {
+            await evaluate("document.querySelector('#boost-build-toggle').click()");
+            if (!await evaluate("document.querySelector('#boost-build-panel').getBoundingClientRect().height > 0")) errors.push('Mobile build panel did not open');
+          }
+          await evaluate("document.querySelector('[data-build-action=up]').click()");
+          if (!await evaluate("location.hash.includes('build=shredder-rounds:2') && document.querySelector('.boost-tier-button[aria-pressed=true] .boost-tier-value').textContent === '8%' && document.querySelector('.boost-effect-summary dd').textContent === '8%'")) {
+            errors.push('Flash Boosts upgrade did not update the URL, tier value and build effects');
+          }
+          await evaluate('window.flashBoostBeforeReload = true');
+          await client.send('Page.reload');
+          if (!await waitFor("!window.flashBoostBeforeReload && document.querySelector('[data-build-slug=shredder-rounds]')?.dataset.tier === '2'")) {
+            errors.push('Flash Boosts share URL did not restore the installed tier');
+          }
+          if (width === 390 || width === 1440) {
+            if (width === 390) await evaluate("document.querySelector('#boost-build-toggle[aria-expanded=false]')?.click()");
+            const shot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+            await fs.writeFile(path.join(output, `flash-boosts-build-${width}.png`), Buffer.from(shot.data, 'base64'));
+            await evaluate("document.querySelector('#boost-share').click()");
+            if (!await waitFor("document.querySelector('#boost-share').textContent === '链接已复制' || document.querySelector('#boost-share-fallback:not([hidden])')?.value === location.href")) {
+              errors.push('Flash Boosts could not copy or display the share URL');
+            }
+            await evaluate(`(() => {
+              const shell = document.querySelector('#boost-shell');
+              shell.value = 'Vandal';
+              shell.dispatchEvent(new Event('change', { bubbles: true }));
+            })()`);
+            if (!await evaluate("document.querySelectorAll('.boost-card').length === 68 && Boolean(document.querySelector('[data-add=thermal-energizer]'))")) {
+              errors.push('Shell filter did not include both matching and universal Flash Boosts');
+            }
+            await evaluate("document.querySelector('[data-lang=en]').click()");
+            if (!await evaluate("document.querySelector('.boost-hero h1').textContent === 'Expedition Flash Boosts' && document.querySelectorAll('.boost-card').length === 68 && document.querySelector('.boost-effect-summary strong').textContent === 'Shredder Rounds'")) {
+              errors.push('Language switch did not update the build effects and preserve the Flash Boosts filter');
+            }
+            await evaluate("document.querySelector('[data-lang=cn]').click()");
+            await evaluate("location.hash = 'build=shredder-rounds,mass-stabilizer,extinction-rounds,lightweight-composites,leeching-voltage,shield-disruptor'");
+            if (await waitFor("document.querySelectorAll('.boost-effect-summary').length === 6")) {
+              const summaries = await evaluate("[...document.querySelectorAll('.boost-effect-summary')].map(row => ({ effect: row.querySelector('p').textContent, value: row.querySelector('dd').textContent }))");
+              if (!summaries[0].effect.includes('无护盾') || !summaries[5].effect.includes('对护盾') || summaries[0].value !== '5%' || summaries[5].value !== '5%') {
+                errors.push('Build effects did not keep differently scoped damage bonuses separate');
+              }
+              await evaluate("document.querySelector('#boost-effects-jump').click()");
+              if (!await evaluate("document.activeElement.id === 'boost-effects-title' && document.querySelector('.boost-build-body').scrollTop > 0")) {
+                errors.push('Build effects shortcut did not reveal the summary');
+              }
+              const effectsShot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+              await fs.writeFile(path.join(output, `flash-boosts-effects-${width}.png`), Buffer.from(effectsShot.data, 'base64'));
+            } else {
+              errors.push('Shared build did not show all six effect summaries');
+            }
+            await evaluate("location.hash = 'build=thermal-energizer'");
+            if (!await waitFor("document.querySelector('.boost-effect-summary small')?.textContent.includes('暴徒') && !document.querySelector('.boost-effect-summary dd')")) {
+              errors.push('Build effects did not show the shell requirement for an effect without numeric stats');
+            }
+            await evaluate("document.querySelector('#boost-clear').click()");
+            if (!await evaluate("document.querySelector('#boost-effects').hidden && document.querySelector('#boost-effects-jump').hidden")) {
+              errors.push('Clearing the build did not hide the effect summaries');
             }
           }
         }

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="查询《失落星船：马拉松》远征模式闪刷加成，查看各阶数值、外壳与阵营要求，并预览和分享配装。">
+  <title>远征闪刷加成 - 《失落星船：马拉松》中文站</title>
+  <link rel="stylesheet" href="/flash-boosts/flash-boosts.css">
+  <script type="module" src="/flash-boosts/flash-boosts.js"></script>
+</head>
+<body>
+  <main class="boost-page">
+    <header class="boost-hero">
+      <div class="boost-hero-art" aria-hidden="true"></div>
+      <div class="boost-hero-copy">
+        <p class="boost-kicker">EXPEDITION / FLASH BOOSTS</p>
+        <h1 data-copy="title">远征闪刷加成</h1>
+        <p data-copy="intro">查效果、看升阶数值，提前规划远征配装。</p>
+      </div>
+      <div class="boost-languages" role="group" aria-label="语言 / Language">
+        <button type="button" data-lang="cn" aria-pressed="true" lang="zh-CN">简体</button>
+        <button type="button" data-lang="tw" aria-pressed="false" lang="zh-TW">繁體</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+    </header>
+
+    <details class="boost-guide">
+      <summary data-copy="guide">机制说明与数据来源</summary>
+      <p data-copy="rules">在远征中搜刮、击败强敌或完成目标可获得闪刷加成。叠加同款可提高稀有度和效果。1.3.0 中，连续完成两场疾行后可进入挑战疾行。</p>
+      <p data-copy="dataNote">条目基于 TauCeti.GG 的 1.0 数据，部分简体名称已按游戏截图校对。</p>
+      <ul>
+        <li><a href="https://tauceti.gg/expedition/flash-boosts">TauCeti.GG · Flash Boosts</a></li>
+        <li><a href="/news/articles/dev-deep-dive-expedition-phase-1/" data-copy="deepDive">远征模式开发者介绍</a></li>
+        <li><a href="/news/articles/marathon-update-1-3-0/" data-copy="patch">1.3.0 更新说明</a></li>
+      </ul>
+    </details>
+
+    <div class="boost-workspace" id="boost-workspace" hidden>
+      <section class="boost-library" aria-labelledby="boost-library-title">
+        <div class="boost-filters">
+          <label class="boost-search">
+            <span data-copy="search">搜索加成</span>
+            <input id="boost-search" type="search" autocomplete="off" placeholder="名称、效果、外壳或阵营">
+          </label>
+          <label>
+            <span data-copy="focus">专精</span>
+            <select id="boost-focus"></select>
+          </label>
+          <label>
+            <span data-copy="rarity">初始稀有度</span>
+            <select id="boost-rarity"></select>
+          </label>
+          <label>
+            <span data-copy="shell">外壳</span>
+            <select id="boost-shell"></select>
+          </label>
+        </div>
+        <div class="boost-result-bar">
+          <h2 id="boost-library-title" data-copy="catalog">加成目录</h2>
+          <button id="boost-reset" class="boost-text-button" type="button" data-copy="reset" hidden>重置筛选</button>
+          <span id="boost-count" role="status"></span>
+        </div>
+        <div id="boost-results" class="boost-results"></div>
+      </section>
+
+      <aside class="boost-builder" aria-labelledby="boost-build-title">
+        <button class="boost-build-toggle" id="boost-build-toggle" type="button" aria-expanded="false" aria-controls="boost-build-panel">
+          <span data-copy="build">配装预览</span><span id="boost-mobile-count">0 / 6</span><span class="boost-toggle-symbol" aria-hidden="true">↑</span>
+        </button>
+        <div class="boost-build-panel" id="boost-build-panel">
+          <div class="boost-build-head">
+            <h2 id="boost-build-title" data-copy="build">配装预览</h2>
+            <span id="boost-build-count">0 / 6</span>
+          </div>
+          <div class="boost-build-body">
+            <p class="boost-helper" data-copy="preview">叠加同款加成可升阶。此预览最多可加入 6 项。</p>
+            <ol id="boost-slots" class="boost-slots"></ol>
+            <p id="boost-conflict" class="boost-conflict" hidden></p>
+            <p id="boost-empty" class="boost-empty" data-copy="empty">从目录添加加成，开始规划你的配装。</p>
+            <p id="boost-full" class="boost-conflict" data-copy="full" hidden>配装预览已满，请先移除一项。</p>
+            <button id="boost-effects-jump" class="boost-text-button boost-effects-jump" type="button" aria-controls="boost-effects" hidden>
+              <span data-copy="viewEffects">查看配装效果</span> <span aria-hidden="true">↓</span>
+            </button>
+            <ol id="boost-installed" class="boost-installed"></ol>
+            <section id="boost-effects" class="boost-effects" aria-labelledby="boost-effects-title" hidden>
+              <h3 id="boost-effects-title" data-copy="effects" tabindex="-1">配装效果</h3>
+              <div id="boost-effect-list"></div>
+            </section>
+          </div>
+          <div class="boost-build-actions">
+            <button class="boost-button boost-primary" id="boost-share" type="button" data-copy="share" disabled>复制配装链接</button>
+            <button class="boost-button" id="boost-clear" type="button" data-copy="clear" disabled>清空</button>
+            <input class="boost-share-fallback" id="boost-share-fallback" type="url" readonly hidden aria-label="配装链接 / Build link">
+          </div>
+        </div>
+      </aside>
+    </div>
+    <p id="boost-loading" class="boost-message" data-copy="loading">正在加载加成…</p>
+    <button id="boost-retry" class="boost-button" type="button" data-copy="retry" hidden>重试</button>
+    <noscript><style>#boost-loading, .boost-languages { display: none }</style><p>请启用 JavaScript 以查询和预览配装。</p></noscript>
+    <p id="boost-announcement" class="boost-visually-hidden" role="status"></p>
+
+  </main>
+</body>
+</html>
