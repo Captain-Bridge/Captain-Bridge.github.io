@@ -384,7 +384,7 @@
               "summary": "在低温档案室的一次疾行中，使用生物毒素分离注射器的每种射击模式各击杀14名敌对目标。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/biotoxic_disinjector_icon.webp",
-              "bodyFile": null,
+              "bodyFile": "/marathon-lore/content/docs/loot/weapon/biotoxic_disinjector.md",
               "image": "/marathon-lore/content/docs/loot/weapon/biotoxic_disinjector.webp"
             }
           ]
@@ -1108,8 +1108,8 @@
                 {
                   "id": "cradle_function",
                   "title": "摇篮功能",
-                  "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_overview.md",
-                  "image": "/marathon-lore/content/docs/loot/cradle/cradle_overview.webp",
+                  "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_function.md",
+                  "image": "/marathon-lore/content/docs/loot/cradle/cradle_function.webp",
                   "meta": [
                     "疾行者指南"
                   ]

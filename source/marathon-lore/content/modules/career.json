@@ -308,11 +308,10 @@
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_02.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
-                    "刻耳柏洛斯",
-                    "闪刷加成",
-                    "奥瑞恩",
-                    "天仓五IV",
-                    "uesc"
+                    "循环",
+                    "维护部",
+                    "前哨",
+                    "疾行者"
                   ]
                 },
                 {
@@ -321,10 +320,8 @@
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_03.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
+                    "异常点",
                     "刻耳柏洛斯",
-                    "闪刷加成",
-                    "奥瑞恩",
-                    "天仓五IV",
                     "uesc"
                   ]
                 },
@@ -334,10 +331,11 @@
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_04.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
-                    "刻耳柏洛斯",
-                    "闪刷加成",
-                    "奥瑞恩",
-                    "天仓五IV",
+                    "恶意软件",
+                    "梅里克",
+                    "oni",
+                    "风轮",
+                    "疾行者",
                     "uesc"
                   ]
                 },
@@ -347,10 +345,10 @@
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition_05.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp",
                   "meta": [
-                    "刻耳柏洛斯",
-                    "闪刷加成",
-                    "奥瑞恩",
-                    "天仓五IV",
+                    "异常",
+                    "检查",
+                    "框架",
+                    "沼泽",
                     "uesc"
                   ]
                 }
@@ -399,9 +397,10 @@
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer_03.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer.webp",
                   "meta": [
-                    "斗牛士",
+                    "ars",
+                    "刻耳柏洛斯",
                     "新卡斯卡迪亚",
-                    "天仓五",
+                    "奥瑞恩",
                     "天仓五IV",
                     "uesc",
                     "uesc马拉松号"
@@ -413,9 +412,9 @@
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer_04.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer.webp",
                   "meta": [
-                    "斗牛士",
-                    "新卡斯卡迪亚",
-                    "天仓五",
+                    "刻耳柏洛斯",
+                    "家庭套件",
+                    "奥瑞恩",
                     "天仓五IV",
                     "uesc",
                     "uesc马拉松号"
@@ -427,10 +426,13 @@
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer_05.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/Expedition_UESC_killer/Expedition_UESC_killer.webp",
                   "meta": [
-                    "斗牛士",
-                    "新卡斯卡迪亚",
-                    "天仓五",
-                    "天仓五IV",
+                    "刻耳柏洛斯",
+                    "赛博艾克米",
+                    "纽卡洛里",
+                    "奥瑞恩",
+                    "疾行者",
+                    "天仓五iv",
+                    "特莱克斯",
                     "uesc",
                     "uesc马拉松号"
                   ]

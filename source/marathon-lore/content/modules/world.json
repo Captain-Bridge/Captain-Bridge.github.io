@@ -1737,7 +1737,7 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -1758,7 +1758,7 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -1779,7 +1779,7 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -1800,7 +1800,7 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -1821,7 +1821,7 @@
                     "乔伊",
                     "莉莉丝",
                     "纳拉",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 }
@@ -2299,7 +2299,7 @@
                   },
                   "meta": [
                     "乔伊",
-                    "T·卢特罗",
+                    "T · 卢特罗",
                     "新卡斯卡迪亚",
                     "斯克拉克鸟"
                   ]
@@ -2494,7 +2494,7 @@
                     "gc38",
                     "隔离区",
                     "缓解",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "新卡斯卡迪亚"
                   ]
                 }
@@ -2610,7 +2610,7 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/dead_end/dead_end_log.webp",
                   "meta": [
                     "疾行者",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "救援",
                     "死亡",
                     "重启+",
@@ -2654,7 +2654,7 @@
                     "疾行者",
                     "侦察",
                     "E · 卡龙",
-                    "天仓五 IV"
+                    "天仓五IV"
                   ]
                 }
               ]
@@ -2764,7 +2764,7 @@
                   "meta": [
                     "奥瑞恩",
                     "C · 苏莱拉",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC"
                   ]
                 },
@@ -2942,7 +2942,7 @@
                     "新卡斯卡迪亚",
                     "研究",
                     "科学指挥部",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -3019,7 +3019,7 @@
                     "恐怖沼泽",
                     "新卡斯卡迪亚",
                     "外围区域",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -4370,7 +4370,7 @@
                   "meta": [
                     "C · 迪 · 洛克萨斯",
                     "马拉松计划",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -4400,7 +4400,7 @@
                     "C · 迪 · 洛克萨斯",
                     "马拉松计划",
                     "天仓五",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -4539,7 +4539,7 @@
                     "第一英里",
                     "奥瑞恩",
                     "疾行者",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -4576,7 +4576,7 @@
                     "低温档案室",
                     "奥瑞恩",
                     "疾行者",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号",
                     "保险库07",
                     "冬日漫步"
@@ -4599,7 +4599,7 @@
                     "奥瑞恩",
                     "疾行者",
                     "对象01",
-                    "天仓五 IV",
+                    "天仓五IV",
                     "UESC马拉松号"
                   ]
                 },
@@ -5667,7 +5667,7 @@
               "logs": [
                 {
                   "id": "supply_delivery",
-                  "title": "疾行者储藏箱",
+                  "title": "补给投放",
                   "bodyFile": "/marathon-lore/content/docs/world/activity/supply_delivery.md",
                   "image": "/marathon-lore/content/docs/world/activity/supply_delivery.webp",
                   "meta": [
@@ -5925,7 +5925,7 @@
               "logs": [
                 {
                   "id": "UESC_net_tower",
-                  "title": "UESC封锁",
+                  "title": "UESC网络信号塔",
                   "bodyFile": "/marathon-lore/content/docs/world/activity/UESC_net_tower.md",
                   "image": "/marathon-lore/content/docs/world/activity/UESC_net_tower.webp",
                   "meta": [
