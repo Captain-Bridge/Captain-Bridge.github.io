@@ -1,6 +1,34 @@
-/* Marathon Chinese Archive — 2026-inspired interface shell and page-specific interfaces.
-   Classic terminal screen, typography, colors and rendering remain untouched. */
+/* Marathon Chinese Archive — shared interface and page-specific styles. */
 @font-face { font-family: "Archive Display"; src: url('/fonts/Maratype.otf') format('opentype'); font-display: swap; }
+
+:root {
+  --scrollbar-track: #131c15;
+  --scrollbar-thumb: #778b48;
+  --scrollbar-active: #c1fe00;
+}
+.classic-marathon-page .terminal-body,
+.site-lore .detail-copy.terminal {
+  --scrollbar-track: #0c170f;
+  --scrollbar-thumb: #498b55;
+  --scrollbar-active: #80f294;
+}
+:root, .classic-marathon-page .terminal-body, .site-lore .detail-copy.terminal {
+  scrollbar-color: var(--scrollbar-native, var(--scrollbar-thumb) var(--scrollbar-track));
+}
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  @supports selector(::-webkit-scrollbar) {
+    :root { --scrollbar-native: auto; }
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    :root::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: var(--scrollbar-track); }
+    ::-webkit-scrollbar-thumb {
+      border: 2px solid var(--scrollbar-track);
+      background: var(--scrollbar-thumb);
+    }
+    ::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--scrollbar-active); }
+  }
+}
+
 .site-design:not(.classic-marathon-page) {
   --paper: #080b09; --ink: #f0f3ed; --muted-ink: #aab3ad; --acid: #c1fe00;
   --bg: #080b09; --text: #edf2ec; --fg: #edf2ec; --soft: #adb7af; --dim: #929e94;
@@ -225,8 +253,6 @@
   overflow-x: hidden;
   overflow-y: auto;
   scrollbar-gutter: stable;
-  scrollbar-width: thin;
-  scrollbar-color: #46524c #191d20;
   border: 0;
   background: transparent;
   color: #00d553;
@@ -234,9 +260,6 @@
   font-weight: 400;
   line-height: 1.7;
 }
-.site-design.marathon-lore-page .detail-stage-terminal .detail-copy.terminal::-webkit-scrollbar { width: 9px; }
-.site-design.marathon-lore-page .detail-stage-terminal .detail-copy.terminal::-webkit-scrollbar-track { background: #191d20; }
-.site-design.marathon-lore-page .detail-stage-terminal .detail-copy.terminal::-webkit-scrollbar-thumb { background: #46524c; }
 .site-design.marathon-lore-page .detail-stage-terminal .terminal hr { border-top: 2px dashed #00a841; margin: 18px 0 26px; }
 .site-design.marathon-lore-page .detail-stage-terminal .visual-pane { height: 100%; max-height: none; padding: 0; overflow: hidden; background: #0e0f13; }
 .site-design.marathon-lore-page .detail-stage-terminal .visual-media { flex: 1 1 auto; padding: 0; align-items: center; }
@@ -475,7 +498,7 @@ html:has(.site-header--news-article) {
 .site-design.classic-marathon-page .menu-grid { position: relative; display: flex; flex-direction: column; width: auto; gap: 24px; left: auto; top: auto; }
 .site-design.classic-marathon-page .menu-grid .rail:first-child, .site-design.classic-marathon-page .menu-grid .rail:last-child { max-width: 100%; width: 100%; min-width: 0; }
 .site-design.classic-marathon-page .rail-label { color: #aeb9b0; font: 10px/1.5 Consolas, monospace; letter-spacing: .14em; }
-.site-design.classic-marathon-page .rail-list { max-height: 400px; scrollbar-width: thin; }
+.site-design.classic-marathon-page .rail-list { max-height: 400px; }
 .site-design.classic-marathon-page .rail-item { width: 100%; padding: 10px 12px; min-height: 40px; background: #121b15; border-bottom: 1px solid #667d6c; color: #aeb9b0; font: 11px/1.6 Consolas, monospace; }
 .site-design.classic-marathon-page .rail-item.active { color: #f0f3ed; background: #121b15; }
 .site-design.classic-marathon-page .rail-group-title { min-height: 40px; padding-block: 10px; color: #aeb9b0; font: 10px/1.5 Consolas, monospace; }

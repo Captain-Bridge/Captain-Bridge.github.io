@@ -14,7 +14,7 @@ img, video { max-width: 100%; }
     box-sizing: border-box; width: 100%; max-width: 100%; margin: 0;
     padding: 8px max(10px, env(safe-area-inset-left)); gap: 6px;
     flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain;
-    scrollbar-width: thin; -webkit-overflow-scrolling: touch;
+    -webkit-overflow-scrolling: touch;
   }
   .community-nav a { flex: 0 0 auto; min-width: 0; min-height: 44px; padding: 0 14px; white-space: nowrap; }
   .sidebar-nav { display: flex; flex-wrap: wrap; gap: 6px; }

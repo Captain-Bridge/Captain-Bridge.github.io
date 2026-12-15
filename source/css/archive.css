@@ -440,19 +440,7 @@ body {
   display:flex;
   flex-direction:column;
   overflow:auto;
-  overscroll-behavior:contain;
-  scrollbar-width:thin;
-  scrollbar-color:rgba(255,255,255,.22) transparent
-}
-
-#app-view::-webkit-scrollbar {
-  width:8px;
-  height:8px
-}
-
-#app-view::-webkit-scrollbar-thumb {
-  background:rgba(255,255,255,.22);
-  border-radius:0
+  overscroll-behavior:contain
 }
 
 .hud-bottom {
@@ -1889,42 +1877,6 @@ body {
   letter-spacing:.12em
 }
 
-.scrollbar {
-  scrollbar-width:thin;
-  scrollbar-color:rgba(255,255,255,.22) transparent
-}
-
-.scrollbar::-webkit-scrollbar {
-  width:8px;
-  height:8px
-}
-
-.scrollbar::-webkit-scrollbar-thumb {
-  background:rgba(255,255,255,.22);
-  border-radius:0
-}
-
-.entry-stage-body.scrollbar,
-.detail-copy.scrollbar,
-.visual-pane.scrollbar {
-  scrollbar-width:thin;
-  scrollbar-color:rgba(255,255,255,.22) transparent
-}
-
-.entry-stage-body.scrollbar::-webkit-scrollbar,
-.detail-copy.scrollbar::-webkit-scrollbar,
-.visual-pane.scrollbar::-webkit-scrollbar {
-  width:8px;
-  height:8px
-}
-
-.entry-stage-body.scrollbar::-webkit-scrollbar-thumb,
-.detail-copy.scrollbar::-webkit-scrollbar-thumb,
-.visual-pane.scrollbar::-webkit-scrollbar-thumb {
-  background:rgba(255,255,255,.22);
-  border-radius:0
-}
-
 @media (max-width:1640px) {
   .section-grid {
     grid-template-columns:repeat(3,minmax(0,1fr))
@@ -2077,10 +2029,6 @@ body {
     width:auto;
     flex:0 0 auto;
     white-space:nowrap;
-  }
-
-  .section-tabs::-webkit-scrollbar {
-    height:6px
   }
 
   #app-view {

@@ -64,7 +64,7 @@ const routes = [
   ['lore-detail', '/marathon-lore/#marathon-lore/loot/weapon/secret_collection/biotoxic_disinjector/__variant_b', '.detail-copy'],
   ['lore-title', '/marathon-lore/#marathon-lore/career/titles/spy_master/masterpiece/__variant_b', '.visual-media img'],
   ['lore-recording', '/marathon-lore/#marathon-lore/world/perimeter/perimeter_collection/vacuum_tree/vacuum_tree_log1', '.detail-copy.terminal'],
-  ['lore-ranked', '/marathon-lore/#marathon-lore/career/rating/rank', '.entry-card'],
+  ['lore-ranked', '/marathon-lore/#marathon-lore/season/rating/season_one_skin', '.entry-card'],
   ['lore-static', '/marathon-lore/entry/loot/weapon/secret_collection/biotoxic_disinjector/', '.lore-article h1'],
   ['tags', '/marathon-lore/#marathon-lore/tags', '.tag-item'],
   ['flash-boosts', '/flash-boosts/', '.boost-card'],
@@ -109,6 +109,27 @@ try {
         const layout = await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,body:document.body.scrollWidth,video:performance.getEntriesByType('resource').filter(r=>/\\.mp4(?:$|[?])/.test(r.name)).length,text:document.body.innerText.slice(0,180)})`);
         if (!ready) errors.push(`Did not render ${selector}`);
         if (layout.scroll > width + 1 || layout.body > width + 1) errors.push(`Horizontal page overflow: ${JSON.stringify(layout)}`);
+        if (ready && (width === 390 || width === 1440)) {
+          const themedScrollbars = await evaluate(`(() => {
+            const root = document.documentElement;
+            const inner = document.querySelector({
+              'flash-boosts': '.boost-build-body',
+              'lore-recording': '.detail-copy.terminal',
+              classic: '#terminal-body',
+            }[${JSON.stringify(name)}] || 'main');
+            const terminal = inner.matches('.detail-copy.terminal, #terminal-body');
+            const thumb = terminal ? '73, 139, 85' : '119, 139, 72';
+            const track = terminal ? '12, 23, 15' : '19, 28, 21';
+            if (matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)').matches) {
+              return getComputedStyle(root, '::-webkit-scrollbar-thumb').backgroundColor === 'rgb(119, 139, 72)' &&
+                getComputedStyle(inner, '::-webkit-scrollbar-thumb').backgroundColor === 'rgb(' + thumb + ')' &&
+                getComputedStyle(inner, '::-webkit-scrollbar-track').backgroundColor === 'rgb(' + track + ')';
+            }
+            return getComputedStyle(root).scrollbarColor === 'rgb(119, 139, 72) rgb(19, 28, 21)' &&
+              getComputedStyle(inner).scrollbarColor === 'rgb(' + thumb + ') rgb(' + track + ')';
+          })()`);
+          if (!themedScrollbars) errors.push('Page or inner scrollbar did not use the shared theme');
+        }
         if (ready && name === 'lore-title') {
           if (!await waitFor(`document.querySelector('.visual-media img').naturalWidth > 0`)) {
             errors.push('Lore title image did not load');
@@ -306,7 +327,14 @@ try {
           if (!await evaluate("document.querySelectorAll('.boost-card').length === 1 && document.querySelector('.boost-card h3').textContent === '裂片弹'")) {
             errors.push('Flash Boosts search omitted the original translation alias');
           }
-          await evaluate("document.querySelector('[data-add=shredder-rounds]').click()");
+          await evaluate("document.querySelector('.boost-tier-button[data-add=shredder-rounds][data-tier=\"3\"]').click()");
+          if (!await evaluate("document.querySelector('#boost-build-count').textContent === '1 / 6' && location.hash.includes('build=shredder-rounds:3') && document.querySelector('.boost-effect-summary dd').textContent === '11%'")) {
+            errors.push('Clicking a tier did not add a boost at that tier');
+          }
+          await evaluate("document.querySelector('.boost-tier-button[data-add=shredder-rounds][data-tier=\"1\"]').click()");
+          if (!await evaluate("document.querySelector('#boost-build-count').textContent === '1 / 6' && document.querySelector('.boost-effect-summary dd').textContent === '5%'")) {
+            errors.push('Clicking another tier did not replace the selected tier in the same slot');
+          }
           if (width <= 900) {
             await evaluate("document.querySelector('#boost-build-toggle').click()");
             if (!await evaluate("document.querySelector('#boost-build-panel').getBoundingClientRect().height > 0")) errors.push('Mobile build panel did not open');
@@ -341,8 +369,12 @@ try {
               errors.push('Language switch did not update the build effects and preserve the Flash Boosts filter');
             }
             await evaluate("document.querySelector('[data-lang=cn]').click()");
-            await evaluate("location.hash = 'build=shredder-rounds,mass-stabilizer,extinction-rounds,lightweight-composites,leeching-voltage,shield-disruptor'");
+            await evaluate("location.hash = 'build=shredder-rounds,extinction-rounds,leeching-voltage,mass-stabilizer,lightweight-composites,shield-disruptor'");
             if (await waitFor("document.querySelectorAll('.boost-effect-summary').length === 6")) {
+              const groups = await evaluate("[...document.querySelectorAll('.boost-effect-group')].map(group => [group.querySelector('h4').textContent, group.querySelectorAll('li').length])");
+              if (JSON.stringify(groups) !== JSON.stringify([['重型弹药', 2], ['MIPS 弹药', 2], ['电流轻电池', 2]])) {
+                errors.push('Build effects did not group interleaved boosts by ammo type');
+              }
               const summaries = await evaluate("[...document.querySelectorAll('.boost-effect-summary')].map(row => ({ effect: row.querySelector('p').textContent, value: row.querySelector('dd').textContent }))");
               if (!summaries[0].effect.includes('无护盾') || !summaries[5].effect.includes('对护盾') || summaries[0].value !== '5%' || summaries[5].value !== '5%') {
                 errors.push('Build effects did not keep differently scoped damage bonuses separate');
@@ -353,6 +385,14 @@ try {
               }
               const effectsShot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
               await fs.writeFile(path.join(output, `flash-boosts-effects-${width}.png`), Buffer.from(effectsShot.data, 'base64'));
+              await evaluate("document.querySelector('.boost-tier-button[data-add=shield-disruptor][data-tier=\"4\"]').click()");
+              if (!await evaluate("document.querySelector('#boost-build-count').textContent === '6 / 6' && document.querySelector('.boost-effect-group:last-child li:last-child dd').textContent === '14%'")) {
+                errors.push('Tier selection could not update an existing boost in a full build');
+              }
+              await evaluate("document.querySelector('.boost-tier-button[data-add=thermal-energizer]').click()");
+              if (!await evaluate("document.querySelector('#boost-build-count').textContent === '6 / 6' && !document.querySelector('[data-build-slug=thermal-energizer]') && !document.querySelector('#boost-full').hidden")) {
+                errors.push('A tier button added a seventh boost or failed to show the full-build warning');
+              }
             } else {
               errors.push('Shared build did not show all six effect summaries');
             }

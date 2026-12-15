@@ -232,6 +232,7 @@ function renderCatalog() {
     return words.every((word) => searchIndex.get(boost.slug).includes(word));
   });
   get('count').textContent = copy.count(matches.length, boosts.length);
+  get('tier-hint').hidden = matches.length === 0;
   get('reset').hidden = !state.query && filters.every((field) => state[field] === 'all');
   get('results').innerHTML = matches.length
     ? matches.map((boost) => renderCard(boost, copy)).join('')
