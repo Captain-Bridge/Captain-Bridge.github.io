@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T19:30:10.790Z",
+  "generatedAt": "2026-12-15T17:30:08.920Z",
   "locale": "multi",
   "primaryLanguage": "en",
   "availableLanguages": [
@@ -7,11 +7,11 @@
     "zh"
   ],
   "source": "bungie-contentstack",
-  "total": 81,
-  "count": 81,
+  "total": 82,
+  "count": 82,
   "itemsPerPage": 8,
   "bilingualSummary": {
-    "bilingualCount": 71,
+    "bilingualCount": 72,
     "englishOnlyCount": 10,
     "chineseOnlyCount": 0,
     "englishOnly": [
@@ -84,6 +84,109 @@
     "generatedCount": 10
   },
   "items": [
+    {
+      "id": "bltd9af36dd3898aa89",
+      "slug": "marathon_update_1_3_0_1",
+      "pathSlug": "marathon-update-1-3-0-1",
+      "category": "updates",
+      "author": "Marathon Dev Team",
+      "publishedAt": "2026-12-15T17:00:00.000Z",
+      "articlePath": "/marathon_update_1_3_0_1",
+      "articleUrl": {
+        "en": "https://www.bungie.net/7/en-us/News/Article/marathon_update_1_3_0_1",
+        "zh": "https://www.bungie.net/7/zh-chs/News/Article/marathon_update_1_3_0_1"
+      },
+      "localPath": "/news/articles/marathon-update-1-3-0-1/",
+      "matchType": "bilingual",
+      "languages": {
+        "en": true,
+        "zh": true
+      },
+      "taxonomies": [
+        {
+          "taxonomy_uid": "game",
+          "term_uid": "marathon"
+        }
+      ],
+      "images": {
+        "primary": {
+          "title": "Front_Page_Banner_1920x590.jpg",
+          "url": "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt2da9ceda8d899126/69af552377fad000083ddd4a/Front_Page_Banner_1920x590.jpg",
+          "permanentUrl": "Permanent URL Not Defined!",
+          "filename": "Front_Page_Banner_1920x590.jpg",
+          "contentType": "image/jpeg",
+          "description": null,
+          "dimension": {
+            "width": 1920,
+            "height": 590
+          }
+        },
+        "cover": [
+          {
+            "title": "Front_Page_Banner_1920x590.jpg",
+            "url": "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt2da9ceda8d899126/69af552377fad000083ddd4a/Front_Page_Banner_1920x590.jpg",
+            "permanentUrl": "Permanent URL Not Defined!",
+            "filename": "Front_Page_Banner_1920x590.jpg",
+            "contentType": "image/jpeg",
+            "description": null,
+            "dimension": {
+              "width": 1920,
+              "height": 590
+            }
+          }
+        ],
+        "mobile": [
+          {
+            "title": "Front_Page_Mobile_1080x1080.jpg",
+            "url": "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt526e46856af251e8/69af5523856e0e000832ee88/Front_Page_Mobile_1080x1080.jpg",
+            "permanentUrl": "Permanent URL Not Defined!",
+            "filename": "Front_Page_Mobile_1080x1080.jpg",
+            "contentType": "image/jpeg",
+            "description": null,
+            "dimension": {
+              "width": 1080,
+              "height": 1080
+            }
+          }
+        ],
+        "banner": [
+          {
+            "title": "Front_Page_Banner_1920x590.jpg",
+            "url": "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt2da9ceda8d899126/69af552377fad000083ddd4a/Front_Page_Banner_1920x590.jpg",
+            "permanentUrl": "Permanent URL Not Defined!",
+            "filename": "Front_Page_Banner_1920x590.jpg",
+            "contentType": "image/jpeg",
+            "description": null,
+            "dimension": {
+              "width": 1920,
+              "height": 590
+            }
+          }
+        ],
+        "inline": []
+      },
+      "metrics": {
+        "wordCount": 424,
+        "readMinutes": 2
+      },
+      "content": {
+        "en": {
+          "title": "Marathon Update 1.3.0.1",
+          "subtitle": "The one about holding spacebar in Deathmatch",
+          "bodyHtml": "<h2>Deathmatch</h2><ul><li>Adjusted the map rotation timer to be 45 minutes (down from 90 minutes).</li><li>Fixed an issue where holding the spacebar after dying in Deathmatch would cause players to immediately leave the match.</li></ul><h2>Item Economy</h2><ul><li>Reduced the chance for the Compiler Ganglion to drop from sources outside of Cryo Archive.</li><li>Adjusted Expedition Run Series rewards to require 2 Challenge run completions in a single series (6+ runs) to receive top tier drops.</li><li>Fixed an issue where the Maverick Schema did not unlock the weapon for purchase from The Armory after exfil.</li></ul><h2>Combat</h2><h3>Weapons</h3><ul><li>Fixed an issue where the zoom level of an optics mod unintentionally increased the Range stat on the KKV, Magnum, and M77.</li></ul><h2>User Interface and Experience</h2><ul><li>Fixed an issue where players could get locked into Crew Fill Off for Deathmatch, preventing them from readying up for the activity.</li><li>Fixed a visual issue causing the Backpack slot to always display an incorrect locked message.</li><li>Fixed an issue causing certain objective waypoints to access the Tick Queen in Expedition to not appear for players other than the Crew leader.</li></ul><h2>Contracts</h2><ul><li>Fixed an issue where the Perfect Consumer contract item would not respawn for additional crews completing the contract.</li><li>Fixed an issue where the Flame Test contract did not progress properly when multiple crews attempted to complete it.</li></ul><h2>Codex</h2><ul><li>Fixed an issue that could cause Tick Queen kills to not unlock corresponding Codex entries.</li><li>Fixed an issue where the Symbiosis Completionist challenge would award players with the incorrect emblem.</li><li>Fixed an issue where claiming a Run Series Reward higher than Tier 9 did not complete the Run Series Tier 9 Codex entry.</li><li>Reduced requirements to complete the Play Nice challenge, from 10 Rook exfils with other Runners not in your crew to 3.</li></ul><h2>Zones</h2><ul><li>Fixed an issue that caused foliage to not load in for players on PlayStation 5 consoles.</li><li>Fixed an issue causing crashes for Xbox users while in LIMBO.</li><li>Fixed an issue that could cause Expedition runs on Night Marsh to fail to progress while still active.</li></ul><h2>Stability</h2><ul><li>Fixed an issue where new players in Korea were encountering blank screens on game launch.</li><li>Fixed an issue causing players to experience an increased volume of Passionfruit errors in Expedition.</li><li>Fixed an issue that could cause game crashes in rare interactions with grenades.</li><li>Fixed issues that could cause GPU hangs when prepping for a run.</li></ul><h2>General</h2><ul><li>Fixed an issue causing some claimed Twitch Drops to not appear in-game.</li><li>Fixed Store items with incorrect names or descriptions.</li><li>Updated certain platform achievements to match Symbiosis updates.&nbsp;</li></ul>",
+          "bodyText": "Deathmatch Adjusted the map rotation timer to be 45 minutes (down from 90 minutes). Fixed an issue where holding the spacebar after dying in Deathmatch would cause players to immediately leave the match. Item Economy Reduced the chance for the Compiler Ganglion to drop from sources outside of Cryo Archive. Adjusted Expedition Run Series rewards to require 2 Challenge run completions in a single series (6+ runs) to receive top tier drops. Fixed an issue where the Maverick Schema did not unlock the weapon for purchase from The Armory after exfil. Combat Weapons Fixed an issue where the zoom level of an optics mod unintentionally increased the Range stat on the KKV, Magnum, and M77. User Interface and Experience Fixed an issue where players could get locked into Crew Fill Off for Deathmatch, preventing them from readying up for the activity. Fixed a visual issue causing the Backpack slot to always display an incorrect locked message. Fixed an issue causing certain objective waypoints to access the Tick Queen in Expedition to not appear for players other than the Crew leader. Contracts Fixed an issue where the Perfect Consumer contract item would not respawn for additional crews completing the contract. Fixed an issue where the Flame Test contract did not progress properly when multiple crews attempted to complete it. Codex Fixed an issue that could cause Tick Queen kills to not unlock corresponding Codex entries. Fixed an issue where the Symbiosis Completionist challenge would award players with the incorrect emblem. Fixed an issue where claiming a Run Series Reward higher than Tier 9 did not complete the Run Series Tier 9 Codex entry. Reduced requirements to complete the Play Nice challenge, from 10 Rook exfils with other Runners not in your crew to 3. Zones Fixed an issue that caused foliage to not load in for players on PlayStation 5 consoles. Fixed an issue causing crashes for Xbox users while in LIMBO. Fixed an issue that could cause Expedition runs on Night Marsh to fail to progress while still active. Stability Fixed an issue where new players in Korea were encountering blank screens on game launch. Fixed an issue causing players to experience an increased volume of Passionfruit errors in Expedition. Fixed an issue that could cause game crashes in rare interactions with grenades. Fixed issues that could cause GPU hangs when prepping for a run. General Fixed an issue causing some claimed Twitch Drops to not appear in-game. Fixed Store items with incorrect names or descriptions. Updated certain platform achievements to match Symbiosis updates.",
+          "excerpt": "The one about holding spacebar in Deathmatch"
+        },
+        "zh": {
+          "title": "《失落星船：马拉松》更新1.3.0.1",
+          "subtitle": "关于在死斗中按住空格键导致的问题",
+          "bodyHtml": "<h2>死斗</h2><ul><li>地图轮换时间从90分钟缩短至45分钟。</li><li>修复了死斗中玩家死亡后按住空格键会立即退出比赛的问题。</li></ul><h2>物品经济</h2><ul><li>降低了通过低温档案室以外的来源获取编译者神经节的概率。</li><li>调整了远征连续疾行的奖励机制：玩家必须在一次连续疾行（至少6次疾行）中完成2次挑战疾行，才能获得最高阶的掉落奖励。</li><li>修复了独行侠方案未能在撤离后解锁武器，导致无法在军械库购买的问题。</li></ul><h2>战斗</h2><h3>武器</h3><ul><li>修复了瞄准镜模组的缩放倍率会意外提升KKV、马格南和M77射程属性的问题。</li></ul><h2>用户界面和体验</h2><ul><li>修复了死斗中玩家的团队补位选项可能卡在“关闭”状态，导致无法准备就绪的问题。</li><li>修复了背包栏始终错误显示已锁定消息的问题。</li><li>修复了远征中，除队长外的其他队员无法看到部分前往虱虫女王所在地的目标路径点的问题。</li></ul><h2>合约</h2><ul><li>修复了已有其他团队接取并完成“完美消耗者”合约时，合约物品不会重新刷新的问题。</li><li>修复了多个团队同时进行“火焰测试”合约时出现的进度异常。</li></ul><h2>百科</h2><ul><li>修复了击杀虱虫女王后未能解锁相应百科条目的问题。</li><li>修复了“共生达成者”挑战奖励的徽标不正确的问题。</li><li>修复了领取9阶以上的连续疾行奖励后，9阶连续疾行的百科条目仍未完成的问题。</li><li>“友好相处”挑战的要求从与非本队的其他疾行者共同完成10次鲁克撤离下调为3次。</li></ul><h2>区域</h2><ul><li>修复了游戏在PlayStation 5主机上无法加载植被的问题。</li><li>修复了Xbox玩家在间域游玩时出现游戏崩溃的问题。</li><li>修复了夜间沼泽的远征疾行在处于进行状态时仍可能无法推进进度的问题。</li></ul><h2>稳定性</h2><ul><li>修复了韩国的新玩家在启动游戏时出现空白屏幕的问题。</li><li>修复了玩家在远征中频繁遭遇Passionfruit错误的问题。</li><li>修复了在少数情况下与手雷交互可能导致游戏崩溃的问题。</li><li>修复了玩家准备开始疾行时可能导致GPU挂起的问题。</li></ul><h2>综合</h2><ul><li>修复了部分已领取的Twitch掉落奖励未在游戏中显示的问题。</li><li>修复了商店中部分物品名称或描述有误的问题。</li><li>更新了部分平台成就，使其与共生更新保持一致。 </li></ul>",
+          "bodyText": "死斗 地图轮换时间从90分钟缩短至45分钟。 修复了死斗中玩家死亡后按住空格键会立即退出比赛的问题。 物品经济 降低了通过低温档案室以外的来源获取编译者神经节的概率。 调整了远征连续疾行的奖励机制：玩家必须在一次连续疾行（至少6次疾行）中完成2次挑战疾行，才能获得最高阶的掉落奖励。 修复了独行侠方案未能在撤离后解锁武器，导致无法在军械库购买的问题。 战斗 武器 修复了瞄准镜模组的缩放倍率会意外提升KKV、马格南和M77射程属性的问题。 用户界面和体验 修复了死斗中玩家的团队补位选项可能卡在“关闭”状态，导致无法准备就绪的问题。 修复了背包栏始终错误显示已锁定消息的问题。 修复了远征中，除队长外的其他队员无法看到部分前往虱虫女王所在地的目标路径点的问题。 合约 修复了已有其他团队接取并完成“完美消耗者”合约时，合约物品不会重新刷新的问题。 修复了多个团队同时进行“火焰测试”合约时出现的进度异常。 百科 修复了击杀虱虫女王后未能解锁相应百科条目的问题。 修复了“共生达成者”挑战奖励的徽标不正确的问题。 修复了领取9阶以上的连续疾行奖励后，9阶连续疾行的百科条目仍未完成的问题。 “友好相处”挑战的要求从与非本队的其他疾行者共同完成10次鲁克撤离下调为3次。 区域 修复了游戏在PlayStation 5主机上无法加载植被的问题。 修复了Xbox玩家在间域游玩时出现游戏崩溃的问题。 修复了夜间沼泽的远征疾行在处于进行状态时仍可能无法推进进度的问题。 稳定性 修复了韩国的新玩家在启动游戏时出现空白屏幕的问题。 修复了玩家在远征中频繁遭遇Passionfruit错误的问题。 修复了在少数情况下与手雷交互可能导致游戏崩溃的问题。 修复了玩家准备开始疾行时可能导致GPU挂起的问题。 综合 修复了部分已领取的Twitch掉落奖励未在游戏中显示的问题。 修复了商店中部分物品名称或描述有误的问题。 更新了部分平台成就，使其与共生更新保持一致。",
+          "excerpt": "关于在死斗中按住空格键导致的问题",
+          "source": "official"
+        }
+      }
+    },
     {
       "id": "blt6d0502bb955089d0",
       "slug": "symbiosis_to_evolved",
