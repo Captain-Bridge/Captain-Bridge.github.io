@@ -241,11 +241,11 @@
             },
             {
               "id": "vacuum_tree",
-              "title": "真空封装盆栽",
+              "title": "真空封装盆栽树",
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree_icon.webp",
-              "summary": "携带真空封装盆栽撤离。",
+              "summary": "携带真空封装盆栽树撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree.md",
               "image": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree.webp",
               "logs": [
@@ -336,7 +336,7 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/patent_assets_log.webp",
                   "meta": [
                     "UESC",
-                    "usec马拉松号",
+                    "uesc马拉松号",
                     "特莱克斯外星工业"
                   ]
                 },
@@ -349,7 +349,7 @@
                     "人工智能",
                     "赛博艾克米",
                     "杜兰德尔",
-                    "特莱克斯外星企业",
+                    "特莱克斯外星工业",
                     "UESC马拉松号"
                   ]
                 },
@@ -678,25 +678,27 @@
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
-                    "纽卡洛里"
+                    "违禁品",
+                    "纽卡洛里",
+                    "uesc马拉松号"
                   ]
                 }
               ]
             },
             {
               "id": "I_zkm",
-              "title": "个人日志：I · 兹库明",
+              "title": "个人日志：I·库兹明",
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm_icon.webp",
-              "summary": "携带I · 兹库明撰写的个人日志撤离。",
+              "summary": "携带I·库兹明撰写的个人日志撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm.md",
               "image": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm_icon.webp",
                   "id": "I_zkm_log1",
-                  "title": "个人日志：I · 兹库明",
+                  "title": "个人日志：I·库兹明",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/log1.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm_log.webp",
                   "meta": [
@@ -709,7 +711,7 @@
                 },
                 {
                   "id": "I_zkm_log2",
-                  "title": "个人日志：I · 兹库明",
+                  "title": "个人日志：I·库兹明",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/log2.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm_log.webp",
                   "meta": [
@@ -722,7 +724,7 @@
                 },
                 {
                   "id": "I_zkm_log3",
-                  "title": "个人日志：I · 兹库明",
+                  "title": "个人日志：I·库兹明",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/log3.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm_log.webp",
                   "meta": [
@@ -736,7 +738,7 @@
                 },
                 {
                   "id": "I_zkm_log4",
-                  "title": "个人日志：I · 兹库明",
+                  "title": "个人日志：I·库兹明",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/log4.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm_log.webp",
                   "meta": [
@@ -835,7 +837,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_icon.webp",
-              "summary": "携带真菌渗透撤离。",
+              "summary": "携带真菌渗透文件撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.md",
               "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.webp",
               "logs": [
@@ -863,7 +865,7 @@
                 },
                 {
                   "id": "Fungal_Infiltration_03",
-                  "title": "疑似纵火",
+                  "title": "事件报告：疑似纵火",
                   "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_03.md",
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_log.webp",
                   "meta": [
@@ -1218,7 +1220,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_extract_icon.webp",
-              "summary": "从外恐怖沼泽成功撤离。",
+              "summary": "从恐怖沼泽成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_extract.md",
               "image": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_extract.webp"
             }
@@ -1637,11 +1639,11 @@
             },
             {
               "id": "hermit_rations",
-              "title": "隐式口粮",
+              "title": "隐士口粮",
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations_icon.webp",
-              "summary": "携带隐式口粮撤离。",
+              "summary": "携带收集隐士口粮撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations.md",
               "image": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations.webp",
               "logs": [
@@ -1771,7 +1773,7 @@
                 },
                 {
                   "id": "brain_record_log4",
-                  "title": "加布里埃尔",
+                  "title": "脑域记录：加布里埃尔",
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record_log.webp",
                   "meta": [
@@ -1875,6 +1877,7 @@
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
+                    "传染病",
                     "乔伊"
                   ]
                 },
@@ -2102,7 +2105,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_extract_icon.webp",
-              "summary": "从外恐怖沼泽（夜间）成功撤离。",
+              "summary": "从恐怖沼泽（夜间）成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_extract.md",
               "image": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_extract.webp"
             }
@@ -2260,7 +2263,7 @@
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_icon.webp",
                   "id": "sklk_research_log1",
-                  "title": "已归档的行星研究",
+                  "title": "已归档的行星调查",
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/log1.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "meta": [
@@ -2296,7 +2299,7 @@
                 },
                 {
                   "id": "sklk_research_log4",
-                  "title": "斯科拉克鸟模仿",
+                  "title": "斯科拉鸟模仿",
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/log4.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "audio": {
@@ -2344,13 +2347,13 @@
                   "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/log1.md",
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide_log.webp",
                   "meta": [
-                    "0737",
+                    "0307",
                     "指挥部理事会",
                     "事件",
                     "新卡斯卡迪亚",
-                    "D · 里德",
+                    "d·里德",
                     "安全指挥部",
-                    "UESC马拉松号"
+                    "uesc马拉松号"
                   ]
                 },
                 {
@@ -2563,7 +2566,7 @@
             },
             {
               "id": "dead_end",
-              "title": "秘密传递点信息",
+              "title": "秘密传递点消息",
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/dead_end/dead_end_icon.webp",
@@ -2780,7 +2783,7 @@
                     "拘留",
                     "主体性",
                     "非肉身存在",
-                    "去肉体化"
+                    "去肉身化"
                   ]
                 },
                 {
@@ -3102,7 +3105,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_extract_icon.webp",
-              "summary": "从外前哨成功撤离。",
+              "summary": "从前哨成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_extract.md",
               "image": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_extract.webp"
             }
@@ -3966,7 +3969,7 @@
             },
             {
               "id": "archive_announcement",
-              "title": "档案公告",
+              "title": "档案公告记录",
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_icon.webp",
@@ -4075,7 +4078,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_extract_icon.webp",
-              "summary": "从外低温档案室成功撤离。",
+              "summary": "从低温档案室成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_extract.md",
               "image": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_extract.webp"
             }
@@ -4154,7 +4157,7 @@
               "logs": [
                 {
                   "id": "cryo_archive_biostock",
-                  "title": "低温档案室：生物储存区内",
+                  "title": "低温档案室：生物储存区",
                   "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/explore/cryo_archive_biostock.md",
                   "image": "/marathon-lore/content/docs/world/cryo_archive/explore/cryo_archive_biostock.webp",
                   "meta": [
@@ -5121,7 +5124,7 @@
               "id": "DNA_access",
               "title": "DNA网络权限：已获取",
               "count": "已完成",
-              "summary": "带着点人工智能子程序01-06撤离"
+              "summary": "带着人工智能子程序01-06撤离。"
             }
           ]
         },
@@ -5750,7 +5753,7 @@
               "logs": [
                 {
                   "id": "frost_warden",
-                  "title": "威胁：UESC冰霜看守者",
+                  "title": "UESC冰霜看守者",
                   "bodyFile": "/marathon-lore/content/docs/world/activity/frost_warden.md",
                   "image": "/marathon-lore/content/docs/world/activity/frost_warden.webp",
                   "meta": [

@@ -2548,6 +2548,36 @@ body {
   border:0
 }
 
+.store-card-media.store-emblem .store-image {
+  width:36%;
+  height:auto;
+  border-radius:50%;
+}
+
+.store-card-media.store-banner .store-image {
+  width:78%;
+  height:auto;
+}
+
+.store-card-media:is(.store-emblem,.store-banner) {
+  justify-content:center;
+  padding-bottom:48px;
+}
+
+.store-card-footer .store-price {
+  margin:auto auto auto 8px;
+  min-width:0;
+  min-height:26px;
+  padding:4px 7px;
+  gap:4px;
+  font-size:14px;
+}
+
+.store-card-footer .store-price-mark {
+  width:15px;
+  height:15px;
+}
+
 .store-card-footer {
   position:absolute;
   right:0;

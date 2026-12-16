@@ -35,7 +35,7 @@
 ​    [LOOP]
 
 ​    [EXECUTE]优化：乌鲁斯拉格纳<span style="color:rgb(55, 134, 246)">[2]</span>
-​    [UNTIL]数据：数据采集
+​    [UNTIL]数据：采集
 
 ​    [UPDATE]状态：预备
 ​    [EXECUTE]数据;解析

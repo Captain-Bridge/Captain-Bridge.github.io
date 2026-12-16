@@ -260,6 +260,12 @@
   font-weight: 400;
   line-height: 1.7;
 }
+.site-design.marathon-lore-page .detail-stage-terminal .detail-copy.terminal:only-child {
+  grid-column: 1 / -1;
+  width: 100%;
+  max-width: 52em;
+  margin-inline: auto;
+}
 .site-design.marathon-lore-page .detail-stage-terminal .terminal hr { border-top: 2px dashed #00a841; margin: 18px 0 26px; }
 .site-design.marathon-lore-page .detail-stage-terminal .visual-pane { height: 100%; max-height: none; padding: 0; overflow: hidden; background: #0e0f13; }
 .site-design.marathon-lore-page .detail-stage-terminal .visual-media { flex: 1 1 auto; padding: 0; align-items: center; }
@@ -302,9 +308,12 @@
 .site-design.site-store .store-bundle-grid { grid-template-columns: repeat(var(--store-grid-columns), minmax(0, 1fr)) !important; }
 .site-design.site-store .store-bundle-grid .store-bundle-featured { grid-column: 1 / -1 !important; }
 .site-design.site-store .store-bundle-grid .store-bundle-small { grid-column: span 1 !important; }
-.site-design.site-store .store-card { border-color: #35473c; background: #101813; box-shadow: none; }
+.site-design.site-store .store-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-color: #35473c; background: #101813; box-shadow: none; }
+.site-design.site-store .store-card-media { position: relative; width: 100%; height: 100%; padding: 0; }
 .site-design.site-store .store-card:hover { border-color: #35473c; transform: translateY(-3px); box-shadow: 0 7px 0 #cbd7b7; }
-.site-design.site-store .store-card-footer { background: #101813; border-top: 1px solid #35473c; color: #f0f3ed; padding: 14px 16px; }
+.site-design.site-store .store-card-footer { position: static; background: #101813; border-top: 1px solid #35473c; color: #f0f3ed; padding: 10px 12px; }
+.site-design.site-store .store-card-copy { padding: 0; }
+.site-design.site-store .store-card-copy > * { max-width: 100%; }
 .site-design.site-store .store-card-copy strong { color: #f0f3ed; font-size: 17px; }.site-design.site-store .store-card-copy small { color: #aeb9b0; font-size: 10px; }
 .site-design.site-store .store-detail-layout { grid-template-columns: minmax(300px,.85fr) minmax(0,1.15fr); border: 1px solid #35473c; background: #101813; }
 .site-design.site-store .store-title-rail { display: none; }

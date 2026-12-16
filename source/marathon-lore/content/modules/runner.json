@@ -81,7 +81,7 @@
               "id": "watch_it",
               "title": "看好了！",
               "count": "已完成",
-              "summary": "完成所有暴徒精通挑战。",
+              "summary": "完成暴徒精通挑战。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/vandal/watch_it_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/vandal/watch_it.md",
@@ -103,19 +103,19 @@
               "id": "let's_go",
               "title": "走你！",
               "count": "已完成",
-              "summary": "使用破坏炮将一名疾行者送入空中后将其击败。"
+              "summary": "使用破坏炮将一名疾行者送入空中后将其消灭。"
             },
             {
               "id": "on_the_top",
               "title": "看上面！",
               "count": "已完成",
-              "summary": "从20米高空击败一名疾行者。"
+              "summary": "从20米高空消灭一名疾行者。"
             },
             {
               "id": "face_to_face_greeting",
               "title": "贴脸问候",
               "count": "已完成",
-              "summary": "在动力滑行后使用霰弹枪击败一名疾行者。"
+              "summary": "在动力滑行后使用霰弹枪消灭一名疾行者。"
             },
             {
               "id": "warden_hunter_vandal",
@@ -228,7 +228,7 @@
               "id": "triage_mastery",
               "title": "战地医生",
               "count": "已完成",
-              "summary": "完成所有救援精通挑战。",
+              "summary": "完成救援精通挑战。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/triage/triage_mastery_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/triage/triage_mastery.md",
@@ -236,9 +236,9 @@
             },
             {
               "id": "triage_mastery_1",
-              "title": "救死扶伤",
+              "title": "救死致伤",
               "count": "已完成",
-              "summary": "通过一次重启+激活同时击中一个敌对目标和一名队员。"
+              "summary": "通过一次重启+激活同时击中一个敌对疾行者和一名队员。"
             },
             {
               "id": "triage_mastery_2",
@@ -250,7 +250,7 @@
               "id": "triage_mastery_3",
               "title": "最佳防御···",
               "count": "已完成",
-              "summary": "⚡︎使用电池过充时对一名UESC指挥官释放电磁脉冲。"
+              "summary": "⚡︎使用电池过充对一名UESC指挥官释放电磁脉冲。"
             },
             {
               "id": "triage_mastery_4",
@@ -375,7 +375,7 @@
               "id": "destroyer_mastery",
               "title": "超级士兵",
               "count": "已完成",
-              "summary": "完成所有毁灭者精通挑战。",
+              "summary": "完成毁灭者精通挑战。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/destroyer/destroyer_mastery_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/destroyer/destroyer_mastery.md",
@@ -385,31 +385,31 @@
               "id": "destroyer_mastery_1",
               "title": "寻烟觅敌",
               "count": "已完成",
-              "summary": "在搜索摧毁期间击败一名躲在烟雾中的疾行者。"
+              "summary": "在搜索摧毁激活期间消灭一名蹲伏于烟雾中的疾行者。"
             },
             {
               "id": "destroyer_mastery_2",
               "title": "追击歼灭",
               "count": "已完成",
-              "summary": "在使用战术冲刺后短时间内击败一名疾行者。"
+              "summary": "在使用战术冲刺后短时间内消灭一名疾行者。"
             },
             {
               "id": "destroyer_mastery_3",
               "title": "拉近距离",
               "count": "已完成",
-              "summary": "在使用推进器后短时间内使用霰弹枪击败一名疾行者。"
+              "summary": "在使用推进器后短时间内使用霰弹枪消灭一名疾行者。"
             },
             {
               "id": "destroyer_mastery_4",
               "title": "掩护逃跑",
               "count": "已完成",
-              "summary": "在撤离成功前一刻使用防暴路障格挡伤害。"
+              "summary": "在成功撤离前一刻使用防暴路障格挡显著伤害。"
             },
             {
               "id": "destroyer_mastery_5",
               "title": "干得漂亮",
               "count": "已完成",
-              "summary": "使用战术冲刺突破玻璃窗后击败一名疾行者。"
+              "summary": "使用战术冲刺突破玻璃窗后消灭一名疾行者。"
             },
             {
               "id": "warden_hunter_Destroyer",
@@ -522,7 +522,7 @@
               "id": "assassin_mastery",
               "title": "隐身",
               "count": "已完成",
-              "summary": "完成所有刺客精通挑战。",
+              "summary": "完成刺客精通挑战。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/assassin/assassin_mastery_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/assassin/assassin_mastery.md",
@@ -532,7 +532,7 @@
               "id": "assassin_mastery_1",
               "title": "隐藏打击",
               "count": "已完成",
-              "summary": "在解除隐身后3秒内用匕首击败一名疾行者。"
+              "summary": "在解除隐身后3秒内用匕首消灭一名疾行者。"
             },
             {
               "id": "assassin_mastery_2",
@@ -556,13 +556,13 @@
               "id": "assassin_mastery_5",
               "title": "机会主义",
               "count": "已完成",
-              "summary": "利用敌方的烟雾隐身后击败一名疾行者。"
+              "summary": "利用敌方的烟雾隐身后消灭一名疾行者。"
             },
             {
               "id": "warden_hunter_Assassin",
               "title": "看守者猎人：刺客",
               "count": "已完成",
-              "summary": "使用刺客外壳消灭一个UESC看守者。"
+              "summary": "使用刺客外壳消灭一名UESC看守者。"
             },
             {
               "id": "Praetorian_hunter_Assassin",
@@ -574,13 +574,13 @@
               "id": "tick_queen_hunter_Assassin",
               "title": "虱虫女王猎人：刺客",
               "count": "已完成",
-              "summary": "使用刺客外壳消灭一个虱虫女王。"
+              "summary": "使用刺客外壳消灭一名虱虫女王。"
             },
             {
               "id": "compiler_hunter_Assassin",
               "title": "编译者猎人：刺客",
               "count": "已完成",
-              "summary": "使用刺客外壳消灭一个编译者。"
+              "summary": "使用刺客外壳消灭一名编译者。"
             },
             {
               "id": "Prestige_hunter_Assassin",
@@ -669,7 +669,7 @@
               "id": "thief_mastery",
               "title": "盗贼大师",
               "count": "已完成",
-              "summary": "完成所有盗贼精通挑战。",
+              "summary": "完成盗贼精通挑战。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/thief/thief_mastery_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/thief/thief_mastery.md",
@@ -679,7 +679,7 @@
               "id": "thief_mastery_1",
               "title": "破碎希望",
               "count": "已完成",
-              "summary": "在利用抓钩破入玻璃窗后击败一名疾行者。"
+              "summary": "在利用抓钩破入玻璃窗后消灭一名疾行者。"
             },
             {
               "id": "thief_mastery_2",
@@ -816,7 +816,7 @@
               "id": "recon_mastery",
               "title": "顶级掠食者",
               "count": "已完成",
-              "summary": "完成所有侦察精通挑战。",
+              "summary": "完成侦察精通挑战。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/recon/recon_mastery_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/recon/recon_mastery.md",
@@ -832,7 +832,7 @@
               "id": "recon_mastery_2",
               "title": "逆转乾坤",
               "count": "已完成",
-              "summary": "在检测到标记后的30秒内击败一名疾行者。"
+              "summary": "在检测到标记后的30秒内消灭一名疾行者。"
             },
             {
               "id": "recon_mastery_3",
@@ -844,13 +844,13 @@
               "id": "recon_mastery_4",
               "title": "三连胜",
               "count": "已完成",
-              "summary": "再一次回声脉冲激活期间击败3名疾行者。"
+              "summary": "在一次回声脉冲激活期间消灭3名疾行者。"
             },
             {
               "id": "recon_mastery_5",
               "title": "无处可藏",
               "count": "已完成",
-              "summary": "在目标锁定装置激活时使用追踪无人机集中一个敌对目标。"
+              "summary": "在目标锁定装置激活时使用追踪无人机击中一个敌对目标。"
             },
             {
               "id": "warden_hunter_recon",
@@ -899,14 +899,14 @@
               "id": "rook_extraction",
               "title": "鲁克撤离",
               "count": "已完成",
-              "summary": "使用鲁克外壳撤离。",
+              "summary": "使用鲁克框架撤离。",
               "iconImage": "/marathon-lore/content/docs/runner/rook/rook_extraction_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_extraction.md",
               "image": "/marathon-lore/content/docs/runner/rook/rook_extraction.webp",
               "logs": [
                 {
                   "id": "rook_shell",
-                  "title": "鲁克外壳",
+                  "title": "鲁克框架",
                   "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_shell.md",
                   "image": "/marathon-lore/content/docs/runner/rook/rook_shell.webp",
                   "meta": [
@@ -919,7 +919,7 @@
               "id": "tatical_rook",
               "title": "战术鲁克",
               "count": "已完成",
-              "summary": "使用鲁克外壳的战术技能：信号遮蔽。",
+              "summary": "使用鲁克框架的战术技能：信号遮蔽。",
               "logs": [
                 {
                   "id": "rook_tatical",
@@ -936,7 +936,7 @@
               "id": "mainly_rook",
               "title": "主要鲁克",
               "count": "已完成",
-              "summary": "使用鲁克外壳的主要技能：复原。",
+              "summary": "使用鲁克框架的主要技能：复原。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/rook/mainly_rook_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/mainly_rook.md",
@@ -973,7 +973,7 @@
               "id": "rook_mastery_2",
               "title": "羊入狼群",
               "count": "已完成",
-              "summary": "在信号遮蔽激活时是用匕首击败或击倒一名敌对疾行者。",
+              "summary": "在信号遮蔽激活时使用匕首消灭或击倒一名敌对疾行者。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/rook/rook_mastery_2_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_mastery_2.md",
@@ -983,7 +983,7 @@
               "id": "rook_mastery_3",
               "title": "拾荒者",
               "count": "已完成",
-              "summary": "使用卢克框架，在配装价值至少3000的情况下撤离。",
+              "summary": "使用鲁克框架，在配装价值至少3000的情况下撤离。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/rook/rook_mastery_3_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_mastery_3.md",
@@ -1040,7 +1040,7 @@
               "logs": [
                 {
                   "id": "sentinel_tatical",
-                  "title": "哨兵：陷阱地雷",
+                  "title": "陷阱地雷",
                   "bodyFile": "/marathon-lore/content/docs/runner/sentinel/sentinel_tatical.md",
                   "image": "/marathon-lore/content/docs/runner/sentinel/sentinel_tatical.webp",
                   "meta": [
@@ -1061,7 +1061,7 @@
               "logs": [
                 {
                   "id": "sentinel_mainly",
-                  "title": "哨兵：防御系统",
+                  "title": "防御系统",
                   "bodyFile": "/marathon-lore/content/docs/runner/sentinel/sentinel_mainly.md",
                   "image": "/marathon-lore/content/docs/runner/sentinel/sentinel_mainly.webp",
                   "meta": [
@@ -1080,7 +1080,7 @@
               "id": "sentinel_mastery",
               "title": "哨兵大师",
               "count": "已完成",
-              "summary": "完成所有哨兵精通挑战。",
+              "summary": "完成哨兵精通挑战。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/sentinel/sentinel_mastery_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/sentinel/sentinel_mastery.md",
@@ -1163,7 +1163,7 @@
               "id": "bishop_extraction",
               "title": "毕肖撤离",
               "count": "已完成",
-              "summary": "使用毕肖外壳撤离。",
+              "summary": "使用毕肖框架撤离。",
               "iconImage": "/marathon-lore/content/docs/runner/bishop/bishop_extraction_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.md",
               "image": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.webp",
@@ -1183,7 +1183,7 @@
               "id": "mainly_bishop",
               "title": "主要毕肖",
               "count": "已完成",
-              "summary": "使用毕肖外壳的主要技能：天顶之刃。",
+              "summary": "使用毕肖框架的主要技能：天顶之刃。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/bishop/mainly_bishop_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/bishop/mainly_bishop.md",
@@ -1204,7 +1204,7 @@
               "id": "bishop_tatical",
               "title": "战术毕肖",
               "count": "已完成",
-              "summary": "使用毕肖外壳的战术技能：骇入苦无。",
+              "summary": "使用毕肖框架的战术技能：骇入苦无。",
               "logs": [
                 {
                   "id": "bishop_tatical",
@@ -1227,7 +1227,7 @@
               "id": "bishop_mastery",
               "title": "毕肖大师",
               "count": "已完成",
-              "summary": "完成所有毕肖精通挑战。",
+              "summary": "完成毕肖精通挑战。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/runner/bishop/bishop_mastery_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_mastery.md",
@@ -1237,7 +1237,7 @@
               "id": "bishop_mastery_1",
               "title": "长对角线",
               "count": "已完成",
-              "summary": "远距离使用苦无，通过精准伤害消灭一名敌对目标。"
+              "summary": "远距离使用骇入苦无，通过精准伤害消灭一名敌对目标。"
             },
             {
               "id": "bishop_mastery_2",
@@ -1267,31 +1267,31 @@
               "id": "warden_hunter_bishop",
               "title": "看守者猎人：毕肖",
               "count": "已完成",
-              "summary": "使用毕肖外壳消灭一个UESC看守者。"
+              "summary": "使用毕肖框架消灭一个UESC看守者。"
             },
             {
               "id": "Praetorian_hunter_bishop",
               "title": "禁卫军猎人：毕肖",
               "count": "已完成",
-              "summary": "使用毕肖外壳消灭一名异常禁卫军。"
+              "summary": "使用毕肖框架消灭一名异常禁卫军。"
             },
             {
               "id": "tick_queen_hunter_bishop",
               "title": "虱虫女王猎人：毕肖",
               "count": "已完成",
-              "summary": "使用毕肖外壳消灭一个虱虫女王。"
+              "summary": "使用毕肖框架消灭一个虱虫女王。"
             },
             {
               "id": "compiler_hunter_bishop",
               "title": "编译者猎人：毕肖",
               "count": "已完成",
-              "summary": "使用毕肖外壳消灭一个编译者。"
+              "summary": "使用毕肖框架消灭一个编译者。"
             },
             {
               "id": "Prestige_hunter_bishop",
               "title": "尊享掠夺者：毕肖",
               "count": "已完成",
-              "summary": "使用毕肖外壳携带一件尊享物品撤离。"
+              "summary": "使用毕肖框架携带一件尊享物品撤离。"
             }
           ]
         }

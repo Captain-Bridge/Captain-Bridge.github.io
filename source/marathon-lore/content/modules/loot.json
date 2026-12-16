@@ -47,7 +47,7 @@
               "id": "V75",
               "title": "V75 SCAR",
               "count": "已完成",
-              "summary": "在武器未过热的情况下快速完成2次消灭",
+              "summary": "在武器未过热的情况下快速连续完成2次消灭",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/V75_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V75.md",
@@ -73,7 +73,7 @@
               "id": "retaliator_LMG",
               "title": "复仇者轻机枪",
               "count": "已完成",
-              "summary": "在一次疾行中，在瞄准期间且激活护盾的情况下完成5次消灭",
+              "summary": "在一次疾行中，在瞄准期间且激活突击护盾的情况下完成5次消灭",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/retaliator_LMG_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/retaliator_LMG.md",
@@ -139,7 +139,7 @@
               "id": "twin_tap_HBR",
               "title": "双击重型战斗步枪",
               "count": "已完成",
-              "summary": "在7秒内完成2次消灭",
+              "summary": "在7秒内消灭完成2次消灭",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/twin_tap_HBR_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/twin_tap_HBR.md",
@@ -183,7 +183,7 @@
             },
             {
               "id": "magnum_MC",
-              "title": "马格南巨极",
+              "title": "马格南巨级",
               "count": "已完成",
               "summary": "在不进行填装的情况下通过精准伤害快速连续击败2个敌对目标。",
               "icon": "badge",
@@ -347,9 +347,9 @@
             },
             {
               "id": "KKV_9SD",
-              "title": "KKV_9SD",
+              "title": "KKV-9SD",
               "count": "已完成",
-              "summary": "使用KKV_9SD在10米内击败敌对目标。",
+              "summary": "使用KKV-9SD在10米内击败敌对目标。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/weapon/KKV_9SD_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/KKV_9SD.md",
@@ -506,7 +506,7 @@
               "id": "thrown_knife",
               "title": "飞刀",
               "count": "已完成",
-              "summary": "使用飞刀",
+              "summary": "使用飞刀消灭一名敌对目标。",
               "logs": [
                 {
                   "id": "thrown_knife",
@@ -729,8 +729,8 @@
                 }
               ]
             }
-          ] 
-        }        
+          ]
+        }
       ]
     },
     {
@@ -1274,7 +1274,7 @@
               "id": "reset_7",
               "title": "摇篮尊享7",
               "count": "已完成",
-              "summary": "重置摇篮7次且摇篮等级到达70。",
+              "summary": "重置摇篮7次且摇篮等级达到70。",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_title_icon.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_title.md",

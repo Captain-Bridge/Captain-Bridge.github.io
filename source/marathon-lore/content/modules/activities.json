@@ -105,7 +105,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery_icon.webp",
-              "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，成功完成远征中的挑战疾行。",
+              "summary": "与一名值得信赖的疾行者（疾行者连接）组队，成功完成远征中的挑战疾行。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery.md",
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery.webp"
             },
@@ -115,7 +115,7 @@
               "count": "已完成",
               "icon": "badge",
               "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team_icon.webp",
-              "summary": "在一次元整的挑战疾行期间，与一名值得信赖的疾行者（疾行者连接）组队，消灭虱虫女王。",
+              "summary": "在一次远征的挑战疾行期间，与一名值得信赖的疾行者（疾行者连接）组队，消灭虱虫女王。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team.md",
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team.webp"
             }

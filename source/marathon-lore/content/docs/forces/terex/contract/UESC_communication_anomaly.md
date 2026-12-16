@@ -1,9 +1,9 @@
 正在分析···
 文件类型：UESC通讯
-时期：现今
-交谈者：UESC上将苏莱拉[ID：SCUL]、UESC舰长奥瑞恩[ID：ORION]
+时期：现在
+交谈者：UESC上将苏莱拉[ID：CSUL]、UESC舰长奥瑞恩[ID：ORION]
 主题：UESC马拉松号任务优先级
-概要： UESC 上将苏莱拉和 UESC 舰长奥瑞恩之间,关于大仓五 IV 异常点的星际通话。
+概要： UESC 上将苏莱拉和 UESC 舰长奥瑞恩之间,关于天仓五 IV 异常点的星际通话。
 
 ---
 

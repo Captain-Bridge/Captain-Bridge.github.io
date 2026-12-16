@@ -1893,8 +1893,8 @@ function updateStoreGridLayout(root = appView) {
       grid.style.removeProperty('grid-template-rows');
       grid.style.removeProperty('grid-auto-rows');
     } else if (isBundle && grid.querySelector('.store-bundle-small')) {
-      const featuredAspect = 2210 / 990;
-      const smallAspect = 0.733;
+      const featuredAspect = 1672 / 744;
+      const smallAspect = 558 / 744;
       const fullWidth = grid.clientWidth - padding;
       const featuredHeight = fullWidth / featuredAspect;
       // availableWidth already excludes the inter-column gaps.
@@ -1927,14 +1927,16 @@ function storeCardMarkup(record, kind) {
       ? (record.layout.direction === 'vertical' ? 'store-tile-tall' : 'store-tile-wide')
       : 'store-tile-single');
   const imageFitClass = record.imageFit === 'cover' ? 'store-image-fit-cover' : 'store-image-fit-contain';
+  const profileClass = record.category === '档案徽标' ? 'store-emblem' : record.category === '档案背景' ? 'store-banner' : '';
   const eyebrow = isBundle
     ? `${record.itemIds?.length || 0} 件藏品`
     : (record.category || '商店藏品');
 
   return `
     <button class="store-card ${isBundle ? 'store-bundle-card' : 'store-item-card'} ${layoutClass}" type="button" data-kind="${dataKind}" data-store-id="${escapeHtml(record.id)}">
-      ${storeImageMarkup(record.coverImage, record.title, `store-card-media ${imageFitClass}`, true)}
+      ${storeImageMarkup(record.coverImage, record.title, `store-card-media ${imageFitClass} ${profileClass}`, true)}
       <span class="store-card-footer">
+        ${(profileClass || isBundle) && record.price ? storePriceMarkup(record.price, record.title) : ''}
         <span class="store-card-copy">
           <small>${escapeHtml(eyebrow)}</small>
           <strong>${escapeHtml(record.title)}</strong>
@@ -2201,7 +2203,7 @@ async function detailView(generation) {
     ...entry,
     image: isVariantB
       ? (entry.variantB?.image || entry.image)
-      : (activeLog?.image || entry.variantA?.image || entry.image),
+      : (activeLog?.image || entry.variantA?.image),
     title: isVariantB ? entry.title : (activeLog?.title || entry.title),
     accent: isVariantB ? 'blue' : 'green',
     icon: isVariantB
@@ -2218,7 +2220,7 @@ async function detailView(generation) {
   const copyMarkup = `<div class="${copyClass}" tabindex="0" role="region" aria-label="${escapeHtml(activeLog?.title || entry.title)}">${content}</div>`;
   const pair = isVariantB
     ? `${copyMarkup}${visual(visualSource, audioBlock)}`
-    : `${visual(visualSource, audioBlock)}${copyMarkup}`;
+    : `${visualSource.image || audioBlock ? visual(visualSource, audioBlock) : ''}${copyMarkup}`;
   const hasLogRail = activeVariant === 'a' && logs.length > 1;
   const layoutClass = hasLogRail ? 'detail-layout detail-layout-a' : 'detail-layout detail-layout-b';
   const railMarkup = hasLogRail

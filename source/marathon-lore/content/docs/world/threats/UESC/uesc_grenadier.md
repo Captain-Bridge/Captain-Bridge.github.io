@@ -13,7 +13,7 @@
 配置：高级战术作战指挥平台-演示型[ATCCP-D]
 制造：火星 UESC 战斗机器人研究部门
 
-序列号： STCP5161SXXXXX-D
+序列号： ATCCP5905SXXXXX-D
 
 ---
 

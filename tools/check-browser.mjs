@@ -372,7 +372,7 @@ try {
             await evaluate("location.hash = 'build=shredder-rounds,extinction-rounds,leeching-voltage,mass-stabilizer,lightweight-composites,shield-disruptor'");
             if (await waitFor("document.querySelectorAll('.boost-effect-summary').length === 6")) {
               const groups = await evaluate("[...document.querySelectorAll('.boost-effect-group')].map(group => [group.querySelector('h4').textContent, group.querySelectorAll('li').length])");
-              if (JSON.stringify(groups) !== JSON.stringify([['重型弹药', 2], ['MIPS 弹药', 2], ['电流轻电池', 2]])) {
+              if (JSON.stringify(groups) !== JSON.stringify([['重型弹药', 2], ['MIPS弹药', 2], ['伏特电池', 2]])) {
                 errors.push('Build effects did not group interleaved boosts by ammo type');
               }
               const summaries = await evaluate("[...document.querySelectorAll('.boost-effect-summary')].map(row => ({ effect: row.querySelector('p').textContent, value: row.querySelector('dd').textContent }))");
