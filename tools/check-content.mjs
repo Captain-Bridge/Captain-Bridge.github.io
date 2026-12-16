@@ -3,6 +3,30 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../source');
+
+// Static builds copy the committed snapshot without running the game exporter.
+export function checkEquipment(catalog, release) {
+  const allowed = new Set(Object.values(release.groups).flatMap(group => group.ids));
+  const items = new Map(catalog.items.map(item => [item.id, item]));
+  if (catalog.build !== release.build || catalog.checked !== release.checked || 'internal' in catalog ||
+      items.size !== allowed.size || items.size !== catalog.items.length || [...items.keys()].some(id => !allowed.has(id))) {
+    throw new Error('Equipment snapshot differs from the reviewed release');
+  }
+  const requireMod = id => {
+    if (items.get(id)?.kind !== 'mod') throw new Error('Invalid equipment mod reference ' + id);
+  };
+  for (const pool of Object.values(catalog.pools)) pool.forEach(requireMod);
+  for (const item of items.values()) {
+    item.preset?.forEach(requireMod);
+    for (const pool of item.pools || []) {
+      if (!catalog.pools[pool]?.length) throw new Error('Missing equipment pool ' + pool);
+    }
+    for (const id of Object.keys(item.changes || {})) {
+      if (items.get(id)?.kind !== 'weapon') throw new Error('Invalid equipment preview ' + id);
+    }
+  }
+}
+
 export async function checkContent(root = defaultRoot) {
   const files = [];
   async function walk(dir) {
@@ -32,7 +56,13 @@ export async function checkContent(root = defaultRoot) {
     }
   }
   for (const file of files.filter(file => file.endsWith('.json'))) {
-    try { visit(JSON.parse(await fs.readFile(file, 'utf8')), path.relative(root, file)); }
+    try {
+      const data = JSON.parse(await fs.readFile(file, 'utf8'));
+      if (file === path.join(root, 'equipment', 'equipment.json')) {
+        checkEquipment(data, JSON.parse(await fs.readFile(new URL('./equipment-live.json', import.meta.url), 'utf8')));
+      }
+      visit(data, path.relative(root, file));
+    }
     catch (error) { errors.push(`${file}: ${error.message}`); }
   }
   if (errors.length) throw new Error(`Content validation failed:\n${errors.join('\n')}`);

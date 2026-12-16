@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="按名称、品质、外壳和属性检索《失落星船：马拉松》武器、植入物、核心与武器配件，查阅游戏内武器面板、各级加成和效果原文。">
+  <title>装备图鉴 - 《失落星船：马拉松》中文站</title>
+  <link rel="stylesheet" href="/equipment/equipment.css">
+  <script type="module" src="/equipment/equipment.js"></script>
+</head>
+<body>
+  <main class="gear">
+    <header class="gear-head">
+      <div>
+        <p class="gear-kicker">MARATHON / EQUIPMENT</p>
+        <h1>装备图鉴</h1>
+      </div>
+      <button class="gear-text" id="gear-guide" type="button" aria-haspopup="dialog">数据说明 <span aria-hidden="true">↗</span></button>
+    </header>
+    <dialog id="gear-info" aria-labelledby="info-title">
+      <div class="gear-pair"><h2 id="info-title">数据说明</h2><form method="dialog"><button aria-label="关闭说明">×</button></form></div>
+      <p>核对日期 <span id="gear-checked"></span> · 游戏版本 1.3.0.1 · Steam 构建号 <span id="build-number"></span></p>
+      <h3>收录范围</h3>
+      <p>图鉴按物品编号和品质核对游戏内军械库、配装与奖励记录，并参照赛季更新和公开获取记录。只收录有可用依据的版本。补给、轮换和限时掉落可能随服务器调整。</p>
+      <p>芯片每种只列一个品质。独特武器的双芯片和其他专属效果列在武器详情中。团队死斗专用武器单独注明模式。</p>
+      <h3>武器与稀有度</h3>
+      <p>武器默认按系列排列，基础型在前，独特武器按品质从低到高排列，弹药受限版在同系列末尾。</p>
+      <p>武器面板按各型号的游戏内曲线、检视公式和显示精度计算，已计入固定预装模组的属性点。精准伤害显示倍率，射速单位为 RPM。临时效果、角色增益及对局中的动态修正未计入。</p>
+      <p>独特武器采用游戏内的稀有度颜色。物品表没有单独列出整把武器的品质，图鉴根据预装模组、赛季公告与公开掉落记录推定豪华、卓越或尊享。</p>
+      <h3>其他数值</h3>
+      <p>同部位的同名植入物合并为一款。色条表示当前筛选匹配的品质，价格显示对应的价值范围。详情中可切换品质。</p>
+      <p>植入物与武器配件显示游戏内属性点变化。配件能改变面板数值时，可选择关联型号，查看单件配件对默认面板的影响。未命名的属性保留参数编号。</p>
+      <p>信用点为物品表中的基础价值，实际买卖价格可能不同。核心和护盾的次数、层数或栏数按原文单列。没有明确数值的倍率和持续时间仅保留游戏原文。植入物分级数据有冲突时，详情会单独提示。</p>
+      <h3>关联与图像</h3>
+      <p>预装模组链接指向图鉴中可单独使用的配件。基础型号的关联配件按游戏内插槽筛选。</p>
+      <p>武器配图由游戏内默认外观模型和贴图离线渲染。同系列共用预览，光照、材质和预装配件外观可能与游戏画面不同。植入物和模组优先使用游戏内效果或槽位图标，核心使用外壳标志。</p>
+    </dialog>
+    <dialog id="gear-viewer" aria-labelledby="gear-view-title">
+      <div class="gear-pair"><h2 id="gear-view-title"></h2><form method="dialog"><button aria-label="关闭图片">×</button></form></div>
+      <img alt="">
+    </dialog>
+    <p id="gear-message" role="status">正在加载装备数据…</p>
+    <noscript>请启用 JavaScript 来浏览装备图鉴。</noscript>
+    <div id="gear-app" hidden>
+      <div class="gear-catalog">
+        <div class="gear-tabs" role="group" aria-label="装备分类" id="gear-tabs"></div>
+        <div class="gear-filters" role="search" aria-label="筛选当前分类">
+          <label class="gear-search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input type="search" id="gear-query" autocomplete="off" aria-label="按中英文名、效果或属性搜索当前分类" placeholder="中英文名、效果或属性">
+          </label>
+          <select id="gear-type" aria-label="子类别"></select>
+          <select id="gear-tier" aria-label="品质或版本"></select>
+          <select id="gear-model" aria-label="关联型号" hidden></select>
+          <button class="gear-text" id="gear-reset" type="button">重置筛选</button>
+        </div>
+      </div>
+      <div class="gear-work">
+        <section class="gear-directory" aria-label="查询结果">
+          <div class="gear-pair gear-count"><span id="gear-count" role="status"></span><span>基础价值</span></div>
+          <div id="gear-list"></div>
+        </section>
+        <article class="gear-details" id="gear-details" aria-label="装备详情" tabindex="-1"></article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

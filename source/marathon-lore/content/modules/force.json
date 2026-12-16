@@ -243,8 +243,8 @@
                     "传染病",
                     "德莱厄斯",
                     "新卡斯卡迪亚",
-                    "D · 里德",
-                    "C · 宋"
+                    "D·里德",
+                    "C·宋"
                   ]
                 }
               ]
@@ -270,7 +270,7 @@
                     "德莱厄斯",
                     "新卡斯卡迪亚",
                     "种子库",
-                    "C · 宋"
+                    "C·宋"
                   ]
                 }
               ]
@@ -302,7 +302,7 @@
                     "人工智能",
                     "德莱厄斯",
                     "新卡斯卡迪亚",
-                    "ONI",
+                    "oni",
                     "狂暴"
                   ]
                 }
@@ -321,8 +321,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "meta": [
                     "刻耳柏洛斯",
-                    "ONI",
-                    "UESC"
+                    "oni",
+                    "uesc"
                   ]
                 }
               ]
@@ -345,8 +345,8 @@
                   "meta": [
                     "传染病",
                     "新卡斯卡迪亚",
-                    "C · 宋",
-                    "M · 韦尔斯"
+                    "C·宋",
+                    "M·韦尔斯"
                   ]
                 }
               ]
@@ -359,7 +359,7 @@
               "logs": [
                 {
                   "id": "field_application_C_Song",
-                  "title": "外勤申请：C · 宋",
+                  "title": "外勤申请：C·宋",
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/field_application_C_Song.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
@@ -369,7 +369,7 @@
                   "meta": [
                     "传染病",
                     "新卡斯卡迪亚",
-                    "C · 宋"
+                    "C·宋"
                   ]
                 },
                 {
@@ -393,7 +393,7 @@
               "logs": [
                 {
                   "id": "field_application_C_Song_1",
-                  "title": "外勤记录：C · 宋",
+                  "title": "外勤记录：C·宋",
                   "bodyFile": "/marathon-lore/content/docs/forces/nv/contract/field_application_C_Song_1.md",
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
@@ -405,7 +405,7 @@
                     "德莱厄斯",
                     "冲突",
                     "噩梦",
-                    "C · 宋"
+                    "C·宋"
                   ]
                 }
               ]
@@ -423,8 +423,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "meta": [
                     "传染病",
-                    "D · 里德",
-                    "UESC"
+                    "D·里德",
+                    "uesc"
                   ]
                 }
               ]
@@ -445,10 +445,10 @@
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
-                    "L · 卡鲁索",
+                    "L·卡鲁索",
                     "传染病",
                     "新卡斯卡迪亚",
-                    "UESC马拉松号"
+                    "uesc马拉松号"
                   ]
                 }
               ]
@@ -766,9 +766,9 @@
                   "meta": [
                     "奥瑞恩",
                     "疾行者",
-                    "天仓五IV",
-                    "UESC",
-                    "UESC马拉松号"
+                    "天仓五iv",
+                    "uesc",
+                    "uesc马拉松号"
                   ]
                 }
               ]
@@ -787,7 +787,7 @@
                   "meta": [
                     "异常点",
                     "奥瑞恩",
-                    "UESC"
+                    "uesc"
                   ]
                 },
                 {
@@ -802,9 +802,9 @@
                   "meta": [
                     "异常点",
                     "奥瑞恩",
-                    "C · 苏莱拉",
+                    "C·苏莱拉",
                     "天仓五IV",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -826,11 +826,11 @@
                   },
                   "meta": [
                     "异常点",
-                    "L · 卡鲁索",
-                    "V · 科尔",
+                    "L·卡鲁索",
+                    "V·科尔",
                     "新卡斯卡迪亚",
-                    "D · 里德",
-                    "UESC"
+                    "D·里德",
+                    "uesc"
                   ]
                 },
                 {
@@ -841,7 +841,7 @@
                   "meta": [
                     "异常点",
                     "巴斯申",
-                    "V · 科尔",
+                    "V·科尔",
                     "遭遇"
                   ]
                 }
@@ -860,7 +860,7 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "meta": [
                     "异常点",
-                    "L · 卡鲁索"
+                    "L·卡鲁索"
                   ]
                 },
                 {
@@ -874,12 +874,12 @@
                   },
                   "meta": [
                     "异常点",
-                    "L · 卡鲁索",
-                    "V · 科尔",
+                    "L·卡鲁索",
+                    "V·科尔",
                     "冲突",
                     "新卡斯卡迪亚",
-                    "D · 里德",
-                    "UESC"
+                    "D·里德",
+                    "uesc"
                   ]
                 }
               ]
@@ -902,9 +902,9 @@
                   "meta": [
                     "奥瑞恩",
                     "疾行者",
-                    "C · 苏莱拉",
+                    "C·苏莱拉",
                     "天仓五IV",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -922,10 +922,10 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "meta": [
                     "异常点",
-                    "L · 卡鲁索",
-                    "V · 科尔",
+                    "L·卡鲁索",
+                    "V·科尔",
                     "乔伊",
-                    "D · 里德"
+                    "D·里德"
                   ]
                 }
               ]
@@ -943,7 +943,7 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "meta": [
                     "异常点",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -965,9 +965,9 @@
                   },
                   "meta": [
                     "异常点",
-                    "L · 卡鲁索",
-                    "V · 科尔",
-                    "D · 里德"
+                    "L·卡鲁索",
+                    "V·科尔",
+                    "D·里德"
                   ]
                 }
               ]
@@ -986,7 +986,7 @@
                   "meta": [
                     "异常点",
                     "刻耳柏洛斯",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -1009,10 +1009,10 @@
                   "meta": [
                     "异常点",
                     "疾行者",
-                    "C · 苏莱拉",
+                    "C·苏莱拉",
                     "天仓五IV",
                     "特莱克斯外星工业",
-                    "UESC",
+                    "uesc",
                     "伏尔甘"
                   ]
                 }
@@ -1279,7 +1279,7 @@
                     "生物制剂",
                     "奥瑞恩",
                     "特莱克斯外星",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -1301,7 +1301,7 @@
                     "火星",
                     "米达",
                     "奥瑞恩",
-                    "UESC",
+                    "uesc",
                     "_甘特里"
                   ]
                 }
@@ -1326,7 +1326,7 @@
                     "奥瑞恩",
                     "米达",
                     "天仓五IV",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -1350,7 +1350,7 @@
                     "奥瑞恩",
                     "米达",
                     "天仓五IV",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -1368,7 +1368,7 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "meta": [
                     "刻耳柏洛斯",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -1393,7 +1393,7 @@
                     "奥瑞恩",
                     "米达",
                     "天仓五IV",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -1417,8 +1417,8 @@
                     "接触事件",
                     "奥瑞恩",
                     "天仓五IV",
-                    "UESC",
-                    "UESC马拉松号"
+                    "uesc",
+                    "uesc马拉松号"
                   ]
                 },
                 {
@@ -1428,9 +1428,9 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "meta": [
                     "接触事件",
-                    "D · 里德",
-                    "UESC",
-                    "UESC马拉松号"
+                    "D·里德",
+                    "uesc",
+                    "uesc马拉松号"
                   ]
                 }
               ]
@@ -1448,9 +1448,9 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "meta": [
                     "接触事件",
-                    "D · 里德",
-                    "UESC",
-                    "UESC马拉松号"
+                    "D·里德",
+                    "uesc",
+                    "uesc马拉松号"
                   ]
                 }
               ]
@@ -1491,10 +1491,10 @@
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
-                    "T · 凯莱蒂",
+                    "T·凯莱蒂",
                     "奥瑞恩",
                     "天仓五IV",
-                    "UESC",
+                    "uesc",
                     "_甘特里"
                   ]
                 }
@@ -1519,8 +1519,8 @@
                     "冲突",
                     "奥瑞恩",
                     "天仓五IV",
-                    "UESC",
-                    "UESC马拉松号"
+                    "uesc",
+                    "uesc马拉松号"
                   ]
                 }
               ]
@@ -1542,7 +1542,7 @@
                   },
                   "meta": [
                     "米达",
-                    "UESC",
+                    "uesc",
                     "_甘特里"
                   ]
                 }
@@ -1572,7 +1572,7 @@
                   "meta": [
                     "异常点",
                     "刻耳柏洛斯",
-                    "UESC"
+                    "uesc"
                   ]
                 }
               ]
@@ -2083,8 +2083,8 @@
                   "meta": [
                     "刻耳柏洛斯",
                     "认知危害",
-                    "ONI",
-                    "UESC"
+                    "oni",
+                    "uesc"
                   ]
                 }
               ]
@@ -2123,10 +2123,10 @@
                   "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/contract/special_research.md",
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "meta": [
-                    "L · 卡鲁索",
+                    "L·卡鲁索",
                     "真菌",
-                    "F · 莫雷诺",
-                    "C · 宋"
+                    "F·莫雷诺",
+                    "C·宋"
                   ]
                 }
               ]
@@ -2144,7 +2144,7 @@
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "meta": [
                     "认知危害",
-                    "ONI",
+                    "oni",
                     "关口基因",
                     "拟生体"
                   ]
@@ -2179,7 +2179,7 @@
                   "meta": [
                     "生物基因",
                     "神经机械",
-                    "F · 莫雷诺"
+                    "F·莫雷诺"
                   ]
                 }
               ]
@@ -2197,7 +2197,7 @@
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "meta": [
                     "诺娜",
-                    "ONI",
+                    "oni",
                     "关口基因",
                     "拟生体"
                   ]

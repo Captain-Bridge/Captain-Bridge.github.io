@@ -26,6 +26,27 @@ test('built HTML links and asset URLs resolve with exact filename case', async (
   await checkLinks(path.join(root, 'public'));
 });
 
+test('Pages omits offline material and keeps shared faction assets and live content', async () => {
+  const output = path.join(root, 'public');
+  for (const relative of [
+    'Classic-marathon/M3/M3.zip', 'Classic-marathon/M3/renders',
+    'Classic-marathon/AO 文本渲染指示.md', 'Classic-marathon/M1/text/_scan_pairs.py',
+    'Classic-marathon/M1/text/_scan_result.txt', 'Classic-marathon/M1/M1章节配图/说明.txt',
+    'Classic-marathon/M2/M2章节配图/说明.txt',
+    'images/marathon-bg.mp4', 'images/marathon-poster.jpg',
+    'images/marathon-home-full-bg.mp4', 'images/marathon-home-full-poster.jpg',
+    'news/data/marathon-news.json', 'news/data/marathon-news.en.json', 'news/assets/cover-index.json',
+  ]) {
+    await assert.rejects(fs.access(path.join(output, relative)), { code: 'ENOENT' }, relative);
+  }
+  for (const relative of [
+    'images/lobby.webp', 'js/community-timestamp.js', 'news/data/news-index.json',
+    'Classic-marathon/M3/terminals.json', 'Classic-marathon/M3/picts/01600.webp',
+  ]) {
+    await fs.access(path.join(output, relative));
+  }
+});
+
 test('compact tag index preserves every tag, result and its ordering', async () => {
   const index = await json('public/marathon-lore/content/index.json');
   const categories = await Promise.all(index.map(category => json('public' + category.module)));

@@ -25,12 +25,32 @@ await fs.rm(publicDir, { recursive: true, force: true });
 // 阵营（factions/）与互动地图（map/）暂停更新，源资源保留在 source/，
 // 但不再进入构建产物；恢复时删除 PAUSED_SECTIONS 中对应条目即可。
 const PAUSED_SECTIONS = new Set(['factions', 'map']);
+// 仅跳过这些源路径。阵营共用的 lobby.webp 和 community-timestamp.js 仍随站点发布。
+const SOURCE_ONLY_PATHS = new Set([
+  // 经典终端使用独立的文本和插图，整页截图、原始包和维护文件留在源码中。
+  'Classic-marathon/M3/M3.zip',
+  'Classic-marathon/M3/renders',
+  'Classic-marathon/AO 文本渲染指示.md',
+  'Classic-marathon/M1/M1章节配图/说明.txt',
+  'Classic-marathon/M2/M2章节配图/说明.txt',
+  'Classic-marathon/M1/text/_scan_pairs.py',
+  'Classic-marathon/M1/text/_scan_result.txt',
+  // site-shell.mjs 已移除旧版背景视频。
+  'images/marathon-bg.mp4',
+  'images/marathon-poster.jpg',
+  'images/marathon-home-full-bg.mp4',
+  'images/marathon-home-full-poster.jpg',
+  // 新闻构建直接读取 source/，页面使用生成的 news-index.json 和文章 HTML。
+  'news/data/marathon-news.json',
+  'news/data/marathon-news.en.json',
+  'news/assets/cover-index.json',
+]);
 await fs.cp(sourceDir, publicDir, {
   recursive: true,
   filter: async file => {
     const name = path.basename(file);
     const relative = path.relative(sourceDir, file).replaceAll(path.sep, '/');
-    if (PAUSED_SECTIONS.has(relative.split('/')[0])) return false;
+    if (PAUSED_SECTIONS.has(relative.split('/')[0]) || SOURCE_ONLY_PATHS.has(relative)) return false;
     if (/\.bmp$/i.test(name) && await fs.stat(file.replace(/\.bmp$/i, '.webp')).then(() => true, () => false)) return false;
     return !(/^README(?:\.|$)/i.test(name) || name.endsWith('.sync-report.json') || name === '_data' || name === 'templete.json');
   },

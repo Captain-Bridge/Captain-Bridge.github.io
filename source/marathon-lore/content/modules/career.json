@@ -218,7 +218,7 @@
               "logs": [
                 {
                   "id": "tick_queen_01",
-                  "title": "本地巨型生物(1/5)",
+                  "title": "本地巨型生物 (1/5)",
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_01.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
                   "meta": [
@@ -229,7 +229,7 @@
                 },
                 {
                   "id": "tick_queen_02",
-                  "title": "本地巨型生物(2/5)",
+                  "title": "本地巨型生物 (2/5)",
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_02.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
                   "meta": [
@@ -240,7 +240,7 @@
                 },
                 {
                   "id": "tick_queen_03",
-                  "title": "本地巨型生物(3/5)",
+                  "title": "本地巨型生物 (3/5)",
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_03.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
                   "meta": [
@@ -252,7 +252,7 @@
                 },
                 {
                   "id": "tick_queen_04",
-                  "title": "本地巨型生物(4/5)",
+                  "title": "本地巨型生物 (4/5)",
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_04.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
                   "meta": [
@@ -266,7 +266,7 @@
                 },
                 {
                   "id": "tick_queen_05",
-                  "title": "本地巨型生物(5/5)",
+                  "title": "本地巨型生物 (5/5)",
                   "bodyFile": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen_05.md",
                   "image": "/marathon-lore/content/docs/career/symbisis/intelligence/tick_queen/tick_queen.webp",
                   "meta": [
@@ -536,7 +536,7 @@
             },
             {
               "id": "escape_make_me",
-              "title": "逃亡令我···",
+              "title": "逃亡令我…",
               "icon": "badge",
               "count": "已完成",
               "summary": "成功撤离",

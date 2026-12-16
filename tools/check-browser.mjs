@@ -68,6 +68,7 @@ const routes = [
   ['lore-static', '/marathon-lore/entry/loot/weapon/secret_collection/biotoxic_disinjector/', '.lore-article h1'],
   ['tags', '/marathon-lore/#marathon-lore/tags', '.tag-item'],
   ['flash-boosts', '/flash-boosts/', '.boost-card'],
+  ['equipment', '/equipment/', '.gear-row'],
   ['store', '/store/', '.store-card'], ['bundles', '/store/#bundles', '.store-bundle-card'],
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
 ];
@@ -313,6 +314,143 @@ try {
               if (!await waitFor(`document.querySelectorAll('#series-switch button')[${index}]?.getAttribute('aria-pressed')==='true' && Boolean(document.querySelector('#terminal-body .doc-section'))`)) errors.push(`Classic series ${index + 1} failed`);
             }
           }
+        }
+        if (ready && name === 'equipment') {
+          const problem = await evaluate(`(() => {
+            const el = selector => document.querySelector(selector);
+            const change = (selector, value) => {
+              const control = el(selector);
+              control.value = value;
+              control.dispatchEvent(new Event(control.matches('input') ? 'input' : 'change', { bubbles: true }));
+            };
+            const back = () => { if (innerWidth <= 760) el('[data-back]').click(); };
+            const fits = () => document.documentElement.scrollWidth <= innerWidth + 1;
+            if (el('.site-navigation [aria-current=page]').pathname !== '/equipment/' ||
+                document.querySelectorAll('.gear-row').length !== 99 || el('#gear-status') || el('#gear-sort')) return 'Wrong equipment catalog';
+            const results = () => [...document.querySelectorAll('.gear-row')];
+            if (results().slice(0, 3).map(row => row.dataset.id).join() !== '6F95AD10,D2E6F970,DF4263CA' ||
+                document.querySelectorAll('.gear-series-start').length !== 34) return 'Weapon family order failed';
+            if ([...document.querySelectorAll('.gear-links .gear-tag[data-id]')].slice(0, 3).map(a => a.dataset.id).join() !==
+                '6F95AD10,D2E6F970,DF4263CA') return 'Related family order failed';
+            change('#gear-tier', '独特武器');
+            if (document.querySelectorAll('.gear-row').length !== 60 ||
+                el('.gear-row').dataset.tier !== '豪华') return 'Wrong unique weapon grade';
+            change('#gear-tier', '卓越');
+            if (document.querySelectorAll('.gear-row').length !== 12) return 'Weapon rarity filter failed';
+            el('#gear-reset').click();
+            change('#gear-query', '团队死斗');
+            if (document.querySelectorAll('.gear-row').length !== 4) return 'Weapon mode filter failed';
+            el('.gear-row').click();
+            if (!el('.gear-eyebrow').textContent.includes('团队死斗') || !fits()) return 'Missing weapon mode';
+            back();
+            change('#gear-query', '堆叠溢出');
+            if (document.querySelectorAll('.gear-row').length !== 1 ||
+                el('.gear-row').dataset.id !== '758D5CC3') return 'Unique-only chip mapped to wrong weapon';
+            change('#gear-query', '双芯片');
+            if (document.querySelectorAll('.gear-row').length !== 9) return 'Built-in effects search failed';
+            el('.gear-row').click();
+            if (!el('#gear-details').textContent.includes('毒素复制器') || !fits()) return 'Missing built-in effect';
+            back();
+            el('#gear-reset').click();
+            const directory = el('#gear-list');
+            const picked = results()[17];
+            if (innerWidth <= 760) {
+              window.scrollTo(0, picked.getBoundingClientRect().top + scrollY - 120);
+            } else {
+              window.scrollTo(0, directory.getBoundingClientRect().top + scrollY - 80);
+              directory.scrollTop = picked.offsetTop - 60;
+            }
+            const before = [directory.scrollTop, scrollY, picked.getBoundingClientRect().top];
+            picked.click();
+            if (location.hash !== '#' + picked.dataset.id) return 'Clicked item did not open';
+            back();
+            const after = [directory.scrollTop, scrollY, picked.getBoundingClientRect().top];
+            if (after.some((v, i) => Math.abs(v - before[i]) > 1)) return 'Directory jumped on item selection: ' + before + ' -> ' + after;
+            window.scrollTo(0, 0);
+            el('#gear-reset').click();
+            el('.gear-row').click();
+            if (!el('#gear-details').offsetWidth || !fits()) return 'Equipment detail not visible';
+            if (!el('.gear-panel').textContent.includes('450RPM') ||
+                !el('.gear-photo').src.includes('/equipment/models/80AB705C.webp')) return 'Weapon preview mismatch';
+            el('[data-zoom]').click();
+            if (!el('#gear-viewer').open || !fits()) return 'Model viewer failed';
+            el('#gear-viewer button').click();
+            el('[data-model]').click();
+            if (el('#gear-model').value !== 'M77突击步枪' || !fits()) return 'Model filter failed';
+            change('#gear-query', '空心子弹');
+            if (!results().length || !results().every(row => row.textContent.includes('空心子弹'))) return 'Filtered mod list failed';
+            el('#gear-reset').click();
+            change('#gear-query', 'A4F11D4E');
+            el('.gear-row').click();
+            change('#gear-preview-model', 'B29BAD61');
+            if (!el('#gear-changes').textContent.includes('66米') || !fits()) return 'Single-mod preview failed';
+            back();
+            el('#gear-reset').click();
+            change('#gear-type', '芯片');
+            if (document.querySelectorAll('.gear-row').length !== 60) return 'Wrong chip count';
+            change('#gear-query', '堆叠溢出');
+            if (!el('.gear-empty')) return 'Unique-only chip listed as independent';
+            change('#gear-query', '5BB8598D');
+            if (!el('.gear-empty')) return 'Removed chip still searchable';
+            change('#gear-query', '后台进程');
+            if (document.querySelectorAll('.gear-row').length !== 1 ||
+                el('.gear-row').dataset.tier !== '标准') return 'Duplicate chip grades';
+            el('.gear-row').click();
+            if (location.hash !== '#A4E12C47') return 'Current chip reference failed';
+            back();
+            el('[data-kind=implant]').click();
+            if (results().length !== 60 || el('[data-kind=implant] span').textContent !== '60' ||
+                !el('#gear-count').textContent.includes('60 款')) return 'Unmerged implant count';
+            change('#gear-type', '护盾');
+            if (document.querySelectorAll('.gear-row').length !== 6 || el('#gear-list').textContent.includes('抗性')) return 'Unreleased shield shown';
+            change('#gear-query', '伏特抗性');
+            if (!el('.gear-empty')) return 'Resistance shield found';
+            change('#gear-type', '头部');
+            if (results().length !== 1 || document.querySelectorAll('.gear-strip i').length !== 4) return 'Head implants missing';
+            el('#gear-reset').click();
+            change('#gear-query', 'Tox Injectors');
+            if (results().length !== 1 || el('.gear-price').textContent !== '125–12,000' || !fits()) return 'Implant price range failed';
+            el('.gear-row').click();
+            const tierNames = () => [...document.querySelectorAll('.gear-tiers a')].map(a => a.textContent).join();
+            if (location.hash !== '#7ED391CE' || tierNames() !== '标准,强化,豪华,卓越,尊享') return 'Implant default tier failed';
+            el('.gear-tiers a:last-child').click();
+            if (location.hash !== '#7ED391CA' || !el('.gear-stats').textContent.includes('+50') ||
+                el('.gear-row[aria-current]')?.dataset.id !== '7ED391CA' || !fits()) return 'Implant tier failed';
+            back();
+            change('#gear-tier', '豪华');
+            if (results().length !== 1 || el('.gear-row').dataset.id !== '7ED391CC') return 'Implant grade filter failed';
+            el('.gear-row').click();
+            el('.gear-tiers a:last-child').click();
+            if (el('#gear-query').value !== 'Tox Injectors' || el('#gear-tier').value !== '尊享' ||
+                el('.gear-value strong').textContent !== '12,000') return 'Implant filter lost on grade change';
+            back();
+            change('#gear-tier', '');
+            change('#gear-query', 'Tox Injectors 防火墙');
+            if (results().length !== 1 || el('.gear-row').dataset.id !== '7ED391CE' ||
+                el('.gear-price').textContent !== '125–12,000') return 'Implant attribute search failed';
+            history.pushState(null, '', '#7ED391CC');
+            dispatchEvent(new PopStateEvent('popstate'));
+            if (results().length !== 60 || el('.gear-row[aria-current]')?.dataset.id !== '7ED391CC' ||
+                el('.gear-tiers [aria-current]')?.textContent !== '豪华' || !el('.gear-stats').textContent.includes('+35')) return 'Implant deep link failed';
+            back();
+            el('[data-kind=core]').click();
+            change('#gear-query', '散射弹头');
+            el('.gear-row').click();
+            if (location.hash !== '#5294DA67' || !el('.gear-eyebrow').textContent.includes('侦察') || !fits()) return 'Core assignment failed';
+            back();
+            change('#gear-query', 'no_results_expected');
+            if (!el('.gear-empty')) return 'Missing empty state';
+            el('[data-clear]').click();
+            if (document.querySelectorAll('.gear-row').length !== 88) return 'Filter reset failed';
+            el('[data-kind=weapon]').click();
+            history.pushState(null, '', '#6DEE2549');
+            dispatchEvent(new PopStateEvent('popstate'));
+            if (location.hash || el('[data-id="6DEE2549"]') || el('#gear-details').textContent.includes('伏特抗性V1')) {
+              return 'Retired shield URL still resolves';
+            }
+            return '';
+          })()`);
+          if (problem) errors.push(problem);
         }
         if (ready && name === 'flash-boosts') {
           const search = (value) => evaluate(`(() => {

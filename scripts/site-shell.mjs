@@ -1,6 +1,6 @@
 const links = [
   ['/', '首页'], ['/marathon-lore/', '百科'], ['/news/', '最近消息'],
-  ['/flash-boosts/', '闪刷加成'], ['/store/', '商店'], ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
+  ['/equipment/', '装备图鉴'], ['/flash-boosts/', '闪刷加成'], ['/store/', '商店'], ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
 ];
 const pages = {
   lore: '百科', news: '最近消息', store: '商店', classic: '经典马拉松终端',
