@@ -22,11 +22,12 @@ const newsCovers = await fs.readFile(path.join(sourceDir, 'news/assets/cover-ind
 await checkContent();
 if (path.dirname(publicDir) !== root || path.basename(publicDir) !== 'public') throw new Error('Invalid build output directory');
 await fs.rm(publicDir, { recursive: true, force: true });
-// 阵营（factions/）与互动地图（map/）暂停更新，源资源保留在 source/，
-// 但不再进入构建产物；恢复时删除 PAUSED_SECTIONS 中对应条目即可。
-const PAUSED_SECTIONS = new Set(['factions', 'map']);
-// 仅跳过这些源路径。阵营共用的 lobby.webp 和 community-timestamp.js 仍随站点发布。
+// 互动地图仍保留在源码中，暂停发布。
+const PAUSED_SECTIONS = new Set(['map']);
+const factionData = JSON.parse(await fs.readFile(path.join(sourceDir, 'factions/data.json'), 'utf8'));
+const factionArt = new Set([...Object.values(factionData.materials), ...Object.values(factionData.rewardImages)]);
 const SOURCE_ONLY_PATHS = new Set([
+  'factions/factions', // 第二赛季手工配置
   // 经典终端使用独立的文本和插图，整页截图、原始包和维护文件留在源码中。
   'Classic-marathon/M3/M3.zip',
   'Classic-marathon/M3/renders',
@@ -51,6 +52,8 @@ await fs.cp(sourceDir, publicDir, {
     const name = path.basename(file);
     const relative = path.relative(sourceDir, file).replaceAll(path.sep, '/');
     if (PAUSED_SECTIONS.has(relative.split('/')[0]) || SOURCE_ONLY_PATHS.has(relative)) return false;
+    // Only publish cost and reward thumbnails used by the current upgrade tree.
+    if (/^factions\/(data|rewards)\//.test(relative) && !factionArt.has('/' + relative)) return false;
     if (/\.bmp$/i.test(name) && await fs.stat(file.replace(/\.bmp$/i, '.webp')).then(() => true, () => false)) return false;
     return !(/^README(?:\.|$)/i.test(name) || name.endsWith('.sync-report.json') || name === '_data' || name === 'templete.json');
   },

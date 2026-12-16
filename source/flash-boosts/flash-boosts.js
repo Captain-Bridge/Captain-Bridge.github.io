@@ -14,7 +14,7 @@ const LANGS = {
     loading: '正在加载加成…', failed: '加成加载失败。', retry: '重试',
     guide: '机制说明与数据来源',
     rules: '在远征中搜刮、击败强敌或完成目标可获得闪刷加成。叠加同款可提高稀有度和效果。1.3.0 中，连续完成两场疾行后可进入挑战疾行。',
-    dataNote: '条目基于 TauCeti.GG 的 1.0 数据，简繁中文名称、效果和分级数值已按游戏客户端文本校对。',
+    dataNote: '条目基于 TauCeti.GG 的 1.0 数据，简繁中文名称、效果和分级数值已按游戏内文本校对。闪刷图片使用游戏内模型、贴图和对应图案离线渲染。',
     deepDive: '远征模式开发者介绍', patch: '1.3.0 更新说明',
     requiresShell: (shell) => `需要${shell}外壳`, unlock: (faction) => `需 ${faction} 阵营声望`,
     tiers: { 1: '标准', 2: '强化', 3: '豪华', 4: '卓越', 6: '秘藏' },
@@ -37,7 +37,7 @@ const LANGS = {
     loading: '正在載入加成…', failed: '加成載入失敗。', retry: '重試',
     guide: '機制說明與資料來源',
     rules: '在遠征中搜刮、擊敗強敵或完成目標可獲得閃現增幅。疊加同款可提高稀有度和效果。1.3.0 中，連續完成兩場疾行後可進入挑戰疾行。',
-    dataNote: '條目以 TauCeti.GG 的 1.0 資料為基礎，簡繁中文名稱、效果和各階數值已依遊戲用戶端文字校對。',
+    dataNote: '條目以 TauCeti.GG 的 1.0 資料為基礎，簡繁中文名稱、效果和各階數值已依遊戲內文字校對。圖片使用遊戲內模型、貼圖和對應圖案離線渲染。',
     deepDive: '遠征模式開發者介紹', patch: '1.3.0 更新說明',
     requiresShell: (shell) => `需要${shell}軀殼`, unlock: (faction) => `需 ${faction} 陣營聲望`,
     tiers: { 1: '標準', 2: '進階', 3: '高級', 4: '優越', 6: '走私品' },
@@ -60,7 +60,7 @@ const LANGS = {
     loading: 'Loading boosts…', failed: 'Unable to load boosts.', retry: 'Retry',
     guide: 'How boosts work and data sources',
     rules: 'Find Flash Boosts while looting, defeating tough enemies, or completing objectives in Expedition. Stack copies to increase their rarity and effect. In 1.3.0, completing two consecutive runs unlocks a Challenge Run.',
-    dataNote: 'Entries use TauCeti.GG’s 1.0 data. Both Chinese localizations and tier values were checked against the game client.',
+    dataNote: 'Entries use TauCeti.GG’s 1.0 data. Both Chinese localizations and tier values were checked against in-game text. Images are rendered offline from each boost’s in-game model, textures and symbol.',
     deepDive: 'Expedition developer deep dive', patch: 'Update 1.3.0 notes',
     requiresShell: (shell) => `Requires ${shell} shell`, unlock: (faction) => `Requires ${faction} faction rank`,
     tiers: { 1: 'Standard', 2: 'Enhanced', 3: 'Deluxe', 4: 'Superior', 6: 'Contraband' },
@@ -184,7 +184,13 @@ function boostRequirements(boost, copy) {
   ].filter(Boolean);
 }
 
-function renderCard(boost, copy) {
+function boostImage(boost, lazy = false) {
+  return boost.image
+    ? `<img class="boost-art" src="${escape(boost.image)}" alt="" width="128" height="128" decoding="async"${lazy ? ' loading="lazy"' : ''}>`
+    : '';
+}
+
+function renderCard(boost, copy, lazy) {
   const { lang } = state;
   const copies = state.build.get(boost.slug);
   const name = boost.name[lang];
@@ -203,12 +209,15 @@ function renderCard(boost, copy) {
   }).join('');
   return `
     <article class="boost-card${copies ? ' is-installed' : ''}" data-tier="${boost.rarity}">
-      <div class="boost-card-meta">
-        <span class="boost-tier">${copy.tiers[boost.rarity]}</span><span>${copy.tags[boost.tag]}</span>
-      </div>
-      <div>
-        <h3>${escape(name)}</h3>
-        ${lang !== 'en' ? `<p class="boost-original" lang="en">${escape(boost.name.en)}</p>` : ''}
+      <div class="boost-card-head">
+        <div>
+          <div class="boost-card-meta">
+            <span class="boost-tier">${copy.tiers[boost.rarity]}</span><span>${copy.tags[boost.tag]}</span>
+          </div>
+          <h3>${escape(name)}</h3>
+          ${lang !== 'en' ? `<p class="boost-original" lang="en">${escape(boost.name.en)}</p>` : ''}
+        </div>
+        ${boostImage(boost, lazy)}
       </div>
       <p class="boost-effect">${escape(boost.effect[lang])}</p>
       ${requirements.length ? `<p class="boost-requirements">${requirements.map(escape).join(' · ')}</p>` : ''}
@@ -235,7 +244,7 @@ function renderCatalog() {
   get('tier-hint').hidden = matches.length === 0;
   get('reset').hidden = !state.query && filters.every((field) => state[field] === 'all');
   get('results').innerHTML = matches.length
-    ? matches.map((boost) => renderCard(boost, copy)).join('')
+    ? matches.map((boost, index) => renderCard(boost, copy, index >= 4)).join('')
     : `<p class="boost-message">${copy.noMatch}</p>`;
 }
 
@@ -244,7 +253,7 @@ function renderEffectSummary({ boost, copies, tier, name }, copy) {
   const requirements = boostRequirements(boost, copy);
   const stats = boost.stats.filter((stat) => stat.values[copies - 1] != null);
   return `<li class="boost-effect-summary" data-tier="${tier}">
-      <div class="boost-effect-heading"><strong>${escape(name)}</strong><span class="boost-tier">${copy.tiers[tier]}</span></div>
+      <div class="boost-effect-heading">${boostImage(boost)}<strong>${escape(name)}</strong><span class="boost-tier">${copy.tiers[tier]}</span></div>
       <p>${escape(boost.effect[lang])}</p>
       ${stats.length ? `<dl>${stats.map((stat) => `<div><dt>${escape(stat.label[lang])}</dt><dd>${escape(statValue(stat, copies - 1, lang))}</dd></div>`).join('')}</dl>` : ''}
       ${requirements.length ? `<small>${requirements.map(escape).join(' · ')}</small>` : ''}
@@ -290,12 +299,15 @@ function renderBuild() {
     const entry = entries[index];
     const number = index + 1;
     const label = entry ? `${entry.name} · ${copy.tiers[entry.tier]}` : `${copy.slot} ${number}`;
-    return `<li${entry ? ` class="is-filled" data-tier="${entry.tier}"` : ''} title="${escape(label)}"><span aria-hidden="true">${number}</span><span class="boost-visually-hidden">${escape(label)}</span></li>`;
+    const art = entry && boostImage(entry.boost);
+    return `<li${entry ? ` class="is-filled" data-tier="${entry.tier}"` : ''} title="${escape(label)}">
+      ${art || `<span aria-hidden="true">${number}</span>`}<span class="boost-visually-hidden">${escape(label)}</span>
+    </li>`;
   }).join('');
   get('installed').innerHTML = entries.map(({ boost, copies, tier, name }) => {
     const action = (key, label, icon, disabled = false) => `<button class="boost-button" type="button" data-build-action="${key}" aria-label="${escape(`${label} · ${name}`)}" title="${escape(label)}"${disabled ? ' disabled' : ''}>${icon}</button>`;
     return `<li data-tier="${tier}" data-build-slug="${boost.slug}">
-      <div><strong>${escape(name)}</strong><small>${copy.tiers[tier]}</small></div>
+      <div class="boost-installed-label">${boostImage(boost)}<div><strong>${escape(name)}</strong><small>${copy.tiers[tier]}</small></div></div>
       <div class="boost-slot-actions">
         ${boost.tiers.length > 1 ? action('down', copy.rankDown, '−', copies === 1) + action('up', copy.rankUp, '+', copies === boost.tiers.length) : ''}
         ${action('remove', copy.remove, '×')}

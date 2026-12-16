@@ -12,11 +12,12 @@
 - **百科**（`/marathon-lore/`）：按分类加载的交互应用，含收藏品、武器、阵营、赛季等文档；`/marathon-lore/entries/` 提供可独立阅读、分享和索引的条目目录
 - **新闻**（`/news/`）：从 Bungie 官方源同步的新闻归档，当前 72 篇，支持中英文阅读
 - **商店**（`/store/`）：藏品和组合包目录，与百科共用渲染器
-- **远征闪刷加成**（`/flash-boosts/`）：简体、繁体与英文查询，支持升阶预览和通过链接分享配装。条目数据维护在 `source/flash-boosts/boosts.json`
+- **阵营升级**（`/factions/`）提供六个阵营的永久升级、临时覆盖及巅峰奖励，支持检索材料和分享指定档位。数据来源见 [维护说明](source/factions/README.md)。
+- **远征闪刷加成**（`/flash-boosts/`）支持简体、繁体与英文查询，以及升阶预览和配装分享。82 项的模型图片和条目数据见[维护说明](source/flash-boosts/README.md)。
 - **经典终端**（`/Classic-marathon/`）：经典 Marathon 三部曲关卡终端文本（M1 / M2 / M3）
 - **社区内容**（`/about/`）：站点介绍与社区信息
 
-> 互动地图与阵营板块暂停更新：`source/map/`、`source/factions/` 下的资源与页面源码仍保留在仓库中，但构建时不再发布到 `public/`，导航与首页也不提供入口。恢复时从 `scripts/build-static.mjs` 的 `PAUSED_SECTIONS` 中删除对应目录名，并恢复导航/首页链接即可。
+> 互动地图暂停更新。`source/map/` 仍保留在仓库中，构建时跳过该目录。
 
 ## 技术栈
 

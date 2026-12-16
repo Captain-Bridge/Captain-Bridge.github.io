@@ -14,7 +14,7 @@ for (const candidate of candidates) {
   if (await fs.stat(candidate).then(() => true, () => false)) { executable = candidate; break; }
 }
 if (!executable) throw new Error('Set CHROME_PATH to a Chromium browser executable.');
-const profile = path.join(output, `profile-${process.pid}`);
+const profile = await fs.mkdtemp(path.join(output, 'profile-'));
 const child = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
 child.on('error', error => { throw error; });
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
@@ -69,6 +69,7 @@ const routes = [
   ['tags', '/marathon-lore/#marathon-lore/tags', '.tag-item'],
   ['flash-boosts', '/flash-boosts/', '.boost-card'],
   ['equipment', '/equipment/', '.gear-row'],
+  ['factions', '/factions/', '.fac-node[aria-pressed="true"]'],
   ['store', '/store/', '.store-card'], ['bundles', '/store/#bundles', '.store-bundle-card'],
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
 ];
@@ -228,6 +229,7 @@ try {
           }
         }
         if (width === 390 || width === 1440 || (width === 1100 && name === 'news')) {
+          if (name === 'factions') await evaluate('Promise.all(document.querySelector(".fac-grid").getAnimations({subtree:true}).map(a=>a.finished))');
           await evaluate(`Promise.race([Promise.all([...document.images].filter(image=>{const r=image.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}).map(image=>image.decode().catch(()=>{}))),new Promise(resolve=>setTimeout(resolve,4000))])`);
           const shot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
           await fs.writeFile(path.join(output, `${name}-${width}.png`), Buffer.from(shot.data, 'base64'));
@@ -314,6 +316,117 @@ try {
               if (!await waitFor(`document.querySelectorAll('#series-switch button')[${index}]?.getAttribute('aria-pressed')==='true' && Boolean(document.querySelector('#terminal-body .doc-section'))`)) errors.push(`Classic series ${index + 1} failed`);
             }
           }
+        }
+        if (ready && name === 'factions') {
+          await client.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+          const issue = await evaluate(`(async () => {
+            const el = selector => document.querySelector(selector);
+            const all = selector => [...document.querySelectorAll(selector)];
+            const open = id => el('.fac-board [data-node="' + id + '"]').click();
+            if (el('.site-navigation [aria-current="page"]').pathname !== '/factions/') return 'Missing active navigation';
+            el('#fac-names').click();
+            if (!el('.fac-board.show-names') || el('#fac-names').getAttribute('aria-pressed') !== 'true') return 'Missing name toggle';
+            let total = 0;
+            for (const button of all('.fac-tabs button')) {
+              button.click();
+              const nodes = all('.fac-board button');
+              total += nodes.length;
+              if (all('.fac-cap').length !== 6 || all('.fac-slot.override').length !== 8) return 'Missing nodes';
+              const shortcuts = all('.fac-mini button').map(el => el.dataset.node);
+              if (shortcuts.length !== 8 || all('.fac-slot.override button').some(el => !shortcuts.includes(el.dataset.node))) {
+                return 'Override quick links do not match the board';
+              }
+              if (nodes.some(n => n.scrollWidth > n.clientWidth + 1 || n.scrollHeight > n.clientHeight + 1)) {
+                return 'Clipped ' + button.textContent.trim() + ' nodes';
+              }
+              if (el('.fac-board').getBoundingClientRect().right > innerWidth) return 'Clipped tree';
+              await Promise.all(all('.fac img').map(image => image.decode()));
+              if (button.querySelector('img').src !== el('.fac-emblem').src || !el('.fac-emblem').src.endsWith('.svg')) return 'Mismatched faction emblem';
+              const boxes = all('.fac-label').map(label => label.getBoundingClientRect());
+              if (boxes.some(box => box.width < 1 || box.left < 0 || box.right > innerWidth ||
+                boxes.some(other => box !== other && box.left < other.right && box.right > other.left &&
+                  box.top < other.bottom && box.bottom > other.top))) return 'Overlapping labels in ' + button.textContent.trim();
+            }
+            el('#fac-names').click();
+            if (total !== 137) return 'Wrong node count';
+            const key = (key, extra) => window.dispatchEvent(new KeyboardEvent('keydown', { key, ...extra }));
+            el('.fac-tabs [data-faction="cyac"]').click();
+            open('DA05F8B1');
+            if (!el('.fac-rewards img[src="/equipment/models/80AB701C-small.webp"]')) return 'Missing catalog weapon reward';
+            open('7EB0935C');
+            const items = all('.fac-rewards img');
+            await Promise.all(items.map(image => image.decode()));
+            if (items.length !== 2 || items.some(image => image.naturalWidth !== 128 || image.clientHeight < 24) ||
+                items[0].src === items[1].src) return 'Missing or mismatched medical rewards';
+            open('1C3410A6');
+            if (all('.fac-rewards li').length !== 2 || el('.fac-rewards li:first-child img') ||
+                !el('.fac-rewards li:last-child img')) return 'Mixed bonus and item reward failed';
+            key('s');
+            if (!el('.fac-tabs [data-faction="nv"][aria-pressed="true"]')) return 'Faction shortcut failed';
+            el('.fac-mini [data-node="187387ED"]').click();
+            key('a');
+            if (location.hash !== '#nv/187387ED/4' || !el('.fac-node.gated[aria-pressed="true"]') ||
+                !el('#fac-info').textContent.includes('10,000') || el('#fac-rank').textContent !== 'VIP 9 级' ||
+                !el('.fac-rewards img[src="/factions/rewards/810E7E7A.webp"]') ||
+                !el('#fac-info .fac-thumb img[src="/factions/data/A5997E86.webp"]') ||
+                !el('#fac-info .fac-thumb img[src="/factions/data/7CF7C6E9.webp"]')) return 'Wrong NuCaloric override';
+            key('r', { ctrlKey: true });
+            if (el('#fac-total').textContent !== '0') return 'Browser shortcut intercepted';
+            key('r');
+            if (!el('.fac-node.tracked') || !el('.fac-levels button.tracked')) return 'Tracking indicator failed';
+            key('d');
+            if (!el('#fac-info .fac-thumb img[src="/factions/data/6CC11BC1.webp"]')) return 'Missing UESC Echo Transmitter image';
+            el('#fac-track').click();
+            el('#fac-tracked').click();
+            key('w');
+            if (!el('#fac-list').open || el('#fac-total').textContent !== '2' ||
+                !el('#fac-totals').textContent.includes('10,100') || !el('#fac-totals').textContent.includes('外壳ID') ||
+                location.hash !== '#nv/187387ED/1') return 'Tracked material totals or dialog focus failed';
+            el('#fac-pins button').click();
+            if (el('#fac-list').open || location.hash !== '#nv/187387ED/4') return 'Tracked tier did not reopen';
+            key('r');
+            key('d');
+            el('#fac-track').click();
+            if (el('.fac-node.tracked') || el('#fac-total').textContent !== '0') return 'Untracking failed';
+            open('A69C94B4');
+            if (!el('#fac-info .fac-thumb img[src="/factions/data/B3F488D3.webp"]')) return 'Missing Dermachem Pack image';
+            el('#fac-track').click();
+            el('#fac-tracked').click();
+            if (!el('#fac-totals .fac-thumb img[src="/factions/data/B3F488D3.webp"]')) return 'Missing tracked Dermachem Pack image';
+            await Promise.all(all('#fac-totals img').map(img => img.decode()));
+            el('#fac-list').close();
+            el('#fac-track').click();
+            el('.fac-tabs [data-faction="telrax"]').click();
+            const prior = location.hash;
+            el('.fac-node[data-node="9D6A904F"]').focus({preventScroll:true});
+            if (location.hash !== prior || all('.fac-edge.in-path').length !== 2) return 'Focus did not preview both branches';
+            open('9D6A904F');
+            if (all('.fac-gates button').length !== 2 || !el('.fac-bypass.in-path') ||
+                el('#fac-info').textContent.includes('×0')) return 'Incorrect Traxus branch';
+            el('.fac-tabs [data-faction="cyac"]').click();
+            const top = el('.fac-grid').getBoundingClientRect().top;
+            open('A25B9120');
+            if (!el('#fac-info').textContent.includes('4,000') || all('.fac-levels button').length !== 5) return 'Wrong expansion costs';
+            el('.fac-levels button:last-child').click();
+            if (location.hash !== '#cyac/A25B9120/5' || !el('#fac-info').textContent.includes('神经绝缘体') ||
+                el('.fac-grid').getBoundingClientRect().top !== top) return 'Tier link or scroll changed';
+            open('DA05F8B1');
+            el('.fac-levels button:last-child').click();
+            if (!el('#fac-info').textContent.includes('VIP 1') || !el('.fac-gates button')) return 'Missing VIP gate';
+            el('.fac-gates button').click();
+            if (!el('#fac-info').textContent.includes('28 次')) return 'Final capstone not reached';
+            el('#fac-search').click();
+            const query = el('#fac-query');
+            query.value = '编译者神经节';
+            query.dispatchEvent(new Event('input'));
+            if (all('#fac-results button').length !== 6) return 'Material lookup failed';
+            el('#fac-results button').click();
+            if (el('#fac-picker').open || !el('#fac-info').textContent.includes('编译者神经节')) return 'Material link failed';
+            open('B945E42F');
+            if (!el('.fac-discount')?.textContent.includes('75')) return 'Missing cross-faction discount';
+            return '';
+          })()`);
+          if (issue) errors.push(issue);
         }
         if (ready && name === 'equipment') {
           const problem = await evaluate(`(() => {
@@ -461,6 +574,15 @@ try {
           if (!await evaluate("document.querySelectorAll('.boost-card').length === 82 && document.querySelector('.site-navigation [aria-current=page]').pathname === '/flash-boosts/'")) {
             errors.push('Flash Boosts initial catalog or active navigation is wrong');
           }
+          if (width === 390 || width === 1440) {
+            const readyImages = await evaluate(`(async () => {
+              const images = [...document.querySelectorAll('.boost-card img.boost-art')];
+              await Promise.all(images.map(img => { img.loading = 'eager'; return img.decode(); }));
+              return new Set(images.map(img => img.src)).size === 82 &&
+                images.every(img => img.naturalWidth === 128 && img.naturalHeight === 128 && img.offsetWidth >= 60);
+            })()`);
+            if (!readyImages) errors.push('Flash Boosts catalog thumbnails failed to load');
+          }
           await search('撕裂弹药');
           if (!await evaluate("document.querySelectorAll('.boost-card').length === 1 && document.querySelector('.boost-card h3').textContent === '裂片弹'")) {
             errors.push('Flash Boosts search omitted the original translation alias');
@@ -509,6 +631,18 @@ try {
             await evaluate("document.querySelector('[data-lang=cn]').click()");
             await evaluate("location.hash = 'build=shredder-rounds,extinction-rounds,leeching-voltage,mass-stabilizer,lightweight-composites,shield-disruptor'");
             if (await waitFor("document.querySelectorAll('.boost-effect-summary').length === 6")) {
+              const artMatches = await evaluate(`(() => {
+                const slots = document.querySelectorAll('.boost-slots .boost-art');
+                const rows = [...document.querySelectorAll('.boost-installed li')];
+                const effects = [...document.querySelectorAll('.boost-effect-summary')];
+                return slots.length === 6 && rows.length === 6 && rows.every((row, i) => {
+                  const name = row.querySelector('strong').textContent;
+                  const card = [...document.querySelectorAll('.boost-card')].find(c => c.querySelector('h3').textContent === name);
+                  const summary = effects.find(e => e.querySelector('strong').textContent === name);
+                  return [row, card, summary].every(el => el?.querySelector('img')?.src === slots[i].src);
+                });
+              })()`);
+              if (!artMatches) errors.push('Flash Boosts shared build images do not match the selected items');
               const groups = await evaluate("[...document.querySelectorAll('.boost-effect-group')].map(group => [group.querySelector('h4').textContent, group.querySelectorAll('li').length])");
               if (JSON.stringify(groups) !== JSON.stringify([['重型弹药', 2], ['MIPS弹药', 2], ['伏特电池', 2]])) {
                 errors.push('Build effects did not group interleaved boosts by ammo type');

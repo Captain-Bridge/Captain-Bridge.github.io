@@ -713,7 +713,7 @@ html:has(.site-header--news-article) {
   .js-enabled .site-menu-toggle { color: #080b09; }
   .js-enabled .site-navigation { background: #c1fe00; border-color: #080b09; }
   .site-navigation a.is-current { background: #080b09; color: #c1fe00; }
-  .site-navigation a { color: #080b09; }
+  .site-navigation a { flex-basis: 33.333%; justify-content: center; color: #080b09; }
   html:not(.js-enabled) .site-header--news-article { position: relative; }
   html:not(.js-enabled):has(.site-header--news-article) { scroll-padding-top: 12px; }
   .js-enabled .site-header--news-article .site-navigation {

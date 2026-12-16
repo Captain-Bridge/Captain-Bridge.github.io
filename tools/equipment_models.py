@@ -104,10 +104,12 @@ class Models:
     def model(self, style):
         _, ui, config = self.dump.items[style]
         index = ushort(config, 128 + uint(config, 128) + 104)
+        return self.mesh_key(self.style_entity(index)), self.dump.text(ui, 196)
+
+    def style_entity(self, index):
         key = ushort(self.dump.assets, 48 + 72*index + 12)
         link = self.dump.read(tag(self.links, 52 + 8*key))
-        entity = self.dump.hashes[link[16:24][::-1].hex().upper()]
-        return self.mesh_key(entity), self.dump.text(ui, 196)
+        return self.dump.hashes[link[16:24][::-1].hex().upper()]
 
     @lru_cache(None)
     def attachments(self, entity):
@@ -178,7 +180,7 @@ class Models:
         rgba = texture2ddecoder.decode_bc7(payload, w, h)
         return np.frombuffer(rgba, np.uint8).reshape(h, w, 4)
 
-    def mesh(self, key, *, model_space=True):
+    def mesh(self, key, *, model_space=True, material_slots=(), groups=None):
         model = self.dump.read(key)
         if uint(model, 16) != 1 or tag(model, 296) != '808087CB':
             raise ValueError(f'未知网格布局 {key}')
@@ -191,10 +193,13 @@ class Models:
         # 同一几何面会被多个材质通道引用。只取最高精度，去除重复批次。
         parts = {}
         for p in typed_rows(model, 336, 40, 0x808087D1):
-            if model[p+28] == 1:
+            if model[p+28] == 1 and (groups is None or ushort(model, p+20) in groups):
                 batch = uint(model, p+8), uint(model, p+12), ushort(model, p+6)
                 if not parts.get(batch):
-                    parts[batch] = self.texture(tag(model, p))
+                    material = tag(model, p)
+                    if material_slots and material == 'FFFFFFFF':
+                        material = material_slots[ushort(model, p+4)]
+                    parts[batch] = self.texture(material)
         batches = {}
         for (p, n, topology), texture in sorted(parts.items()):
             if n < 3:

@@ -104,9 +104,17 @@
   background: var(--boost-surface);
 }
 .boost-card.is-installed { border-inline-color: #708242; background: #151e14; }
+.boost-art { display: block; flex: none; object-fit: contain; height: auto; aspect-ratio: 1; }
+.boost-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.boost-card-head > div { min-width: 0; overflow-wrap: anywhere; }
+.boost-card-head .boost-art {
+  width: clamp(64px, 27%, 106px);
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--tier-color) 13%, transparent), transparent 72%);
+  filter: drop-shadow(0 5px 5px #0006);
+}
 .boost-card-meta { display: flex; flex-wrap: wrap; gap: 6px 12px; color: var(--soft); font: 12px/1.5 var(--boost-mono); }
 .boost-tier { color: var(--tier-color); }
-.boost-card h3 { font-size: 22px; line-height: 1.25; }
+.boost-card h3 { margin: 8px 0 2px; font-size: 22px; line-height: 1.25; text-wrap: balance; }
 .boost-card .boost-original { color: var(--dim); font: 12px/1.5 var(--boost-mono); }
 .boost-card .boost-effect { color: var(--text); font-size: 14px; }
 .boost-card .boost-requirements { color: var(--soft); font-size: 12px; }
@@ -167,10 +175,13 @@
 .boost-build-body { overflow: auto; padding: 16px; }
 .boost-helper, .boost-empty { color: var(--soft); font-size: 13px; }
 .boost-slots { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 5px; margin: 13px 0; padding: 0; list-style: none; }
-.boost-slots li { display: grid; min-height: 34px; place-items: center; color: var(--dim); border: 1px dashed var(--line); font: 12px/1 var(--boost-mono); }
+.boost-slots li { display: grid; min-width: 0; height: 44px; place-items: center; color: var(--dim); border: 1px dashed var(--line); font: 12px/1 var(--boost-mono); }
 .boost-slots li.is-filled { border: 1px solid var(--tier-color); color: var(--tier-color); background: #1b271d; }
+.boost-slots .boost-art { width: min(38px, 100%); }
 .boost-installed { display: grid; gap: 7px; margin: 0; padding: 0; list-style: none; }
 .boost-installed li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; padding: 8px; border: 1px solid var(--line); border-inline-start: 2px solid var(--tier-color); }
+.boost-installed-label { display: flex; gap: 8px; align-items: center; overflow-wrap: anywhere; }
+.boost-installed-label .boost-art { width: 34px; }
 .boost-installed strong { display: block; font-size: 13px; line-height: 1.35; }
 .boost-installed small { color: var(--tier-color); font-size: 11px; }
 .boost-slot-actions { display: flex; gap: 3px; }
@@ -182,8 +193,9 @@
 .boost-effect-group + .boost-effect-group { margin-top: 16px; }
 .boost-effect-group h4 { margin: 0 0 8px; color: var(--acid); font-size: 14px; line-height: 1.4; }
 .boost-effect-summary { padding: 10px; border: 1px solid var(--line); background: #0b100d; }
-.boost-effect-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 8px; }
-.boost-effect-heading strong { font-size: 13px; }
+.boost-effect-heading { display: flex; align-items: center; gap: 8px; }
+.boost-effect-heading .boost-art { width: 28px; }
+.boost-effect-heading strong { flex: 1; overflow-wrap: anywhere; font-size: 13px; }
 .boost-effect-heading .boost-tier { font-size: 11px; }
 .boost-effect-summary p { margin-top: 4px; color: var(--soft); font-size: 13px; line-height: 1.55; }
 .boost-effect-summary dl { display: grid; gap: 4px; margin: 7px 0 0; }
@@ -253,4 +265,9 @@
   .boost-results { grid-template-columns: minmax(0, 1fr); }
   .boost-card { padding: 14px; }
   .boost-slot-actions button { width: 44px; }
+}
+
+@media (max-width: 380px) {
+  .boost-installed li { grid-template-columns: minmax(0, 1fr); }
+  .boost-slot-actions { justify-self: end; }
 }
