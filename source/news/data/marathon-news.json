@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-15T17:30:08.920Z",
+  "generatedAt": "2026-12-16T18:33:06.479Z",
   "locale": "multi",
   "primaryLanguage": "en",
   "availableLanguages": [
@@ -7,11 +7,11 @@
     "zh"
   ],
   "source": "bungie-contentstack",
-  "total": 82,
-  "count": 82,
+  "total": 83,
+  "count": 83,
   "itemsPerPage": 8,
   "bilingualSummary": {
-    "bilingualCount": 72,
+    "bilingualCount": 73,
     "englishOnlyCount": 10,
     "chineseOnlyCount": 0,
     "englishOnly": [
@@ -84,6 +84,109 @@
     "generatedCount": 10
   },
   "items": [
+    {
+      "id": "blte7627c06790b215b",
+      "slug": "marathon_free_starter_edition_announcement",
+      "pathSlug": "marathon-free-starter-edition-announcement",
+      "category": "community",
+      "author": "Marathon Dev Team",
+      "publishedAt": "2026-12-16T18:00:00.000Z",
+      "articlePath": "/marathon_free_starter_edition_announcement",
+      "articleUrl": {
+        "en": "https://www.bungie.net/7/en-us/News/Article/marathon_free_starter_edition_announcement",
+        "zh": "https://www.bungie.net/7/zh-chs/News/Article/marathon_free_starter_edition_announcement"
+      },
+      "localPath": "/news/articles/marathon-free-starter-edition-announcement/",
+      "matchType": "bilingual",
+      "languages": {
+        "en": true,
+        "zh": true
+      },
+      "taxonomies": [
+        {
+          "taxonomy_uid": "game",
+          "term_uid": "marathon"
+        }
+      ],
+      "images": {
+        "primary": {
+          "title": "blog_1920x590.jpg",
+          "url": "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt7cd09e0f29dbc37a/6851827ffbb60ea01bbbb8c6/blog_1920x590.jpg",
+          "permanentUrl": "Permanent URL Not Defined!",
+          "filename": "blog_1920x590.jpg",
+          "contentType": "image/jpeg",
+          "description": null,
+          "dimension": {
+            "width": 1920,
+            "height": 590
+          }
+        },
+        "cover": [
+          {
+            "title": "blog_1920x590.jpg",
+            "url": "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt7cd09e0f29dbc37a/6851827ffbb60ea01bbbb8c6/blog_1920x590.jpg",
+            "permanentUrl": "Permanent URL Not Defined!",
+            "filename": "blog_1920x590.jpg",
+            "contentType": "image/jpeg",
+            "description": null,
+            "dimension": {
+              "width": 1920,
+              "height": 590
+            }
+          }
+        ],
+        "mobile": [
+          {
+            "title": "blog_1920x1080.jpg",
+            "url": "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt2214b73aeadf177f/68517ee967f58276b7798988/blog_1920x1080.jpg",
+            "permanentUrl": "Permanent URL Not Defined!",
+            "filename": "blog_1920x1080.jpg",
+            "contentType": "image/jpeg",
+            "description": null,
+            "dimension": {
+              "width": 1920,
+              "height": 1080
+            }
+          }
+        ],
+        "banner": [
+          {
+            "title": "blog_1920x590.jpg",
+            "url": "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt7cd09e0f29dbc37a/6851827ffbb60ea01bbbb8c6/blog_1920x590.jpg",
+            "permanentUrl": "Permanent URL Not Defined!",
+            "filename": "blog_1920x590.jpg",
+            "contentType": "image/jpeg",
+            "description": null,
+            "dimension": {
+              "width": 1920,
+              "height": 590
+            }
+          }
+        ],
+        "inline": []
+      },
+      "metrics": {
+        "wordCount": 172,
+        "readMinutes": 1
+      },
+      "content": {
+        "en": {
+          "title": "Marathon Free Starter Edition Announcement",
+          "subtitle": "Launching with Marathon Evolved next March",
+          "bodyHtml": "<p>Thank you to all who joined us for Open Play Week during the launch of Marathon Symbiosis! It was great to see so many new and returning players stop by to see what the new update has to offer. \r</p><p>We want to expand beyond a single week of open access in the future, which is why we’re excited to announce that a Free Starter Edition will be launching alongside our Evolved update next March. This edition of the game will provide players with a free and easy entry point to join friends, get some loot, and try many of Marathon’s offerings across Tau Ceti IV, with the option to seamlessly upgrade to the full experience at any time. \r</p><p>For players who own Marathon, nothing will change other than it will be easier than ever to invite your friends to play the game. Over the next few months, we’ll be diving deeper into what Marathon’s Free Starter Edition has to offer and what to expect in the new Evolved world, so stay tuned!&nbsp;</p>",
+          "bodyText": "Thank you to all who joined us for Open Play Week during the launch of Marathon Symbiosis! It was great to see so many new and returning players stop by to see what the new update has to offer. We want to expand beyond a single week of open access in the future, which is why we’re excited to announce that a Free Starter Edition will be launching alongside our Evolved update next March. This edition of the game will provide players with a free and easy entry point to join friends, get some loot, and try many of Marathon’s offerings across Tau Ceti IV, with the option to seamlessly upgrade to the full experience at any time. For players who own Marathon, nothing will change other than it will be easier than ever to invite your friends to play the game. Over the next few months, we’ll be diving deeper into what Marathon’s Free Starter Edition has to offer and what to expect in the new Evolved world, so stay tuned!",
+          "excerpt": "Launching with Marathon Evolved next March"
+        },
+        "zh": {
+          "title": "《失落星船：马拉松》免费入门版公告",
+          "subtitle": "明年三月将与《失落星船：马拉松》进化同步推出",
+          "bodyHtml": "<p>感谢所有在《失落星船：马拉松》共生发布期间参与公开试玩周的玩家！很高兴看到这么多的新老玩家前来体验本次更新的内容。 \r</p><p>我们希望在未来延长开放权限的期限，因此我们很高兴地宣布：明年三月推出进化的同时，《失落星船：马拉松》免费入门版也将同步推出。该版本为玩家提供了一个免费且便捷的切入点，让大家可以与好友并肩作战、获取战利品，并尽情体验天仓五IV的丰富内容。玩家还可以随时无缝升级，解锁完整游戏体验。 \r</p><p>对于已经拥有《失落星船：马拉松》的玩家而言变化不大，只是现在邀请好友加入游戏将变得比以往任何时候都更加轻松。在接下来的几个月中，我们将深入介绍《失落星船：马拉松》免费入门版的具体内容，以及全新进化世界中的精彩亮点，敬请期待！ </p>",
+          "bodyText": "感谢所有在《失落星船：马拉松》共生发布期间参与公开试玩周的玩家！很高兴看到这么多的新老玩家前来体验本次更新的内容。 我们希望在未来延长开放权限的期限，因此我们很高兴地宣布：明年三月推出进化的同时，《失落星船：马拉松》免费入门版也将同步推出。该版本为玩家提供了一个免费且便捷的切入点，让大家可以与好友并肩作战、获取战利品，并尽情体验天仓五IV的丰富内容。玩家还可以随时无缝升级，解锁完整游戏体验。 对于已经拥有《失落星船：马拉松》的玩家而言变化不大，只是现在邀请好友加入游戏将变得比以往任何时候都更加轻松。在接下来的几个月中，我们将深入介绍《失落星船：马拉松》免费入门版的具体内容，以及全新进化世界中的精彩亮点，敬请期待！",
+          "excerpt": "明年三月将与《失落星船：马拉松》进化同步推出",
+          "source": "official"
+        }
+      }
+    },
     {
       "id": "bltd9af36dd3898aa89",
       "slug": "marathon_update_1_3_0_1",
