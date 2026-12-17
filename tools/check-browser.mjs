@@ -77,6 +77,7 @@ const routes = [
   ['equipment', '/equipment/', '.gear-row'],
   ['atlas', '/map/', '.map-plane[data-renderer]'],
   ['factions', '/factions/', '.fac-node[aria-pressed="true"]'],
+  ['contracts', '/contracts/', '.ct-step[aria-pressed="true"]'],
   ['store', '/store/', '.store-card'], ['bundles', '/store/#bundles', '.store-bundle-card'],
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
 ];
@@ -693,6 +694,52 @@ try {
             return '';
           })()`);
           if (buildings) errors.push(buildings);
+        }
+        if (ready && name === 'contracts') {
+          const issue = await evaluate(`(async () => {
+            const el = selector => document.querySelector(selector);
+            const click = selector => el(selector).click();
+            if (el('.site-navigation [aria-current="page"]').pathname !== '/contracts/') return 'Missing active contracts link';
+            if (document.querySelectorAll('.ct-factions button').length !== 6) return 'Missing faction switcher';
+            click('.ct-step[data-step="1"]');
+            if (document.querySelectorAll('.ct-map [data-pin]').length !== 3) return 'Missing lock panels';
+            click('.ct-map [data-pin="2"]');
+            if (!el('.ct-links a').href.includes('/map/perimeter/?site=ct-1996-')) return 'Wrong contract map link';
+            const pin = el('.ct-map button[aria-pressed=true]');
+            if (pin.offsetWidth !== pin.offsetHeight) return 'Skewed map marker';
+            const q = el('#ct-query');
+            click('[data-type=vip]');
+            if (location.hash !== '#010FBCDF' || !el('#ct-header').textContent.includes('VIP合约每周重置') ||
+                !el('.ct-links a') || !el('#ct-rewards .ct-rep')) return 'Missing weekly contract details';
+            click('[data-faction=nv]');
+            if (!el('[data-type=vip][aria-pressed=true]') || document.querySelectorAll('.ct-rows a').length !== 5 ||
+                location.hash !== '#47484682') return 'VIP selection lost when switching factions';
+            q.value = 'VIP 合约';
+            q.dispatchEvent(new Event('input'));
+            if (document.querySelectorAll('.ct-rows a').length !== 30) return 'Weekly contracts missing from search';
+            q.value = '';
+            q.dispatchEvent(new Event('input'));
+            click('[data-type=standard]');
+            click('.ct-levels button:last-child');
+            if (el('.ct-heading h2').textContent !== '纳米指数III' ||
+                !el('#ct-rewards').textContent.includes('随机豪华护盾植入物') ||
+                !el('.ct-links a').href.includes('/map/outpost/')) return 'Wrong standard contract tier';
+            q.value = '火焰测试';
+            q.dispatchEvent(new Event('input'));
+            click('.ct-rows a');
+            if (!el('[data-faction=sekiguchi][aria-pressed=true]') ||
+                document.querySelectorAll('.ct-map [data-pin]').length !== 6) return 'Cross-faction search failed';
+            click('.ct-step[data-step="2"]');
+            if (!el('.ct-layers').textContent.includes('DCON')) return 'Missing delivery layer';
+            await el('.ct-map img').decode();
+            click('[data-faction=arachne]');
+            click('[data-type=target]');
+            if (!el('#ct-sheet').hidden || !el('.ct-rows').textContent.includes('未列出')) return 'Empty pool shows stale data';
+            click('[data-type=priority]');
+            if (el('#ct-sheet').hidden || document.documentElement.scrollWidth > innerWidth + 1) return 'Contract layout overflow';
+            return '';
+          })()`);
+          if (issue) errors.push(issue);
         }
         if (ready && name === 'factions') {
           await client.send('Emulation.setFocusEmulationEnabled', { enabled: true });

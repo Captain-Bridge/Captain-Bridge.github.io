@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>阵营合约与任务攻略 - 《失落星船：马拉松》中文站</title>
+  <meta name="description" content="按阵营查看优先合约、标准合约、目标合约和每周重置的 VIP 合约。切换合约等级，比对目标、物品奖励与经验，在三维地图中定位任务物件和交付设施。">
+  <link rel="stylesheet" href="/contracts/contracts.css">
+  <script type="module" src="/contracts/contracts.js"></script>
+</head>
+<body>
+  <main class="ct">
+    <div class="ct-top">
+      <h1>阵营合约</h1>
+      <details class="ct-about">
+        <summary id="ct-build">数据说明</summary>
+        <p>目录按游戏内合约池整理，已排除空白记录和发放条件恒为零的合约。具体可接取的任务受前置进度、VIP 和当期轮换影响。</p>
+        <p>声望合计只计入已标明的数值。摇篮经验值单独列出，游戏文件没有提供可核实的固定点数。</p>
+        <p>攻略根据目标、游戏提示和场景中的物件整理。位置来自游戏场景，地图中的候选点不保证每局出现。勾选进度仅保存在当前浏览器。</p>
+      </details>
+    </div>
+    <p id="ct-loading" role="status">正在读取合约…</p>
+    <noscript>请启用 JavaScript 查看合约目录。</noscript>
+    <div id="ct-app" hidden>
+      <nav class="ct-factions" aria-label="选择阵营"></nav>
+      <div class="ct-grid">
+        <aside class="ct-library" aria-label="合约目录">
+          <div class="ct-search">
+            <label>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+              <input type="search" id="ct-query" placeholder="搜合约、地点、目标或奖励" aria-label="在全部阵营搜索">
+            </label>
+            <button id="ct-toggle" type="button" aria-controls="ct-list" aria-expanded="false">目录</button>
+          </div>
+          <nav class="ct-types" aria-label="合约类型"></nav>
+          <div id="ct-list" class="ct-rows"></div>
+        </aside>
+        <article id="ct-sheet" aria-label="合约详情">
+          <header id="ct-header"></header>
+          <div class="ct-content">
+            <section id="ct-tasks" aria-label="合约目标"></section>
+            <section id="ct-guide" aria-label="目标攻略"></section>
+            <section id="ct-rewards" aria-label="合约奖励"></section>
+          </div>
+        </article>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,0 +1,240 @@
+.ct {
+  --panel: #121815;
+  --bright: #edf3ef;
+  --faint: #aab5ad;
+  --edge: #36423b;
+  --mono: Consolas, "Courier New", monospace;
+  max-width: 1660px;
+  margin: auto;
+  padding: 22px clamp(18px, 3.3vw, 56px) 0;
+  color: var(--bright);
+}
+.ct *, .ct, .ct *::before, .ct *::after { box-sizing: border-box }
+.ct h1, .ct h2, .ct h3, .ct h4, .ct h5, .ct p, .ct ul { margin: 0 }
+.ct a { text-decoration: none; color: inherit }
+.ct button, .ct select, .ct input {
+  min-width: 0; padding: 0; font: inherit; color: inherit; cursor: pointer;
+  background: none; border: none; border-radius: 0;
+}
+.ct summary { cursor: pointer }
+.ct button:hover, .ct a:hover, .ct summary:hover { color: var(--faction) }
+.site-contracts .ct :focus-visible { outline: 2px solid var(--faction, #c1fe00) !important; outline-offset: -2px !important }
+.ct [aria-pressed=true]:not(.ct-step):not([data-pin]) { background: var(--tab, var(--faction)); color: #091107 }
+.ct-top, .ct-factions, .ct-search, .ct-heading, .ct-line, .ct h3, .ct-rep, .ct-xp,
+.ct-items li, .ct-layers, .ct-mapbar, .ct-zoom, .ct-point, .ct-links { display: flex; align-items: center }
+.ct-top { justify-content: space-between; gap: 12px; margin-bottom: 18px; position: relative; z-index: 6 }
+.ct-top h1 { font-weight: 900; font-size: clamp(25px, 2.25vw, 38px); line-height: 1.3; white-space: nowrap }
+.ct-about { font-size: 13px; color: var(--faint); text-align: right }
+.ct-about[open] {
+  position: absolute; top: 0; right: 0; width: min(440px, 100%);
+  background: #19231c; padding: 15px 20px; border: 1px solid var(--edge); box-shadow: 0 10px 50px #000a;
+}
+.ct-about p { text-align: left; margin-top: 10px; color: var(--bright) }
+.ct-about summary { min-height: 26px }
+.ct-factions { gap: 6px; margin-bottom: 18px }
+.ct-factions button {
+  display: flex; align-items: center; justify-content: center; gap: 15px; flex: 1; min-height: 58px;
+  font-size: 16px; font-weight: 800; background: #1a211e; color: #c2cdc5;
+}
+.ct-crest { display: block; width: 40px; height: 32px; mask: var(--logo) center/contain no-repeat; background: currentColor }
+.ct-factions button:hover { color: var(--tab); background: #242d29 }
+.ct-grid { display: grid; grid-template-columns: clamp(294px, 23vw, 348px) minmax(0, 1fr); gap: clamp(16px, 1.8vw, 34px) }
+.ct-library { position: sticky; top: 12px; align-self: start; min-width: 0 }
+.ct-search { gap: 8px; margin-bottom: 10px }
+.ct-search label { flex: 1; display: flex; min-width: 0; align-items: center; color: #c2cdc5; border: 1px solid #47564d; gap: 12px; padding: 0 14px }
+.ct-search svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2 }
+.ct-search input { cursor: text; height: 44px; flex: 1; font-size: 14px; color-scheme: dark }
+.ct-search input::placeholder { color: #a1ada4 }
+.ct-search label:focus-within { border-color: var(--faction) }
+#ct-toggle { display: none }
+.ct-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 8px }
+.ct-types button { font-size: 13px; font-weight: 700; min-height: 40px; background: #202923 }
+.ct-types small { margin-left: 6px; font: 12px var(--mono) }
+.ct-types [data-type="vip"] {
+  grid-column: 1 / -1; display: flex; align-items: center; padding: 0 14px; color: var(--faction);
+  background: color-mix(in srgb, var(--faction) 8%, #111814);
+}
+.ct-types [data-type="vip"]::before {
+  content: ""; width: 16px; height: 16px; margin-right: 9px; background: currentColor;
+  clip-path: polygon(50% 0,64% 36%,100% 50%,64% 64%,50% 100%,36% 64%,0 50%,36% 36%);
+}
+.ct-types [data-type="vip"]:hover { box-shadow: inset 0 0 0 1px var(--faction) }
+.ct-types [data-type="vip"] span { margin-left: auto; font-size: 12px }
+.ct-rows { position: relative; max-height: max(280px, calc(100dvh - 406px)); overflow: auto; scrollbar-width: thin; scroll-padding: 16px }
+.ct-rows p { color: var(--faint); padding: 22px 10px }
+.ct-rows h3 { font-size: 13px; color: var(--faction); margin: 16px 0 4px }
+.ct-rows a {
+  display: flex; gap: 10px; padding: 11px 10px 11px 12px; align-items: center;
+  min-height: 45px; color: #d5ded7; font-size: 14px; line-height: 1.45; border-bottom: 1px solid #253028;
+}
+.ct-rows i { min-width: 19px; color: #90a099; font: 13px var(--mono) }
+.ct-rows small { margin-left: auto; font-size: 11px; white-space: nowrap; color: #adbbb2 }
+.ct-rows a:hover { background: #131d16 }
+.ct-rows a[aria-current] { background: color-mix(in srgb, var(--faction) 12%, #111814); box-shadow: inset 3px 0 var(--faction); font-weight: 700 }
+.ct-rows a[aria-current], .ct-rows a[aria-current] i { color: var(--faction) }
+#ct-header {
+  position: relative; isolation: isolate; padding: 18px clamp(18px, 2.2vw, 34px);
+  background: linear-gradient(100deg, #1a231e 24%, color-mix(in srgb, var(--faction) 12%, #101812));
+  border-top: 3px solid var(--faction); overflow: hidden; scroll-margin: 14px;
+}
+#ct-header .ct-crest { position: absolute; z-index: -1; top: 15%; right: 4%; width: 26%; height: 83%; opacity: .085; background: var(--faction) }
+.ct-line { font-size: 13px; gap: 12px; color: var(--faction); flex-wrap: wrap }
+.ct-line span { border: 1px solid currentColor; padding: 0 5px; font-size: 12px }
+.ct-line a { margin-left: auto; color: #cfdacf }
+.ct-heading { gap: 16px; flex-wrap: wrap; margin: 12px 0 9px }
+.ct-heading h2 { font-size: clamp(26px, 2.6vw, 42px); font-weight: 900; line-height: 1.24; overflow-wrap: anywhere }
+.ct-levels { display: flex; gap: 3px }
+.ct-levels button { min-width: 44px; padding: 6px 12px; background: #0e1511; font-size: 14px; font-weight: 800 }
+#ct-header p, .ct-how, .ct-hints p { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.75 }
+#ct-header p { max-width: 80ch; width: 87%; color: #ebf0ec }
+#ct-header details { color: #aebfb3; font-size: 13px; margin-top: 10px }
+#ct-header details p { margin-top: 7px; color: #c0cec4 }
+.ct-archive { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 5px; font-size: 13px; color: var(--faint) }
+.ct-content {
+  display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  grid-template-areas: "tasks guide" "rewards guide" ". guide"; grid-template-rows: auto auto 1fr;
+  gap: 20px; align-items: start; margin-top: 18px;
+}
+.ct-content section { min-width: 0 }
+.ct-content h3 {
+  margin-bottom: 10px; gap: 6px; font-size: 18px; min-height: 36px;
+  font-weight: 800; border-bottom: 1px solid var(--edge); padding-bottom: 9px;
+}
+.ct-content h3 small { margin-left: auto; color: var(--faint); font-weight: 400; font-size: 13px }
+#ct-tasks { grid-area: tasks }
+.ct-task { position: relative; margin: 5px 0; display: flex; background: var(--panel); align-items: stretch }
+.ct-task label { padding: 0 12px 0 15px; display: grid; place-items: center; cursor: pointer }
+.ct-task input { accent-color: var(--faction); width: 17px; height: 17px; margin: 0; color-scheme: dark }
+.ct-task:has(:checked) .ct-step span { color: var(--faint); text-decoration: line-through }
+.ct-step { flex: 1; position: relative; text-align: left; line-height: 1.5 !important; padding: 13px 32px 13px 0 !important }
+.ct-step span { display: block; font-weight: 650; overflow-wrap: anywhere }
+.ct-step small { display: block; margin-top: 6px; color: var(--faint); font-size: 12px }
+.ct-step i { position: absolute; top: 50%; right: 13px; transform: translateY(-50%); font: 24px var(--mono) }
+.ct-task:has([aria-pressed=true]) { box-shadow: inset 3px 0 var(--faction); background: color-mix(in srgb, var(--faction) 9%, #131a16); color: var(--faction) }
+#ct-rewards { grid-area: rewards }
+#ct-rewards p { color: var(--faint); font-size: 14px }
+.ct-rep, .ct-xp { justify-content: space-between; gap: 12px; margin: 14px 0 }
+.ct-rep small { display: block; color: var(--faint); font-size: 13px }
+.ct-rep strong { color: var(--faction); font: 700 28px var(--mono) }
+.ct-xp span { color: #becfc1; font-size: 13px }
+.ct-items { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 3px }
+.ct-items li { gap: 12px; background: var(--panel); padding: 5px 12px 5px 5px; font-size: 14px }
+.ct-items img, .ct-items i { width: 44px; height: 40px; object-fit: contain; background: #232b26; flex-shrink: 0 }
+.ct-items i { display: grid; place-items: center; color: var(--faint); font-size: 20px }
+.ct-items i::before { content: '◇' }
+.ct-items b { margin-left: auto; white-space: nowrap; font: 700 15px var(--mono) }
+.ct-items small { margin-left: auto; white-space: nowrap; font-weight: 700 }
+.ct-items [data-tier="强化"] { color: #47df85 }
+.ct-items [data-tier="豪华"] { color: #46adff }
+.ct-items [data-tier="卓越"] { color: #cf93ff }
+.ct-items [data-tier="尊享"] { color: #f6df29 }
+.ct-items img[src^="/equipment/models/"] { width: 76px }
+#ct-guide { grid-area: guide; background: var(--panel); padding: 16px clamp(14px, 1.5vw, 26px) 20px; scroll-margin: 12px }
+#ct-guide h3 { min-height: 34px }
+#ct-guide h3 span { margin-left: auto; color: var(--faction); font: 14px var(--mono); margin-right: 6px }
+#ct-guide h3 button, .ct-mapbar > button { width: 34px; height: 32px; background: #27332c; font: 19px/1 var(--mono) }
+#ct-guide h4 { font-size: 17px; line-height: 1.5; margin: 14px 0 4px; overflow-wrap: anywhere }
+.ct-zone-label { display: block; color: var(--faction); font-size: 13px }
+.ct-how, .ct-hints, .ct-options { margin-top: 10px; color: #dae3dc; font-size: 14px }
+.ct-hints { border-left: 2px solid var(--edge); padding-left: 12px; margin-top: 17px }
+.ct-hints b, #ct-guide h5 { color: var(--faint); font-size: 13px }
+.ct-hints p { margin-top: 4px }
+#ct-guide h5 { margin: 18px 0 6px }
+.ct-bonus, .ct-unmapped { color: var(--faint); font-size: 13px; padding-top: 12px }
+.ct-unmapped a { display: block; color: var(--faction); margin-top: 6px }
+.ct-options ul { padding-left: 20px; line-height: 2 }
+.ct-layers { flex-wrap: wrap; justify-content: flex-start; margin: 16px 0 8px; gap: 3px; font-size: 13px }
+.ct-layers b { color: #dce7dc }
+.ct-layers span, .ct-layers select { color: var(--faint); margin-left: auto }
+.ct-layers select { color-scheme: dark; max-width: 100%; border: 1px solid var(--edge); padding: 5px; background: #18221a }
+.ct-layers button, .ct-zoom button { font-weight: 650; padding: 6px 9px; background: #263129 }
+.ct-map { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.52; background: #0c120e }
+.ct-map img { position: absolute; max-width: none; height: auto; filter: brightness(.88); pointer-events: none }
+.ct-map::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: linear-gradient(#eee1 1px, transparent 1px), linear-gradient(90deg, #eee1 1px, transparent 1px);
+  background-size: 12.5% 19%; box-shadow: inset 0 0 0 1px #ffffff24;
+}
+.ct-map button[data-pin] {
+  position: absolute; z-index: 1; width: 24px; height: 24px; min-height: 0; transform: translate(-50%,-50%);
+  font: bold 13px/1 var(--mono); color: #090f09; background: #eff3ec; box-shadow: 0 1px 4px #000a;
+  border-radius: 50%; border: 2px solid #121812;
+}
+.ct-map button[data-pin]:hover { z-index: 4; background: #fff; outline: 2px solid var(--faction) }
+.ct-map.ct-dense button[aria-pressed=false]:not(:hover):not(:focus-visible) {
+  width: 15px; height: 15px; font-size: 0; background: #fff; border: 2px solid #111812;
+}
+.ct-map button[data-pin][aria-pressed=true] {
+  z-index: 3; background: var(--faction); width: 28px; height: 28px; box-shadow: 0 0 0 2px #fff, 0 1px 8px 2px #0009;
+}
+.ct-scale { position: absolute; bottom: 9px; left: 10px; border-bottom: 2px solid #fff; color: #fff; font: bold 12px/1.5 var(--mono); text-shadow: 0 1px 2px #000; white-space: nowrap; pointer-events: none }
+.ct-mapbar { gap: 6px; font-size: 13px; color: #d6ded9; margin: 8px 0 14px }
+.ct-mapbar b { min-width: 50px; text-align: center; font: 13px var(--mono) }
+.ct-zoom { margin-right: auto; gap: 2px }
+.ct-point { flex-wrap: wrap; font-size: 14px; gap: 2px 16px; justify-content: space-between }
+.ct-point select {
+  max-width: 100%; flex-grow: 1; font-size: 14px; color-scheme: dark; color: #edf3ef;
+  padding: 6px; background: #1e2a23; border: 1px solid var(--edge);
+}
+.ct-point code { color: #a9b6ad; font: 12px/1.5 var(--mono) }
+.ct-links { gap: 6px; margin: 10px 0 8px }
+.ct-links a { flex: 1; text-align: center; display: block; padding: 8px 4px; border: 1px solid var(--faction); color: var(--faction); font-size: 14px; font-weight: 700 }
+.ct-links a:first-child { background: var(--faction); color: #0b100d }
+.ct-links a:hover { background: white; color: #0b100d; border-color: white }
+#ct-places > small { color: var(--faint); display: block; line-height: 1.6 }
+@media (max-width: 1120px) {
+  .ct { padding-inline: 18px }
+  .ct-content { gap: 13px }
+  .ct-grid { grid-template-columns: 278px minmax(0, 1fr) }
+  .ct-factions button { gap: 10px; font-size: 15px }
+  .ct-crest { width: 32px; height: 28px }
+  .ct-step { font-size: 14px !important }
+  .ct-task label { padding: 0 10px }
+  .ct-mapbar { gap: 4px }
+  .ct-zoom button { padding-inline: 6px }
+}
+@media (max-width: 990px) {
+  .ct-grid { display: block }
+  .ct-library { position: relative; top: 0; margin-bottom: 12px }
+  #ct-toggle { display: block; width: 78px; font-weight: 700; height: 46px; border: 1px solid var(--edge) }
+  #ct-toggle[aria-expanded=true] { color: var(--faction); border-color: var(--faction) }
+  #ct-list:not(.is-open) { display: none }
+  .ct-rows { max-height: 42dvh }
+  .ct-rows a { padding: 10px 14px }
+  .ct-factions { display: grid; grid-template-columns: repeat(3, 1fr); margin-bottom: 12px }
+  .ct-factions button { min-height: 46px }
+}
+@media (max-width: 760px) {
+  .ct { padding: 16px 13px 0 }
+  .ct-top { margin-bottom: 14px }
+  .ct-about { font-size: 12px }
+  .ct-factions { gap: 4px }
+  .ct-factions button { gap: 6px; font-size: 14px }
+  .ct-factions .ct-crest { width: 25px; height: 23px }
+  #ct-header { padding: 14px }
+  #ct-header p { font-size: 14px; width: 100% }
+  #ct-header .ct-crest { height: 120px; width: 40%; top: 12% }
+  .ct-heading { gap: 10px; margin: 8px 0 }
+  .ct-content { display: flex; flex-direction: column; margin-top: 12px }
+  .ct-content section { width: 100% }
+  .ct-step span { font-size: 15px }
+  .ct-line { gap: 6px; font-size: 12px }
+  .ct-rows { overscroll-behavior-y: contain }
+  .ct-mapbar > button { width: 38px; height: 36px }
+  .ct-zoom button { padding: 7px 9px }
+  .ct-search input { font-size: 16px }
+}
+@media (max-width: 420px) {
+  .ct-factions button { font-size: 13px; gap: 4px }
+  .ct-factions .ct-crest { width: 20px }
+  .ct-zoom button { padding-inline: 6px }
+  .ct-about:not([open]) { max-width: 152px }
+  .ct-mapbar > button { width: 31px }
+  .ct-point code { font-size: 11px }
+}
+@media (max-width: 355px) {
+  .ct-types button { font-size: 12px }
+  .ct-factions button { flex-direction: column; padding: 4px 0 }
+  .ct-mapbar { flex-wrap: wrap }
+  .ct-zoom button { padding-inline: 4px }
+}

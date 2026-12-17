@@ -108,7 +108,7 @@ for (const file of files.filter(file => /\.(?:m?js|css)$/.test(file)).sort()) {
 const version = hash.digest('hex').slice(0, 12);
 for (const file of files.filter(file => /\.(?:m?js)$/.test(file))) {
   const text = await fs.readFile(file, 'utf8');
-  const updated = text.replace(/(from\s+['"]\.\/(?:(?:archive-[\w-]+|item-models)\.mjs|(?:terrain|camera|regions|floors|routes|structure|pins)\.js))(['"])/g, `$1?v=${version}$2`);
+  const updated = text.replace(/(from\s+['"]\.\/(?:(?:archive-[\w-]+|item-models)\.mjs|(?:terrain|camera|regions|floors|routes|structure|pins|positions)\.js))(['"])/g, `$1?v=${version}$2`);
   if (text !== updated) await fs.writeFile(file, updated);
 }
 const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}"></script>

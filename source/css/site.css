@@ -633,6 +633,9 @@ html:has(.site-header--news-article) {
 .site-brand strong { font-size: 37px; }
 .site-brand small { font-size: 9px; letter-spacing: .04em; }
 .site-navigation { gap: clamp(16px, 2vw, 34px); }
+@media (min-width: 1001px) and (max-width: 1200px) {
+  .site-navigation { gap: clamp(9px, calc(8vw - 71px), 24px); }
+}
 .site-navigation a { font-weight: 800; }
 .site-navigation a::after { bottom: 14px; height: 2px; background: #080b09; }
 .site-header :focus-visible { outline-color: #080b09; }

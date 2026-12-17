@@ -1,6 +1,6 @@
 const links = [
   ['/', '首页'], ['/marathon-lore/', '百科'], ['/news/', '最近消息'],
-  ['/map/', '互动地图'], ['/equipment/', '装备图鉴'], ['/factions/', '阵营升级'], ['/flash-boosts/', '闪刷加成'],
+  ['/map/', '互动地图'], ['/equipment/', '装备图鉴'], ['/factions/', '阵营升级'], ['/contracts/', '阵营合约'], ['/flash-boosts/', '闪刷加成'],
   ['/store/', '商店'], ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
 ];
 const pages = {

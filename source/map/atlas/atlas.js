@@ -1018,7 +1018,7 @@ function buildIndex() {
       p.name + (counts.get(group(p)) > 1 ? ' ' + String(numbers.get(p)).padStart(2, '0') : ''),
     ])
   );
-  const index = zones.indexOf(zone);
+  const index = zones.findIndex((entry) => entry.slug === zone.slug);
   $('.zone-number span').textContent = String(index + 1).padStart(2, '0') + '   /   ' + zone.en;
   $('#zone-title').textContent = zone.name;
   $('.atlas-map').classList.toggle('night', zone.slug.endsWith('-night'));
@@ -1093,6 +1093,27 @@ async function openZone() {
   clearTimeout(settle);
   fast = false;
   const params = new URLSearchParams(location.search);
+  // Resolve only published contract markers. Do not add them to ordinary maps
+  // or permanently mutate the zone when switching maps within this page.
+  const contractSite = params.get('site') || params.get('point');
+  if (contractSite?.startsWith('ct-')) {
+    try {
+      const response = await fetch('/contracts/data.json' + version, { signal });
+      const data = await response.json();
+      if (signal.aborted) return;
+      const point = data.maps[zone.slug]?.points[contractSite];
+      if (point) {
+        const pin = {
+          id: contractSite, kind: 'mission', name: '当前合约', en: 'Contract',
+          source: contractSite, xyz: point.xyz, near: point.near, text: point.name,
+        };
+        zone = { ...zone, points: [...zone.points, pin] };
+      }
+    } catch (error) {
+      if (signal.aborted) return;
+      console.warn('合约点位加载失败，继续打开地图', error);
+    }
+  }
   setupExperience(
     !params.has('point') && !params.has('area') && !params.has('route') && params.get('mode') !== 'map'
   );
