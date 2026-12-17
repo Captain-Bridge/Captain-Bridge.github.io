@@ -3,11 +3,10 @@ import argparse
 import collections
 import json
 import re
-import struct
 from functools import lru_cache
 from pathlib import Path
 
-from contract_tables import BUILD, CATEGORIES, NONE, SOURCE, ZONES, Snapshot, check, h, q, rows, tag, u
+from contract_tables import BUILD, CATEGORIES, NONE, SOURCE, ZONES, Snapshot, check, h, localized, q, rows, tag, u
 
 FACTIONS = {117: "cyac", 119: "nv", 128: "telrax", 118: "mida", 116: "arachne", 127: "sekiguchi"}
 KINDS = {111: "priority", 103: "priority", 112: "standard", 109: "target"}
@@ -54,16 +53,7 @@ class Contracts:
         src = self.inv if handle in self.inv.handles else self.geo
         table = src(src.handles[handle])
         block = src(tag(table, 24 if en else 60))
-        result = {}
-        for i in range(u(block, 56)):
-            record = 80 + q(block, 64) + 16 * i
-            delta, parts = struct.unpack_from("<qQ", block, record)
-            chunks = []
-            for part in range(record + delta, record + delta + 32 * parts, 32):
-                a = part + 8 + struct.unpack_from("<q", block, part + 8)[0]
-                chunks.append(block[a:a + h(block, part + 20)].decode("utf8"))
-            result[u(table, 112 + i * 4)] = "".join(chunks).replace("\uef36", "").replace("\r", "").strip()
-        return result
+        return localized(table, block)
 
     def text(self, d, pos, en=False):
         group = u(d, pos)

@@ -1104,7 +1104,7 @@ async function openZone() {
       const point = data.maps[zone.slug]?.points[contractSite];
       if (point) {
         const pin = {
-          id: contractSite, kind: 'mission', name: '当前合约', en: 'Contract',
+          id: contractSite, kind: 'mission', name: point.device || '当前合约', en: 'Contract',
           source: contractSite, xyz: point.xyz, near: point.near, text: point.name,
         };
         zone = { ...zone, points: [...zone.points, pin] };

@@ -1,4 +1,5 @@
 import { showLocations } from './positions.js';
+import { closeComms, commsButtons, commsFor, loadComms, openComms } from './comms.js';
 
 const $ = (selector) => document.querySelector(selector);
 const types = { priority: '优先合约', standard: '标准合约', target: '目标合约', vip: 'VIP 合约' };
@@ -103,7 +104,8 @@ function drawHeader(group) {
     <p>${escape(c.description)}</p>
     <details><summary>阵营简报</summary><p>${escape(c.brief)}</p></details>
     <div class="ct-archive"><a href="${faction.contact}">阵营代理 · ${escape(faction.agent)} ↗</a>
-      ${c.log ? `<a href="${c.log}">合约日志 ↗</a>` : ''}</div>`;
+      ${c.log ? `<a href="${c.log}">合约日志 ↗</a>` : ''}</div>
+    ${commsButtons(commsFor(data, faction, c))}`;
 }
 function drawRewards() {
   const c = current;
@@ -163,6 +165,7 @@ function setStep(n, update = true) {
   drawGuide();
 }
 function select(id, step = 0, update = true) {
+  closeComms();
   const { c, group } = index.get(id) || index.values().next().value;
   current = c;
   kind = group.type;
@@ -214,7 +217,10 @@ function listen() {
     const button = e.target.closest('a[data-id],button');
     if (!button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     const d = button.dataset;
-    if (d.faction) {
+    if (d.replay) {
+      const title = d.replay === 'intro' ? faction.name + ' · ' + faction.agent : current.name;
+      openComms(commsFor(data, faction, current)[d.replay], d.replay, title);
+    } else if (d.faction) {
       browse(data.factions.find(f => f.id === d.faction), kind === 'vip' ? 'vip' : 'priority');
       setMenu(true);
     } else if (d.type) {
@@ -246,7 +252,10 @@ function listen() {
   window.addEventListener('popstate', openLink);
 }
 async function start() {
-  const response = await fetch('/contracts/data.json' + new URL(import.meta.url).search, { cache: 'no-cache' });
+  const version = new URL(import.meta.url).search;
+  const [response] = await Promise.all([
+    fetch('/contracts/data.json' + version, { cache: 'no-cache' }), loadComms(version),
+  ]);
   if (!response.ok) throw Error('合约目录加载失败');
   data = await response.json();
   buildIndex();

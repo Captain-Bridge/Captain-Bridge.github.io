@@ -7,6 +7,7 @@ export function project(slug, [lo, hi], [x, y]) {
 }
 
 const types = {
+  interaction: ['互动点', '标记为设备所在位置，可用状态以当局为准。'],
   object: ['关联物件', '按任务事件定位。标记为候选位置，出现条件以当局为准。'],
   area: ['搜索区域', '标记位于地标中心，请结合楼层和方位提示搜索。'],
   nearby: ['附近物件', '借助关联物件找位置，实际交互点在附近。'],
@@ -17,13 +18,54 @@ const types = {
 const pct = (n) => (100 * n).toFixed(4) + '%';
 const unique = (xs) => [...new Set(xs)];
 
+// A nearby clue can reference another step's photographed object.
+const fixed = new Set(['interaction', 'object', 'facility', 'delivery', 'exit']);
+const layerKey = l => l.title || l.type;
+
+function enlarge(root, button) {
+  const dialog = document.createElement('dialog');
+  dialog.className = 'ct-enlarged';
+  dialog.setAttribute('aria-label', '放大查看近景');
+  dialog.innerHTML = `<div class="ct-filmbar"><strong></strong>
+    <button aria-label="两倍放大" aria-pressed="false" data-magnify>2×</button>
+    <button aria-pressed="true" data-reticle>显示标记</button>
+    <button aria-label="关闭近景" data-dismiss autofocus>×</button></div>
+    <div class="ct-viewport"></div>`;
+  const viewport = dialog.querySelector('.ct-viewport');
+  const frame = button.querySelector('.ct-frame').cloneNode(true);
+  viewport.append(frame);
+  dialog.querySelector('strong').textContent = frame.querySelector('img').alt;
+  const toggle = dialog.querySelector('[data-reticle]');
+  const magnify = dialog.querySelector('[data-magnify]');
+  dialog.onclick = e => {
+    if (e.target === toggle) {
+      const hidden = frame.classList.toggle('ct-unmarked');
+      toggle.setAttribute('aria-pressed', String(!hidden));
+    } else if (e.target === magnify || viewport.contains(e.target)) {
+      const zoomed = viewport.classList.toggle('ct-magnified');
+      magnify.setAttribute('aria-pressed', String(zoomed));
+      viewport.scrollLeft = (viewport.scrollWidth - viewport.clientWidth) / 2;
+      viewport.scrollTop = (viewport.scrollHeight - viewport.clientHeight) / 2;
+    } else if (e.target === dialog || e.target.closest('[data-dismiss]')) dialog.close();
+  };
+  dialog.onclose = () => dialog.remove();
+  root.append(dialog);
+  dialog.showModal();
+}
+
 export function showLocations(root, locations, maps) {
   let layer = locations[0], active = 0;
   let view = 'group';
-  const kinds = unique(locations.map(l => l.type));
+  const kinds = unique(locations.map(layerKey));
+  function layerName(key) {
+    if (key === 'object' && kinds.includes('delivery')) return '物品来源';
+    if (key === 'facility' && kinds.includes('网络终端')) return '塔身外观';
+    return types[key]?.[0] || key;
+  }
+  const missing = new Set();
   function render() {
     const { type, zone, ids } = layer;
-    const zones = locations.filter(l => l.type === type);
+    const zones = locations.filter(l => layerKey(l) === layerKey(layer));
     const map = maps[zone];
     const id = ids[active], point = map.points[id];
     const coords = ids.map(key => project(zone, map.bounds, map.points[key].xyz));
@@ -44,16 +86,21 @@ export function showLocations(root, locations, maps) {
     const link = '/map/' + zone + '/?site=' + id;
     const label = (key) => {
       const p = map.points[key];
+      if (p.device) return p.near + ' · ' + p.device;
       return key.startsWith('ct-') ? '靠近' + p.near : [p.name, p.near].filter(Boolean).join(' · ');
     };
     const picker = ids.length > 1 ? `<select aria-label="按地标与高度选位置" data-site>
       ${ids.map((key, i) => `<option value="${i}" ${active === i ? 'selected' : ''}>${i + 1} · ${label(key)}　Z ${map.points[key].xyz[2].toFixed(1)}</option>`).join('')}
       </select>` : `<strong>${label(id)}</strong>`;
     const options = zones.map(l => `<option value="${l.zone}" ${l === layer ? 'selected' : ''}>${maps[l.zone].name}</option>`);
-    root.innerHTML = `<div class="ct-layers">${kinds.map(k => kinds.length > 1 ?
-      `<button data-layer="${k}" aria-pressed="${type === k}">${types[k][0]}</button>` : `<b>${types[k][0]}</b>`).join('')}
-      ${zones.length > 1 ? `<select aria-label="切换目标地图">${options.join('')}</select>` : `<span>${map.name}</span>`}</div>
-      <div class="ct-map${ids.length > 12 && view !== 'point' ? ' ct-dense' : ''}">
+    const src = fixed.has(type) && point.view ? `/contracts/views/${zone}/${point.view}` : '';
+    const available = src && !missing.has(src);
+    const photo = view === 'point' && available;
+    const model = photo && point.view.startsWith('m-');
+    const picture = photo ? `<button class="ct-camera" aria-label="放大查看近景" aria-haspopup="dialog">
+        <span class="ct-frame"><img src="${src}" alt="${map.name} · ${label(id)} · ${model ? '目标物件' : '周边环境'}"></span>
+        <span class="ct-mode">第一人称渲染${model ? '' : ' · 周边'}</span><span class="ct-expand">放大</span>
+      </button>` : `<div class="ct-map${ids.length > 12 && view !== 'point' ? ' ct-dense' : ''}">
         <img src="/contracts/${zone}.webp" alt="${map.name}俯视图" style="left:${left(0)};top:${top(0)};width:${pct(1 / zoom)}">
         ${coords.map(([u, v], i) => {
           if (Math.abs(u - cx) > .5 * zoom || Math.abs(v - cy) > .5 * zoom / ratio) return '';
@@ -61,27 +108,46 @@ export function showLocations(root, locations, maps) {
             style="left:${left(u)};top:${top(v)}">${i + 1}</button>`;
         }).join('')}
         <div class="ct-scale" style="width:${pct((zoom * span > 350 ? 50 : 20) / (span * zoom))}">${zoom * span > 350 ? 50 : 20} m</div>
-      </div>
+      </div>`;
+    let note = '';
+    if (photo && model && point.name === '网络信号塔') note = '方框标出信号塔外墙，供辨认建筑。';
+    else if (photo && model && point.device) note = `方框标出${point.device}。`;
+    else if (photo) note = model ? '方框标出目标物件。' : '方框指向目标坐标，仅展示周边环境。';
+    else if (view === 'point' && src) note = '近景未能载入，已切换到俯视图。';
+    else if (view === 'point' && fixed.has(type)) note = '此处暂无清晰的第一人称视角，显示俯视图。';
+    const hint = point.device === '虱虫巢穴' ? '标记为巢穴候选位置，先确认当局巢穴是否活跃。' : types[type][1];
+    root.innerHTML = `<div class="ct-layers">${kinds.map(k => kinds.length > 1 ?
+      `<button data-layer="${k}" aria-pressed="${layerKey(layer) === k}">${layerName(k)}</button>` :
+      `<b>${type === 'interaction' ? '互动点 · ' : ''}${layerName(k)}</b>`).join('')}
+      ${zones.length > 1 ? `<select aria-label="切换目标地图">${options.join('')}</select>` : `<span>${map.name}</span>`}</div>
+      ${picture}
       <div class="ct-mapbar">
         <div class="ct-zoom">
           <button data-view="full" aria-pressed="${view === 'full'}">全图</button>
           <button data-view="group" aria-pressed="${view === 'group'}">范围</button>
-          <button data-view="point" aria-pressed="${view === 'point'}">近看</button>
+          <button data-view="point" aria-pressed="${view === 'point'}" title="${available ? '第一人称渲染' : '放大俯视图'}">游戏内位置</button>
         </div>
-        ${ids.length > 1 ? `<button aria-label="上一处" data-pin="${(active + ids.length - 1) % ids.length}">‹</button>
+        ${ids.length > 1 ? `<div class="ct-pager"><button aria-label="上一处" data-pin="${(active + ids.length - 1) % ids.length}">‹</button>
           <b>${active + 1} / ${ids.length}</b>
-          <button aria-label="下一处" data-pin="${(active + 1) % ids.length}">›</button>` : '1 处'}
+          <button aria-label="下一处" data-pin="${(active + 1) % ids.length}">›</button></div>` : '1 处'}
       </div>
       <div class="ct-point" aria-live="polite">${picker}
         <code>${point.xyz.map((n, i) => 'XYZ'[i] + ' ' + n.toFixed(1)).join('　')}</code></div>
       <div class="ct-links"><a href="${link}" target="_blank" rel="noopener">三维定位 ↗</a>
         <a href="${link}&amp;model=cut&amp;at=point" target="_blank" rel="noopener">查看剖面 ↗</a></div>
-      <small>${types[type][1]}</small>`;
+      <small>${note}${hint}</small>`;
+    if (photo) {
+      const img = root.querySelector('.ct-camera img');
+      img.onerror = () => {
+        missing.add(src);
+        if (root.contains(img)) render();
+      };
+    }
   }
   function change(next) {
+    // A daytime and nighttime map can share the exact same placement.
+    active = Math.max(0, next.ids.indexOf(layer.ids[active]));
     layer = next;
-    active = 0;
-    view = 'group';
     render();
   }
   root.onchange = (e) => {
@@ -90,16 +156,17 @@ export function showLocations(root, locations, maps) {
       render();
       root.querySelector('[data-site]').focus({ preventScroll: true });
     } else {
-      change(locations.find(l => l.zone === e.target.value && l.type === layer.type));
+      change(locations.find(l => l.zone === e.target.value && layerKey(l) === layerKey(layer)));
       root.querySelector('.ct-layers select')?.focus({ preventScroll: true });
     }
   };
   root.onclick = e => {
     const button = e.target.closest('button');
-    if (!button) return;
+    if (!button || button.closest('dialog')) return;
+    if (button.matches('.ct-camera')) return enlarge(root, button);
     const d = button.dataset;
     if (d.layer) {
-      const matching = locations.filter(l => l.type === d.layer);
+      const matching = locations.filter(l => layerKey(l) === d.layer);
       change(matching.find(l => l.zone === layer.zone) || matching[0]);
     } else {
       if (d.pin != null) active = +d.pin;

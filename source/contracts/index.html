@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>阵营合约与任务攻略 - 《失落星船：马拉松》中文站</title>
-  <meta name="description" content="按阵营查看优先合约、标准合约、目标合约和每周重置的 VIP 合约。切换合约等级，比对目标、物品奖励与经验，在三维地图中定位任务物件和交付设施。">
+  <meta name="description" content="按阵营查看优先、标准、目标和 VIP 合约，回看接取和完成通讯，阅读解锁的百科日志，在三维地图中定位任务物件和交付设施。">
   <link rel="stylesheet" href="/contracts/contracts.css">
   <script type="module" src="/contracts/contracts.js"></script>
 </head>
@@ -15,6 +15,7 @@
       <details class="ct-about">
         <summary id="ct-build">数据说明</summary>
         <p>目录按游戏内合约池整理，已排除空白记录和发放条件恒为零的合约。具体可接取的任务受前置进度、VIP 和当期轮换影响。</p>
+        <p>通讯回放沿用游戏内的讲话视频、中文配音与字幕，按台词顺序同步播放。仅列出能对应到合约的阶段。阵营首次联络单列在该阵营第一份优先合约下。</p>
         <p>声望合计只计入已标明的数值。摇篮经验值单独列出，游戏文件没有提供可核实的固定点数。</p>
         <p>攻略根据目标、游戏提示和场景中的物件整理。位置来自游戏场景，地图中的候选点不保证每局出现。勾选进度仅保存在当前浏览器。</p>
       </details>
@@ -45,6 +46,39 @@
         </article>
       </div>
     </div>
+    <dialog class="ct-player" aria-labelledby="ct-playing">
+      <div class="ct-film">
+        <div class="ct-filmbar">
+          <span id="ct-phase"></span><strong id="ct-playing"></strong>
+          <button id="ct-close" type="button" aria-label="关闭通讯" autofocus>×</button>
+        </div>
+        <button class="ct-screen" type="button" tabindex="-1" aria-label="播放或暂停">
+          <video playsinline muted loop preload="none" aria-hidden="true"></video>
+          <span class="ct-speaker"></span>
+          <span class="ct-caption"></span>
+        </button>
+        <audio preload="none"></audio>
+        <div class="ct-controls">
+          <button id="ct-play" type="button" aria-label="播放">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3v18l15-9Z"/></svg>
+          </button>
+          <time id="ct-clock">0:00</time>
+          <input id="ct-seek" type="range" min="0" step="0.1" value="0" aria-label="通讯播放进度">
+          <time id="ct-end"></time>
+          <button id="ct-mute" type="button" aria-label="静音">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9v6h4l6 5V4L6 9Z"/><path class="ct-waves" d="M15 8q4 4 0 8m3-11q7 7 0 14"/></svg>
+          </button>
+          <button id="ct-expand" type="button" aria-label="全屏">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></svg>
+          </button>
+        </div>
+        <p class="ct-stream-status" role="status" hidden></p>
+      </div>
+      <details class="ct-script">
+        <summary>通讯全文</summary>
+        <div></div>
+      </details>
+    </dialog>
   </main>
 </body>
 </html>

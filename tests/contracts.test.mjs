@@ -15,6 +15,53 @@ const tasks = contracts.flatMap(c => c.objectives);
 const step = t => tasks.find(a => a.track === t);
 const contract = id => contracts.find(c => c.id === id);
 
+test('contract transmissions keep the game phase, speaker order and timed Chinese lines', async () => {
+  const index = await read('public/contracts/comms.json');
+  const entries = Object.entries(index.contracts);
+  const agents = factions.map(f => f.id);
+  assert.equal(index.build, dataset.build);
+  assert.deepEqual(Object.keys(index.intro).sort(), agents.toSorted());
+  assert.equal(entries.length, 93);
+  assert.equal(entries.filter(([, c]) => c.accept).length, 27);
+  assert.equal(entries.filter(([, c]) => c.complete).length, 87);
+  const scenes = Object.values(index.intro);
+  for (const [id, phases] of entries) {
+    assert.ok(contract(id));
+    assert.ok(Object.keys(phases).every(key => ['accept', 'complete'].includes(key)));
+    scenes.push(...Object.values(phases));
+  }
+  for (const f of factions) {
+    assert.ok(index.intro[f.id].cues.every(([, speaker]) => speaker === f.id));
+    for (const c of [...f.vip.flat(), ...f.standard.flat()]) assert.equal(index.contracts[c.id], undefined);
+  }
+  assert.equal(new Set(scenes.map(s => s.id)).size, 120);
+  assert.equal(scenes.flatMap(s => s.cues).length, 665);
+  const movies = new Set();
+  const audio = [];
+  for (const { id, duration, cues } of scenes) {
+    assert.match(id, /^[A-F0-9]{8}$/);
+    assert.ok(cues.length > 0);
+    audio.push(id + '.m4a');
+    let last = -1;
+    for (const [ms, speaker, text] of cues) {
+      assert.ok(Number.isInteger(ms) && ms > last && ms < duration, id);
+      assert.ok(text.trim() && [...agents, 'uesc'].includes(speaker));
+      last = ms;
+      movies.add(speaker + '.mp4');
+    }
+  }
+  assert.equal(movies.size, 7);
+  const files = [...audio, ...movies].sort();
+  assert.deepEqual((await fs.readdir(path('public/contracts/comms'))).sort(), files);
+  for (const file of files) assert.ok((await fs.stat(path('public/contracts/comms/' + file))).size > 1024);
+  const first = index.contracts['24126DC2'];
+  assert.match(first.accept.cues[0][2], /农业设施/);
+  assert.match(first.complete.cues[1][2], /你带回来的数据/);
+  assert.deepEqual(Object.keys(index.contracts.E0DF57ED), ['complete']);
+  const handoff = index.contracts['3D0BF738'].complete.cues;
+  assert.deepEqual(handoff.filter((x, i) => x[1] !== handoff[i - 1]?.[1]).map(x => x[1]), ['cyac', 'uesc', 'cyac']);
+});
+
 test('contract pools keep faction identities, assignments and standard levels separate', async () => {
   const tree = await read('source/factions/data.json');
   assert.equal(dataset.build, String(tree.build));
@@ -106,7 +153,7 @@ test('each guide has instructions, valid projection and links into its own game 
   for (const a of tasks) {
     assert.ok(a.text && a.count > 0 && (a.tip || a.hints?.some(h => h && h !== a.text)));
     for (const id of a.examples || []) assert.ok(items[id]);
-    if (a.text.includes('DCON')) assert.ok(a.locations.some(l => l.type === 'delivery'));
+    if (a.text.includes('DCON')) assert.equal(a.locations[0].type, 'delivery');
     for (const group of a.locations || []) {
       assert.ok(group.ids.length);
       if (a.suggested || a.zones) assert.ok((a.suggested || a.zones).includes(group.zone));
@@ -114,16 +161,65 @@ test('each guide has instructions, valid projection and links into its own game 
         const p = maps[group.zone].points[id];
         assert.ok(p, group.zone + id);
         if (group.type === 'object') assert.equal(p.name, a.text);
+        if (group.type === 'interaction') {
+          assert.ok(group.title && id.startsWith('ct-' + a.track + '-'));
+          assert.equal(p.device, group.title);
+          assert.equal(p.name, a.text);
+        }
         if (group.type === 'delivery') assert.equal(p.name, 'DCON');
         names.delete(group.zone + id);
       }
     }
   }
   assert.equal(names.size, 0);
-  assert.equal(tasks.filter(o => o.locations?.some(l => l.type === 'object')).length, 171);
+  assert.equal(tasks.filter(o => o.locations?.some(l => l.type === 'object')).length, 167);
+  assert.equal(tasks.filter(o => o.locations?.[0].type === 'interaction').length, 41);
   assert.equal(tasks.filter(o => o.locations).length, 492);
   assert.deepEqual(project('perimeter', [[0,0], [10,10]], [1,2]), [.9,.2]);
   assert.deepEqual(project('cryo-archive', [[0,0], [10,10]], [1,2]), [.8,.9]);
+});
+
+test('first-person contract views match the map, placement and published files', async () => {
+  const eligible = new Set();
+  let count = 0;
+  for (const o of tasks) {
+    const layers = o.locations?.filter(l => ['interaction', 'object', 'facility', 'delivery', 'exit'].includes(l.type));
+    if (!layers?.length) continue;
+    count++;
+    for (const l of layers) for (const id of l.ids) eligible.add(l.zone + '/' + id);
+    assert.ok(layers.some(l => l.ids.some(id => maps[l.zone].points[id].view)), o.text);
+  }
+  assert.equal(count, 409);
+  const published = await read('public/contracts/data.json');
+  assert.deepEqual(published.maps, maps);
+  for (const [zone, map] of Object.entries(maps)) {
+    const folder = 'public/contracts/views/' + zone + '/';
+    const files = new Set();
+    for (const [key, point] of Object.entries(map.points)) {
+      if (!point.view) continue;
+      assert.ok(eligible.has(zone + '/' + key), key);
+      assert.match(point.view, /^[mp]-[0-9a-f]{8}-\d+\.webp$/);
+      assert.equal(point.view.slice(2, -5), key.split('-').slice(-2).join('-'));
+      files.add(point.view);
+    }
+    assert.ok([...files].some(f => f.startsWith('p-')));
+    assert.deepEqual((await fs.readdir(path(folder))).sort(), [...files].sort());
+    for (const file of files) {
+      const bytes = await fs.readFile(path(folder + file));
+      assert.equal(bytes.toString('ascii', 0, 4), 'RIFF');
+      assert.equal(bytes.readUInt32LE(4) + 8, bytes.length, file);
+      assert.equal(bytes.toString('ascii', 8, 16), 'WEBPVP8 ');
+      assert.equal(bytes.readUInt16LE(26), 912, file);
+      assert.equal(bytes.readUInt16LE(28), 600, file);
+    }
+  }
+  for (const t of [1995, 1996, 1997, 709, 52]) {
+    const { ids, zone } = step(t).locations[0];
+    for (const id of ids) assert.match(maps[zone].points[id].view, /^m-/);
+  }
+  for (const l of tasks.flatMap(o => o.locations || []).filter(l => l.type === 'delivery')) {
+    for (const id of l.ids) assert.match(maps[l.zone].points[id].view, /^m-/);
+  }
 });
 
 test('pickup, use, sample collection and delivery point to the correct stages', () => {
@@ -132,7 +228,7 @@ test('pickup, use, sample collection and delivery point to the correct stages', 
     assert.ok(!ids(a).some(id => ids(b).includes(id)));
   }
   assert.deepEqual([1995, 1996, 1997, 708, 709, 968, 969].map(t => ids(t).length), [1,3,1,2,2,6,6]);
-  assert.deepEqual(step(759).locations.map(g => [g.type, g.ids.length]), [['object',1], ['delivery',4]]);
+  assert.deepEqual(step(759).locations.map(g => [g.type, g.ids.length]), [['delivery',4], ['object',1]]);
   assert.deepEqual(contract('FE9983A3').objectives[0].locations.map(g => g.zone), ['outpost']);
   assert.deepEqual(step(709).locations[0].ids.map(id => maps.perimeter.points[id].near).sort(), ['北中继站','南中继站']);
   assert.deepEqual(contract('6DFB41BB').objectives.map(a => a.count), [3,3,6]);
@@ -142,4 +238,41 @@ test('pickup, use, sample collection and delivery point to the correct stages', 
     [[220.86,-2.54,13.96], [245.85,23.83,9.83]]);
   assert.ok(!step(986).locations && !step(1007).locations);
   assert.ok(!step(812).locations);
+});
+
+test('carried items target the recipe device in the right building and time of day', () => {
+  const checkMachine = (track, name, ref) => {
+    const layers = step(track).locations;
+    assert.equal(layers[0].type, 'interaction');
+    for (const layer of layers.filter(l => l.type === 'interaction')) {
+      assert.equal(layer.title, name);
+      assert.deepEqual(layer.ids, ['ct-' + track + '-' + ref]);
+      assert.equal(maps[layer.zone].points[layer.ids[0]].view, 'm-' + ref + '.webp');
+    }
+  };
+  const [extract, combine] = contract('ACDE84FE').objectives;
+  assert.deepEqual([extract.track, combine.track], [933, 934]);
+  for (const [s, xyz] of [[extract, [-38.31,-185.61,7.98]], [combine, [500.76,124.49,6.05]]]) {
+    assert.deepEqual(s.locations.map(l => l.zone), ['dire-marsh', 'dire-marsh-night']);
+    for (const {zone, ids} of s.locations) assert.deepEqual(maps[zone].points[ids[0]].xyz, xyz);
+  }
+  for (const t of [744, 928, 933, 939]) checkMachine(t, '提取机', '80b700bc-48');
+  for (const t of [929, 940, 946, 949]) checkMachine(t, '材料合成仪', '80b70018-48');
+  assert.deepEqual(step(929).locations.map(l => l.type), ['interaction', 'interaction', 'exit', 'exit']);
+  checkMachine(931, '合成丝绸提取设备', '80b7153e-48');
+  checkMachine(934, '材料合成仪', '80b6d2cb-48');
+  checkMachine(748, '冷冻柜', '80b32f65-48');
+  assert.deepEqual(step(963).locations.map(l => l.title), ['材料合成仪', '合成丝绸提取设备']);
+  assert.equal(step(2002).locations[0].ids.length, 5);
+  for (const t of [531, 746, 884, 889]) {
+    const layer = step(t).locations[0];
+    assert.equal(layer.title, '焚烧炉');
+    assert.equal(layer.ids.length, 5);
+    assert.ok(layer.ids.every(id => id.includes('-80b700')));
+  }
+  assert.ok(step(747).locations[0].ids.every(id => id.includes('-80b6ff')));
+  for (const t of [53, 54, 55]) {
+    const costs = Object.fromEntries(step(t).locations.map(l => [l.title, l.ids.length]));
+    assert.deepEqual(costs, {网络终端: 7, 撤离终端: 5, 'T1 锁箱': 94, 'T2 锁箱': 54, 'T3 锁箱': 21});
+  }
 });

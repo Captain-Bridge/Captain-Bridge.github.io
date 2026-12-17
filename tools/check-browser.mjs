@@ -696,19 +696,42 @@ try {
           if (buildings) errors.push(buildings);
         }
         if (ready && name === 'contracts') {
+          if (requests.some(url => url.includes('/contracts/views/'))) errors.push('Eager contract close-up');
+          if (requests.some(url => /\/contracts\/comms\/.*\.(mp4|m4a)/.test(url))) errors.push('Eager contract media');
           const issue = await evaluate(`(async () => {
             const el = selector => document.querySelector(selector);
             const click = selector => el(selector).click();
             if (el('.site-navigation [aria-current="page"]').pathname !== '/contracts/') return 'Missing active contracts link';
             if (document.querySelectorAll('.ct-factions button').length !== 6) return 'Missing faction switcher';
+            if (!el('[data-replay=intro]') || !el('[data-replay=complete]') || el('[data-replay=accept]')) return 'Wrong first contact';
             click('.ct-step[data-step="1"]');
             if (document.querySelectorAll('.ct-map [data-pin]').length !== 3) return 'Missing lock panels';
             click('.ct-map [data-pin="2"]');
             if (!el('.ct-links a').href.includes('/map/perimeter/?site=ct-1996-')) return 'Wrong contract map link';
             const pin = el('.ct-map button[aria-pressed=true]');
             if (pin.offsetWidth !== pin.offsetHeight) return 'Skewed map marker';
+            click('[data-view=point]');
+            const panel = el('.ct-camera img');
+            await panel.decode();
+            if (!panel.src.includes('/contracts/views/perimeter/m-' + el('.ct-links a').href.split('ct-1996-')[1]) ||
+                panel.naturalWidth !== 912 || el('.ct-map')) return 'Wrong panel close-up';
+            click('.ct-mapbar [aria-label="下一处"]');
+            await el('.ct-camera img').decode();
+            if (panel.src === el('.ct-camera img').src || el('[data-site]').value !== '0') return 'Stale close-up';
+            click('.ct-camera');
+            const photo = el('.ct-enlarged[open]');
+            if (!photo || photo.scrollWidth > photo.clientWidth + 1) return 'Close-up dialog overflow';
+            click('[data-reticle]');
+            click('[data-magnify]');
+            const viewport = el('.ct-viewport');
+            if (!el('.ct-unmarked') || viewport.scrollLeft < 1 || viewport.scrollTop < 1) return 'Close-up zoom failed';
+            click('[data-dismiss]');
+            click('[data-view=group]');
+            if (photo.open || document.querySelectorAll('.ct-map [data-pin]').length !== 3 ||
+                !el('.ct-map [data-pin="0"][aria-pressed=true]')) return 'Lost selected location';
             const q = el('#ct-query');
             click('[data-type=vip]');
+            if (el('[data-replay]')) return 'Stale contract transmission';
             if (location.hash !== '#010FBCDF' || !el('#ct-header').textContent.includes('VIP合约每周重置') ||
                 !el('.ct-links a') || !el('#ct-rewards .ct-rep')) return 'Missing weekly contract details';
             click('[data-faction=nv]');
@@ -732,6 +755,55 @@ try {
             click('.ct-step[data-step="2"]');
             if (!el('.ct-layers').textContent.includes('DCON')) return 'Missing delivery layer';
             await el('.ct-map img').decode();
+            click('[data-view=point]');
+            if (!el('.ct-camera img')?.src.includes('/m-')) return 'Missing delivery close-up';
+            el('.ct-camera img').dispatchEvent(new Event('error'));
+            if (!el('.ct-map [data-pin="0"]') || el('.ct-camera')) return 'Failed close-up did not restore the map';
+            const visit = hash => {
+              history.replaceState(null, '', '#' + hash);
+              dispatchEvent(new PopStateEvent('popstate'));
+              click('[data-view=point]');
+            };
+            for (const hash of ['A90C8648', 'AEC3FED9/2']) {
+              visit(hash);
+              if (!el('.ct-map [data-pin]') || el('.ct-camera')) return 'Area or nearby clue shown as exact target';
+            }
+            for (const [hash, id, device] of [
+              ['ACDE84FE', 'ct-933-80b700bc-48', '提取机'],
+              ['ACDE84FE/2', 'ct-934-80b6d2cb-48', '材料合成仪'],
+              ['48D13221/2', 'ct-2002-80aecc88-48', '样本分析仪'],
+              ['47484687', 'ct-746-80b7002f-48', '焚烧炉'],
+            ]) {
+              visit(hash);
+              if (el('[data-view=point]').textContent !== '游戏内位置' ||
+                  !el('.ct-layers').textContent.includes(device) || !el('.ct-links a').href.endsWith('?site=' + id) ||
+                  !el('.ct-camera img')?.src.endsWith('m-' + id.split('-').slice(2).join('-') + '.webp'))
+                return 'Wrong interaction point for ' + hash;
+              await el('.ct-camera img').decode();
+            }
+            click('[aria-label="下一处"]');
+            const night = el('.ct-layers select');
+            night.value = 'dire-marsh-night';
+            night.dispatchEvent(new Event('change', {bubbles: true}));
+            if (!el('.ct-camera img')?.src.endsWith('dire-marsh-night/m-80b7003f-48.webp'))
+              return 'Switching to night lost the selected incinerator';
+            visit('47484687/2');
+            if (!el('.ct-links a').href.endsWith('ct-747-80b6ffc5-48')) return 'Smoke sample is not at the exhaust';
+            visit('B16F946E/2');
+            if (!el('.ct-camera img')?.src.endsWith('m-80b2e501-48.webp')) return 'Wrong synthesis station';
+            click('[data-layer="合成丝绸提取设备"]');
+            if (!el('.ct-camera img')?.src.endsWith('m-80b2e506-48.webp')) return 'Wrong extraction station';
+            visit('F86CF5B3/3');
+            if (!el('[data-layer=delivery][aria-pressed=true]') || !el('[data-layer=object]'))
+              return 'Missing DCON destination or item source';
+            click('[data-layer=object]');
+            if (!el('.ct-links a').href.endsWith('ct-759-80aede81-48')) return 'Wrong DCON item source';
+            visit('010FBCDD');
+            const zones = el('.ct-layers select');
+            zones.value = 'dire-marsh-night';
+            zones.dispatchEvent(new Event('change', {bubbles: true}));
+            await el('.ct-camera img').decode();
+            if (!el('.ct-camera img').src.includes('/views/dire-marsh-night/')) return 'Wrong close-up time of day';
             click('[data-faction=arachne]');
             click('[data-type=target]');
             if (!el('#ct-sheet').hidden || !el('.ct-rows').textContent.includes('未列出')) return 'Empty pool shows stale data';
@@ -740,6 +812,26 @@ try {
             return '';
           })()`);
           if (issue) errors.push(issue);
+          if (!issue) {
+            await client.send('Runtime.evaluate', { userGesture: true, expression: `
+              document.querySelector('[data-id="EFD844CE"]').click();
+              document.querySelector('[data-replay=accept]').click();
+            ` });
+            if (!await waitFor(`document.querySelector('.ct-player[open] audio')?.currentTime > 0 &&
+                document.querySelector('.ct-player video').videoWidth > 0`)) errors.push('Contract playback failed');
+            const result = await evaluate(`(() => {
+              const el = selector => document.querySelector(selector);
+              const dialog = el('.ct-player');
+              const fits = dialog.scrollWidth <= dialog.clientWidth + 1;
+              el('#ct-play').click();
+              el('.ct-script summary').click();
+              el('.ct-script button:last-child').click();
+              const jumped = el('.ct-player audio').currentTime > 1 && el('.ct-caption').textContent.length > 0;
+              el('#ct-close').click();
+              return fits && jumped && !dialog.open && !el('.ct-player [src]') && el('.ct-player audio').paused;
+            })()`);
+            if (!result) errors.push('Contract player layout, transcript seeking or closing failed');
+          }
         }
         if (ready && name === 'factions') {
           await client.send('Emulation.setFocusEmulationEnabled', { enabled: true });

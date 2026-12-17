@@ -90,6 +90,85 @@
 #ct-header details { color: #aebfb3; font-size: 13px; margin-top: 10px }
 #ct-header details p { margin-top: 7px; color: #c0cec4 }
 .ct-archive { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 5px; font-size: 13px; color: var(--faint) }
+.ct-replays { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
+.ct-replays button {
+  display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 8px 13px;
+  color: var(--bright); background: #0d1411cc; border: 1px solid color-mix(in srgb, var(--faction) 32%, #28352f);
+  font-size: 14px; font-weight: 700;
+}
+.ct-replays svg { width: 13px; fill: var(--faction) }
+.ct-replays time { font: 12px var(--mono); color: var(--faint) }
+.ct-replays button:hover { border-color: var(--faction) }
+body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
+.ct-player, .ct-enlarged {
+  position: fixed; inset: 0; margin: auto; width: min(940px, 94vw, 144dvh); max-width: 100%;
+  max-height: 96dvh; padding: 0; border: none; background: #0c120f; color: var(--bright);
+  box-shadow: 0 18px 90px #000c; color-scheme: dark; overscroll-behavior: contain;
+}
+.ct-player::backdrop, .ct-enlarged::backdrop { background: #020605df }
+.ct-film { background: #0d1410; border-top: 3px solid var(--faction) }
+.ct-filmbar, .ct-controls { display: flex; align-items: center; padding: 0 12px; gap: 12px; min-height: 50px }
+.ct-filmbar strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
+#ct-phase { color: var(--faction); font-size: 13px; font-weight: bold; white-space: nowrap }
+#ct-close { margin-left: auto; font-size: 28px; line-height: 1 }
+.ct-player .ct-screen {
+  display: block; position: relative; width: 100%; background: black; color: white;
+  font-size: clamp(16px, 1.5vw, 21px); line-height: 1.5;
+}
+.ct-screen video { display: block; width: 100%; aspect-ratio: 16/9; object-fit: contain; max-height: calc(96dvh - 160px) }
+.ct-speaker {
+  position: absolute; inset: 5% auto auto 3%; display: flex; align-items: center; gap: 8px;
+  background: #050908da; color: white; padding: 5px 10px; font-size: 14px; font-weight: bold;
+}
+.ct-speaker::before { content: ''; width: 7px; height: 7px; background: var(--faction) }
+.ct-caption {
+  position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%); text-align: center;
+  width: max-content; max-width: 88%; padding: 5px 12px; color: white; background: #040605dc;
+  text-wrap: balance; overflow-wrap: anywhere;
+}
+.ct-caption:empty { visibility: hidden }
+.ct-screen.is-paused::after {
+  content: ''; position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  border-block: 20px solid transparent; border-left: 32px solid white; filter: drop-shadow(0 1px 9px black);
+}
+.ct-controls { gap: 8px; font: 14px var(--mono) }
+.ct-controls button, #ct-close { flex: none; width: 40px; height: 42px }
+.ct-controls svg { display: block; width: 22px; height: 22px; margin: auto; fill: currentColor }
+.ct-controls .ct-waves, #ct-expand svg { fill: none; stroke: currentColor; stroke-width: 2 }
+#ct-mute[aria-label="取消静音"] .ct-waves { display: none }
+#ct-mute[aria-label="取消静音"] { opacity: .6 }
+#ct-seek { flex: 1; height: 36px; accent-color: var(--faction); margin: 0; cursor: pointer }
+.ct-stream-status { padding: 8px 16px; color: var(--faction); font-size: 14px }
+.ct-script { color: var(--faint); border-top: 1px solid var(--edge); font-size: 14px }
+.ct-script summary { padding: 12px 20px }
+.ct-script > div { padding: 0 16px 12px; max-height: 32dvh; overflow: auto }
+.ct-script button { display: flex; text-align: left; width: 100%; gap: 10px; line-height: 1.6; padding: 8px 4px }
+.ct-script b { flex: 0 0 104px; font: bold 13px/1.75 var(--mono); color: var(--bright); white-space: pre }
+.ct-film:fullscreen { display: flex; flex-direction: column; background: black }
+.ct-film:fullscreen .ct-screen { flex: 1; min-height: 0 }
+.ct-film:fullscreen video { height: 100%; max-height: 100% }
+@media (max-width: 640px) and (orientation: portrait) {
+  .ct-player { width: 100vw }
+  .ct-replays button { flex: 1; justify-content: center; padding: 8px; gap: 6px; white-space: nowrap; min-height: 44px }
+  .ct-filmbar, .ct-controls { padding: 0 6px; gap: 5px; font-size: 13px }
+  #ct-phase { padding-left: 6px }
+  .ct-controls button { width: 34px }
+  .ct-speaker { font-size: 12px }
+  .ct-film:not(:fullscreen) .ct-caption {
+    position: static; transform: none; display: grid; align-items: center;
+    width: 100%; max-width: 100%; min-height: 6.8em; padding: 6px 12px;
+  }
+  .ct-film:not(:fullscreen) .ct-screen.is-paused::after { top: 28vw }
+  .ct-script b { flex-basis: 80px; font-size: 12px }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .ct-player { width: min(100vw, 153dvh); max-height: 100dvh }
+  .ct-filmbar, .ct-controls { min-height: 36px }
+  .ct-controls button, #ct-close { height: 36px }
+  .ct-screen video { max-height: calc(100dvh - 116px) }
+  .ct-caption { font-size: 14px; bottom: 3% }
+  .ct-script summary { padding: 8px 12px }
+}
 .ct-content {
   display: grid; grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
   grid-template-areas: "tasks guide" "rewards guide" ". guide"; grid-template-rows: auto auto 1fr;
@@ -132,7 +211,7 @@
 #ct-guide { grid-area: guide; background: var(--panel); padding: 16px clamp(14px, 1.5vw, 26px) 20px; scroll-margin: 12px }
 #ct-guide h3 { min-height: 34px }
 #ct-guide h3 span { margin-left: auto; color: var(--faction); font: 14px var(--mono); margin-right: 6px }
-#ct-guide h3 button, .ct-mapbar > button { width: 34px; height: 32px; background: #27332c; font: 19px/1 var(--mono) }
+#ct-guide h3 button, .ct-pager button { width: 34px; height: 32px; background: #27332c; font: 19px/1 var(--mono) }
 #ct-guide h4 { font-size: 17px; line-height: 1.5; margin: 14px 0 4px; overflow-wrap: anywhere }
 .ct-zone-label { display: block; color: var(--faction); font-size: 13px }
 .ct-how, .ct-hints, .ct-options { margin-top: 10px; color: #dae3dc; font-size: 14px }
@@ -148,6 +227,37 @@
 .ct-layers span, .ct-layers select { color: var(--faint); margin-left: auto }
 .ct-layers select { color-scheme: dark; max-width: 100%; border: 1px solid var(--edge); padding: 5px; background: #18221a }
 .ct-layers button, .ct-zoom button { font-weight: 650; padding: 6px 9px; background: #263129 }
+.ct button.ct-camera { position: relative; display: block; width: 100%; cursor: zoom-in }
+.ct-frame { position: relative; display: block; aspect-ratio: 1.52; background: #0c120e }
+.ct-frame img { display: block; width: 100%; height: 100%; object-fit: contain }
+.ct-frame:not(.ct-unmarked)::after {
+  --bar: linear-gradient(#d1ff35 0 0);
+  content: ''; position: absolute; inset: 0; margin: auto; width: 14%; aspect-ratio: 1;
+  filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 1px #0009);
+  background:
+    var(--bar) left top, var(--bar) right top, var(--bar) left bottom, var(--bar) right bottom,
+    var(--bar) left top, var(--bar) right top, var(--bar) left bottom, var(--bar) right bottom;
+  background-size: 22% 2px, 22% 2px, 22% 2px, 22% 2px, 2px 22%, 2px 22%, 2px 22%, 2px 22%;
+  background-repeat: no-repeat;
+}
+.ct-mode, .ct-expand {
+  position: absolute; padding: 4px 8px; background: #071009de; color: var(--bright);
+  font-size: 12px; line-height: 1.5; letter-spacing: .05em;
+}
+.ct-mode { top: 9px; left: 9px; border-left: 3px solid var(--faction) }
+.ct-expand { bottom: 9px; right: 9px }
+.ct-expand::before { content: '⤢'; margin-right: 5px; font: 16px/1 sans-serif }
+.ct-camera:hover .ct-expand { background: var(--faction); color: #091107 }
+.ct-enlarged { width: min(1100px, 98vw, calc((98dvh - 50px) * 1.52)); max-height: 100dvh }
+.ct-enlarged .ct-filmbar { gap: 8px; font-size: 14px }
+.ct-enlarged button[aria-pressed] {
+  flex: none; padding: 6px 9px; min-height: 34px; font-size: 13px; background: #25352d;
+}
+.ct-enlarged [data-magnify] { margin-left: auto }
+.ct-enlarged button:last-child { flex: none; width: 34px; height: 40px; font: 28px/1 var(--mono) }
+.ct-viewport { width: 100%; aspect-ratio: 1.52; overflow: auto; cursor: zoom-in; overscroll-behavior: contain }
+.ct-viewport.ct-magnified { cursor: zoom-out }
+.ct-magnified .ct-frame { width: 200% }
 .ct-map { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.52; background: #0c120e }
 .ct-map img { position: absolute; max-width: none; height: auto; filter: brightness(.88); pointer-events: none }
 .ct-map::after {
@@ -168,9 +278,10 @@
   z-index: 3; background: var(--faction); width: 28px; height: 28px; box-shadow: 0 0 0 2px #fff, 0 1px 8px 2px #0009;
 }
 .ct-scale { position: absolute; bottom: 9px; left: 10px; border-bottom: 2px solid #fff; color: #fff; font: bold 12px/1.5 var(--mono); text-shadow: 0 1px 2px #000; white-space: nowrap; pointer-events: none }
-.ct-mapbar { gap: 6px; font-size: 13px; color: #d6ded9; margin: 8px 0 14px }
+.ct-mapbar { flex-wrap: wrap; gap: 6px; font-size: 13px; color: #d6ded9; margin: 8px 0 14px }
+.ct-pager { display: flex; align-items: center; gap: inherit; margin-left: auto }
 .ct-mapbar b { min-width: 50px; text-align: center; font: 13px var(--mono) }
-.ct-zoom { margin-right: auto; gap: 2px }
+.ct-zoom { margin-right: auto; gap: 2px; white-space: nowrap }
 .ct-point { flex-wrap: wrap; font-size: 14px; gap: 2px 16px; justify-content: space-between }
 .ct-point select {
   max-width: 100%; flex-grow: 1; font-size: 14px; color-scheme: dark; color: #edf3ef;
@@ -220,7 +331,7 @@
   .ct-step span { font-size: 15px }
   .ct-line { gap: 6px; font-size: 12px }
   .ct-rows { overscroll-behavior-y: contain }
-  .ct-mapbar > button { width: 38px; height: 36px }
+  .ct-pager button { width: 38px; height: 36px }
   .ct-zoom button { padding: 7px 9px }
   .ct-search input { font-size: 16px }
 }
@@ -229,12 +340,11 @@
   .ct-factions .ct-crest { width: 20px }
   .ct-zoom button { padding-inline: 6px }
   .ct-about:not([open]) { max-width: 152px }
-  .ct-mapbar > button { width: 31px }
+  .ct-pager button { width: 31px }
   .ct-point code { font-size: 11px }
 }
 @media (max-width: 355px) {
   .ct-types button { font-size: 12px }
   .ct-factions button { flex-direction: column; padding: 4px 0 }
-  .ct-mapbar { flex-wrap: wrap }
   .ct-zoom button { padding-inline: 4px }
 }

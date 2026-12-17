@@ -32,6 +32,19 @@ def tag(d, p=0):
     return f"{u(d, p):08X}"
 
 
+def localized(table, block):
+    result = {}
+    for i in range(u(block, 56)):
+        record = 80 + q(block, 64) + 16 * i
+        delta, parts = struct.unpack_from("<qQ", block, record)
+        chunks = []
+        for part in range(record + delta, record + delta + 32 * parts, 32):
+            a = part + 8 + struct.unpack_from("<q", block, part + 8)[0]
+            chunks.append(block[a:a + h(block, part + 20)].decode("utf8"))
+        result[u(table, 112 + i * 4)] = "".join(chunks).replace("\uef36", "").replace("\r", "").strip()
+    return result
+
+
 def rows(d, p, stride, schema):
     n = u(d, p)
     if not n:

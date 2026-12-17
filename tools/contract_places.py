@@ -7,6 +7,7 @@ from collections import Counter, defaultdict
 from functools import lru_cache
 from itertools import product
 
+from contract_interactions import interaction_lookup
 from contract_tables import CATEGORIES, SOURCE, ZONES, check, q, rows, tag, u
 
 ATLAS = SOURCE / "map" / "atlas"
@@ -37,6 +38,7 @@ def event_keys(reader, tracks):
 def placements(reader, tracks):
     geo = reader.geo
     events, flags = event_keys(reader, tracks - DYNAMIC)
+    interactions = interaction_lookup(geo)
 
     @lru_cache(None)
     def matches(resource):
@@ -73,15 +75,17 @@ def placements(reader, tracks):
             variant = u(data, p + 120)
             if variant and tag(data, p + 116 + variant) != '8080402E':
                 continue
-            relevant = entity_tracks(q(data, p + 48))
-            if not relevant:
+            handle = q(data, p + 48)
+            relevant = entity_tracks(handle)
+            devices = interactions(geo.handles.get(handle), q(data, p + 112))
+            if not relevant and not devices:
                 continue
             xyz = [round(a, 2) for a in struct.unpack_from("<fff", data, p + 16)]
             if not all(map(math.isfinite, xyz)) or not any(xyz[:2]):
                 continue
-            for t in relevant:
+            for t in set(relevant).union(devices) & tracks:
                 for z in SCENES[scene]:
-                    results[ZONES[z]][t][f"ct-{t}-{resource.lower()}-{p}"] = xyz
+                    results[ZONES[z]][t][f"ct-{t}-{resource.lower()}-{p}"] = (xyz, devices.get(t))
     return results
 
 
@@ -123,15 +127,18 @@ def mapped_objects(reader, steps, maps):
                 continue
             chosen = {}
             later = {key.split("-", 2)[2] for key in raw[slug].get(FOLLOW_UP.get(t), {})}
-            for key, xyz in sorted(candidates.items()):
+            for key, (xyz, device) in sorted(candidates.items()):
                 if key.split("-", 2)[2] in later:
                     continue
-                if not close(xyz) or any(math.dist(xyz, p["xyz"]) < 0.75 for p in chosen.values()):
+                if not close(xyz) or any(p.get("device") == device and math.dist(xyz, p["xyz"]) < 0.75
+                                         for p in chosen.values()):
                     continue
                 nearest = min((p for p in zone["points"] if p["kind"] == "poi" or
                                (p["kind"] == "area" and p["name"] in step["text"])),
                               key=lambda p: math.dist(xyz[:2], p["xyz"][:2]))
                 chosen[key] = dict(name=step["text"], xyz=xyz, near=nearest["name"])
+                if device:
+                    chosen[key]["device"] = device
             if chosen:
                 objects[t][slug] = chosen
     return objects
@@ -141,6 +148,38 @@ def permitted(step):
     if step.get("track") == 959:  # 本阶段原文明列白天或夜间，后两个阶段才限定夜间
         return ["dire-marsh", "dire-marsh-night"]
     return step.get("zones", list(ZONES.values()))
+
+
+def viewpoints(dataset):
+    """只使用有固定坐标的图层。同一实体可被多个合约进度事件引用。"""
+    sites = {zone: {} for zone in dataset["maps"]}
+    layers = (layer for f in dataset["factions"] for kind in CATEGORIES for group in f[kind]
+              for card in group for step in card["objectives"] for layer in step.get("locations", ()))
+    for layer in layers:
+        if layer["type"] not in ("interaction", "object", "facility", "delivery", "exit"):
+            continue
+        zone = layer["zone"]
+        for key in layer["ids"]:
+            ref = "-".join(key.split("-")[-2:])
+            point = dataset["maps"][zone]["points"][key]
+            entries = sites[zone].setdefault(ref, {})
+            if entries:
+                check(next(iter(entries.values()))["xyz"] == point["xyz"], key)
+            entries[key] = point
+    return sites
+
+
+def add_views(dataset):
+    for zone, sites in viewpoints(dataset).items():
+        folder = SOURCE / "contracts" / "views" / zone
+        files = {f.name for f in folder.glob("*.webp")}
+        for ref, entries in sites.items():
+            for prefix in ("m-", "p-"):
+                filename = prefix + ref + ".webp"
+                if filename in files:
+                    for point in entries.values():
+                        point["view"] = filename
+                    break
 
 
 def add_guides(reader, dataset):
@@ -156,6 +195,7 @@ def add_guides(reader, dataset):
         for step in card["objectives"]:
             guide(card, step, objects, maps, dataset["maps"])
             stats[step.get("locations", [{}])[0].get("type", "无固定点")] += 1
+    add_views(dataset)
     print("任务目标", stats, "点位", {s: len(m["points"]) for s, m in dataset["maps"].items()})
 
 
@@ -166,6 +206,7 @@ ADVICE = {
     36: "优先去外围区域的数据墙一带找巢穴。清除后靠近搜刮，核对下一目标要带走的样本。",
     37: "在外围区域沿数据墙周围找活跃巢穴，直接摧毁巢体。若还有样本目标，记得搜刮。",
     38: "先查藻池下方，再查生物研究所或 AI 上行系统的地下室。清除巢体后再离开。",
+    52: "先收集 3 个 UESC 认证，再前往任一座信号塔。爬到塔顶，使用网络终端完成骇入。",
     82: "先击倒敌方疾行者，靠近倒地者使用终结技，避免队友提前补枪。",
     129: "优先前往恐怖沼泽的综合设施控制区击败 UESC。这里有额外进度，其他区域也可以累积。",
     185: "用武器打出最后一击。可与同一份合约的指定武器或击败 UESC 目标一起推进。",
@@ -194,6 +235,8 @@ ADVICE = {
     736: "留意样本失效倒计时。直接前往当局可用的 DCON，放入样本并确认交付，途中避免停留搜刮。",
     741: "先给活跃巢穴安装毒素雾化器，等装置就位再摧毁巢体，避免提前清掉目标。",
     742: "回到刚才安装雾化器的巢穴，确认巢体已被摧毁，再与装置交互取回数据。",
+    744: "把壳质样本和无名器官一起带到生物研究所西楼二层，打开提取机，放入两种材料并转化。",
+    748: "先在生物储存区或保存区找解冻食品罐，带到图中的冷冻柜，放入后取走冷冻食品罐。",
     765: "按发电机分组查找开关。每台要操作附近的两个开关，一共三台。图中只标出已关联的物件，不能用标记数代替开关数。",
     766: "先清除妨碍进入实验室的真菌。进入后查看白板，按当局线索选出三个样本，在分析仪上组合。",
     769: "拿到数据驱动就会面临时间限制。先查好可用 DCON，再去拖运站拿驱动，取到后直接交付。",
@@ -230,6 +273,11 @@ ADVICE = {
     914: "优先检查扫描站，找到可用的扫描终端并激活。注意查看是否还需要供电或权限。",
     915: "从圆形监狱向下层搜索舱门。地图只标出区域，进入后重点检查脚下的空间。",
     919: "建议依当前位置从最近的终端开始，每到一个新区域就启动一次程序，避免在同一终端重复操作。",
+    928: "带 1 份不稳定炮铜到生物研究所最西侧建筑的二层。打开提取机，放入炮铜，取出生物样本。",
+    929: "带上生物样本，转到生物研究所东南部的实验室。在材料合成仪制作可注射样本，注射后撤离。",
+    933: "带 1 片火花叶到生物研究所最西侧建筑的二层。打开提取机，放入火花叶，取出益生菌样本。",
+    934: "带着益生菌样本前往隔离区主建筑西侧的洁净室。在材料合成仪合成拟生体，取出后给自己注射。",
+    939: "摧毁虱虫巢穴，带壳质样本到生物研究所最西侧建筑的二层。在提取机中转化样本，取出生物链条。",
     947: "提前选好三个标记。注射后趁拟生体生效依次穿过标记，确认进度再撤离。",
     951: "在出发前记下原配置，将所有织虫群落的能量调到零再入场。任务完成后可恢复。",
     953: "出发前把可用能量分配到上限，确认摇篮属性后进入恐怖沼泽。",
@@ -256,7 +304,7 @@ ADVICE = {
     1999: "回到中心站顶层控制室，找能启动卫星阵列骇入的终端。图中有多处关联设备，完成一次骇入即可。",
     2009: "可去数据墙周边或藻池下方找虱虫。让外壳受到一次虱虫攻击，确认进度后脱离并修复。",
     2001: "先在外围区域选好附近的分析仪所在区域。等孢子雨开始再采样，采完就近提交。",
-    2002: "带着刚采集的样本前往最近的主要区域，在样本分析仪上提交。地图标出的是搜索范围。",
+    2002: "带着刚采集的孢子样本前往图中任意一台样本分析仪，靠近设备提交样本。",
 }
 for group in ((20, 18, 19), (129, 130, 131), (185, 186, 187), (197, 198, 199), (201, 202, 203),
               (379, 380), (910, 916)):
@@ -268,12 +316,14 @@ def advice(step):
     text, t = step["text"], step.get("track")
     if t in ADVICE:
         return ADVICE[t]
+    if t in (53, 54, 55):
+        return "收集 UESC 认证后，选择当局可用的设备消费。T1、T2、T3 锁箱分别需要 1、3、5 个认证，网络终端需要 3 个，点亮撤离点需要 5 个。"
     if "options" in step:
         return "进入死斗前查看本次抽到的条件。按该条件选好外壳或武器，完成击杀即可，无需轮流完成所有备选项。"
     if "DCON" in text:
         return "拿到要求的物品后，找当局可用的 DCON。放入对应物品并确认交付，离开前检查目标是否更新。"
     if "焚烧炉" in text and t != 747:
-        return "携带目标物前往当局标出的焚烧炉，放入并焚烧。图上提供的是排烟位置，可帮助寻找附近的设备。"
+        return "带上目标物品，靠近图中的焚烧炉，打开炉门并放入物品，焚烧后核对进度。"
     if "不死亡" in text:
         return "保持存活，尽量在同一条命内完成击杀。先清附近威胁，受伤后脱离交火并恢复再继续。"
     if "携带" in text and "撤离" in text:
@@ -337,18 +387,25 @@ def guide(card, step, objects, maps, output):
     if not step.get("zones") and (choice := RECOMMEND.get(card["id"], {}).get(t)):
         zones = step["suggested"] = [ZONES[z] for z in choice]
 
-    def add(slug, kind, points):
+    def add(slug, kind, points, title=None):
         if points:
             output[slug]["points"].update(points)
-            locations.append(dict(zone=slug, type=kind, ids=list(points)))
+            layer = dict(zone=slug, type=kind, ids=list(points))
+            if title:
+                layer["title"] = title
+            locations.append(layer)
 
     def atlas(slug, kind, points):
         add(slug, kind, {p["id"]: {k: p[k] for k in ("name", "near", "xyz") if k in p} for p in points})
 
     for slug, points in objects.get(t, {}).items():
-        add(slug, "object", points)
+        devices = defaultdict(dict)
+        for key, point in points.items():
+            devices[point.get("device")][key] = point
+        for name, group in devices.items():
+            add(slug, "interaction" if name else "object", group, name)
     # 共用位置要保留原目标，不能将相邻物件的坐标当作当前互动点。
-    related = {784: 783, 864: 863, 886: 885, 746: 747, 531: 747, 884: 747, 889: 747,
+    related = {784: 783, 864: 863, 886: 885,
                796: 795, 822: 821, 838: 837, 840: 839, 841: 839, 862: 861, 868: 867, 876: 875}
     if t in related:
         for slug, points in objects.get(related[t], {}).items():
@@ -369,15 +426,13 @@ def guide(card, step, objects, maps, output):
         for slug in zones:
             zone = maps[slug]
             pts = landmarks(zone, lines)
-            if t == 2002:
-                pts = [p for p in zone["points"] if p["kind"] == "poi"]
             if not pts:
                 target = " ".join(lines) if t in (259, 261) else text
                 labels = [s for s in ("生物打印舱", "核心仓储架", "武器柜", "工具车") if s in target]
                 pts = [p for p in zone["points"] if p["kind"] == "poi" and
                        any(label in p.get("text", "").split("可能出现")[0] for label in labels)]
             atlas(slug, "area", pts)
-    facilities = {323: "锁箱", 912: "低温填充站", 914: "扫描站", 952: "看守者位置", 985: "保险库入口"}
+    facilities = {52: "网络信号塔", 323: "锁箱", 912: "低温填充站", 914: "扫描站", 952: "看守者位置", 985: "保险库入口"}
     if t in (258, 259, 260, 261, 262):
         for label in ("医疗柜", "军需箱", "武器储藏箱", "锁箱"):
             if any(label in hint for hint in step.get("hints", [])):
@@ -401,4 +456,7 @@ def guide(card, step, objects, maps, output):
         if "撤离" in text and "把守" not in text and "最终撤离" not in text:
             atlas(slug, "exit", [p for p in pts if p["kind"] == "exit"])
     if locations:
+        # 同时要求拾取和交付时，默认指向交付设施。物品来源仍可单独选择。
+        priority = {"delivery": 0, "网络终端": 1, "材料合成仪": 1, "interaction": 2}
+        locations.sort(key=lambda l: priority.get(l.get("title"), priority.get(l["type"], 3)))
         step["locations"] = locations
