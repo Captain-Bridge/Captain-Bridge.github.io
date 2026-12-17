@@ -13,7 +13,10 @@ from contract_tables import h, rows, tag, u, q
 
 # 与 export-atlas 的远景及日夜分组一致。
 OMIT = {"80AD9B7B", "80B5FAF8", "80B03A59", "80B29978"}
-SKIP = {"80B4BFA6", "80B4C486", "80B50D02", "80B4D47D", "80B4CE37", "80B4D2E4", "80AFAC27"}
+# Alpha-tested foliage can be drawn in the contract render even when the
+# overhead atlas intentionally omits it. Keep the outpost occluder excluded.
+FOLIAGE = {"80B4BFA6", "80B4C486", "80B50D02", "80B4D47D", "80B4CE37", "80B4D2E4"}
+NEAR = 54
 
 
 class Surfaces:
@@ -32,12 +35,24 @@ class Surfaces:
         return np.frombuffer(self.data, dtype, size//np.dtype(dtype).itemsize, offset).reshape(-1, stride)
 
     @lru_cache(None)
-    def color(self, mat):
+    def constants(self, mat):
         d = self.geo(mat)
         ext = tag(d, 740)
-        colors = self.buffer(ext, "<f4", 4) if ext in self.index else None
+        if ext in self.index:
+            return self.buffer(ext, "<f4", 4)
+        # Vertex and pixel constants have separate register numbering.
+        blocks = [p for p in arrays(d, 0x0090, 16) if tag(d, p-8) == "80800090"]
+        if not blocks:
+            return np.empty((0, 4), "f4")
+        start = blocks[-1]
+        return np.frombuffer(d, "<f4", u(d, start-16)*4, start).reshape(-1, 4)
+
+    @lru_cache(None)
+    def color(self, mat):
+        d = self.geo(mat)
+        colors = self.constants(mat)
         textures = [self.geo.handles.get(q(d, p + 16)) for p in arrays(d, 0x86C6, 24)]
-        return material_color(d, colors), textures
+        return material_color(colors), textures
 
     @lru_cache(maxsize=8192)
     def geometry(self, key):
@@ -63,14 +78,13 @@ class Surfaces:
 
 
 class Detail:
-    def __init__(self, data, zone, tiles):
+    def __init__(self, data, zone):
         self.data = data
-        self.tiles = {key: i+1 for i, key in enumerate(tiles)}
         self.cache = {}
         geo = data.geo
         zone_id = next(i for i, name in ZONES.items() if name == zone)
         omit = OMIT | {"80B6133A" if zone.endswith("-night") else "80B4B0C5"}
-        positions, bounds, refs = [], [], []
+        positions, bounds, refs, foliage = [], [], [], []
         for key, (cls, _, _, group) in geo.idx.items():
             if cls != "8080A7F1" or zone_id not in SCENES.get(group, ()) or key in omit:
                 continue
@@ -81,8 +95,10 @@ class Detail:
             for p in rows(d, 136, 16, 0x8618):
                 start, count, index = struct.unpack_from("<III", d, p)
                 obj = tag(d, ids[index])
-                if not count or tag(geo(obj), 8) in SKIP:
+                model = tag(geo(obj), 8)
+                if not count or model == "80AFAC27":
                     continue
+                foliage.extend([model in FOLIAGE]*count)
                 positions.append(tx[start:start+count, :8])
                 bounds.append(boxes[start:start+count, :7])
                 refs.extend([obj]*count)
@@ -90,6 +106,7 @@ class Detail:
         self.xyz = (bounds[:, :3] + bounds[:, 4:7])*.5
         self.extent = (bounds[:, 4:7] - bounds[:, :3])*.5
         self.ref = refs
+        self.foliage = np.array(foliage)
         self.tx = np.vstack(positions)
         self.tree = cKDTree(self.xyz)
         self.large = np.flatnonzero(np.max(self.extent, axis=1) > 15)
@@ -110,10 +127,7 @@ class Detail:
                     slots[h(model, p)] = tag(d, j)
             for slot, mat in slots.items():
                 xyz, uv, indices = geometry[slot]
-                color, tex = self.data.color(mat)
-                layer = next((self.tiles[t] for t in tex if t in self.tiles and self.tiles[t] > 1),
-                             1 if "80A5EB89" in tex else 0)
-                result.append((xyz, uv, indices, [*color, layer]))
+                result.append((xyz, uv, indices, self.data.materials.material(mat)))
         self.cache[obj] = result
         return result
 
@@ -131,12 +145,22 @@ class Detail:
         if np.linalg.norm(center - point - [0, 0, 4.55]) < .1:
             return center, parts
 
-    def around(self, eye, exclude=None):
+    def around(self, eye, exclude=None, focus=None):
         # Only expand native instances touching the near field. Allow for large
         # spans (bridges, foundations and entire walls) with distant origins.
-        ids = np.union1d(np.asarray(self.tree.query_ball_point(eye, 51), "i4"), self.large)
+        radius = NEAR if focus is not None else 23
+        ids = np.union1d(np.asarray(self.tree.query_ball_point(eye, radius+28), "i4"), self.large)
         sep = np.abs(self.xyz[ids]-eye) - self.extent[ids]
-        ids = ids[(np.linalg.norm(np.maximum(0, sep), axis=1) < 24) & (self.extent[ids].max(1) < 280)]
+        distance = np.linalg.norm(np.maximum(0, sep), axis=1)
+        keep = (distance < radius+1) & (self.extent[ids].max(1) < 280)
+        if focus is not None:
+            # Retain nearby shadow casters, limit more distant meshes to the view cone.
+            direction = (focus-eye) / np.linalg.norm(focus-eye)
+            depth = (self.xyz[ids]-eye) @ direction + self.extent[ids] @ abs(direction)
+            keep &= (distance < 24) | (depth > .55*distance)
+        else:
+            keep &= ~self.foliage[ids]
+        ids = ids[keep]
         if exclude is not None:
             ids = np.setdiff1d(ids, exclude)
         return self.instances(ids)
@@ -157,7 +181,7 @@ class Detail:
             row = v[start:start+len(xyz)]
             row[:, :3] = xyz @ r + t
             row[:, 3:5] = uv
-            row.view("u1")[:, 20:24] = paint
+            row.view("u4")[:, 5] = paint
             faces[face:face+len(cells)] = cells + start
             start += len(xyz)
             face += len(cells)

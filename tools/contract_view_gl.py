@@ -4,6 +4,7 @@ import numpy as np
 from PIL import Image
 
 from contract_camera import unit, basis
+from contract_detail import NEAR
 from contract_places import ATLAS
 
 
@@ -33,9 +34,14 @@ void main(){
 SURFACE = """
 #version 330
 uniform sampler2DArray tiles;
-uniform sampler2D ground;
+uniform sampler2DArray high;
+uniform sampler2D materials;
+uniform ivec3 grain;
+uniform int reversedHeight;
+uniform sampler2DArray sectors;
 uniform sampler2DShadow shadowMap;
 uniform vec3 origin, sun;
+uniform float nearRadius;
 uniform bool shadowPass, prop;
 uniform int detail;
 in vec2 st;
@@ -44,13 +50,90 @@ flat in vec4 color;
 layout(location=0) out vec4 surface;
 layout(location=1) out vec4 position;
 layout(location=2) out vec4 normal;
+// Recover a tangent frame for the embossed seams from world and UV derivatives.
+vec3 emboss(vec3 n, vec2 d, vec3 dx, vec3 dy, vec2 du, vec2 dv) {
+    vec3 t=dy*du.y-dx*dv.y, b=dx*dv.x-dy*du.x;
+    float f=sign(du.y*dv.x-du.x*dv.y)*inversesqrt(max(1e-16,max(dot(t,t),dot(b,b))));
+    return normalize(n-(t*d.x+b*d.y)*f);
+}
 void main(){
     float layer=round(color.a*255.);
-    if(detail!=0 && layer!=255. && ((length(world-origin)<23.) != (detail>0))) discard;
-    if(shadowPass) return;
+    if(detail!=0 && layer!=253. && ((length(world-origin)<nearRadius) != (detail>0))) discard;
+    if(shadowPass && layer!=254.) return;
     vec3 rgb=color.rgb;
-    vec3 n=normalize(cross(dFdx(world),dFdy(world)));
-    if(layer==255.) rgb=texture(ground,st).rgb;
+    vec3 dx=dFdx(world),dy=dFdy(world);
+    vec2 du=dFdx(st),dv=dFdy(st);
+    vec3 n=normalize(cross(dx,dy));
+    float gloss=.28;
+    if(layer==253.) {
+        int id=int(round(color.r*255.))+256*int(round(color.g*255.));
+        vec4 layers=texelFetch(materials,ivec2(0,id),0);
+        vec4 bumps=texelFetch(materials,ivec2(2,id),0);
+        vec2 mask=texelFetch(materials,ivec2(1,id),0).rg;
+        vec4 blend=texture(sectors,vec3(st,mask.x));
+        vec2 uv=world.xy/7.;
+        vec2 sx=dx.xy/7., sy=dy.xy/7.;
+        rgb=vec3(0.);
+        float sum=0.;
+        vec2 slope=vec2(0.);
+        for(int i=0;i<4;i++) {
+            if(i>=int(mask.y)) break;
+            float weight=blend[i];
+            if(weight<.001) continue;
+            rgb+=textureGrad(high,vec3(uv,layers[i]),sx,sy).rgb*weight;
+            sum+=weight;
+            if(bumps[i]>0.) slope+=weight*(textureGrad(high,vec3(uv,bumps[i]-1.),sx,sy).xy*2.-1.);
+        }
+        rgb=(rgb+textureGrad(high,vec3(uv,layers.x),sx,sy).rgb*max(1.-sum,0.))/max(1.,sum);
+        if(sum<1. && bumps.x>0.) slope+=(1.-sum)*(textureGrad(high,vec3(uv,bumps.x-1.),sx,sy).xy*2.-1.);
+        n=normalize(n+vec3(slope*.78,0.));
+        gloss=.09;
+    }
+    else if(layer==254.) {
+        int id=int(round(color.r*255.))+256*int(round(color.g*255.));
+        vec4 map=texelFetch(materials,ivec2(4,id),0);
+        vec4 relief=texelFetch(materials,ivec2(5,id),0);
+        int region=(st.x>0.?0:1)+(st.y>1.?2:0);
+        rgb=texelFetch(materials,ivec2(region,id),0).rgb;
+        if(map.y>0.) {
+            vec4 t=textureGrad(high,vec3(st,map.y-1.),du,dv);
+            if(map.z>0. && t.a<.45) discard;
+            rgb=t.rgb;
+        } else if(map.x>0. && region==3) {
+            rgb=textureLod(high,vec3(st,map.x-1.),0.).rgb;
+        }
+        if(shadowPass) return;
+        float normalID=texelFetch(materials,ivec2(0,id),0).a;
+        if(normalID>0.) {
+            vec2 slope=textureGrad(high,vec3(st,normalID-1.),du,dv).rg*2.-1.;
+            n=emboss(n,-slope*.76,dx,dy,du,dv);
+        }
+        if(map.w>0.) {
+            vec3 axis=abs(n);
+            vec2 uv=axis.z>max(axis.x,axis.y)?world.xy:(axis.x>axis.y?world.yz:world.xz);
+            float scuff=texture(high,vec3(uv*.21,grain.y)).g;
+            float dust=texture(high,vec3(uv*.14,grain.z)).r;
+            float grit=texture(high,vec3(uv*1.6,grain.x)).r;
+            rgb*=clamp(1.+.085*(dust-.5)+.15*(grit-.09)-.22*scuff,.78,1.1);
+            gloss=clamp(.52-.42*scuff+.17*(dust-.5),.12,.7);
+        }
+        if(relief.x>0.) {
+            float index=relief.x-1.;
+            if(relief.z>0. && du.x*dv.y<du.y*dv.x) index=float(reversedHeight);
+            vec3 coord=vec3(st,index);
+            vec4 mask=textureGrad(high,coord,du,dv);
+            if(relief.y==3.) {
+                rgb*=mix(1.,.35,mask.r);
+            } else {
+                vec2 weights=relief.y==1.?vec2(0.,1.):vec2(1.,0.);
+                float h=dot(mask.rg,weights);
+                float x=dot(textureGradOffset(high,coord,du,dv,ivec2(1,0)).rg,weights);
+                float y=dot(textureGradOffset(high,coord,du,dv,ivec2(0,1)).rg,weights);
+                n=emboss(n,clamp(4.*(vec2(x,y)-h),-.68,.68),dx,dy,du,dv);
+                rgb*=clamp(.58+.84*h,.46,1.08);
+            }
+        }
+    }
     else if(layer==1.) rgb*=.85+.3*texture(tiles,vec3(st,0.)).r;
     else if(layer>1.) {
         vec4 texel=texture(tiles,vec3(st,layer-1.));
@@ -62,7 +145,7 @@ void main(){
         for(int i=-1;i<2;i++)for(int j=-1;j<2;j++)
             lit+=texture(shadowMap,lightCoord+vec3(vec2(i,j)/2048.,-bias))/9.;
     }
-    position=vec4(world-origin,1.);
+    position=vec4(world-origin,1.+gloss);
     normal=vec4(n,lit);
     surface=vec4(rgb,prop?1.:0.);
 }
@@ -95,15 +178,15 @@ void main(){
     // Screen-space contact shadows. Samples are measured in world metres.
     float occlusion=0.;
     float span=clamp(1.4*focal/max(.2,dot(p,forward)),8.,200.);
-    for(int i=0;i<24;i++){
+    for(int i=0;i<40;i++){
         float a=float(i)*2.399963+random*6.28;
-        float t=(float(i)+.5)/24.;
+        float t=(float(i)+.5)/40.;
         vec4 b=texture(position,uv+vec2(cos(a),sin(a))*pixel*(2.+span*t*t));
         vec3 v=b.xyz-p;
         float r=length(v)+.001;
-        occlusion+=max(0.,(dot(n,v)-.006)/r-.065)*max(0.,1.-r/2.)*b.w;
+        occlusion+=max(0.,(dot(n,v)-.006)/r-.065)*max(0.,1.-r/2.)*min(1.,b.w);
     }
-    float ao=exp(-.225*occlusion);
+    float ao=exp(-.158*occlusion);
     vec3 evening=vec3(.095,.15,.285);
     vec3 fill=mix(vec3(.24,.28,.35),vec3(.66,.77,.92),.5+.5*n.z);
     if(night) fill=evening*(1.+.4*n.z);
@@ -114,15 +197,19 @@ void main(){
     vec3 light=fill+max(vec3(0.),local);
     if(!interior) light+=ns.w*diffuse*(night?vec3(.32,.5,.78):vec3(1.45,1.28,1.05));
     vec3 base=pow(max(mat.rgb,vec3(.035)),vec3(2.2));
-    vec3 rgb=base*(light+mat.w*.34);
-    float spec=pow(max(dot(n,normalize(sun+toward)),0.),28.);
-    rgb+=.12*ns.w*spec+.027*pow(1.-frontal,3.);
+    vec3 rgb=base*(light+mat.w*.22);
+    float gloss=point.w-1.;
+    float spec=pow(max(dot(n,normalize(sun+toward)),0.),mix(14.,75.,gloss));
+    float fresnel=pow(1.-frontal,4.);
+    vec3 refl=reflect(-toward,n);
+    vec3 env=mix(vec3(.08,.10,.13),sky,smoothstep(-.3,.5,refl.z));
+    rgb+=gloss*(.38*ns.w*spec+env*(.022+.155*fresnel));
     rgb=pow(rgb*ao+vec3(.0012),vec3(1./2.2));
     rgb=max((rgb-.34)*1.18+.335,0.);
     // Preserve painted lines and shadows on sunlit white surfaces.
     float peak=max(max(rgb.r,rgb.g),rgb.b);
     if(peak>.77) rgb*=(.77+.23*(1.-exp(-4.35*(peak-.77))))/peak;
-    float fog=1.-exp(-max(0.,dist-6.)*(interior?.016:night?.011:.0055));
+    float fog=1.-exp(-max(0.,dist-6.)*(interior?.016:night?.012:.007));
     result=vec4(mix(rgb,haze,fog),1.);
 }
 """
@@ -136,13 +223,14 @@ void main(){
 
 
 class Renderer:
-    def __init__(self, ctx, zone, meshes, props, scale=2):
+    def __init__(self, ctx, zone, meshes, materials, scale=2):
         self.ctx = ctx
         self.resources = []
         self.size = (912, 600)
         w, h = self.frame = tuple(x * scale for x in self.size)
         self.focal = .58*w
         self.shader = self.keep(ctx.program(vertex_shader=VERTEX, fragment_shader=SURFACE))
+        self.shader["nearRadius"] = NEAR
         self.light = self.keep(ctx.program(vertex_shader=SCREEN, fragment_shader=LIGHT))
         self.screen = self.keep(ctx.vertex_array(self.light, []))
         self.static = [self.mesh(*pair) for pair in meshes]
@@ -157,16 +245,11 @@ class Renderer:
         self.light["sky"] = (.115, .18, .255) if night else (.81, .875, .90)
         base = zone.removesuffix("-night")
         pixels = Image.open(ATLAS / (base + ".paint.webp")).convert("RGBA")
-        self.tiles = self.keep(ctx.texture_array((256, 256, 127 + len(props)), 4))
-        self.tiles.write(pixels.tobytes(), (0, 0, 0, 256, 256, pixels.height//256))
-        for i, img in enumerate(props):
-            self.tiles.write(img.tobytes(), (0, 0, 127+i, 256, 256, 1))
+        self.tiles = self.keep(ctx.texture_array((256, 256, pixels.height//256), 4, pixels.tobytes()))
+        self.materials = materials
+        materials.upload(ctx, self.keep, self.shader)
         self.tiles.build_mipmaps()
         self.tiles.anisotropy = 8
-        ground = ATLAS / (base + ".land.webp")
-        img = Image.open(ground).convert("RGB") if ground.exists() else Image.new("RGB", (1, 1))
-        self.ground = self.keep(ctx.texture(img.size, 3, img.tobytes()))
-        self.ground.build_mipmaps()
         self.shadow = self.keep(ctx.depth_texture((2048, 2048)))
         self.shadow_fb = self.keep(ctx.framebuffer([], self.shadow))
         self.color = [self.keep(ctx.texture(self.frame, 4, dtype=t)) for t in ("f1", "f4", "f2")]
@@ -175,8 +258,8 @@ class Renderer:
             layer.filter = (gl.NEAREST, gl.NEAREST)
         self.buffer = self.keep(ctx.framebuffer(self.color, self.keep(ctx.depth_renderbuffer((w, h)))))
         self.framebuffer = self.keep(ctx.framebuffer(self.keep(ctx.texture(self.frame, 4))))
-        for i, name in enumerate(["tiles", "ground", "shadowMap"]):
-            self.shader[name] = i
+        self.shader["tiles"] = 0
+        self.shader["shadowMap"] = 2
         for i, name in enumerate(["surface", "position", "normal"]):
             self.light[name] = i
 
@@ -209,7 +292,7 @@ class Renderer:
         ctx = self.ctx
         ctx.enable_only(gl.DEPTH_TEST)
         self.tiles.use(0)
-        self.ground.use(1)
+        self.materials.bind()
         for shadow, fb in [(True, self.shadow_fb), (False, self.buffer)]:
             fb.use()
             fb.clear()

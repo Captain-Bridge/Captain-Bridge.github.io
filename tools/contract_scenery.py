@@ -5,8 +5,6 @@ import struct
 from functools import lru_cache
 
 import numpy as np
-import texture2ddecoder
-from PIL import Image
 from scipy.spatial.transform import Rotation
 
 from atlas_mesh import unpack_land, unpack_mesh
@@ -66,9 +64,7 @@ def arrays(data, code, stride):
             yield from range(p + 8, p + 8 + u(data, p - 8)*stride, stride)
 
 
-def material_color(data, colors=None):
-    if colors is None:
-        colors = np.array([struct.unpack_from("<4f", data, p) for p in arrays(data, 0x0090, 16)])
+def material_color(colors):
     rgb = np.array([.28, .29, .30])
     if len(colors) > 2:
         valid = (colors[:, 3] == 1) & (colors[:, :3].min(1) >= 0) & (colors[:, :3].max(1) <= 1.15)
@@ -87,7 +83,6 @@ class Objects:
         self.files = root / "views" / "files"
         with (root / "geo" / "index.tsv").open() as index:
             self.buffers = {a: b for a, b, t, *_ in (line.split() for line in index) if t == "32"}
-        self.tiles = {}
 
     @lru_cache(None)
     def model(self, handle):
@@ -118,25 +113,13 @@ class Objects:
     def read(self, key):
         return (self.files / (key + ".bin")).read_bytes()
 
-    def texture_ids(self, material):
-        if material in self.geo.idx:
-            d = self.geo(material)
-            for p in arrays(d, 0x86C6, 24):
-                key = self.geo.handles.get(q(d, p + 16))
-                if key in self.buffers:
-                    yield key
-
     def sources(self, model):
-        key, slots = model
+        key, _ = model
         d = self.geo(key)
         check(tag(d, 296) == "808087CB" and u(d, 16) == 1, key)
         for a in (304, 308, 320):
             yield tag(d, a)
             yield self.buffers[tag(d, a)]
-        for material in set(self.batches(d, slots).values()):
-            for tex in self.texture_ids(material):
-                yield tex
-                yield self.buffers[tex]
 
     def batches(self, d, slots):
         parts = {}
@@ -148,34 +131,6 @@ class Objects:
                 mat = slots[h(d, p+4)]
             parts.setdefault((u(d, p+8), u(d, p+12), h(d, p+6)), mat)
         return parts
-
-    @lru_cache(None)
-    def material(self, mat):
-        for key in self.texture_ids(mat):
-            header = self.read(key)
-            fmt = h(header, 4)
-            if fmt not in (72, 99, 29) or key in ("80A5EB8B", "80A5EB82", "80A5EAA6", "80A5FCFF", "80BB570A"):
-                continue
-            if key == "80A5EB89":
-                # 通用噪声只调制表面，底色取自设备自身的材质常量。
-                return int.from_bytes(material_color(self.geo(mat)).tobytes() + b"\x01", "little")
-            if key not in self.tiles:
-                w, height = struct.unpack_from("<HH", header, 34)
-                raw = self.read(self.buffers[key])
-                if len(raw) < 16 or min(w, height) < 8:
-                    continue
-                while max(4, w)*max(4, height)*{72: .5, 99: 1, 29: 4}[fmt] > len(raw):
-                    w, height = w//2, height//2
-                    check(w > 0 and height > 0, key)
-                if fmt == 29:
-                    tile = Image.frombytes("RGBA", (w, height), raw)
-                else:
-                    decode = texture2ddecoder.decode_bc7 if fmt == 99 else texture2ddecoder.decode_bc1
-                    tile = Image.frombytes("RGBA", (w, height), decode(raw, w, height), "raw", "BGRA")
-                self.tiles[key] = tile.resize((256, 256), Image.Resampling.LANCZOS)
-            return (128 + list(self.tiles).index(key)) << 24
-        # 未解析的材质使用中性表面。
-        return 0x00828282
 
     @lru_cache(None)
     def mesh(self, key, slots):
@@ -204,7 +159,7 @@ class Objects:
             ids, inv = np.unique(tri.ravel(), return_inverse=True)
             v = np.empty((len(ids), 6), "f4")
             v[:, :3], v[:, 3:5] = xyz[ids], uv[ids]
-            v.view("u4")[:, 5] = self.material(mat)
+            v.view("u4")[:, 5] = self.materials.material(mat)
             verts.append(v)
             cells.append(inv.reshape(-1, 3) + base)
             base += len(v)

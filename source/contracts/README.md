@@ -71,7 +71,8 @@
 
 - `views/<地区>/m-<资源哈希>-<偏移>.webp` 展示从放置表关联的物件或建筑。骇入信号塔默认标出塔顶的网络终端，可切换到塔身外观。设备优先从操作面取景，遮挡时再搜索其他机位。
 - `p-` 开头的画面只供辨认环境。标记贴片、触发区域和撤离光柱等不会生成替代物件。方框指向放置坐标，当局动态物件和开放条件请以游戏内为准。
-- 机位取自导航网格，默认视线高度 1.62 米，狭窄空间另试 1.05 米。先用射线筛选视线，再用近处原始建筑网格检查深度和物件可见面积。渲染使用近处 23 米的细节、地图远景、材质和地形。光照、未解析的材质和昼夜色调为近似效果。图片为 912 × 600 的离线渲染。
+- 机位取自导航网格，默认视线高度 1.62 米，狭窄空间另试 1.05 米。先用射线筛选视线，再用原始建筑网格检查深度和物件可见面积。视野内 54 米使用原始实例，更远处复用互动地图网格。地面按原始地块的分区遮罩混合纹理。恢复植被后要重新检查目标有无遮挡。
+- 近景设备和建筑共用离线材质库。按像素着色器的 UV 分区读取各自的涂装、色板和贴花，用独立的高度、法线和磨损纹理补充细节。本次从 699 个着色器识别出分区规则。没有识别出分区时按可用底色纹理和材质常量还原。光照、磨损强度、动态显示内容、地面平铺和昼夜色调均为近似效果。预览为 912 × 600 的离线 WebP，浏览器只按需读取成片。
 
 ## 离线更新
 
@@ -83,8 +84,11 @@
 
 1. 更新站内地图并运行一次合约导出，确认 `data.json` 与快照构建号一致。`geo` 保留类型 8 的场景和材质记录以及类型 32 的缓冲区索引。
 2. 从离线副本的 perimeter、t4_marsh、outpost、marathon_deck_001 和 sr_environments 包中将类型 32、40 的子类型 1、4、6、7 导出到 `artifacts/contracts/views/fine`，包含 `index.tsv` 和 `assets.bin`。
-3. 运行 `python -B tools/render-contract-views.py artifacts/contracts --list-files` 得到模型、材质纹理所需的标签。把对应原始条目提取到 `artifacts/contracts/views/files/<八位大写标签>.bin`。
-4. 运行 `python -B tools/render-contract-views.py artifacts/contracts`，随后再次执行下面的合约导出和网站构建。渲染默认跳过已存在的图片，支持 `--zone perimeter outpost` 限定地区、`--force` 重渲染和 `--output` 指定目录。换版本时先在空目录生成并核对，再同步到 `source/contracts/views`，避免沿用同名旧图。
+3. 运行 `python -B tools/render-contract-views.py artifacts/contracts --list-files` 得到任务模型的几何缓冲区标签。把对应原始条目提取到 `artifacts/contracts/views/files/<八位大写标签>.bin`。
+4. 运行 `python -B tools/contract_materials.py artifacts/contracts --list-files`。以下文件都在 `artifacts/contracts/views/materials` 内。`tex.txt` 列出纹理，`missing.txt` 列出尚未匹配的 64 位句柄。在离线副本的句柄表中补查，包含 sr_fx 和 sr_combatants。匹配结果写入 `extra.tsv`，每行依次为句柄、标签和包名。将补查得到的标签也加入纹理列表。
+5. 导出列表对应的类型 32 纹理头和引用该头的类型 40、48 数据，以及 `files.txt` 中的外部常量、引用 `programs.txt` 中程序的类型 41 子类型 0 像素着色器。所有条目保存为 `materials/files/<八位大写标签>.bin`。`wanted.tsv` 的列与快照索引前六列一致，以空白分隔。类型 48 保存高清层级，导出时应保留它与普通层级的对应关系。
+6. 运行 `python -B tools/contract_materials.py artifacts/contracts --dxc dxc.exe`。使用 Windows SDK 的 DXC 导出像素着色器指令并解析，生成 `tiles.bin` 和 `library.json`。已有同构建的 `dump/<程序标签>.txt` 时可省略 `--dxc`。本次材质库包括 167 层颜色及细节纹理和 25 层法线，统一以 1024 × 1024 的尺寸上传到本地 GPU。
+7. 运行 `python -B tools/render-contract-views.py artifacts/contracts`，随后再次执行下面的合约导出和网站构建。渲染默认跳过已存在的图片，支持 `--zone perimeter outpost` 限定地区、`--force` 重渲染和 `--output` 指定目录。`--cameras poses.json` 可复用同版本机位。文件以地区代号和放置资源加偏移为两级键，值为渲染日志最后六列的数值数组，依次是观察位置和目标位置的 XYZ。仍会检查可见性。换版本时先在空目录生成并核对，再同步到 `source/contracts/views`，避免沿用同名旧图。
 
 更新通讯时另外准备以下快照。媒体原始条目存为对应快照下的 `files/<八位大写标签>.bin`，保留在发布目录以外。
 
