@@ -1,6 +1,6 @@
 .boost-page {
-  --boost-surface: #101813;
-  --boost-raised: #17221a;
+  --boost-surface: #16171b;
+  --boost-raised: #212329;
   --boost-mono: Consolas, "Microsoft YaHei", monospace;
   --boost-gutter: clamp(16px, 3.3vw, 48px);
   max-width: 1600px;
@@ -40,14 +40,13 @@
   inset: 0;
   z-index: -1;
   background:
-    linear-gradient(90deg, #101813 14%, #101813 32%, #101813d6 54%, #10181320 100%),
+    linear-gradient(90deg, #16171b 14%, #16171b 32%, #16171bd6 54%, #16171b20 100%),
     url("/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp") right 12% center / clamp(460px, 61%, 790px) auto no-repeat;
 }
 
-.boost-kicker { color: var(--acid); font: 700 12px/1.4 var(--boost-mono); letter-spacing: .15em; }
 .boost-hero h1 { margin: 10px 0 12px; font-size: clamp(34px, 4.6vw, 66px); line-height: 1.06; }
 .boost-hero-copy > p:last-child { color: #c9d4cb; }
-.boost-languages { display: flex; background: #0b100d; border: 1px solid var(--line); }
+.boost-languages { display: flex; background: #0c0d10; border: 1px solid var(--line); }
 .boost-languages button {
   min-width: 46px;
   min-height: 44px;
@@ -56,7 +55,7 @@
   color: var(--soft);
 }
 .boost-languages button:hover { color: var(--text); }
-.boost-languages button[aria-pressed="true"] { color: #0b100d; background: var(--acid); font-weight: 750; }
+.boost-languages button[aria-pressed="true"] { color: #0c0d10; background: var(--acid); font-weight: 750; }
 
 .boost-workspace {
   display: grid;
@@ -81,7 +80,7 @@
   border: 1px solid var(--line);
   border-radius: 0;
   padding: 8px 10px;
-  background: #0b100d;
+  background: #0c0d10;
   color: var(--text);
   color-scheme: dark;
 }
@@ -133,7 +132,7 @@
   padding: 7px;
   border: 0;
   border-radius: 0;
-  background: #0b100d;
+  background: #0c0d10;
   color: var(--text);
   text-align: start;
 }
@@ -155,8 +154,8 @@
   font-weight: 700 !important;
 }
 .boost-button:not(:disabled):hover { border-color: var(--acid); color: var(--acid); }
-.boost-button.boost-primary { background: var(--acid); border-color: var(--acid); color: #0b100d; }
-.boost-button.boost-primary:not(:disabled):hover { background: #d3ff4a; color: #0b100d; }
+.boost-button.boost-primary { background: var(--acid); border-color: var(--acid); color: #0c0d10; }
+.boost-button.boost-primary:not(:disabled):hover { background: #d3ff4a; color: #0c0d10; }
 .boost-message { grid-column: 1 / -1; padding: 20px; color: var(--soft); }
 
 .boost-builder { position: sticky; top: 16px; min-width: 0; }
@@ -192,7 +191,7 @@
 .boost-effects ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
 .boost-effect-group + .boost-effect-group { margin-top: 16px; }
 .boost-effect-group h4 { margin: 0 0 8px; color: var(--acid); font-size: 14px; line-height: 1.4; }
-.boost-effect-summary { padding: 10px; border: 1px solid var(--line); background: #0b100d; }
+.boost-effect-summary { padding: 10px; border: 1px solid var(--line); background: #0c0d10; }
 .boost-effect-heading { display: flex; align-items: center; gap: 8px; }
 .boost-effect-heading .boost-art { width: 28px; }
 .boost-effect-heading strong { flex: 1; overflow-wrap: anywhere; font-size: 13px; }
@@ -256,7 +255,7 @@
   .boost-hero { align-items: start; min-height: 0; }
   .boost-hero-art {
     background:
-      linear-gradient(90deg, #101813 0%, #101813d9 40%, #10181366 100%),
+      linear-gradient(90deg, #16171b 0%, #16171bd9 40%, #16171b66 100%),
       url("/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp") right center / 100% auto no-repeat;
   }
   .boost-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }

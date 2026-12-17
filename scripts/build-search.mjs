@@ -1,0 +1,44 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { collectLoreEntries } from '../source/js/archive-data.mjs';
+
+// Only index titles with a direct destination. The client loads these records on demand.
+export async function buildSearch(publicDir) {
+  const read = async file => JSON.parse(await fs.readFile(path.join(publicDir, file), 'utf8'));
+  const rows = [['浏览全部百科条目', '百科', '/marathon-lore/entries/']];
+  for (const category of await read('marathon-lore/content/index.json')) {
+    for (const { entry, section, url } of collectLoreEntries(await read(category.module))) {
+      rows.push([entry.title, `百科 · ${category.title} / ${section.title}`, url]);
+    }
+  }
+  for (const item of (await read('news/data/news-index.json')).items) {
+    rows.push([item.title, '最近消息', item.localPath]);
+  }
+  for (const zone of (await read('map/atlas/zones.json')).zones) {
+    rows.push([zone.name, '互动地图', `/map/${zone.slug}/`, zone.en]);
+  }
+  for (const item of (await read('equipment/equipment.json')).items) {
+    rows.push([item.name, `装备图鉴 · ${item.tier}`, '/equipment/#' + item.id, item.en]);
+  }
+  for (const faction of (await read('factions/data.json')).factions) {
+    for (const node of faction.nodes) {
+      rows.push([node.levels[0].title, `阵营升级 · ${faction.name}`, `/factions/#${faction.id}/${node.id}/1`, faction.en]);
+    }
+  }
+  for (const faction of (await read('contracts/data.json')).factions) {
+    for (const type of ['priority', 'standard', 'target', 'vip']) {
+      for (const contract of faction[type].flat()) {
+        rows.push([contract.name, `阵营合约 · ${faction.name}`, '/contracts/#' + contract.id, contract.en]);
+      }
+    }
+  }
+  for (const boost of await read('flash-boosts/boosts.json')) {
+    rows.push([boost.name.cn, '远征闪刷加成', '/flash-boosts/#boost=' + boost.slug, boost.name.en + ' ' + boost.name.tw]);
+  }
+  for (const item of (await read('store/content/modules/store.json')).items) {
+    if (item.availability !== 'archive') {
+      rows.push([item.title, '商店 · ' + item.category, '/store/#catalog/' + encodeURIComponent(item.id)]);
+    }
+  }
+  await fs.writeFile(path.join(publicDir, 'site-search.json'), JSON.stringify(rows));
+}

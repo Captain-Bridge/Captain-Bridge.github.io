@@ -1,11 +1,17 @@
-const links = [
-  ['/', '首页'], ['/marathon-lore/', '百科'], ['/news/', '最近消息'],
-  ['/map/', '互动地图'], ['/equipment/', '装备图鉴'], ['/factions/', '阵营升级'], ['/contracts/', '阵营合约'], ['/flash-boosts/', '闪刷加成'],
-  ['/store/', '商店'], ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
-];
-const pages = {
-  lore: '百科', news: '最近消息', classic: '经典马拉松终端',
-};
+import { nodes } from './site-nodes.mjs';
+
+const links = [{ href: '/', title: '首页' }, ...nodes];
+const nodeList = nodes.map(({ href, number, title, hint, image, quote }) =>
+  `<a class="node-link" data-node="${href.split('/')[1]}" href="${href}" title="${hint}">
+    <img class="node-image" src="${image}" alt="" decoding="async">
+    <span class="node-id" aria-hidden="true">${number}</span>
+    <span class="node-copy"><strong>${title}</strong><span>${quote}</span></span>
+    <span class="node-arrow" aria-hidden="true">↗</span>
+  </a>`).join('\n');
+const searchControl = `<button type="button" class="site-find" aria-haspopup="dialog" aria-label="站内搜索" aria-keyshortcuts="/" hidden>
+  <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+  <span>搜索</span><kbd>/</kbd>
+</button>`;
 const flashBoostRelatedRoutes = new Set([
   '/marathon-lore/entry/career/symbisis/intelligence/continuous_run/',
   '/news/articles/dev-deep-dive-expedition-phase-1/',
@@ -16,20 +22,28 @@ export function applySiteShell(html, route) {
   const isNewsArticle = route.startsWith('/news/articles/');
   const isArticle = isNewsArticle || route.startsWith('/marathon-lore/entry/');
   const active = href => href === '/' ? route === '/' : route.startsWith(href);
+  const current = nodes.find(node => active(node.href));
+  const label = current ? `<span class="site-label" aria-hidden="true">${current.number} / ${current.code}</span>` : '';
+  html = html.replace('<!-- node-label -->', label);
+  if (section === 'home') {
+    html = html.replace('<!-- node-list -->', nodeList).replace('<!-- node-count -->', String(nodes.length));
+  }
   const headerLink = isNewsArticle
     ? `<a class="site-news-back" href="/news/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>返回新闻列表</a>`
-    : `<a class="site-brand" href="/" aria-label="Marathon 中文站首页"><img src="/marathon-lore/assets/images/icons/marathon-brand-mark.webp" alt="" width="34" height="34"><span><strong>MARATHON</strong><small>《失落星船：马拉松》中文站</small></span></a>`;
+    : `<a class="site-brand" href="/" aria-label="Marathon 中文站首页"><img src="/marathon-lore/assets/images/icons/marathon-brand-mark.webp" alt="" width="32" height="32"><strong>MARATHON</strong></a>`;
   const header = `<a class="skip-link" href="#site-main">跳至主要内容</a>
 <header class="site-header${isNewsArticle ? ' site-header--news-article' : ''}">
   ${headerLink}
-  <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span>导航</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
-  <nav id="site-navigation" class="site-navigation" aria-label="站点导航">${links.map(([href, label]) => `<a href="${href}"${active(href) ? ` class="is-current" aria-current="${isNewsArticle ? 'location' : 'page'}"` : ''}>${label}</a>`).join('')}</nav>
+  <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span>导航</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+  <nav id="site-navigation" class="site-navigation" aria-label="站点导航">${links.map(({ href, nav, title }) => `<a href="${href}"${nav ? ` title="${title}"` : ''}${active(href) ? ` class="is-current" aria-current="${isNewsArticle ? 'location' : 'page'}"` : ''}>${nav || title}</a>`).join('')}</nav>
+  ${searchControl}
 </header>`;
-  const footer = `<footer class="archive-footer"><a class="footer-wordmark" href="/">MARATHON</a><div><p>天际的某处，他们在等待。</p></div><a class="footer-contact" href="/about/">社区内容 <span aria-hidden="true">↗</span></a></footer>`;
+  const footer = `<footer class="archive-footer"><a class="footer-wordmark" href="/">MARATHON</a><p>天际的某处，他们在等待。</p><a class="footer-contact" href="/about/">社区内容 <span aria-hidden="true">↗</span></a></footer>`;
   let intro = '';
-  if (pages[section] && !isArticle && route !== '/marathon-lore/entries/') {
-    const title = pages[section];
-    intro = `<section class="page-intro${section === 'classic' ? ' page-intro-compact' : ''}" aria-labelledby="page-title"><h1 id="page-title">${title}</h1></section>`;
+  if (['lore', 'news', 'classic'].includes(section) && !isArticle && route !== '/marathon-lore/entries/') {
+    intro = `<section class="page-intro${section === 'classic' ? ' page-intro-compact' : ''}" aria-labelledby="page-title">
+      <div>${label}<h1 id="page-title">${current.title}</h1></div>
+      <p>${current.quote}</p></section>`;
   }
   html = html.replace(/<nav\b[^>]*class=["']community-nav["'][^>]*>[\s\S]*?<\/nav>/gi, '');
   // Decorative full-page videos belong to the old interface; game content and
@@ -48,6 +62,6 @@ export function applySiteShell(html, route) {
     html = html.replace('</main>', '<aside class="expedition-tool-link"><a class="text-link" href="/flash-boosts/">查询闪刷加成与预览配装 <span aria-hidden="true">↗</span></a></aside>\n</main>');
   }
   html = html.replace('</body>', `${footer}\n</body>`);
-  html = html.replace('</head>', '<link rel="stylesheet" href="/css/site.css">\n<script src="/js/site-ui.js" defer></script>\n</head>');
+  html = html.replace('</head>', '<link rel="stylesheet" href="/css/site.css">\n<link rel="stylesheet" href="/css/navigation.css">\n<script src="/js/site-ui.js" defer></script>\n</head>');
   return html;
 }

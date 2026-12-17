@@ -59,6 +59,7 @@ const failures = [];
 const report = [];
 const routes = [
   ['home', '/', '.shell'], ['news', '/news/', '.article-card'],
+  ['home-static', '/', '.node-link[href="/contracts/"]'],
   ['article', '/news/articles/marathon-update-1-1-0/', '.story-content'],
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
   ['lore-artwork', '/marathon-lore/#marathon-lore/force/cyac/sponsor_kit/cyac_randal/__variant_b', '.visual-media.showroom img[src="/item-models/BFCD7ED3.webp"]'],
@@ -115,7 +116,7 @@ try {
         await client.send('Network.setBlockedURLs', { urls: ['*googletagmanager.com*', '*google-analytics.com*'] });
         await client.send('Emulation.setDeviceMetricsOverride', { width, height: width === 1440 ? 1000 : width === 844 ? 390 : 844, deviceScaleFactor: 1, mobile: width < 1000 });
         await client.send('Emulation.setTouchEmulationEnabled', { enabled: width < 1000, maxTouchPoints: 5 });
-        if (name === 'lore-static') await client.send('Emulation.setScriptExecutionDisabled', { value: true });
+        if (name === 'lore-static' || name === 'home-static') await client.send('Emulation.setScriptExecutionDisabled', { value: true });
         if (name === 'store-backpack' && width === 320) {
           // A cached pre-gallery catalog must still open the requested single item.
           await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `{
@@ -135,6 +136,38 @@ try {
         await delay(350);
         const layout = await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,body:document.body.scrollWidth,video:performance.getEntriesByType('resource').filter(r=>/\\.mp4(?:$|[?])/.test(r.name)).length,text:document.body.innerText.slice(0,180)})`);
         if (!ready) errors.push(`Did not render ${selector}`);
+        if (name === 'home' || name === 'home-static') {
+          if (!await evaluate(`(() => {
+            const links = [...document.querySelectorAll('.node-link')];
+            const nav = [...document.querySelectorAll('.site-navigation a')].slice(1);
+            return links.length === 10 && links.length === nav.length &&
+              document.querySelectorAll('.home-news-item').length === 3 &&
+              links.every((link, i) => link.pathname === nav[i].pathname &&
+                link.clientHeight >= 100 &&
+                link.querySelector('.node-copy').getBoundingClientRect().bottom <= link.getBoundingClientRect().bottom &&
+                link.querySelector('.node-copy').scrollWidth <= link.clientWidth &&
+                link.querySelector('.node-copy > span').innerText.trim() &&
+                link.querySelector('img').naturalWidth > 0);
+          })()`)) errors.push('Home directory is incomplete, clipped or inconsistent with the header');
+          if (requests.some(url => url.includes('/site-search.json'))) errors.push('Search loaded before opening');
+        }
+        if (name === 'home' && (width === 390 || width === 1440)) {
+          await evaluate(`document.querySelector('.home-original-quote summary').click()`);
+          if (!await evaluate("document.querySelector('.home-original-quote').open")) errors.push('Quotation did not expand');
+          await evaluate(`document.querySelector('.home-original-quote summary').click()`);
+          if (width === 390) await evaluate("document.querySelector('.site-find').click()");
+          else await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: '/', code: 'Slash' });
+          if (!await waitFor("document.activeElement.matches('.site-search input') && document.querySelector('.site-search p').textContent === '快速访问'")) {
+            errors.push('Global search failed to open or load');
+          } else {
+            await client.send('Input.insertText', { text: 'M77' });
+            if (!await waitFor(`document.querySelector('.site-results a[href="/equipment/#6F95AD10"]')?.textContent.includes('M77突击步枪')`)) errors.push('Missing equipment search result');
+            await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown' });
+            if (!await evaluate("document.activeElement.matches('.site-results a')")) errors.push('Cannot focus search result');
+            await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+            if (!await waitFor("!document.querySelector('.site-search[open]')")) errors.push('Search did not close on Escape');
+          }
+        }
         if (layout.scroll > width + 1 || layout.body > width + 1) errors.push(`Horizontal page overflow: ${JSON.stringify(layout)}`);
         if (ready && (width === 390 || width === 1440)) {
           const themedScrollbars = await evaluate(`(() => {
@@ -1236,6 +1269,18 @@ try {
           await evaluate("document.querySelector('.boost-tier-button[data-add=shredder-rounds][data-tier=\"3\"]').click()");
           if (!await evaluate("document.querySelector('#boost-build-count').textContent === '1 / 6' && location.hash.includes('build=shredder-rounds:3') && document.querySelector('.boost-effect-summary dd').textContent === '11%'")) {
             errors.push('Clicking a tier did not add a boost at that tier');
+          }
+          if (width === 390 || width === 1440) {
+            await evaluate("document.querySelector('.site-find').click()");
+            await client.send('Input.insertText', { text: '急救能量针' });
+            const link = '.site-results a[href="/flash-boosts/#boost=stimpak"]';
+            if (await waitFor(`Boolean(document.querySelector('${link}'))`)) {
+              await evaluate(`document.querySelector('${link}').click()`);
+              if (!await waitFor("document.querySelector('#boost-search').value === '急救能量针' && location.hash.includes('build=shredder-rounds:3') && location.hash.includes('boost=stimpak')")) {
+                errors.push('Searching for a boost lost the active loadout or search target');
+              }
+              await evaluate("document.querySelector('#boost-reset').click()");
+            } else errors.push('Missing Flash Boosts search destination');
           }
           await evaluate("document.querySelector('.boost-tier-button[data-add=shredder-rounds][data-tier=\"1\"]').click()");
           if (!await evaluate("document.querySelector('#boost-build-count').textContent === '1 / 6' && document.querySelector('.boost-effect-summary dd').textContent === '5%'")) {

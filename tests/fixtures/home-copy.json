@@ -5,35 +5,81 @@
       "title": "百科",
       "paragraphs": [
         "总有一天，这沉寂会消散。总有一天，美好和对未来的憧憬都会回来。"
-      ]
-    },
-    {
-      "href": "/Classic-marathon/",
-      "title": "经典马拉松终端",
-      "paragraphs": [
-        "天际的某处，他们在等待。"
-      ]
+      ],
+      "source": "world/perimeter/collection/health_records/health_records_05.md"
     },
     {
       "href": "/news/",
       "title": "最近消息",
       "paragraphs": [
         "我们看见群星，生平第一次。"
-      ]
+      ],
+      "source": "world/out_post/collection/folk_stories/log4.md"
+    },
+    {
+      "href": "/map/",
+      "title": "互动地图",
+      "paragraphs": [
+        "杀出一条通往未知的道路。"
+      ],
+      "source": "world/cryo_archive/cryo_archive_vault/03.md"
+    },
+    {
+      "href": "/equipment/",
+      "title": "装备图鉴",
+      "paragraphs": [
+        "信息与其他武器无异。"
+      ],
+      "source": "loot/combat_tools/blocking_jammer.md"
+    },
+    {
+      "href": "/factions/",
+      "title": "阵营升级",
+      "paragraphs": [
+        "我们每个人都是自己野心的产物。"
+      ],
+      "source": "forces/nv/nv_level_up.md"
+    },
+    {
+      "href": "/contracts/",
+      "title": "阵营合约",
+      "paragraphs": [
+        "迎接奖励…或代价。"
+      ],
+      "source": "world/activity/supply_delivery.md"
+    },
+    {
+      "href": "/flash-boosts/",
+      "title": "远征闪刷加成",
+      "paragraphs": [
+        "进化，或者死亡。"
+      ],
+      "source": "career/mastery/welcome_center/upgrade.md"
     },
     {
       "href": "/store/",
       "title": "商店",
       "paragraphs": [
-        "浏览外壳、武器风格与档案外观。"
-      ]
+        "我的灵魂是什么颜色？"
+      ],
+      "hint": "浏览外壳、武器风格与档案外观。",
+      "source": "world/out_post/collection/cut_off_twins/log3.md"
+    },
+    {
+      "href": "/Classic-marathon/",
+      "title": "经典马拉松终端",
+      "paragraphs": [
+        "天际的某处，他们在等待。"
+      ],
+      "source": null
     },
     {
       "href": "/about/",
       "title": "社区内容",
       "paragraphs": [
         "时间存在之前，他们通过无言的讲述创造了宇宙。"
-      ]
+      ],
+      "source": "world/out_post/collection/folk_stories/log1.md"
     }
   ],
   "quote": [

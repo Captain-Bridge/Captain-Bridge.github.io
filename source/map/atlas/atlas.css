@@ -2,7 +2,7 @@
   --acid: #c1fe00; --muted: #a0aea6; --border: #303d35; --ink: #0b100e; --panel: #101713;
   --side: clamp(284px, 22vw, 350px); --mono: "Cascadia Mono", Consolas, monospace;
   position: relative; isolation: isolate; display: flex; flex-direction: column;
-  height: calc(100vh - 84px); height: calc(100dvh - 84px); min-height: 590px;
+  height: calc(100vh - var(--bar-height)); height: calc(100dvh - var(--bar-height)); min-height: 590px;
   background: var(--ink); color: #edf2ea; font: 14px/1.45 "Segoe UI","Microsoft YaHei",sans-serif;
 }
 .atlas *, .atlas ::after, .atlas ::before { box-sizing: border-box }
@@ -143,7 +143,7 @@
   .atlas .atlas-help { width: 40px }
 }
 @media(max-width:1000px){
-  .site-map .atlas { height: calc(100dvh - 76px); min-height: 460px }
+  .site-map .atlas { min-height: 460px }
   .atlas-bar { height: 52px; padding: 0 10px; align-items: center; gap: 10px }
   .atlas-brand { display: none }
   .zone-tabs { flex: 1; height: 100% }

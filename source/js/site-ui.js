@@ -11,7 +11,10 @@
     toggle.setAttribute('aria-expanded', String(opened));
   });
   document.addEventListener('click', event => {
-    if (!event.target.closest('.site-header')) close();
+    if (!event.target.closest('.site-header') || event.target.closest('.site-navigation a')) close();
+  });
+  header?.addEventListener('focusout', event => {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) close();
   });
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && header?.classList.contains('is-open')) {
@@ -22,6 +25,94 @@
     }
   }, true);
   matchMedia('(min-width: 1001px)').addEventListener('change', close);
+
+  const find = header?.querySelector('.site-find');
+  if (find && window.HTMLDialogElement?.prototype.showModal) {
+    const version = new URL(document.currentScript.src).search;
+    const shortcuts = Array.from(header.querySelectorAll('.site-navigation a'), a => [a.title || a.textContent, '站点导航', a.pathname]);
+    const dialog = document.createElement('dialog');
+    dialog.className = 'site-search';
+    dialog.setAttribute('aria-label', '站内搜索');
+    dialog.innerHTML = `<form method="dialog">
+      <input type="search" autocomplete="off" autofocus placeholder="搜索栏目或条目名称" aria-label="搜索栏目或条目名称">
+      <button type="button" aria-label="关闭搜索">×</button>
+      </form><p role="status"></p><div class="site-results"></div>`;
+    const input = dialog.querySelector('input');
+    const list = dialog.querySelector('.site-results');
+    const status = dialog.querySelector('p');
+    const normalize = text => text.normalize('NFKC').toLowerCase().trim();
+    let index, pending = false;
+    function render() {
+      const term = normalize(input.value);
+      const words = term.split(/\s+/);
+      const matches = term ? shortcuts.concat(index || []).filter(row => {
+        const haystack = normalize([row[0], row[1], row[3]].join(' '));
+        return words.every(word => haystack.includes(word));
+      }) : shortcuts;
+      if (term) {
+        const rank = ([name]) => normalize(name) === term ? 0 : normalize(name).startsWith(term) ? 1 : 2;
+        matches.sort((a, b) => rank(a) - rank(b));
+      }
+      const limit = 32;
+      status.textContent = pending ? '正在载入条目…' : !index ? '索引暂时不可用，可搜索栏目。重新打开可重试。'
+        : !term ? '快速访问' : !matches.length ? '没有找到匹配的名称，请换个关键词。'
+        : `找到 ${matches.length} 项${matches.length > limit ? '，显示前 ' + limit + ' 项' : ''}`;
+      list.replaceChildren(...matches.slice(0, limit).map(([name, category, href]) => {
+        const link = document.createElement('a');
+        const label = document.createElement('small');
+        link.href = href;
+        link.textContent = name;
+        label.textContent = category;
+        link.append(label);
+        return link;
+      }));
+      list.scrollTop = 0;
+    }
+    async function openSearch() {
+      close();
+      if (!dialog.isConnected) document.body.append(dialog);
+      input.value = '';
+      dialog.showModal();
+      if (index || pending) return render();
+      pending = true;
+      render();
+      try {
+        const response = await fetch('/site-search.json' + version, { cache: 'no-cache' });
+        if (response.ok) {
+          const rows = await response.json();
+          if (Array.isArray(rows)) index = rows.filter(row => Array.isArray(row) &&
+            typeof row[0] === 'string' && typeof row[1] === 'string' && /^\/[a-z]/i.test(row[2]));
+        }
+      } catch { /* The static navigation remains available offline. */ }
+      pending = false;
+      if (dialog.open) render();
+    }
+    find.hidden = false;
+    find.addEventListener('click', openSearch);
+    document.addEventListener('keydown', event => {
+      if (event.key !== '/' || event.repeat || event.isComposing || event.defaultPrevented ||
+          event.altKey || event.metaKey || event.ctrlKey || event.shiftKey || event.target.isContentEditable ||
+          event.target.closest?.('input,textarea,select') || document.querySelector('dialog[open]')) return;
+      event.preventDefault();
+      openSearch();
+    });
+    dialog.addEventListener('click', event => {
+      if (event.target === dialog || event.target.closest('button,a')) dialog.close();
+    });
+    dialog.addEventListener('keydown', event => {
+      event.stopPropagation();
+      if (event.isComposing || !['ArrowUp', 'ArrowDown'].includes(event.key)) return;
+      event.preventDefault();
+      const link = event.target.closest('a');
+      if (event.key === 'ArrowDown') (link ? link.nextElementSibling || input : list.firstElementChild)?.focus();
+      else (link ? link.previousElementSibling || input : list.lastElementChild)?.focus();
+    });
+    dialog.querySelector('form').addEventListener('submit', event => {
+      event.preventDefault();
+      list.firstElementChild?.click();
+    });
+    input.addEventListener('input', render);
+  }
   // Remote news media can be blocked or unavailable; retain a useful local cover.
   function fallbackImage(image) {
     if (!image.matches('.home-news-image img, .feature-media img, .article-thumb img, .story-figure img') || image.dataset.fallbackApplied) return;

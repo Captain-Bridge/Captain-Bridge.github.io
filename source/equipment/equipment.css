@@ -1,6 +1,6 @@
 .gear {
-  --panel: #101813;
-  --raised: #17221a;
+  --panel: #16171b;
+  --raised: #212329;
   --mono: Consolas, "Microsoft YaHei", monospace;
   --pad: clamp(18px, 2.2vw, 34px);
   max-width: 1600px;
@@ -25,7 +25,7 @@
 .gear [data-tier="特殊"], .gear [data-tier="弹药受限"] { --tier: #ff9e94; }
 .gear-head, .gear-pair { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
 .gear-head { margin-bottom: 26px; align-items: end; }
-.gear-kicker, .gear-number { font: bold 12px/1.5 var(--mono); letter-spacing: .12em; color: var(--acid); }
+.gear-number { font: bold 12px/1.5 var(--mono); letter-spacing: .12em; color: var(--acid); }
 .gear-head h1 { margin-top: 8px; font-size: clamp(36px, 3.5vw, 56px); line-height: 1.12; }
 .gear .gear-text { color: var(--soft); padding: 0 4px; min-height: 42px; font-size: 14px; white-space: nowrap; }
 .gear .gear-text:hover, .gear-text span, .gear .gear-text:focus-visible { color: var(--acid); }
@@ -99,7 +99,7 @@
 }
 .gear-stage::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg, #101813, transparent 85%),
+  background: linear-gradient(90deg, #16171b, transparent 85%),
     repeating-linear-gradient(0deg, transparent 0 31px, #d2ffd711 31px 32px),
     repeating-linear-gradient(90deg, transparent 0 31px, #d2ffd711 31px 32px);
 }
@@ -181,7 +181,6 @@
 @media (max-width: 760px) {
   .gear { padding-top: 22px; }
   .gear-head { margin-bottom: 20px; }
-  .gear-kicker { font-size: 10px; }
   .gear-tabs button { flex-direction: column; justify-content: center; padding: 9px 0; font-size: 14px; gap: 1px; }
   .gear-tabs button span { font-size: 12px; }
   .gear-filters, .gear-filters:has(#gear-model[hidden]) {
@@ -204,7 +203,7 @@
   .gear-tools { padding: 0 10px; position: sticky; top: 0; background: var(--panel); z-index: 2; }
   .gear-stage.has-photo { min-height: 0; padding-top: clamp(152px, 46vw, 258px); }
   .gear .gear-preview { top: 24px; right: 5%; width: 90%; height: clamp(110px, 37vw, 218px); }
-  .gear-stage.has-photo::before { background: linear-gradient(transparent 25%, #101813 69%); }
+  .gear-stage.has-photo::before { background: linear-gradient(transparent 25%, #16171b 69%); }
   .gear-caption { bottom: auto; top: 6px; right: 6px; font-size: 10px; }
   .has-photo .gear-title { width: 100%; }
   .gear-title .gear-value { margin-top: 14px; }

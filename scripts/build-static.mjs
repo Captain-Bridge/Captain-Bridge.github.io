@@ -5,6 +5,7 @@ import { fileURLToPath } from 'node:url';
 import { checkContent } from '../tools/check-content.mjs';
 import { buildNewsIndex } from './build-news-index.mjs';
 import { buildLore } from './build-lore.mjs';
+import { buildSearch } from './build-search.mjs';
 import { prerender } from './prerender.mjs';
 import { applySiteShell } from './site-shell.mjs';
 import { itemModels } from '../source/equipment/item-models.mjs';
@@ -84,6 +85,7 @@ await fs.cp(sourceDir, publicDir, {
 });
 await buildNewsIndex(root);
 await buildLore(root);
+await buildSearch(publicDir);
 
 // The original map links and direct links to individual zones open the same viewer.
 for (const zone of atlas.zones) {

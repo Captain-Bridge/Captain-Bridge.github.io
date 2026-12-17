@@ -8,7 +8,7 @@
 
 ## 站点模块
 
-- **首页**（`/`）：深色主题导航页，聚合全站入口
+- **首页**（`/`）用游戏主视觉和引文串联十个栏目，提供最新三篇新闻和站内搜索。
 - **百科**（`/marathon-lore/`）：按分类加载的交互应用，含收藏品、武器、阵营、赛季等文档；`/marathon-lore/entries/` 提供可独立阅读、分享和索引的条目目录
 - **新闻**（`/news/`）：从 Bungie 官方源同步的新闻归档，当前 72 篇，支持中英文阅读
 - [**商店**](source/store/README.md)（`/store/`）支持按类别、型号和稀有度浏览单品，查看外观大图和本机收藏。
@@ -64,8 +64,8 @@ npm run check:browser
 
 ## 前端设计结构
 
-- `scripts/site-shell.mjs` 在构建时统一生成品牌导航、模块标题与页脚，保留原有内容 URL；`source/js/site-ui.js` 管理手机导航和媒体加载失败的替代封面。
-- `source/css/site.css` 是全站设计层，在页面基础样式和手机兼容样式后加载。采用贴近 Marathon（2026）的黑底、荧光黄绿、冷白文字、技术网格与直角切边，保持响应式内容布局。页面标题与首页引文沿用基础版本。
-- 首页使用现有游戏图像生成的 800 / 1600 像素 WebP，手机首屏不加载视频；最新新闻由构建阶段生成，无额外运行时列表请求。
+- `scripts/site-nodes.mjs` 维护栏目顺序、名称、配图与引文。`scripts/site-shell.mjs` 在构建时从同一份清单生成首页入口、导航和栏目标题。无 JavaScript 时也可直接访问各栏目和最新新闻。引文对照见 `tests/fixtures/home-copy.json`。
+- `source/css/site.css` 定义全站基础样式，`navigation.css` 管理公共导航、搜索和页脚，`home.css` 管理首页海报与栏目卡片。首页复用现有游戏素材，不加载背景视频。
+- `scripts/build-search.mjs` 从发布内容生成条目名称索引 `site-search.json`。点击导航搜索或按 `/` 时，`source/js/site-ui.js` 才加载索引。可用上下键选择、回车打开、Esc 关闭。索引无法加载时仍可搜索栏目。
 - 经典终端的原始 HTML、脚本、终端屏幕字体、配色和内容排版保留。设计层只调整它的品牌导航、目录、作品切换和外部布局。
 - 新闻封面可通过 `node tools/cache-news-covers.mjs` 下载并生成 WebP（需要 Python / Pillow）。缓存映射维护在 `source/news/assets/cover-index.json`；构建过程只读取本地缓存，不联网。源新闻 JSON 仍保留官方图片 URL。

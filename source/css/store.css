@@ -1,7 +1,7 @@
 /* The gallery uses the site header, typography and accent from site.css. */
 .shop {
-  --edge: #343e39;
-  --quiet: #abb5b0;
+  --edge: #35373e;
+  --quiet: #b6b8c0;
   --mono: "Consolas", "SFMono-Regular", monospace;
   --gap: clamp(12px, 1.1vw, 20px);
   --pad: clamp(20px, 3.3vw, 56px);
@@ -113,7 +113,7 @@
 }
 
 /* Keep filters within reach on long lists. */
-.shop-tools { position: sticky; top: 0; z-index: 5; background: #0b100d; padding-top: clamp(18px, 1.9vw, 34px); }
+.shop-tools { position: sticky; top: 0; z-index: 5; background: #0c0d10; padding-top: clamp(18px, 1.9vw, 34px); }
 .shop-heading, .shop-search, .shop-select, .shop-saved, .shop-filters, .shop-filters button,
 .store-card-copy > span, .shop-rarity, .detail-heading > div { display: flex; align-items: center; }
 .shop-heading { gap: 10px; margin-bottom: 12px; }
@@ -313,7 +313,7 @@ html:has(.shop-dialog[open]) { overflow: hidden; }
   .shop-dialog:not(.is-zoomed) .store-detail-layout { height: 100dvh; grid-template-columns: 100%; grid-template-rows: 50% minmax(0,1fr); }
   .shop-dialog .shop-zoom { top: 12px; left: 12px; }
   .detail-top { position: absolute; right: 12px; top: 12px; padding: 0; gap: 6px; }
-  .detail-top button { background: #0b100dd6; padding: 0 11px; }
+  .detail-top button { background: #0c0d10d6; padding: 0 11px; }
   .detail-save span { display: none; }
   .detail-scroll { padding: 20px; }
   .detail-heading h2 { font-size: 28px; margin-block: 9px 14px; padding-bottom: 14px; }

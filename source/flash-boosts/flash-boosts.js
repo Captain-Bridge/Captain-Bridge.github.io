@@ -96,7 +96,7 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (character) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]
 ));
 const normalize = (value) => value.normalize('NFKC').toLowerCase();
-const state = { lang: 'cn', focus: 'all', rarity: 'all', shell: 'all', query: '', build: new Map() };
+const state = { lang: 'cn', focus: 'all', rarity: 'all', shell: 'all', query: '', boost: '', build: new Map() };
 let boosts = [];
 let bySlug = new Map();
 let searchIndex = new Map();
@@ -121,6 +121,16 @@ function readLocation() {
   state.focus = Object.hasOwn(LANGS.en.tags, focus) ? focus : 'all';
   state.rarity = RARITIES.includes(rarity) ? rarity : 'all';
   state.shell = shell === 'universal' || Object.hasOwn(LANGS.en.shells, shell) ? shell : 'all';
+  // A search jump filters the catalogue without replacing the user's active loadout.
+  const target = bySlug.get(params.get('boost'));
+  if (target || state.boost) {
+    state.boost = target?.slug || '';
+    state.query = get('search').value = target?.name[state.lang] || '';
+  }
+  if (target && !params.has('build')) {
+    if (state.build.size) writeLocation();
+    return;
+  }
   state.build.clear();
   for (const value of (params.get('build') || '').split(',')) {
     const [slug, rawCopies] = value.split(':');
@@ -134,7 +144,8 @@ function readLocation() {
 function writeLocation() {
   const url = new URL(window.location.href);
   const params = new URLSearchParams();
-  for (const field of ['lang', 'focus', 'rarity', 'shell', 'build']) url.searchParams.delete(field);
+  for (const field of ['lang', 'focus', 'rarity', 'shell', 'build', 'boost']) url.searchParams.delete(field);
+  if (state.boost) params.set('boost', state.boost);
   if (state.lang !== 'cn') params.set('lang', state.lang);
   for (const field of filters) {
     if (state[field] !== 'all') params.set(field, state[field]);
@@ -386,12 +397,16 @@ for (const field of filters) {
   });
 }
 get('search').addEventListener('input', ({ target }) => {
+  if (state.boost) {
+    state.boost = '';
+    writeLocation();
+  }
   state.query = target.value;
   renderCatalog();
 });
 get('reset').addEventListener('click', () => {
   for (const field of filters) state[field] = 'all';
-  state.query = get('search').value = '';
+  state.boost = state.query = get('search').value = '';
   writeLocation();
   renderChrome();
   renderCatalog();

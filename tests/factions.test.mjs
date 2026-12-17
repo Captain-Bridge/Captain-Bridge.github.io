@@ -192,7 +192,7 @@ test('all faction tiers have localized effects, rewards, and consistent costs or
 });
 
 test('factions are reachable in the build without the old hand-written trees or unused backgrounds', async () => {
-  assert.match(await read('public/index.html'), /class="explore-small" href="\/factions\/"/);
+  assert.match(await read('public/index.html'), /class="node-link"[^>]*href="\/factions\/"[^>]*>[\s\S]*?<strong>阵营升级<\/strong>/);
   assert.match(await read('public/factions/index.html'), /href="\/factions\/" class="is-current"/);
   assert.deepEqual(JSON.parse(await read('public/factions/data.json')).factions, factions);
   for (const path of ['factions/factions/cyac.json', 'factions/data/background/cyac_bg.webp', 'map/tiles/perimeter/full.webp']) {

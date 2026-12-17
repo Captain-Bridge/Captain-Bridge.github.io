@@ -11,15 +11,46 @@ import { markdownToHtml, escapeHtml } from '../source/js/archive-markdown.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = async relative => JSON.parse(await fs.readFile(path.join(root, relative), 'utf8'));
 
-test('homepage redesign preserves the baseline module copy and quotation', async () => {
-  const home = await fs.readFile(path.join(root, 'source/index.html'), 'utf8');
+test('homepage and header share every destination, with original quotations and local game sources', async () => {
+  const home = await fs.readFile(path.join(root, 'public/index.html'), 'utf8');
   const baseline = await json('tests/fixtures/home-copy.json');
-  for (const { href, title, paragraphs } of baseline.cards) {
-    assert.ok(home.includes(`href="${href}"`), href);
-    assert.ok(home.includes(title), title);
-    for (const text of paragraphs) assert.ok(home.includes(text), text);
+  const nav = home.match(/<nav id="site-navigation"[^>]*>(.*?)<\/nav>/s)[1];
+  const cards = [...home.matchAll(/<a class="node-link"[^>]*href="([^"]+)"[^>]*>.*?<\/a>/gs)];
+  const destinations = baseline.cards.map(card => card.href);
+  assert.deepEqual(cards.map(card => card[1]), destinations);
+  assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/', ...destinations]);
+  const normalize = text => text.replace(/[\s，。]/g, '');
+  for (const [i, { href, title, paragraphs, source, hint }] of baseline.cards.entries()) {
+    const html = cards[i][0];
+    assert.ok(html.includes(`<strong>${title}</strong>`), href);
+    if (hint) assert.ok(html.includes(`title="${hint}"`), href);
+    for (const text of paragraphs) {
+      assert.ok(html.includes(`<span>${text}</span>`), text);
+      if (source) {
+        const original = await fs.readFile(path.join(root, 'source/marathon-lore/content/docs', source), 'utf8');
+        assert.ok(normalize(original).includes(normalize(text)), source);
+      }
+    }
   }
   for (const text of baseline.quote) assert.ok(home.includes(text), text);
+});
+
+test('lazy title search has unique internal destinations and a small index', async () => {
+  const rows = await json('public/site-search.json');
+  assert.ok(Buffer.byteLength(JSON.stringify(rows)) < 400 * 1024);
+  const links = new Set();
+  const pages = new Set();
+  for (const [title, section, url] of rows) {
+    assert.ok(title && section && !section.includes('undefined'));
+    assert.match(url, /^\/[^/]/);
+    assert.ok(!links.has(url), url);
+    links.add(url);
+    pages.add(decodeURIComponent(url.split('#')[0]));
+  }
+  for (const page of pages) await fs.access(path.join(root, 'public', page, page.endsWith('/') ? 'index.html' : ''));
+  for (const section of ['marathon-lore', 'news', 'map', 'equipment', 'contracts', 'factions', 'flash-boosts', 'store']) {
+    assert.ok(rows.some(row => row[2].startsWith('/' + section + '/')), section);
+  }
 });
 
 test('built HTML links and asset URLs resolve with exact filename case', async () => {

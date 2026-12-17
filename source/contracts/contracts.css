@@ -1,8 +1,8 @@
 .ct {
-  --panel: #121815;
+  --panel: #16171b;
   --bright: #edf3ef;
-  --faint: #aab5ad;
-  --edge: #36423b;
+  --faint: #b6b8c0;
+  --edge: #35373e;
   --mono: Consolas, "Courier New", monospace;
   max-width: 1660px;
   margin: auto;
@@ -290,8 +290,8 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
 .ct-point code { color: #a9b6ad; font: 12px/1.5 var(--mono) }
 .ct-links { gap: 6px; margin: 10px 0 8px }
 .ct-links a { flex: 1; text-align: center; display: block; padding: 8px 4px; border: 1px solid var(--faction); color: var(--faction); font-size: 14px; font-weight: 700 }
-.ct-links a:first-child { background: var(--faction); color: #0b100d }
-.ct-links a:hover { background: white; color: #0b100d; border-color: white }
+.ct-links a:first-child { background: var(--faction); color: #0c0d10 }
+.ct-links a:hover { background: white; color: #0c0d10; border-color: white }
 #ct-places > small { color: var(--faint); display: block; line-height: 1.6 }
 @media (max-width: 1120px) {
   .ct { padding-inline: 18px }

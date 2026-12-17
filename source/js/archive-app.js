@@ -1411,6 +1411,7 @@ function rootView() {
           type="button"
           data-kind="tags"
         >
+          <span class="archive-card-index">${String(categoryData.length + 1).padStart(2, '0')} ↗</span>
           <div class="card-head">
             <span class="card-icon"><img src="/marathon-lore/assets/images/icons/tag.svg" alt="标签"></span>
             <div>
