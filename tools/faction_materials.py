@@ -21,7 +21,17 @@ BUMP_MAPS = {
 }
 # Random rewards omit the faction-specific meshes in the same model.
 PLAIN_GROUPS = {'80A86825': {0}, '80A86FB9': {0, 10}}
-SOLID_TINT = {'80A8682C': 1360, '80A86FF2': 1280}
+SOLID_TINT = {
+    '80A8682C': 1360, '80A8685D': 1360, '80A86861': 1360,
+    '80A862AC': 1184, '80A647A6': 1184, '80A87C1C': 1360,
+    **dict.fromkeys(('80A86FF2', '80A86FF3', '80A86FF4', '80A86FEF', '80A86FC0',
+                     '80A86FEE', '80A86FF1', '80A86FF0', '80A86FED'), 1280),
+}
+# The transparent case and suspended specimen have separate shader constants.
+GLASS_TINT = {
+    '80A86FA9': 2336, '80AAAC4C': 2256, '80AAAC38': 2720,
+    '80A87C40': 2352, '80A71367': 2864,
+}
 SIDE = 512
 OFFSETS = np.array([(round(math.cos(i*2.4)*r), round(math.sin(i*2.4)*r))
                     for i in range(32) for r in (2+22*(i/32)**2,)], np.int32)
@@ -91,15 +101,15 @@ class MaterialRenderer(Models):
         return (ushort(header, 4) == 99 and width == ushort(header, 36)
                 and width in (64, 120, 128) and self.pixels(key)[:, :, :3].min() >= 254)
 
-    def bump(self, mesh, basis, view, normals, faces, uv, normal_key):
+    def bump(self, mesh, basis, view, normals, faces, uv, normal_key, side):
         # Tangent, handedness and UV come from the same vertex streams as the mesh.
         vertex_key = tag(self.dump.read(mesh), 304)
         vertices = np.frombuffer(self.dump.read(self.dump.buffers[vertex_key]), '<i2').reshape(-1, 12)
         directions = vertices[:, 8:12].astype(np.float32) / 32767
         tangent = directions[:, :3] @ basis
         bitangent = np.cross(tangent, normals) * directions[:, 3:]
-        depth = np.full((SIDE, SIDE), -1e6, np.float32)
-        t = np.zeros((SIDE, SIDE, 3), np.float32)
+        depth = np.full((side, side), -1e6, np.float32)
+        t = np.zeros((side, side, 3), np.float32)
         b = np.zeros_like(t)
         samples = np.zeros(t.shape, np.uint8)
         texture = self.pixels(normal_key)
@@ -109,8 +119,8 @@ class MaterialRenderer(Models):
         s = samples.astype(np.float32) / 127.5 - 1
         return t * s[:, :, :1] + b * s[:, :, 1:2], s[:, :, 2:]
 
-    @lru_cache(maxsize=128)
-    def thumbnail(self, entity, material_slots=None, *, backpack=False):
+    @lru_cache(maxsize=16)
+    def thumbnail(self, entity, material_slots=None, *, backpack=False, size=128, angle=None):
         mesh = self.mesh_key(entity)
         points, normals, uv, batches = self.mesh(
             mesh, material_slots=material_slots, groups=PLAIN_GROUPS.get(mesh))
@@ -123,7 +133,9 @@ class MaterialRenderer(Models):
                   for m, refs in surfaces.items()}
         # The small symbol is on a horizontal surface. Face it towards the reader.
         decals = {key for key in colors.values() if self.is_decal(key)}
-        if decals:
+        if angle is not None:
+            basis = view_basis(np.eye(3, dtype=np.float32), *angle)
+        elif decals:
             basis = view_basis(np.eye(3, dtype=np.float32), 105, 56)
         elif mesh == '80A86FB9':
             basis = view_basis(np.eye(3, dtype=np.float32), 27, 31)
@@ -135,11 +147,13 @@ class MaterialRenderer(Models):
             basis = view_basis(rotation)
         view = points @ basis
         low, high = view.min(axis=0), view.max(axis=0)
-        view = (view - (low + high) / 2) * ((SIDE - 28) / max((high - low)[:2])) + SIDE / 2
+        side = SIDE * 2 if size > 256 else SIDE
+        scale = side // SIDE
+        view = (view - (low + high) / 2) * ((side - 28 * scale) / max((high - low)[:2])) + side / 2
         normals = normals @ basis
-        depth = np.full((SIDE, SIDE), -1e6, np.float32)
-        lighting = np.zeros((SIDE, SIDE, 3), np.float32)
-        albedo = np.zeros((SIDE, SIDE, 3), np.uint8)
+        depth = np.full((side, side), -1e6, np.float32)
+        lighting = np.zeros((side, side, 3), np.float32)
+        albedo = np.zeros((side, side, 3), np.uint8)
         opaque, translucent = {}, []
         for material, groups in batches.items():
             inputs = surfaces[material]
@@ -158,7 +172,7 @@ class MaterialRenderer(Models):
                     texture = np.array([[[*color[::-1], 255]]], np.uint8)
                 prior = depth.copy()
                 raster(view, normals, faces, uv, texture, depth, lighting, albedo)
-                delta, z = self.bump(mesh, basis, view, normals, faces, uv, normal_key)
+                delta, z = self.bump(mesh, basis, view, normals, faces, uv, normal_key, side)
                 visible = depth > prior
                 lighting[visible] = (lighting * z + delta)[visible]
             elif material in SOLID_TINT:
@@ -172,7 +186,7 @@ class MaterialRenderer(Models):
                 continue
             pixels = self.pixels(key)
             raster(view, normals, np.vstack(groups), uv, pixels, depth, lighting, albedo)
-        rgba = shade(depth, lighting, (albedo * .67).astype(np.uint8), OFFSETS)
+        rgba = shade(depth, lighting, (albedo * .67).astype(np.uint8), OFFSETS * scale)
         for key in decals:
             # RGB is solid white. Project the symbol's alpha onto the rendered body.
             mask = self.pixels(key)[:, :, 3:]
@@ -194,7 +208,7 @@ class MaterialRenderer(Models):
         image = Image.fromarray(rgba)
         if not image.getbbox():
             raise ValueError(f'材料模型为空 {entity}')
-        return image.resize((128, 128), Image.Resampling.LANCZOS)
+        return image.resize((size, size), Image.Resampling.LANCZOS)
 
     def overlay(self, material, faces, inputs, view, normals, uv, depth, rgba):
         # Approximate the glass using its two shader tints and the viewing angle.
@@ -202,7 +216,7 @@ class MaterialRenderer(Models):
         data = self.dump.read(material)
         wear = '80A64928' in inputs
         layer = np.full_like(depth, -1e6)
-        lighting = np.zeros((SIDE, SIDE, 3), np.float32)
+        lighting = np.zeros((*depth.shape, 3), np.float32)
         samples = np.zeros(lighting.shape, np.uint8)
         pixels = self.pixels('80A64928' if wear else None)
         raster(view, normals, faces, uv, pixels, layer, lighting, samples)
@@ -213,10 +227,10 @@ class MaterialRenderer(Models):
             inside = rgba[:, :, :3]
         else:
             edge = (1 - np.clip(np.abs(lighting[:, :, 2:]), 0, 1)) ** 2
-            offset = 2336 if material == '80A86FA9' else 2288
+            offset = GLASS_TINT.get(material, 2288)
             color = tint(data, offset + 16) * edge + tint(data, offset) * (1 - edge)
             samples[:] = color * .57
-            rgb = shade(layer, lighting, samples, OFFSETS)[:, :, :3]
+            rgb = shade(layer, lighting, samples, OFFSETS * (depth.shape[0] // SIDE))[:, :, :3]
             # Tint transmitted light, with more reflection at grazing angles.
             inside = rgba[:, :, :3] * (.18 + .82 * color / np.maximum(1, color.max(axis=2, keepdims=True)))
             weight = .24 + .72 * edge

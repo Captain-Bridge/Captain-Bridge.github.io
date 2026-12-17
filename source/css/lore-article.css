@@ -5,6 +5,15 @@ body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; line-h
 .lore-article h1 { font-size: clamp(26px, 5vw, 40px); line-height: 1.4; }
 .lore-article header, .lore-log, .lore-article footer { padding-block: 20px; border-bottom: 1px solid var(--community-line); }
 .lore-article-image { display: block; max-width: 100%; height: auto; max-height: 560px; object-fit: contain; margin: 24px auto; }
+.lore-article-image[src^="/item-models/"] {
+  width: 100%;
+  height: clamp(240px, 64vw, 530px);
+  padding: 5%;
+  background: radial-gradient(ellipse at center, #41524b, #101813);
+}
+.lore-article-image.showroom[src^="/item-models/"] {
+  background: radial-gradient(ellipse at 34% 40%, #1b2a56, #0b1331 58%, #05091b);
+}
 .lore-article pre { max-width: 100%; overflow-x: auto; white-space: pre-wrap; }
 .lore-article audio { display: block; width: 100%; margin: 16px 0; }
 .article-interactive-link { display: inline-flex; align-items: center; min-height: 44px; }

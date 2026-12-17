@@ -18,9 +18,9 @@
               "title": "暴徒撤离",
               "count": "已完成",
               "summary": "使用暴徒外壳撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/vandal/vandal_extraction_icon.webp",
+              "iconImage": "/cosmetics/A13E7189.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/vandal/vandal_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/vandal/vandal_extraction.webp",
+              "image": "/cosmetics/A13E7189.webp",
               "logs": [
                 {
                   "id": "vandal_shell",
@@ -31,7 +31,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "tatical_vandal",
@@ -56,9 +57,9 @@
               "count": "已完成",
               "summary": "使用暴徒外壳的主要技能：增幅。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/vandal/mainly_vandal_icon.webp",
+              "iconImage": "/cosmetics/3A077DAA-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/vandal/mainly_vandal.md",
-              "image": "/marathon-lore/content/docs/runner/vandal/mainly_vandal.webp",
+              "image": "/cosmetics/3A077DAA.webp",
               "logs": [
                 {
                   "id": "vandal_mainly",
@@ -69,7 +70,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/3A077DAA-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -83,9 +86,10 @@
               "count": "已完成",
               "summary": "完成暴徒精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/vandal/watch_it_icon.webp",
+              "iconImage": "/item-models/1D8BC1FD-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/vandal/watch_it.md",
-              "image": "/marathon-lore/content/docs/runner/vandal/watch_it.webp"
+              "showroom": true,
+              "image": "/item-models/1D8BC1FD.webp"
             },
             {
               "id": "safe_on_the_barrier",
@@ -165,9 +169,9 @@
               "title": "救援撤离",
               "count": "已完成",
               "summary": "使用救援外壳撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/triage/triage_extraction_icon.webp",
+              "iconImage": "/cosmetics/A13E718A.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/triage/triage_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/triage/triage_extraction.webp",
+              "image": "/cosmetics/A13E718A.webp",
               "logs": [
                 {
                   "id": "triage_shell",
@@ -178,7 +182,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "tatical_triage",
@@ -203,9 +208,9 @@
               "count": "已完成",
               "summary": "使用救援外壳的主要技能：重启+。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/triage/mainly_triage_icon.webp",
+              "iconImage": "/cosmetics/3A077DAC-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/triage/mainly_triage.md",
-              "image": "/marathon-lore/content/docs/runner/triage/mainly_triage.webp",
+              "image": "/cosmetics/3A077DAC.webp",
               "logs": [
                 {
                   "id": "triage_mainly",
@@ -216,7 +221,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/3A077DAC-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -230,9 +237,10 @@
               "count": "已完成",
               "summary": "完成救援精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/triage/triage_mastery_icon.webp",
+              "iconImage": "/item-models/61131F6B-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/triage/triage_mastery.md",
-              "image": "/marathon-lore/content/docs/runner/triage/triage_mastery.webp"
+              "showroom": true,
+              "image": "/item-models/61131F6B.webp"
             },
             {
               "id": "triage_mastery_1",
@@ -312,9 +320,9 @@
               "title": "毁灭者撤离",
               "count": "已完成",
               "summary": "使用毁灭者外壳撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/destroyer/destroyer_extraction_icon.webp",
+              "iconImage": "/cosmetics/A13E718E.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/destroyer/destroyer_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/destroyer/destroyer_extraction.webp",
+              "image": "/cosmetics/A13E718E.webp",
               "logs": [
                 {
                   "id": "destroyer_shell",
@@ -325,7 +333,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "tatical_destroyer",
@@ -350,9 +359,9 @@
               "count": "已完成",
               "summary": "使用毁灭者外壳的主要技能：搜索摧毁。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/destroyer/mainly_destroyer_icon.webp",
+              "iconImage": "/cosmetics/3A077DA9-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/destroyer/mainly_destroyer.md",
-              "image": "/marathon-lore/content/docs/runner/destroyer/mainly_destroyer.webp",
+              "image": "/cosmetics/3A077DA9.webp",
               "logs": [
                 {
                   "id": "destroyer_mainly",
@@ -363,7 +372,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/3A077DA9-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -377,9 +388,10 @@
               "count": "已完成",
               "summary": "完成毁灭者精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/destroyer/destroyer_mastery_icon.webp",
+              "iconImage": "/item-models/DFA89277-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/destroyer/destroyer_mastery.md",
-              "image": "/marathon-lore/content/docs/runner/destroyer/destroyer_mastery.webp"
+              "showroom": true,
+              "image": "/item-models/DFA89277.webp"
             },
             {
               "id": "destroyer_mastery_1",
@@ -459,9 +471,9 @@
               "title": "刺客撤离",
               "count": "已完成",
               "summary": "使用刺客外壳撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/assassin/assassin_extraction_icon.webp",
+              "iconImage": "/cosmetics/A13E718B.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/assassin/assassin_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/assassin/assassin_extraction.webp",
+              "image": "/cosmetics/A13E718B.webp",
               "logs": [
                 {
                   "id": "assassin_shell",
@@ -472,7 +484,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "tatical_assassin",
@@ -497,9 +510,9 @@
               "count": "已完成",
               "summary": "使用刺客外壳的主要技能：烟雾屏障。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/assassin/mainly_assassin_icon.webp",
+              "iconImage": "/cosmetics/3A077DAE-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/assassin/mainly_assassin.md",
-              "image": "/marathon-lore/content/docs/runner/assassin/mainly_assassin.webp",
+              "image": "/cosmetics/3A077DAE.webp",
               "logs": [
                 {
                   "id": "assassin_mainly",
@@ -510,7 +523,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/3A077DAE-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -524,9 +539,10 @@
               "count": "已完成",
               "summary": "完成刺客精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/assassin/assassin_mastery_icon.webp",
+              "iconImage": "/item-models/B0EF50FA-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/assassin/assassin_mastery.md",
-              "image": "/marathon-lore/content/docs/runner/assassin/assassin_mastery.webp"
+              "showroom": true,
+              "image": "/item-models/B0EF50FA.webp"
             },
             {
               "id": "assassin_mastery_1",
@@ -606,9 +622,9 @@
               "title": "盗贼撤离",
               "count": "已完成",
               "summary": "使用盗贼外壳撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/thief/thief_extraction_icon.webp",
+              "iconImage": "/cosmetics/A13E718D.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/thief/thief_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/thief/thief_extraction.webp",
+              "image": "/cosmetics/A13E718D.webp",
               "logs": [
                 {
                   "id": "thief_shell",
@@ -619,7 +635,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "tatical_thief",
@@ -644,9 +661,9 @@
               "count": "已完成",
               "summary": "使用盗贼外壳的主要技能：窃贼无人机。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/thief/mainly_thief_icon.webp",
+              "iconImage": "/cosmetics/3A077DAD-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/thief/mainly_thief.md",
-              "image": "/marathon-lore/content/docs/runner/thief/mainly_thief.webp",
+              "image": "/cosmetics/3A077DAD.webp",
               "logs": [
                 {
                   "id": "thief_mainly",
@@ -657,7 +674,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/3A077DAD-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -671,9 +690,10 @@
               "count": "已完成",
               "summary": "完成盗贼精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/thief/thief_mastery_icon.webp",
+              "iconImage": "/item-models/A1FBE855-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/thief/thief_mastery.md",
-              "image": "/marathon-lore/content/docs/runner/thief/thief_mastery.webp"
+              "showroom": true,
+              "image": "/item-models/A1FBE855.webp"
             },
             {
               "id": "thief_mastery_1",
@@ -753,9 +773,9 @@
               "title": "侦察撤离",
               "count": "已完成",
               "summary": "使用侦察外壳撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/recon/recon_extraction_icon.webp",
+              "iconImage": "/cosmetics/A13E718C.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/recon/recon_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/recon/recon_extraction.webp",
+              "image": "/cosmetics/A13E718C.webp",
               "logs": [
                 {
                   "id": "recon_shell",
@@ -766,7 +786,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "tatical_recon",
@@ -791,9 +812,9 @@
               "count": "已完成",
               "summary": "使用侦察外壳的主要技能：回声脉冲。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/recon/mainly_recon_icon.webp",
+              "iconImage": "/cosmetics/3A077DAB-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/recon/mainly_recon.md",
-              "image": "/marathon-lore/content/docs/runner/recon/mainly_recon.webp",
+              "image": "/cosmetics/3A077DAB.webp",
               "logs": [
                 {
                   "id": "recon_mainly",
@@ -804,7 +825,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/3A077DAB-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -818,9 +841,10 @@
               "count": "已完成",
               "summary": "完成侦察精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/recon/recon_mastery_icon.webp",
+              "iconImage": "/item-models/76E0D59A-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/recon/recon_mastery.md",
-              "image": "/marathon-lore/content/docs/runner/recon/recon_mastery.webp"
+              "showroom": true,
+              "image": "/item-models/76E0D59A.webp"
             },
             {
               "id": "recon_mastery_1",
@@ -900,9 +924,9 @@
               "title": "鲁克撤离",
               "count": "已完成",
               "summary": "使用鲁克框架撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/rook/rook_extraction_icon.webp",
+              "iconImage": "/cosmetics/A13E7180.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/rook/rook_extraction.webp",
+              "image": "/cosmetics/A13E7180.webp",
               "logs": [
                 {
                   "id": "rook_shell",
@@ -913,7 +937,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "tatical_rook",
@@ -938,9 +963,9 @@
               "count": "已完成",
               "summary": "使用鲁克框架的主要技能：复原。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/rook/mainly_rook_icon.webp",
+              "iconImage": "/cosmetics/3A077DA0-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/mainly_rook.md",
-              "image": "/marathon-lore/content/docs/runner/rook/mainly_rook.webp",
+              "image": "/cosmetics/3A077DA0.webp",
               "logs": [
                 {
                   "id": "rook_mainly",
@@ -951,7 +976,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/3A077DA0-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -965,9 +992,10 @@
               "count": "已完成",
               "summary": "使用鲁克框架，在消灭一名敌对疾行者后成功撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/rook/rook_mastery_1_icon.webp",
+              "iconImage": "/cosmetics/A13E718F.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_mastery_1.md",
-              "image": "/marathon-lore/content/docs/runner/rook/rook_mastery_1.webp"
+              "image": "/cosmetics/A13E718F.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "rook_mastery_2",
@@ -975,9 +1003,9 @@
               "count": "已完成",
               "summary": "在信号遮蔽激活时使用匕首消灭或击倒一名敌对疾行者。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/rook/rook_mastery_2_icon.webp",
+              "iconImage": "/item-models/52CDF944-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_mastery_2.md",
-              "image": "/marathon-lore/content/docs/runner/rook/rook_mastery_2.webp"
+              "image": "/item-models/52CDF944.webp"
             },
             {
               "id": "rook_mastery_3",
@@ -985,9 +1013,11 @@
               "count": "已完成",
               "summary": "使用鲁克框架，在配装价值至少3000的情况下撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/rook/rook_mastery_3_icon.webp",
+              "iconImage": "/cosmetics/3A077DAF-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_mastery_3.md",
-              "image": "/marathon-lore/content/docs/runner/rook/rook_mastery_3.webp"
+              "image": "/cosmetics/3A077DAF.webp",
+              "bannerImage": "/cosmetics/3A077DAF-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "rook_mastery_4",
@@ -995,9 +1025,10 @@
               "count": "已完成",
               "summary": "使用鲁克框架，在未消灭过敌对疾行者的情况下成功撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/rook/rook_mastery_4_icon.webp",
+              "iconImage": "/cosmetics/A13E7181.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/rook/rook_mastery_4.md",
-              "image": "/marathon-lore/content/docs/runner/rook/rook_mastery_4.webp"
+              "image": "/cosmetics/A13E7181.webp",
+              "cosmeticType": "emblem"
             }
           ]
         }
@@ -1017,9 +1048,9 @@
               "title": "哨兵撤离",
               "count": "已完成",
               "summary": "使用哨兵外壳撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/sentinel/sentinel_extraction_icon.webp",
+              "iconImage": "/cosmetics/32CC076C.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/sentinel/sentinel_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/sentinel/sentinel_extraction.webp",
+              "image": "/cosmetics/32CC076C.webp",
               "logs": [
                 {
                   "id": "sentinel_shell",
@@ -1030,7 +1061,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "tatical_sentinel",
@@ -1055,9 +1087,9 @@
               "count": "已完成",
               "summary": "使用哨兵外壳的主要技能：防御系统。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/sentinel/mainly_sentinel_icon.webp",
+              "iconImage": "/cosmetics/7F5267F0-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/sentinel/mainly_sentinel.md",
-              "image": "/marathon-lore/content/docs/runner/sentinel/mainly_sentinel.webp",
+              "image": "/cosmetics/7F5267F0.webp",
               "logs": [
                 {
                   "id": "sentinel_mainly",
@@ -1068,7 +1100,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/7F5267F0-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -1082,9 +1116,10 @@
               "count": "已完成",
               "summary": "完成哨兵精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/sentinel/sentinel_mastery_icon.webp",
+              "iconImage": "/item-models/EB180F9E-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/sentinel/sentinel_mastery.md",
-              "image": "/marathon-lore/content/docs/runner/sentinel/sentinel_mastery.webp"
+              "showroom": true,
+              "image": "/item-models/EB180F9E.webp"
             },
             {
               "id": "sentinel_mastery_1",
@@ -1164,9 +1199,9 @@
               "title": "毕肖撤离",
               "count": "已完成",
               "summary": "使用毕肖框架撤离。",
-              "iconImage": "/marathon-lore/content/docs/runner/bishop/bishop_extraction_icon.webp",
+              "iconImage": "/cosmetics/8F2F4D1E.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.md",
-              "image": "/marathon-lore/content/docs/runner/bishop/bishop_extraction.webp",
+              "image": "/cosmetics/8F2F4D1E.webp",
               "logs": [
                 {
                   "id": "bishop_shell",
@@ -1177,7 +1212,8 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "cosmeticType": "emblem"
             },
             {
               "id": "mainly_bishop",
@@ -1185,9 +1221,9 @@
               "count": "已完成",
               "summary": "使用毕肖框架的主要技能：天顶之刃。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/bishop/mainly_bishop_icon.webp",
+              "iconImage": "/cosmetics/F7315AFE-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/bishop/mainly_bishop.md",
-              "image": "/marathon-lore/content/docs/runner/bishop/mainly_bishop.webp",
+              "image": "/cosmetics/F7315AFE.webp",
               "logs": [
                 {
                   "id": "bishop_mainly",
@@ -1198,7 +1234,9 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/F7315AFE-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "bishop_tatical",
@@ -1229,9 +1267,10 @@
               "count": "已完成",
               "summary": "完成毕肖精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/runner/bishop/bishop_mastery_icon.webp",
+              "iconImage": "/item-models/4EDCE3ED-small.webp",
               "bodyFile": "/marathon-lore/content/docs/runner/bishop/bishop_mastery.md",
-              "image": "/marathon-lore/content/docs/runner/bishop/bishop_mastery.webp"
+              "showroom": true,
+              "image": "/item-models/4EDCE3ED.webp"
             },
             {
               "id": "bishop_mastery_1",

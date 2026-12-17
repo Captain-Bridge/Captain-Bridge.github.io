@@ -1,0 +1,166 @@
+{
+  "perimeter": {
+    "tiles": [
+      "80A5EB89",
+      "80A5A828",
+      "80A5A9E6",
+      "80A5EA42",
+      "80A5EA44",
+      "80A5EA78",
+      "80A5EB91",
+      "80A5EBA2",
+      "80A5ECD6",
+      "80A5ECF8",
+      "80A5ED36",
+      "80A5EE9D",
+      "80A5FD67",
+      "80B04D90",
+      "80BB20FE",
+      "80BB3BCB",
+      "80BB3C04",
+      "80BB3C34",
+      "80BB3C36",
+      "80BB3C45",
+      "80BB3C56",
+      "80BB3C59",
+      "80BB3C5F",
+      "80BB3CB8",
+      "80BB3CF0",
+      "80BB3FBD",
+      "80BB3FBE"
+    ],
+    "materials": 650,
+    "ground": {
+      "origin": [
+        -358,
+        -577
+      ],
+      "span": 1015,
+      "layers": [
+        "80A5ECD6",
+        "80A5EEC4",
+        "80BB3BE5",
+        "80BB3C34",
+        "80BB3C45",
+        "80BB3C59",
+        "80BB3CCC",
+        "80BB3CD0"
+      ]
+    }
+  },
+  "dire-marsh": {
+    "tiles": [
+      "80A5EB89",
+      "80A5A828",
+      "80A5A9E6",
+      "80A5EA3B",
+      "80A5EA44",
+      "80A5EA78",
+      "80A5EB91",
+      "80A5EBA2",
+      "80A5ECD6",
+      "80A5ECF8",
+      "80A5ED36",
+      "80A5EE9D",
+      "80B04D90",
+      "80BB2F37",
+      "80BB2F8B",
+      "80BB2F8F",
+      "80BB386A",
+      "80BB3892",
+      "80BB389E",
+      "80BB38A3",
+      "80BB38A5",
+      "80BB38AF",
+      "80BB3FBD",
+      "80BB3FBE"
+    ],
+    "materials": 568,
+    "ground": {
+      "origin": [
+        -449,
+        -386
+      ],
+      "span": 1219,
+      "layers": [
+        "80A5ED36",
+        "80A5EE6B",
+        "80A5EE9D",
+        "80A5EEC4",
+        "80BB386A",
+        "80BB386F"
+      ]
+    }
+  },
+  "outpost": {
+    "tiles": [
+      "80A5EB89",
+      "80A5A9E6",
+      "80A5EA3B",
+      "80A5EA44",
+      "80A5EA78",
+      "80A5EB91",
+      "80A5EBA2",
+      "80A5ECF8",
+      "80A5ED36",
+      "80B04D90",
+      "80BB20FE",
+      "80BB2F37",
+      "80BB2F8B",
+      "80BB2F8F",
+      "80BB3C04",
+      "80BB3C13",
+      "80BB3C34",
+      "80BB3C36",
+      "80BB3FBD",
+      "80BB3FBE",
+      "80BB5BC9",
+      "80BB5D87",
+      "80BB6111",
+      "80BB6115",
+      "80BB6117",
+      "80BB6119",
+      "80BB611D",
+      "80BB6127"
+    ],
+    "materials": 686,
+    "ground": {
+      "origin": [
+        -129,
+        -385
+      ],
+      "span": 770,
+      "layers": [
+        "80BB3C45",
+        "80BB5D87",
+        "80BB5D89"
+      ]
+    }
+  },
+  "cryo-archive": {
+    "tiles": [
+      "80A5EB89",
+      "80A5A828",
+      "80A5A9E6",
+      "80A5ED36",
+      "80A5FCF6",
+      "80BB3CF0",
+      "80BB3FBD",
+      "80BB3FBE",
+      "80BB565E",
+      "80BB5660",
+      "80BB5668"
+    ],
+    "materials": 891
+  },
+  "limbo": {
+    "tiles": [
+      "80A5EB89",
+      "80A5A9E6",
+      "80BB58B2",
+      "80BB58B5",
+      "80BB58B8"
+    ],
+    "materials": 73
+  }
+}

@@ -1,4 +1,4 @@
-# ENDOWEAVE[瞭望]
+# endoWEAVE[瞭望]
 
 ## 卓越V66瞭望武器风格
 

@@ -186,10 +186,12 @@ class Models:
             raise ValueError(f'未知网格布局 {key}')
         vertices = self.dump.read(tag(model, 304))
         index_header = self.dump.read(tag(model, 320))
-        if ushort(vertices, 4) != 24 or uint(index_header, 0) != 1:
+        # Larger shell meshes exceed 65,535 vertices and use 32-bit indices.
+        index_format = {1: '<u2', 257: '<u4'}.get(uint(index_header, 0))
+        if ushort(vertices, 4) != 24 or not index_format:
             raise ValueError(f'未知顶点或索引格式 {key}')
         coords = np.frombuffer(self.dump.read(self.dump.buffers[tag(model, 304)]), '<i2').reshape(-1, 12)
-        indices = np.frombuffer(self.dump.read(self.dump.buffers[tag(model, 320)]), '<u2')
+        indices = np.frombuffer(self.dump.read(self.dump.buffers[tag(model, 320)]), index_format)
         # 同一几何面会被多个材质通道引用。只取最高精度，去除重复批次。
         parts = {}
         for p in typed_rows(model, 336, 40, 0x808087D1):
@@ -210,7 +212,7 @@ class Models:
                 faces = indices[p:p+n].reshape(-1, 3)
             elif topology == 5:
                 faces = np.lib.stride_tricks.sliding_window_view(indices[p:p+n], 3)
-                faces = faces[np.max(faces, axis=1) != 0xFFFF]
+                faces = faces[np.max(faces, axis=1) != np.iinfo(indices.dtype).max]
             else:
                 raise ValueError(f'模型 {key} 使用未知的图元类型 {topology}')
             if faces.size and faces.max() >= len(coords):

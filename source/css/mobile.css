@@ -77,10 +77,6 @@ img, video { max-width: 100%; }
   .lore-shell .view.view-tags { height: auto; }
   .lore-shell .tag-stage { overflow: visible; }
   .lore-shell .viewport.is-tags, .lore-shell #app-view.is-tags, .lore-shell .view.view-tags, .lore-shell .view.view-tags .tag-layout { overflow: visible; }
-  .lore-shell .store-detail-visual { min-height: 0; max-height: 440px; }
-  .lore-shell #app-view.is-store, .lore-shell .view-store, .lore-shell .store-grid { height: auto; max-height: none; overflow: visible; }
-  .lore-shell .store-grid { flex: none; }
-  .lore-shell .store-bundle-grid { --store-bundle-featured-height: clamp(200px, 44vw, 420px); --store-bundle-small-height: clamp(280px, 60vw, 480px); }
   .map-page { height: auto; min-height: 0; }
   .map-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
   .map-sidebar { max-height: none; overflow: hidden; padding: 8px; }

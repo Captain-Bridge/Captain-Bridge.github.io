@@ -2,20 +2,275 @@
 title: 互动地图
 layout: false
 ---
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=/map/perimeter/">
-  <meta name="robots" content="noindex,follow">
-  <link rel="canonical" href="https://marathon.uesc.top/map/perimeter/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>跳转中 - 《失落星船：马拉松》中文站</title>
-  <script>
-    window.location.replace("/map/perimeter/");
-  </script>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>3D 互动地图 · 《失落星船：马拉松》中文站</title>
+  <meta name="description" content="查看外围区域、恐怖沼泽及夜间版、前哨、低温档案室和间域的三维地形、地标与设施。按高度剖切，探索地下空间和垂直结构。">
+  <link href="/map/atlas/atlas.css" rel="stylesheet">
+  <script type="module" src="/map/atlas/atlas.js"></script>
 </head>
 <body>
-  <p>正在跳转到外围区域地图：<a href="/map/perimeter/">/map/perimeter/</a></p>
+<main class="atlas" aria-label="三维互动地图">
+  <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-material" viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7zM3 7l9 5 9-5m-9 5v10"/><path d="M3 7v10l9 5V12z" fill="currentColor"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12Q12 -3 22 12Q12 27 2 12Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M2 7 12 2l10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.75"/><path d="m16 16 6 6"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="5" cy="18" r="3"/><circle cx="19" cy="6" r="3"/><path d="M8 18h8a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h8"/></symbol>
+    <symbol id="i-poi" viewBox="0 0 24 24"><path d="M2 12 12 2l10 10-10 10z"/><path fill="currentColor" d="m9 12 3-3 3 3-3 3z"/></symbol>
+    <symbol id="i-area" viewBox="0 0 24 24"><path d="m4 7 8-5 8 5v10l-8 5-8-5z"/><circle cx="12" cy="12" r="2"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M10 3H4v18h6M8 12h13m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="1"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v4"/></symbol>
+    <symbol id="i-vault" viewBox="0 0 24 24"><path d="M3 3h18v18H3zM2 8h4M2 16h4"/><circle cx="13" cy="12" r="4"/></symbol>
+    <symbol id="i-device" viewBox="0 0 24 24"><path d="M10 5H3v6m18 0V5h-7M3 13v6h7m4 0h7v-6M8 12h8m-4-4v8"/></symbol>
+    <symbol id="i-cache" viewBox="0 0 24 24"><path d="M3 6h18v13H3zM3 11h18M9 9v5h6V9"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M2 10a10 8 0 0 1 20 0Zm0 0 8 6m12-6-8 6M8 10q4-16 8 0M8 16h8v6H8z"/></symbol>
+    <symbol id="i-dcon" viewBox="0 0 24 24"><path d="M3 8h4m10 0h4v13H3V8m9-6v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="i-battery" viewBox="0 0 24 24"><path d="M5 5h14v17H5zM9 2h6m-2 6-4 6h6l-4 5"/></symbol>
+    <symbol id="i-dna" viewBox="0 0 24 24"><path d="M6 2c0 10 12 10 12 20M18 2c0 10-12 10-12 20M7 5h10M8 9h8m-8 6h8m-9 4h10"/></symbol>
+    <symbol id="i-encoder" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM6 9h6m-6 3h5m4-3v6m3-6v6"/></symbol>
+    <symbol id="i-cryo" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M8 3l4 4 4-4M8 21l4-4 4 4"/></symbol>
+    <symbol id="i-tower" viewBox="0 0 24 24"><path d="M7 22 12 8l5 14M7 17h10M7 5q-4 4 0 8M17 5q4 4 0 8M4 2q-7 7 0 14M20 2q7 7 0 14"/></symbol>
+    <symbol id="i-reactor" viewBox="0 0 24 24"><path d="M12 2 3 8v9l9 5 9-5V8zM3 8l9 5 9-5m-9 5v9"/></symbol>
+    <symbol id="i-anomaly" viewBox="0 0 24 24"><path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/></symbol>
+    <symbol id="i-stock" viewBox="0 0 24 24"><path d="M3 6h18v13H3zM2 9h20M7 9v10m10-10v10"/></symbol>
+    <symbol id="i-hazard" viewBox="0 0 24 24"><path d="M12 2 1 21h22zM12 9v6m0 2v2"/></symbol>
+    <symbol id="i-enemy" viewBox="0 0 24 24"><path d="M4 6 12 3l8 3v8l-4 2v5H8v-5l-4-2zM7 10l3 2m4 0 3-2m-5 8v3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M1 12h6m10 0h6M12 1v6m0 10v6"/></symbol>
+    <symbol id="i-mission" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 8h8m-8 4h5m-5 4h6"/></symbol>
+    <symbol id="i-medical" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+    <symbol id="i-lift" viewBox="0 0 24 24"><path d="M3 2h18v20H3zM8 9l4-4 4 4m-8 6 4 4 4-4"/></symbol>
+    <symbol id="i-vent" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM5 9h14M5 12h14M5 15h14"/></symbol>
+    <symbol id="i-terminal" viewBox="0 0 24 24"><path d="M2 4h20v13H2zM6 8l3 3-3 3m6 0h5M8 21h8"/></symbol>
+    <symbol id="i-ammo" viewBox="0 0 24 24"><path d="M4 20V8l2-4 2 4v12zm6 0V8l2-4 2 4v12zm6 0V8l2-4 2 4v12zM4 15h16"/></symbol>
+    <symbol id="i-scan" viewBox="0 0 24 24"><path d="M3 8V3h5m8 0h5v5m0 8v5h-5m-8 0H3v-5M2 12h20"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M9 4H4v5m0 6v5h5m6 0h5v-5m0-6V4h-5"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 10v7m0-11v2"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M7 7a8 8 0 1 1-2.5 8M7 2v5H2"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m9 15 6-6m-7 2 5-5a4 4 0 0 1 6 6l-3 3m0-2-5 5a4 4 0 1 1-6-6l3-3"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h3m3 0h12M3 12h3m3 0h12M3 19h3m3 0h12"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
+  </svg>
+  <header class="atlas-bar">
+    <div class="atlas-brand"><svg><use href="#i-layers"/></svg><h1>互动地图</h1><small>3D</small></div>
+    <nav class="zone-tabs" aria-label="选择地图"></nav>
+    <select id="zone-select" aria-label="选择地图"></select>
+    <button id="experience" disabled title="切换三维地图与通行图、步行和漫游工具"><svg><use href="#i-layers"/></svg><span>点位地图</span></button>
+    <button id="routes-toggle" disabled aria-pressed="false"><svg><use href="#i-route"/></svg><span>区域路线</span></button>
+    <button class="open-list" aria-expanded="false" aria-controls="atlas-index"><svg><use href="#i-list"/></svg>点位</button>
+    <button class="atlas-help" aria-label="地图使用说明" title="地图使用说明"><svg><use href="#i-info"/></svg></button>
+  </header>
+  <div class="atlas-body">
+    <aside id="model-index" class="model-index" aria-label="地图点位与图层">
+      <div class="model-title"><small></small><h2></h2>
+        <button class="model-texture" title="切换游戏材质与结构白模" aria-pressed="true"><svg><use href="#i-material"/></svg>游戏材质</button>
+        <button class="model-close" aria-label="关闭点位列表"><svg><use href="#i-close"/></svg></button>
+      </div>
+      <label class="poi-search"><svg><use href="#i-search"/></svg><input id="model-query" type="search" placeholder="搜索名称、附近地标、物资…" aria-label="搜索所有图层" autocomplete="off"></label>
+      <div class="pin-presets"><button id="pin-main">只看地标</button><button id="pin-all">全部显示</button><button id="pin-none">全部隐藏</button></div>
+      <div class="pin-filters"></div>
+      <div class="pin-tracker"><span id="pin-progress" title="仅保存在本机浏览器"></span><button id="pin-hide-found" aria-pressed="false">隐藏已探索</button></div>
+      <div class="layer-heading"><h3 id="pin-list-heading">点位列表</h3><span id="pin-count" aria-live="polite"></span></div>
+      <div class="model-sites"></div>
+    </aside>
+    <aside class="atlas-index" id="atlas-index" aria-label="点位索引">
+      <div class="atlas-index-top">
+        <div class="zone-number"><span></span><b></b></div>
+        <h2 id="zone-title"></h2>
+        <button class="close-list" aria-label="关闭点位索引"><svg><use href="#i-close"/></svg></button>
+        <label class="poi-search"><svg><use href="#i-search"/></svg><input id="poi-query" type="search" placeholder="搜索地标、设施…" aria-label="搜索地图点位" autocomplete="off"></label>
+        <div class="layer-heading"><h3>显示图层</h3><button class="toggle-kinds">全部显示</button></div>
+        <div class="poi-kinds"></div>
+      </div>
+      <div class="layer-heading result-heading"><h3>点位列表</h3><span id="result-total" aria-live="polite"></span></div>
+      <div class="poi-results"></div>
+      <small class="atlas-source">游戏内地图 · 版本 <span></span></small>
+    </aside>
+    <aside class="route-options" id="route-options" aria-label="路线显示设置">
+      <div class="route-head"><div><small></small><h2></h2></div><button aria-label="关闭显示设置"><svg><use href="#i-close"/></svg></button></div>
+      <section>
+        <h3>地图图层</h3>
+        <div class="route-layers">
+          <button data-layer="scan" aria-pressed="true"><svg><use href="#i-layers"/></svg>透视导航</button>
+          <button data-layer="nav" aria-pressed="false"><svg><use href="#i-area"/></svg>仅通行面</button>
+          <button data-layer="scene" aria-pressed="false"><svg><use href="#i-material"/></svg>完整实景</button>
+        </div>
+      </section>
+      <section>
+        <h3>显示设置</h3>
+        <div class="route-palette"><button aria-pressed="true">按高度</button><button aria-pressed="false">单色</button></div>
+        <label><input type="checkbox" id="route-labels" checked>区域标签<kbd>H</kbd></label>
+        <label><input type="checkbox" id="route-edges" checked>强化轮廓</label>
+        <label><input type="checkbox" id="route-rotate">自动旋转</label>
+      </section>
+      <section class="route-legend">
+        <h3>图例</h3>
+        <p><i></i>导航面路线</p><p><i></i>断点 · 通行待核实</p>
+        <div class="route-ramp"><div></div><span></span><span></span></div>
+      </section>
+      <p class="route-tip">拖动旋转，右键平移，滚轮缩放。点击区域名可设置起点或终点。</p>
+    </aside>
+    <section class="atlas-map" aria-label="地图视图">
+      <div class="map-plane" tabindex="0" aria-label="通行图与三维实景。点亮色地面选择步行起点。Page Up 和 Page Down 切换通行高度，WASD 移动，Home 复位。">
+        <canvas aria-hidden="true"></canvas>
+        <div class="map-pins"></div>
+        <div class="model-labels" aria-label="展开的高度区间"></div>
+        <svg class="route-lines" aria-hidden="true"><path class="trace-back"/><path class="trace"/><path class="trace-direction"/><path class="trace-gap"/><g></g></svg>
+        <div class="route-names"></div>
+        <button class="floor-start" hidden>从这里步行 <span>↗</span></button>
+      </div>
+      <div class="model-camera">
+        <div class="segmented"><button data-look="3d" aria-pressed="true">立体</button><button data-look="top">俯视</button><button data-look="side">侧视</button></div>
+        <button id="model-pins" aria-pressed="true" title="显示或隐藏标记 (H)" aria-label="地图标记"><svg><use href="#i-eye"/></svg></button>
+        <button id="model-reset"><svg><use href="#i-reset"/></svg>复位</button>
+      </div>
+      <div class="model-local" hidden>
+        <button id="model-back">← 全图</button><strong></strong>
+        <button id="model-crop" title="只显示当前范围内的模型" aria-pressed="false">独显</button><button id="model-less" aria-label="缩小查看范围">−</button><span></span><button id="model-more" aria-label="扩大查看范围">+</button>
+      </div>
+      <button id="model-locator" aria-label="查看区域在全图中的位置，点击可切换区域" title="点击小地图移到另一处"><canvas width="360" height="360"></canvas><svg viewBox="0 0 180 180"><rect/><path/></svg><span>全图定位</span></button>
+      <section class="model-tools" aria-label="观察建筑结构">
+        <div class="model-modes">
+          <button data-model="outside" aria-pressed="true"><svg><use href="#i-material"/></svg>看外观</button>
+          <button data-model="cut"><svg viewBox="0 0 24 24"><path d="m3 7 9-5 9 5v3m0 5v3l-9 5-9-5v-3M3 7v3m-2 2h22m-11 2v8"/></svg>剖开看</button>
+          <button data-model="split"><svg><use href="#i-layers"/></svg>分层看</button>
+          <button id="model-floor" aria-pressed="false"><svg><use href="#i-eye"/></svg>通行面</button>
+        </div>
+        <div class="model-cut" hidden>
+          <select id="model-axis" aria-label="剖切方向"><option value="z">上下切</option><option value="x">左右切</option><option value="y">前后切</option></select>
+          <input type="range" id="model-slice" aria-label="移动剖切面" step="0.25">
+          <output for="model-slice"></output>
+          <button id="model-flip" title="保留剖切面的另一侧">翻面</button>
+        </div>
+        <div class="model-bands" hidden></div>
+        <div class="model-heights" hidden>
+          <button id="model-below">↓ 下一层</button><strong></strong><button id="model-above">↑ 上一层</button>
+        </div>
+        <p class="model-tip" aria-live="polite"></p>
+      </section>
+      <div class="view-controls">
+        <button id="route-display" aria-expanded="false" aria-controls="route-options"><svg><use href="#i-layers"/></svg>显示</button>
+        <div class="segmented"><button id="view-3d" aria-pressed="true">3D</button><button id="view-top" aria-pressed="false">俯视</button><button id="view-fly" aria-pressed="false" title="透视漫游 · WASD 移动，Q 降 E 升">漫游</button></div>
+        <div class="segmented modes" aria-label="地图图层">
+          <button id="walkable" aria-pressed="true" title="通行图 · 突出显示可通行表面">通行图</button>
+          <button id="scene-mode" aria-pressed="false" title="加载完整建筑、地形和材质">实景</button>
+        </div>
+        <button id="material-toggle" hidden aria-label="显示场景材质" aria-pressed="true" title="在材质与结构着色间切换"><svg><use href="#i-material"/></svg><span>材质</span></button>
+        <button id="pin-toggle" aria-label="显示地图标记" aria-pressed="true" title="隐藏地图标记 (H)"><svg><use href="#i-eye"/><path d="m3 3 18 18"/></svg><span>标记</span></button>
+      </div>
+      <nav class="region-bar" aria-label="单独查看地标" hidden>
+        <button class="region-exit" title="返回全图 (Esc)">← 全图</button>
+        <button class="region-prev" aria-label="上一处主地标" title="上一处主地标 ([)">‹</button>
+        <button class="region-name" title="重新对准主地标"></button>
+        <button class="region-next" aria-label="下一处主地标" title="下一处主地标 (])">›</button>
+        <button class="region-info" aria-expanded="false">详情</button>
+      </nav>
+      <button class="map-compass" aria-label="恢复地图初始朝向" title="恢复地图初始朝向">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke-dasharray="1 4.06"/><path d="M3 32h5m48 0h5M32 56v5"/><text x="32" y="14" text-anchor="middle">N</text><path class="needle" d="M32 18 42 45 32 39 22 45Z"/><path class="shade" d="M32 18v21l-10 6z"/></svg>
+      </button>
+      <div class="map-tools">
+        <button data-action="in" aria-label="放大" title="放大">+</button>
+        <button data-action="out" aria-label="缩小" title="缩小">−</button>
+        <button data-action="rotate" aria-label="旋转 30 度" title="旋转 30°"><svg><use href="#i-rotate"/></svg></button>
+        <button data-action="reset" aria-label="重置视角" title="重置视角"><svg><use href="#i-reset"/></svg></button>
+      </div>
+      <div class="route-picker" role="group" aria-label="点击地图上的区域名设置起点或终点">
+        点区域设为<button aria-pressed="false">A 起点</button><button aria-pressed="true">B 终点</button>
+      </div>
+      <div class="map-scale"><span></span></div>
+      <div class="floor-controls" role="group" aria-label="通行高度">
+        <span class="floor-key"><i></i>通行高度</span>
+        <button class="floor-down" aria-label="附近较低的通行面" title="较低的通行面 (Page Down)">↓</button>
+        <button class="floor-current" aria-live="polite" title="选择当前视野中心附近的通行面">选层</button>
+        <button class="floor-up" aria-label="附近较高的通行面" title="较高的通行面 (Page Up)">↑</button>
+        <button class="floor-all" aria-pressed="true" title="显示所有通行高度">全层</button>
+      </div>
+      <div class="walk-controls" hidden>
+        <button class="back-to-map">← 返回通行图</button>
+        <span>步行</span>
+        <button class="lift-off">自由漫游 ↑</button>
+      </div>
+      <div class="map-height" hidden>
+        <label for="ceiling">高度剖切</label>
+        <input type="range" id="ceiling" aria-label="显示高度上限" step="1">
+        <output for="ceiling"></output>
+        <button class="height-all" title="显示全部高度">重置</button>
+      </div>
+      <div class="fly-pad">
+        <div class="fly-stick" aria-label="拖动摇杆移动"><span></span></div>
+        <div><button data-lift="1" aria-label="升高">↑</button><button data-lift="-1" aria-label="降低">↓</button></div>
+      </div>
+      <small class="scene-loading" role="status" hidden></small>
+      <p class="map-hint"><span>点亮色地面可步行　双击聚焦</span><span>WASD 移动　Q 降 E 升　Shift 加速</span></p>
+      <section class="pin-group" hidden aria-label="重叠点位">
+        <button class="pin-group-close" aria-label="关闭重叠点位列表"><svg><use href="#i-close"/></svg></button>
+        <h3></h3><button id="pin-expand">放大此处</button><p></p><div class="pin-group-items"></div>
+      </section>
+      <article class="point-card" hidden aria-label="点位详情">
+        <button class="close-card" aria-label="关闭点位详情"><svg><use href="#i-close"/></svg></button>
+        <div class="point-category"></div><h2></h2><p class="point-description"></p>
+        <div class="point-actions">
+          <code></code>
+          <button id="pin-found" aria-pressed="false">标为已探索</button>
+          <button id="pin-near" title="查看 60 米内的点位和高差">附近</button>
+          <button class="point-focus">定位</button>
+          <button class="point-cut" title="隐藏高出点位 3 米以上的结构">剖切</button>
+          <button class="point-share" aria-label="复制点位链接" title="复制点位链接"><svg><use href="#i-link"/></svg></button>
+        </div>
+      </article>
+      <div class="map-status" role="status">正在读取地图…</div>
+      <noscript>互动地图需要启用 JavaScript。</noscript>
+    </section>
+    <aside class="route-panel" aria-label="区域路线">
+      <div class="route-panel-title">
+        <svg><use href="#i-route"/></svg><h2>区域路线</h2>
+        <button id="route-share" title="复制路线链接" aria-label="复制路线链接"><svg><use href="#i-link"/></svg></button>
+        <button id="route-expand" aria-expanded="false">展开</button>
+      </div>
+      <div class="route-pair">
+        <label><span><b>A</b> 起点</span><select id="route-from" aria-label="路线起点"></select></label>
+        <button id="route-swap" title="交换起点和终点" aria-label="交换起点和终点"><svg viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></svg></button>
+        <label><span><b>B</b> 终点</span><select id="route-to" aria-label="路线终点"></select></label>
+      </div>
+      <div class="route-summary" aria-live="polite"></div>
+      <div class="route-actions"><button id="route-fit">整条路线</button><button id="route-section">查看路段</button><button id="route-gap" hidden>定位断点</button><button id="route-overview">全图</button></div>
+      <div class="route-list" aria-label="候选路线"></div>
+      <p class="route-note">根据游戏内导航面估算，距离不含断点。门锁、跳跃、攀爬和当局变化可能影响通行。</p>
+    </aside>
+  </div>
+  <dialog class="atlas-guide" aria-labelledby="guide-title">
+    <form method="dialog"><button aria-label="关闭说明"><svg><use href="#i-close"/></svg></button></form>
+    <h2 id="guide-title">地图使用说明</h2>
+    <h3>先看建筑，再看内部</h3>
+    <p>点地标、建筑或地面可放大这一带，打开「独显」才截取周围模型。用加减号调整范围，点小地图移到另一处。拖动旋转，滚轮或双指缩放。「俯视」可以直接拖动平移，「侧视」适合比较高度。「复位」恢复当前区域的视角。</p>
+    <p>「剖开看」可以沿三个方向移动切面，翻面能从另一侧看。点「分层看」会把同一位置的不同高度上下分开，选中一段即可单独看。高度分段根据附近通行面估算，不代表游戏内的楼层编号。打开「通行面」时，亮绿色表示能落脚的地面，实际通行仍受障碍影响。单独看某一段时可以切换上下相邻的通行高度，比较同一位置的房间与平台。</p>
+    <p>默认显示主地标。按设施名称筛选，或直接搜索所有图层。点数字可按高度查看重叠点位，点「剖切」移开该点上方的遮挡。「附近」按三维直线距离列出 60 米内的点位，箭头表示高差。「已探索」记录仅存在本机浏览器中。切到「通行图」可步行、漫游或查看区域路线。</p>
+    <h3>区域路线</h3>
+    <p>用下拉框选择主地标，或选择「A 起点」「B 终点」后点击地图上的区域名。切换候选路线可比较距离和高度变化，重复点「查看路段」能沿线逐段放大。橙色虚线表示导航面分离，点击「定位断点」查看两侧地形。高度按当前路线着色。按 Esc 可返回通行图。</p>
+    <h3>通行图与实景</h3>
+    <p>通行图优先显示游戏里的导航面，周围的建筑和地形会压暗。点通行面选取附近高度，点击地标可直接查看它所在的通行层。用下方箭头或 Page Up / Page Down 切换附近高度，点击「全层」恢复。数字是相对游戏坐标原点的高度，实际路线受门锁、障碍与当局状态影响。</p>
+    <p>点击「实景」可加载完整模型和材质。漫游使用实景，双击通行面可以先对准目标再进入漫游。</p>
+    <h3>步行查看</h3>
+    <p>点亮色通行面，再点「从这里步行」，可从该处的地面视角观察。拖动环顾，WASD 或触屏摇杆沿导航面移动。走到边缘时会停下，可切换到「自由漫游」跨越障碍。按 Esc 可返回通行图。步行高度和跨步限制是网页浏览参数，未模拟开门、攀爬和跳跃。</p>
+    <h3>单独查看区域</h3>
+    <p>点击地图或列表里的主地标，就能单独浏览该区域。点击区域名可重新对准主体，左右箭头或方括号键可切换主地标。「详情」里可以分享、定位和剖切。点击「全图」可回到原来的视角。</p>
+    <p>区域轮廓取自游戏内同名范围，边缘会保留相邻墙板。间域「核心」只提供了坐标，单独查看时采用近似范围。</p>
+    <h3>查看地形</h3>
+    <p>拖动可绕中心任意旋转，双击表面可把该处设为旋转中心并拉近。滚轮缩放，右键、中键或 Shift 加拖动可平移。俯视时直接拖动平移。触屏用双指平移、缩放或扭转。</p>
+    <p>选中地图后可用方向键平移，加减键缩放，Q / E 旋转画面。点指南针恢复朝向，按 Home 重置视角。</p>
+    <h3>透视漫游</h3>
+    <p>选择「漫游」后，拖动环顾，滚轮前进或后退。用 WASD 移动，Q 下降，E 上升，按住 Shift 加速。触屏可用左下方摇杆和升降键。双击目标可快速靠近。相机能穿过墙面和地形。</p>
+    <h3>查看楼层</h3>
+    <p>在实景中向左拖动「高度剖切」会隐藏高处结构。点位详情里的「剖切」可把上限设在该点上方约 3 米。</p>
+    <h3>查找点位</h3>
+    <p>点击眼睛图标或按 H 可隐藏或恢复地图标记，已选图层会保留。搜索会查找所有图层。选择普通点位可拉近视角，点击对应标记可查看详情。密集标记会在放大后逐步展开。</p>
+    <p>主地标来自游戏地点表，区域名标在对应范围内的参考位置。撤离点、设施、物资、合约、敌人和危险物均为游戏内候选位置，受模式、事件和每局刷新影响。地图不读取实时对局信息。</p>
+    <h3>数据来源</h3>
+    <p>游戏版本 27320986。地形、建筑和通行面分别取自游戏内网格。材质视图使用游戏内贴图和配色，植被、细小装饰、混合材质与光照做了简化。关闭「材质」可以查看结构着色。地图按真实比例显示，Z 表示高度。</p>
+  </dialog>
+</main>
 </body>
 </html>

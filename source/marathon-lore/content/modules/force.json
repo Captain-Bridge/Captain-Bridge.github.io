@@ -42,9 +42,10 @@
               "count": "已完成",
               "summary": "达到赛博艾克米声望等级2。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_II_icon.webp",
+              "iconImage": "/cosmetics/1993DEA6.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_II.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_II.webp"
+              "image": "/cosmetics/1993DEA6.webp",
+              "cosmeticType": "sticker"
             },
             {
               "id": "cyac_X",
@@ -52,9 +53,10 @@
               "count": "已完成",
               "summary": "达到赛博艾克米声望等级10。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_X_icon.webp",
+              "iconImage": "/cosmetics/5196C084.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_X.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_X.webp"
+              "image": "/cosmetics/5196C084.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "cyac_XX",
@@ -62,9 +64,11 @@
               "count": "已完成",
               "summary": "达到赛博艾克米声望等级20。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_XX_icon.webp",
+              "iconImage": "/cosmetics/177E3B68-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_XX.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_XX.webp"
+              "image": "/cosmetics/177E3B68.webp",
+              "bannerImage": "/cosmetics/177E3B68-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "cyac_VIP",
@@ -72,9 +76,9 @@
               "count": "已完成",
               "summary": "达到赛博艾克米VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_VIP_icon.webp",
+              "iconImage": "/item-models/09E25839-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_VIP.webp"
+              "image": "/item-models/09E25839.webp"
             },
             {
               "id": "cyac_early_VIP",
@@ -82,9 +86,11 @@
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到赛博艾克米VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_early_VIP_icon.webp",
+              "iconImage": "/cosmetics/DEAF9D71-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_early_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_early_VIP.webp"
+              "image": "/cosmetics/DEAF9D71.webp",
+              "bannerImage": "/cosmetics/DEAF9D71-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -98,9 +104,10 @@
               "count": "已完成",
               "summary": "获取赛博艾克米巅峰升级：赛博艾克米军械库。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_level_up_icon.webp",
+              "iconImage": "/cosmetics/1A93E017.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_level_up.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_level_up.webp"
+              "image": "/cosmetics/1A93E017.webp",
+              "cosmeticType": "sticker"
             }
           ]
         },
@@ -114,9 +121,10 @@
               "count": "已完成",
               "summary": "使用赛博艾克米阵营配装和暴徒外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_randal_icon.webp",
+              "iconImage": "/item-models/BFCD7ED3-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_randal.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_randal.webp"
+              "showroom": true,
+              "image": "/item-models/BFCD7ED3.webp"
             },
             {
               "id": "cyac_triage",
@@ -124,9 +132,10 @@
               "count": "已完成",
               "summary": "使用赛博艾克米阵营配装和救援外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_triage_icon.webp",
+              "iconImage": "/item-models/471A7279-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_triage.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_triage.webp"
+              "showroom": true,
+              "image": "/item-models/471A7279.webp"
             },
             {
               "id": "cyac_destroyer",
@@ -134,9 +143,10 @@
               "count": "已完成",
               "summary": "使用赛博艾克米阵营配装和毁灭者外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_destroyer_icon.webp",
+              "iconImage": "/item-models/182BE011-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_destroyer.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_destroyer.webp"
+              "showroom": true,
+              "image": "/item-models/182BE011.webp"
             },
             {
               "id": "cyac_assassin",
@@ -144,9 +154,10 @@
               "count": "已完成",
               "summary": "使用赛博艾克米阵营配装和刺客外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_assassin_icon.webp",
+              "iconImage": "/item-models/99DE9034-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_assassin.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_assassin.webp"
+              "showroom": true,
+              "image": "/item-models/99DE9034.webp"
             },
             {
               "id": "cyac_thief",
@@ -154,9 +165,10 @@
               "count": "已完成",
               "summary": "使用赛博艾克米阵营配装和盗贼外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_thief_icon.webp",
+              "iconImage": "/item-models/2A07772B-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_thief.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_thief.webp"
+              "showroom": true,
+              "image": "/item-models/2A07772B.webp"
             },
             {
               "id": "cyac_recon",
@@ -164,9 +176,10 @@
               "count": "已完成",
               "summary": "使用赛博艾克米阵营配装和侦察外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_recon_icon.webp",
+              "iconImage": "/item-models/C024CF54-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_recon.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_recon.webp"
+              "showroom": true,
+              "image": "/item-models/C024CF54.webp"
             },
             {
               "id": "cyac_sentinel",
@@ -174,9 +187,10 @@
               "count": "已完成",
               "summary": "使用赛博艾克米阵营配装和哨兵外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_sentinel_icon.webp",
+              "iconImage": "/item-models/A1047ACD-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_sentinel.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_sentinel.webp"
+              "showroom": true,
+              "image": "/item-models/A1047ACD.webp"
             },
             {
               "id": "cyac_bishop",
@@ -184,9 +198,10 @@
               "count": "已完成",
               "summary": "使用赛博艾克米阵营配装和毕肖框架撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/cyac/cyac_bishop_icon.webp",
+              "iconImage": "/item-models/F7BECB70-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/cyac/cyac_bishop.md",
-              "image": "/marathon-lore/content/docs/forces/cyac/cyac_bishop.webp"
+              "showroom": true,
+              "image": "/item-models/F7BECB70.webp"
             }
           ]
         }
@@ -570,9 +585,10 @@
               "count": "已完成",
               "summary": "达到纽卡洛里声望等级2。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_II_icon.webp",
+              "iconImage": "/cosmetics/1993DEA5.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_II.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_II.webp"
+              "image": "/cosmetics/1993DEA5.webp",
+              "cosmeticType": "sticker"
             },
             {
               "id": "nv_X",
@@ -580,9 +596,10 @@
               "count": "已完成",
               "summary": "达到纽卡洛里声望等级10。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_X_icon.webp",
+              "iconImage": "/cosmetics/5196C087.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_X.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_X.webp"
+              "image": "/cosmetics/5196C087.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "nv_XX",
@@ -590,9 +607,11 @@
               "count": "已完成",
               "summary": "达到纽卡洛里声望等级20。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_XX_icon.webp",
+              "iconImage": "/cosmetics/177E3B6B-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_XX.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_XX.webp"
+              "image": "/cosmetics/177E3B6B.webp",
+              "bannerImage": "/cosmetics/177E3B6B-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "nv_VIP",
@@ -600,9 +619,9 @@
               "count": "已完成",
               "summary": "达到纽卡洛里VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_VIP_icon.webp",
+              "iconImage": "/item-models/6D4B2E02-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_VIP.webp"
+              "image": "/item-models/6D4B2E02.webp"
             },
             {
               "id": "nv_early_VIP",
@@ -610,9 +629,11 @@
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到纽卡洛里VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_early_VIP_icon.webp",
+              "iconImage": "/cosmetics/DEAF9D77-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_early_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_early_VIP.webp"
+              "image": "/cosmetics/DEAF9D77.webp",
+              "bannerImage": "/cosmetics/DEAF9D77-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -626,9 +647,10 @@
               "count": "已完成",
               "summary": "获取纽卡洛里巅峰升级：纽卡洛里军械库。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_level_up_icon.webp",
+              "iconImage": "/cosmetics/1993DEA3.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_level_up.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_level_up.webp"
+              "image": "/cosmetics/1993DEA3.webp",
+              "cosmeticType": "sticker"
             }
           ]
         },
@@ -642,9 +664,10 @@
               "count": "已完成",
               "summary": "使用纽卡洛里阵营配装和暴徒外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_randal_icon.webp",
+              "iconImage": "/item-models/BFCD7ED1-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_randal.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_randal.webp"
+              "showroom": true,
+              "image": "/item-models/BFCD7ED1.webp"
             },
             {
               "id": "nv_triage",
@@ -652,9 +675,10 @@
               "count": "已完成",
               "summary": "使用纽卡洛里阵营配装和救援外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_triage_icon.webp",
+              "iconImage": "/item-models/471A727F-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_triage.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_triage.webp"
+              "showroom": true,
+              "image": "/item-models/471A727F.webp"
             },
             {
               "id": "nv_destroyer",
@@ -662,9 +686,10 @@
               "count": "已完成",
               "summary": "使用纽卡洛里阵营配装和毁灭者外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_destroyer_icon.webp",
+              "iconImage": "/item-models/182BE013-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_destroyer.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_destroyer.webp"
+              "showroom": true,
+              "image": "/item-models/182BE013.webp"
             },
             {
               "id": "nv_assassin",
@@ -672,9 +697,10 @@
               "count": "已完成",
               "summary": "使用纽卡洛里阵营配装和刺客外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_assassin_icon.webp",
+              "iconImage": "/item-models/99DE9036-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_assassin.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_assassin.webp"
+              "showroom": true,
+              "image": "/item-models/99DE9036.webp"
             },
             {
               "id": "nv_thief",
@@ -682,9 +708,10 @@
               "count": "已完成",
               "summary": "使用纽卡洛里阵营配装和盗贼外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_thief_icon.webp",
+              "iconImage": "/item-models/2A077729-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_thief.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_thief.webp"
+              "showroom": true,
+              "image": "/item-models/2A077729.webp"
             },
             {
               "id": "nv_recon",
@@ -692,9 +719,10 @@
               "count": "已完成",
               "summary": "使用纽卡洛里阵营配装和侦察外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_recon_icon.webp",
+              "iconImage": "/item-models/C024CF56-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_recon.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_recon.webp"
+              "showroom": true,
+              "image": "/item-models/C024CF56.webp"
             },
             {
               "id": "nv_sentinel",
@@ -702,9 +730,10 @@
               "count": "已完成",
               "summary": "使用纽卡洛里阵营配装和哨兵外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_sentinel_icon.webp",
+              "iconImage": "/item-models/A1047AC8-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_sentinel.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_sentinel.webp"
+              "showroom": true,
+              "image": "/item-models/A1047AC8.webp"
             },
             {
               "id": "nv_bishop",
@@ -712,9 +741,10 @@
               "count": "已完成",
               "summary": "使用纽卡洛里阵营配装和毕肖框架撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/nv/nv_bishop_icon.webp",
+              "iconImage": "/item-models/F7BECB76-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/nv/nv_bishop.md",
-              "image": "/marathon-lore/content/docs/forces/nv/nv_bishop.webp"
+              "showroom": true,
+              "image": "/item-models/F7BECB76.webp"
             }
           ]
         }
@@ -1030,9 +1060,9 @@
               "count": "已完成",
               "summary": "完成概念验证。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/contract/proof_of_concept_icon.webp",
+              "iconImage": "/item-models/642CB4A7-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/proof_of_concept.md",
-              "image": "/marathon-lore/content/docs/forces/terex/contract/proof_of_concept.webp",
+              "image": "/item-models/642CB4A7.webp",
               "logs": [
                 {
                   "id": "scan_results",
@@ -1053,9 +1083,9 @@
               "count": "已完成",
               "summary": "完成市场干扰。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/contract/market_interference_icon.webp",
+              "iconImage": "/item-models/A7132B48-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/contract/market_interference.md",
-              "image": "/marathon-lore/content/docs/forces/terex/contract/market_interference.webp",
+              "image": "/item-models/A7132B48.webp",
               "logs": [
                 {
                   "id": "performance_report",
@@ -1082,9 +1112,10 @@
               "count": "已完成",
               "summary": "达到特莱克斯声望等级2。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_II_icon.webp",
+              "iconImage": "/cosmetics/1993DEA7.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_II.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_II.webp"
+              "image": "/cosmetics/1993DEA7.webp",
+              "cosmeticType": "sticker"
             },
             {
               "id": "terex_X",
@@ -1092,9 +1123,10 @@
               "count": "已完成",
               "summary": "达到特莱克斯声望等级10。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_X_icon.webp",
+              "iconImage": "/cosmetics/5196C085.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_X.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_X.webp"
+              "image": "/cosmetics/5196C085.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "terex_XX",
@@ -1102,9 +1134,11 @@
               "count": "已完成",
               "summary": "达到特莱克斯声望等级20。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_XX_icon.webp",
+              "iconImage": "/cosmetics/177E3B69-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_XX.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_XX.webp"
+              "image": "/cosmetics/177E3B69.webp",
+              "bannerImage": "/cosmetics/177E3B69-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "terex_VIP",
@@ -1112,9 +1146,9 @@
               "count": "已完成",
               "summary": "达到特莱克斯VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_VIP_icon.webp",
+              "iconImage": "/item-models/3984E062-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_VIP.webp"
+              "image": "/item-models/3984E062.webp"
             },
             {
               "id": "terex_early_VIP",
@@ -1122,9 +1156,11 @@
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到特莱克斯VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_early_VIP_icon.webp",
+              "iconImage": "/cosmetics/DEAF9D75-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_early_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_early_VIP.webp"
+              "image": "/cosmetics/DEAF9D75.webp",
+              "bannerImage": "/cosmetics/DEAF9D75-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -1138,9 +1174,10 @@
               "count": "已完成",
               "summary": "获取特莱克斯巅峰升级：特莱克斯军械库。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_level_up_icon.webp",
+              "iconImage": "/cosmetics/1993DEAD.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_level_up.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_level_up.webp"
+              "image": "/cosmetics/1993DEAD.webp",
+              "cosmeticType": "sticker"
             }
           ]
         },
@@ -1154,9 +1191,10 @@
               "count": "已完成",
               "summary": "使用特莱克斯阵营配装和暴徒外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_randal_icon.webp",
+              "iconImage": "/item-models/BFCD7ED0-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_randal.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_randal.webp"
+              "showroom": true,
+              "image": "/item-models/BFCD7ED0.webp"
             },
             {
               "id": "terex_triage",
@@ -1164,9 +1202,10 @@
               "count": "已完成",
               "summary": "使用特莱克斯阵营配装和救援外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_triage_icon.webp",
+              "iconImage": "/item-models/471A7278-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_triage.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_triage.webp"
+              "showroom": true,
+              "image": "/item-models/471A7278.webp"
             },
             {
               "id": "terex_destroyer",
@@ -1174,9 +1213,10 @@
               "count": "已完成",
               "summary": "使用特莱克斯阵营配装和毁灭者外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_destroyer_icon.webp",
+              "iconImage": "/item-models/182BE012-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_destroyer.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_destroyer.webp"
+              "showroom": true,
+              "image": "/item-models/182BE012.webp"
             },
             {
               "id": "terex_assassin",
@@ -1184,9 +1224,10 @@
               "count": "已完成",
               "summary": "使用特莱克斯阵营配装和刺客外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_assassin_icon.webp",
+              "iconImage": "/item-models/99DE9037-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_assassin.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_assassin.webp"
+              "showroom": true,
+              "image": "/item-models/99DE9037.webp"
             },
             {
               "id": "terex_thief",
@@ -1194,9 +1235,10 @@
               "count": "已完成",
               "summary": "使用特莱克斯阵营配装和盗贼外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_thief_icon.webp",
+              "iconImage": "/item-models/2A077728-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_thief.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_thief.webp"
+              "showroom": true,
+              "image": "/item-models/2A077728.webp"
             },
             {
               "id": "terex_recon",
@@ -1204,9 +1246,10 @@
               "count": "已完成",
               "summary": "使用特莱克斯阵营配装和侦察外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_recon_icon.webp",
+              "iconImage": "/item-models/C024CF57-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_recon.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_recon.webp"
+              "showroom": true,
+              "image": "/item-models/C024CF57.webp"
             },
             {
               "id": "terex_sentinel",
@@ -1214,9 +1257,10 @@
               "count": "已完成",
               "summary": "使用特莱克斯阵营配装和哨兵外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_sentinel_icon.webp",
+              "iconImage": "/item-models/A1047ACF-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_sentinel.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_sentinel.webp"
+              "showroom": true,
+              "image": "/item-models/A1047ACF.webp"
             },
             {
               "id": "terex_bishop",
@@ -1224,9 +1268,10 @@
               "count": "已完成",
               "summary": "使用特莱克斯阵营配装和毕肖框架撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/terex/terex_bishop_icon.webp",
+              "iconImage": "/item-models/F7BECB74-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/terex/terex_bishop.md",
-              "image": "/marathon-lore/content/docs/forces/terex/terex_bishop.webp"
+              "showroom": true,
+              "image": "/item-models/F7BECB74.webp"
             }
           ]
         }
@@ -1560,9 +1605,9 @@
               "count": "已完成",
               "summary": "完成燃烧/揭露。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/contract/burn_reveal_icon.webp",
+              "iconImage": "/item-models/825119EE-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/burn_reveal.md",
-              "image": "/marathon-lore/content/docs/forces/mida/contract/burn_reveal.webp",
+              "image": "/item-models/825119EE.webp",
               "logs": [
                 {
                   "id": "experimental_log",
@@ -1583,9 +1628,9 @@
               "count": "已完成",
               "summary": "完成安逸/牢笼。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/contract/comfortable_maze_icon.webp",
+              "iconImage": "/item-models/4DD6F943-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/contract/comfortable_maze.md",
-              "image": "/marathon-lore/content/docs/forces/mida/contract/comfortable_maze.webp",
+              "image": "/item-models/4DD6F943.webp",
               "logs": [
                 {
                   "id": "arrchne_proposal",
@@ -1611,9 +1656,10 @@
               "count": "已完成",
               "summary": "达到米达声望等级2。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_II_icon.webp",
+              "iconImage": "/cosmetics/1993DEA0.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_II.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_II.webp"
+              "image": "/cosmetics/1993DEA0.webp",
+              "cosmeticType": "sticker"
             },
             {
               "id": "mida_X",
@@ -1621,9 +1667,10 @@
               "count": "已完成",
               "summary": "达到米达声望等级10。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_X_icon.webp",
+              "iconImage": "/cosmetics/5196C082.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_X.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_X.webp"
+              "image": "/cosmetics/5196C082.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "mida_XX",
@@ -1631,9 +1678,11 @@
               "count": "已完成",
               "summary": "达到米达声望等级20。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_XX_icon.webp",
+              "iconImage": "/cosmetics/177E3B6E-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_XX.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_XX.webp"
+              "image": "/cosmetics/177E3B6E.webp",
+              "bannerImage": "/cosmetics/177E3B6E-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "mida_VIP",
@@ -1641,9 +1690,9 @@
               "count": "已完成",
               "summary": "达到米达VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_VIP_icon.webp",
+              "iconImage": "/item-models/F363D05E-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_VIP.webp"
+              "image": "/item-models/F363D05E.webp"
             },
             {
               "id": "mida_early_VIP",
@@ -1651,9 +1700,11 @@
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到米达VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_early_VIP_icon.webp",
+              "iconImage": "/cosmetics/DEAF9D70-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_early_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_early_VIP.webp"
+              "image": "/cosmetics/DEAF9D70.webp",
+              "bannerImage": "/cosmetics/DEAF9D70-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -1667,9 +1718,10 @@
               "count": "已完成",
               "summary": "获取米达巅峰升级：米达军械库。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_level_up_icon.webp",
+              "iconImage": "/cosmetics/1993DEAC.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_level_up.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_level_up.webp"
+              "image": "/cosmetics/1993DEAC.webp",
+              "cosmeticType": "sticker"
             }
           ]
         },
@@ -1683,9 +1735,10 @@
               "count": "已完成",
               "summary": "使用米达阵营配装和暴徒外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_randal_icon.webp",
+              "iconImage": "/item-models/BFCD7ED6-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_randal.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_randal.webp"
+              "showroom": true,
+              "image": "/item-models/BFCD7ED6.webp"
             },
             {
               "id": "mida_triage",
@@ -1693,9 +1746,10 @@
               "count": "已完成",
               "summary": "使用米达阵营配装和救援外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_triage_icon.webp",
+              "iconImage": "/item-models/471A727E-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_triage.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_triage.webp"
+              "showroom": true,
+              "image": "/item-models/471A727E.webp"
             },
             {
               "id": "mida_destroyer",
@@ -1703,9 +1757,10 @@
               "count": "已完成",
               "summary": "使用米达阵营配装和毁灭者外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_destroyer_icon.webp",
+              "iconImage": "/item-models/182BE014-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_destroyer.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_destroyer.webp"
+              "showroom": true,
+              "image": "/item-models/182BE014.webp"
             },
             {
               "id": "mida_assassin",
@@ -1713,9 +1768,10 @@
               "count": "已完成",
               "summary": "使用米达阵营配装和刺客外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_assassin_icon.webp",
+              "iconImage": "/item-models/99DE9031-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_assassin.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_assassin.webp"
+              "showroom": true,
+              "image": "/item-models/99DE9031.webp"
             },
             {
               "id": "mida_thief",
@@ -1723,9 +1779,10 @@
               "count": "已完成",
               "summary": "使用米达阵营配装和盗贼外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_thief_icon.webp",
+              "iconImage": "/item-models/2A07772E-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_thief.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_thief.webp"
+              "showroom": true,
+              "image": "/item-models/2A07772E.webp"
             },
             {
               "id": "mida_recon",
@@ -1733,9 +1790,10 @@
               "count": "已完成",
               "summary": "使用米达阵营配装和侦察外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_recon_icon.webp",
+              "iconImage": "/item-models/C024CF51-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_recon.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_recon.webp"
+              "showroom": true,
+              "image": "/item-models/C024CF51.webp"
             },
             {
               "id": "mida_sentinel",
@@ -1743,9 +1801,10 @@
               "count": "已完成",
               "summary": "使用米达阵营配装和哨兵外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_sentinel_icon.webp",
+              "iconImage": "/item-models/A1047ACC-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_sentinel.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_sentinel.webp"
+              "showroom": true,
+              "image": "/item-models/A1047ACC.webp"
             },
             {
               "id": "mida_bishop",
@@ -1753,9 +1812,10 @@
               "count": "已完成",
               "summary": "使用米达阵营配装和毕肖框架撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/mida/mida_bishop_icon.webp",
+              "iconImage": "/item-models/F7BECB71-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/mida/mida_bishop.md",
-              "image": "/marathon-lore/content/docs/forces/mida/mida_bishop.webp"
+              "showroom": true,
+              "image": "/item-models/F7BECB71.webp"
             }
           ]
         }
@@ -1887,9 +1947,10 @@
               "count": "已完成",
               "summary": "达到阿拉克尼声望等级2。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_II_icon.webp",
+              "iconImage": "/cosmetics/1993DEA2.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_II.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_II.webp"
+              "image": "/cosmetics/1993DEA2.webp",
+              "cosmeticType": "sticker"
             },
             {
               "id": "arrchne_X",
@@ -1897,9 +1958,10 @@
               "count": "已完成",
               "summary": "达到阿拉克尼声望等级10。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_X_icon.webp",
+              "iconImage": "/cosmetics/5196C080.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_X.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_X.webp"
+              "image": "/cosmetics/5196C080.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "arrchne_XX",
@@ -1907,9 +1969,11 @@
               "count": "已完成",
               "summary": "达到阿拉克尼声望等级20。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_XX_icon.webp",
+              "iconImage": "/cosmetics/177E3B6C-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_XX.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_XX.webp"
+              "image": "/cosmetics/177E3B6C.webp",
+              "bannerImage": "/cosmetics/177E3B6C-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "arrchne_VIP",
@@ -1917,9 +1981,9 @@
               "count": "已完成",
               "summary": "达到阿拉克尼VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_VIP_icon.webp",
+              "iconImage": "/item-models/693D0E4B-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_VIP.webp"
+              "image": "/item-models/693D0E4B.webp"
             },
             {
               "id": "arrchne_early_VIP",
@@ -1927,9 +1991,11 @@
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到阿拉克尼VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_early_VIP_icon.webp",
+              "iconImage": "/cosmetics/DEAF9D72-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_early_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_early_VIP.webp"
+              "image": "/cosmetics/DEAF9D72.webp",
+              "bannerImage": "/cosmetics/DEAF9D72-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -1943,9 +2009,10 @@
               "count": "已完成",
               "summary": "获取阿拉克尼巅峰升级：阿拉克尼军械库。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_level_up_icon.webp",
+              "iconImage": "/cosmetics/1A93E016.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_level_up.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_level_up.webp"
+              "image": "/cosmetics/1A93E016.webp",
+              "cosmeticType": "sticker"
             }
           ]
         },
@@ -1959,9 +2026,10 @@
               "count": "已完成",
               "summary": "使用阿拉克尼阵营配装和暴徒外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_randal_icon.webp",
+              "iconImage": "/item-models/576B3F80-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_randal.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_randal.webp"
+              "showroom": true,
+              "image": "/item-models/576B3F80.webp"
             },
             {
               "id": "arrchne_triage",
@@ -1969,9 +2037,10 @@
               "count": "已完成",
               "summary": "使用阿拉克尼阵营配装和救援外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_triage_icon.webp",
+              "iconImage": "/item-models/2546780A-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_triage.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_triage.webp"
+              "showroom": true,
+              "image": "/item-models/2546780A.webp"
             },
             {
               "id": "arrchne_destroyer",
@@ -1979,9 +2048,10 @@
               "count": "已完成",
               "summary": "使用阿拉克尼阵营配装和毁灭者外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_destroyer_icon.webp",
+              "iconImage": "/item-models/07BE8366-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_destroyer.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_destroyer.webp"
+              "showroom": true,
+              "image": "/item-models/07BE8366.webp"
             },
             {
               "id": "arrchne_assassin",
@@ -1989,9 +2059,10 @@
               "count": "已完成",
               "summary": "使用阿拉克尼阵营配装和刺客外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_assassin_icon.webp",
+              "iconImage": "/item-models/E280385F-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_assassin.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_assassin.webp"
+              "showroom": true,
+              "image": "/item-models/E280385F.webp"
             },
             {
               "id": "arrchne_thief",
@@ -1999,9 +2070,10 @@
               "count": "已完成",
               "summary": "使用阿拉克尼阵营配装和盗贼外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_thief_icon.webp",
+              "iconImage": "/item-models/C9F42ED8-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_thief.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_thief.webp"
+              "showroom": true,
+              "image": "/item-models/C9F42ED8.webp"
             },
             {
               "id": "arrchne_recon",
@@ -2009,9 +2081,10 @@
               "count": "已完成",
               "summary": "使用阿拉克尼阵营配装和侦察外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_recon_icon.webp",
+              "iconImage": "/item-models/31480B7F-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_recon.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_recon.webp"
+              "showroom": true,
+              "image": "/item-models/31480B7F.webp"
             },
             {
               "id": "arrchne_sentinel",
@@ -2019,9 +2092,10 @@
               "count": "已完成",
               "summary": "使用阿拉克尼阵营配装和哨兵外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_sentinel_icon.webp",
+              "iconImage": "/item-models/A1047ACB-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_sentinel.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_sentinel.webp"
+              "showroom": true,
+              "image": "/item-models/A1047ACB.webp"
             },
             {
               "id": "arrchne_bishop",
@@ -2029,9 +2103,10 @@
               "count": "已完成",
               "summary": "使用阿拉克尼阵营配装和毕肖框架撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/arrchne/arrchne_bishop_icon.webp",
+              "iconImage": "/item-models/F7BECB73-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/arrchne/arrchne_bishop.md",
-              "image": "/marathon-lore/content/docs/forces/arrchne/arrchne_bishop.webp"
+              "showroom": true,
+              "image": "/item-models/F7BECB73.webp"
             }
           ]
         }
@@ -2286,9 +2361,10 @@
               "count": "已完成",
               "summary": "达到关口声望等级2。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_II_icon.webp",
+              "iconImage": "/cosmetics/1993DEA1.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_II.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_II.webp"
+              "image": "/cosmetics/1993DEA1.webp",
+              "cosmeticType": "sticker"
             },
             {
               "id": "sekiguchi_X",
@@ -2296,9 +2372,10 @@
               "count": "已完成",
               "summary": "达到关口声望等级10。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_X_icon.webp",
+              "iconImage": "/cosmetics/5196C083.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_X.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_X.webp"
+              "image": "/cosmetics/5196C083.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "sekiguchi_XX",
@@ -2306,9 +2383,11 @@
               "count": "已完成",
               "summary": "达到关口声望等级20。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_XX_icon.webp",
+              "iconImage": "/cosmetics/177E3B6F-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_XX.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_XX.webp"
+              "image": "/cosmetics/177E3B6F.webp",
+              "bannerImage": "/cosmetics/177E3B6F-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "sekiguchi_VIP",
@@ -2316,9 +2395,9 @@
               "count": "已完成",
               "summary": "达到关口VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_VIP_icon.webp",
+              "iconImage": "/item-models/22F6BB52-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_VIP.webp"
+              "image": "/item-models/22F6BB52.webp"
             },
             {
               "id": "sekiguchi_early_VIP",
@@ -2326,9 +2405,11 @@
               "count": "已完成",
               "summary": "在第1赛季或第2赛季达到关口VIP声望。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_early_VIP_icon.webp",
+              "iconImage": "/cosmetics/DEAF9D76-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_early_VIP.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_early_VIP.webp"
+              "image": "/cosmetics/DEAF9D76.webp",
+              "bannerImage": "/cosmetics/DEAF9D76-wide.webp",
+              "cosmeticType": "background"
             }
           ]
         },
@@ -2342,9 +2423,10 @@
               "count": "已完成",
               "summary": "获取关口巅峰升级：关口军械库。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_level_up_icon.webp",
+              "iconImage": "/cosmetics/1A93E015.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_level_up.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_level_up.webp"
+              "image": "/cosmetics/1A93E015.webp",
+              "cosmeticType": "sticker"
             }
           ]
         },
@@ -2358,9 +2440,10 @@
               "count": "已完成",
               "summary": "使用关口阵营配装和暴徒外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_randal_icon.webp",
+              "iconImage": "/item-models/BFCD7ED7-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_randal.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_randal.webp"
+              "showroom": true,
+              "image": "/item-models/BFCD7ED7.webp"
             },
             {
               "id": "sekiguchi_triage",
@@ -2368,9 +2451,10 @@
               "count": "已完成",
               "summary": "使用关口阵营配装和救援外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_triage_icon.webp",
+              "iconImage": "/item-models/471A727D-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_triage.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_triage.webp"
+              "showroom": true,
+              "image": "/item-models/471A727D.webp"
             },
             {
               "id": "sekiguchi_destroyer",
@@ -2378,9 +2462,10 @@
               "count": "已完成",
               "summary": "使用关口阵营配装和毁灭者外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_destroyer_icon.webp",
+              "iconImage": "/item-models/182BE015-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_destroyer.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_destroyer.webp"
+              "showroom": true,
+              "image": "/item-models/182BE015.webp"
             },
             {
               "id": "sekiguchi_assassin",
@@ -2388,9 +2473,10 @@
               "count": "已完成",
               "summary": "使用关口阵营配装和刺客外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_assassin_icon.webp",
+              "iconImage": "/item-models/99DE9030-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_assassin.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_assassin.webp"
+              "showroom": true,
+              "image": "/item-models/99DE9030.webp"
             },
             {
               "id": "sekiguchi_thief",
@@ -2398,9 +2484,10 @@
               "count": "已完成",
               "summary": "使用关口阵营配装和盗贼外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_thief_icon.webp",
+              "iconImage": "/item-models/2A07772F-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_thief.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_thief.webp"
+              "showroom": true,
+              "image": "/item-models/2A07772F.webp"
             },
             {
               "id": "sekiguchi_recon",
@@ -2408,9 +2495,10 @@
               "count": "已完成",
               "summary": "使用关口阵营配装和侦察外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_recon_icon.webp",
+              "iconImage": "/item-models/C024CF50-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_recon.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_recon.webp"
+              "showroom": true,
+              "image": "/item-models/C024CF50.webp"
             },
             {
               "id": "sekiguchi_sentinel",
@@ -2418,9 +2506,10 @@
               "count": "已完成",
               "summary": "使用关口阵营配装和哨兵外壳撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_sentinel_icon.webp",
+              "iconImage": "/item-models/A1047ACA-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_sentinel.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_sentinel.webp"
+              "showroom": true,
+              "image": "/item-models/A1047ACA.webp"
             },
             {
               "id": "sekiguchi_bishop",
@@ -2428,9 +2517,10 @@
               "count": "已完成",
               "summary": "使用关口阵营配装和毕肖框架撤离。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_bishop_icon.webp",
+              "iconImage": "/item-models/F7BECB77-small.webp",
               "bodyFile": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_bishop.md",
-              "image": "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_bishop.webp"
+              "showroom": true,
+              "image": "/item-models/F7BECB77.webp"
             }
           ]
         }

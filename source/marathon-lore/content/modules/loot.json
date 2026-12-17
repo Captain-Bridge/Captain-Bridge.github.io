@@ -19,9 +19,9 @@
               "count": "已完成",
               "summary": "在一次疾行中，使用瞄准镜在65+米以外以及不使用瞄准镜在25米以内完成消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/M77_icon.webp",
+              "iconImage": "/item-models/82FE2BC6-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/M77.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/M77.webp"
+              "image": "/item-models/82FE2BC6.webp"
             },
             {
               "id": "overrun",
@@ -29,9 +29,9 @@
               "count": "已完成",
               "summary": "在一次疾行中，使用腰射和精准伤害完成消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/overrun_icon.webp",
+              "iconImage": "/item-models/1914861F-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/overrun.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/overrun.webp"
+              "image": "/item-models/1914861F.webp"
             },
             {
               "id": "impact",
@@ -39,9 +39,9 @@
               "count": "已完成",
               "summary": "在25+米以外完成一次精准消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/impact_icon.webp",
+              "iconImage": "/item-models/D5429C23-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/impact.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/impact.webp"
+              "image": "/item-models/D5429C23.webp"
             },
             {
               "id": "V75",
@@ -49,9 +49,9 @@
               "count": "已完成",
               "summary": "在武器未过热的情况下快速连续完成2次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/V75_icon.webp",
+              "iconImage": "/item-models/C5F85281-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V75.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/V75.webp"
+              "image": "/item-models/C5F85281.webp"
             }
           ]
         },
@@ -65,9 +65,9 @@
               "count": "已完成",
               "summary": "在蹲伏时连续完成2次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/conquest_LMG_icon.webp",
+              "iconImage": "/item-models/ED7761C0-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/conquest_LMG.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/conquest_LMG.webp"
+              "image": "/item-models/ED7761C0.webp"
             },
             {
               "id": "retaliator_LMG",
@@ -75,9 +75,9 @@
               "count": "已完成",
               "summary": "在一次疾行中，在瞄准期间且激活突击护盾的情况下完成5次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/retaliator_LMG_icon.webp",
+              "iconImage": "/item-models/4F673C85-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/retaliator_LMG.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/retaliator_LMG.webp"
+              "image": "/item-models/4F673C85.webp"
             },
             {
               "id": "demolition_HMG",
@@ -85,9 +85,9 @@
               "count": "已完成",
               "summary": "在不进行填装的情况下完成3次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/demolition_HMG_icon.webp",
+              "iconImage": "/item-models/F17FF7D5-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/demolition_HMG.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/demolition_HMG.webp"
+              "image": "/item-models/F17FF7D5.webp"
             }
           ]
         },
@@ -101,9 +101,9 @@
               "count": "已完成",
               "summary": "在30+米以外完成一次精准消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/hardline_PR_icon.webp",
+              "iconImage": "/item-models/71FD1A94-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/hardline_PR.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/hardline_PR.webp"
+              "image": "/item-models/71FD1A94.webp"
             },
             {
               "id": "repeater_HPR",
@@ -111,9 +111,9 @@
               "count": "已完成",
               "summary": "在30+米以外完成一次精准消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/repeater_HPR_icon.webp",
+              "iconImage": "/item-models/78ACAE89-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/repeater_HPR.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/repeater_HPR.webp"
+              "image": "/item-models/78ACAE89.webp"
             },
             {
               "id": "V66_Lookout",
@@ -121,9 +121,9 @@
               "count": "已完成",
               "summary": "使用充能射击完成一次精准消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/V66_Lookout_icon.webp",
+              "iconImage": "/item-models/418164E6-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V66_Lookout.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/V66_Lookout.webp"
+              "image": "/item-models/418164E6.webp"
             },
             {
               "id": "stryder_M1T",
@@ -131,9 +131,9 @@
               "count": "已完成",
               "summary": "在15米内没有敌对目标的情况下完成一次精准消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/stryder_M1T_icon.webp",
+              "iconImage": "/item-models/CF8E3D8D-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/stryder_M1T.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/stryder_M1T.webp"
+              "image": "/item-models/CF8E3D8D.webp"
             },
             {
               "id": "twin_tap_HBR",
@@ -141,9 +141,9 @@
               "count": "已完成",
               "summary": "在7秒内消灭完成2次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/twin_tap_HBR_icon.webp",
+              "iconImage": "/item-models/520A22A3-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/twin_tap_HBR.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/twin_tap_HBR.webp"
+              "image": "/item-models/520A22A3.webp"
             },
             {
               "id": "BR33_volley_rifle",
@@ -151,9 +151,9 @@
               "count": "已完成",
               "summary": "在腰射时完成一次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/BR33_icon.webp",
+              "iconImage": "/item-models/FFC5B246-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/BR33.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/BR33.webp"
+              "image": "/item-models/FFC5B246.webp"
             }
           ]
         },
@@ -167,9 +167,9 @@
               "count": "已完成",
               "summary": "在切换至该武器后短时间内击败一个敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/CE_tactical_sidearm_icon.webp",
+              "iconImage": "/item-models/6534FFCB-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/CE_tactical_sidearm.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/CE_tactical_sidearm.webp"
+              "image": "/item-models/6534FFCB.webp"
             },
             {
               "id": "V11_punch",
@@ -177,9 +177,9 @@
               "count": "已完成",
               "summary": "通过一发充能射击击败一个敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/V11_punch_icon.webp",
+              "iconImage": "/item-models/64F886F0-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V11_punch.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/V11_punch.webp"
+              "image": "/item-models/64F886F0.webp"
             },
             {
               "id": "magnum_MC",
@@ -187,9 +187,9 @@
               "count": "已完成",
               "summary": "在不进行填装的情况下通过精准伤害快速连续击败2个敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/magnum_MC_icon.webp",
+              "iconImage": "/item-models/B6126142-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/magnum_MC.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/magnum_MC.webp"
+              "image": "/item-models/B6126142.webp"
             },
             {
               "id": "D54_battle_pistol",
@@ -197,9 +197,9 @@
               "count": "已完成",
               "summary": "在切换武器后短时间内使用D54战斗手枪击败敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/D54_battle_pistol_icon.webp",
+              "iconImage": "/item-models/71A406C6-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/D54_battle_pistol.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/D54_battle_pistol.webp"
+              "image": "/item-models/71A406C6.webp"
             }
           ]
         },
@@ -213,9 +213,9 @@
               "count": "已完成",
               "summary": "在30+米以外完成一次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/V00_ZEUS_RG_icon.webp",
+              "iconImage": "/item-models/7F1A7513-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V00_ZEUS_RG.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/V00_ZEUS_RG.webp"
+              "image": "/item-models/7F1A7513.webp"
             },
             {
               "id": "ARES_RG",
@@ -223,9 +223,9 @@
               "count": "已完成",
               "summary": "在30+米以外完成一次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/ARES_RG_icon.webp",
+              "iconImage": "/item-models/EFFCA27A-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/ARES_RG.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/ARES_RG.webp"
+              "image": "/item-models/EFFCA27A.webp"
             }
           ]
         },
@@ -239,9 +239,9 @@
               "count": "已完成",
               "summary": "在不进行填装的情况下消灭2个敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/WSTR_combat_shotgun_icon.webp",
+              "iconImage": "/item-models/004FA84A-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/WSTR_combat_shotgun.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/WSTR_combat_shotgun.webp"
+              "image": "/item-models/004FA84A.webp"
             },
             {
               "id": "misriah_2442",
@@ -249,9 +249,9 @@
               "count": "已完成",
               "summary": "在滑行后短时间内击败一个敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/misriah_2442_icon.webp",
+              "iconImage": "/item-models/F582B043-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/misriah_2442.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/misriah_2442.webp"
+              "image": "/item-models/F582B043.webp"
             },
             {
               "id": "V85_circuit_breaker",
@@ -259,9 +259,9 @@
               "count": "已完成",
               "summary": "在完全充能时击败一个敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/V85_circuit_breaker_icon.webp",
+              "iconImage": "/item-models/B214CC23-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V85_circuit_breaker.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/V85_circuit_breaker.webp"
+              "image": "/item-models/B214CC23.webp"
             }
           ]
         },
@@ -275,9 +275,9 @@
               "count": "已完成",
               "summary": "在50+米以外完成一次精准消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/longshot_icon.webp",
+              "iconImage": "/item-models/7D8AE20F-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/longshot.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/longshot.webp"
+              "image": "/item-models/7D8AE20F.webp"
             },
             {
               "id": "outland",
@@ -285,9 +285,9 @@
               "count": "已完成",
               "summary": "在50+米以外完成一次精准消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/outland_icon.webp",
+              "iconImage": "/item-models/9B17F636-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/outland.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/outland.webp"
+              "image": "/item-models/9B17F636.webp"
             },
             {
               "id": "V99_channel_rifle",
@@ -295,9 +295,9 @@
               "count": "已完成",
               "summary": "在完全充能时完成一次精准消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/V99_icon.webp",
+              "iconImage": "/item-models/BBA53276-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V99.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/V99.webp"
+              "image": "/item-models/BBA53276.webp"
             }
           ]
         },
@@ -311,9 +311,9 @@
               "count": "已完成",
               "summary": "在腰射时快速连续完成2次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/BRRT_SMG_icon.webp",
+              "iconImage": "/item-models/B74288CF-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/BRRT_SMG.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/BRRT_SMG.webp"
+              "image": "/item-models/B74288CF.webp"
             },
             {
               "id": "copperhead_RF",
@@ -321,9 +321,9 @@
               "count": "已完成",
               "summary": "在填装后短时间内完成一次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/copperhead_RF_icon.webp",
+              "iconImage": "/item-models/A970BEF6-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/copperhead_RF.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/copperhead_RF.webp"
+              "image": "/item-models/A970BEF6.webp"
             },
             {
               "id": "bully_SMG",
@@ -331,9 +331,9 @@
               "count": "已完成",
               "summary": "在被敌对目标包围时完成一次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/bully_SMG_icon.webp",
+              "iconImage": "/item-models/6C16B00E-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/bully_SMG.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/bully_SMG.webp"
+              "image": "/item-models/6C16B00E.webp"
             },
             {
               "id": "V22_Volt_thrower",
@@ -341,9 +341,9 @@
               "count": "已完成",
               "summary": "在武器未过热的情况下快速连续完成2次消灭",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/V22_Volt_thrower_icon.webp",
+              "iconImage": "/item-models/D2D2F5E4-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/V22_Volt_thrower.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/V22_Volt_thrower.webp"
+              "image": "/item-models/D2D2F5E4.webp"
             },
             {
               "id": "KKV_9SD",
@@ -351,9 +351,9 @@
               "count": "已完成",
               "summary": "使用KKV-9SD在10米内击败敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/KKV_9SD_icon.webp",
+              "iconImage": "/item-models/3E044F1B-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/KKV_9SD.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/KKV_9SD.webp"
+              "image": "/item-models/3E044F1B.webp"
             }
           ]
         },
@@ -367,9 +367,9 @@
               "count": "已完成",
               "summary": "从背后击败一名敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/knife_icon.webp",
+              "iconImage": "/item-models/52CDF947-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/knife.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/knife.webp"
+              "image": "/item-models/52CDF947.webp"
             }
           ]
         },
@@ -383,9 +383,9 @@
               "count": "已完成",
               "summary": "在低温档案室的一次疾行中，使用生物毒素分离注射器的每种射击模式各击杀14名敌对目标。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/weapon/biotoxic_disinjector_icon.webp",
+              "iconImage": "/item-models/E91305F0-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/weapon/biotoxic_disinjector.md",
-              "image": "/marathon-lore/content/docs/loot/weapon/biotoxic_disinjector.webp"
+              "image": "/item-models/E91305F0.webp"
             }
           ]
         }
@@ -799,9 +799,9 @@
               "count": "已完成",
               "summary": "携带UESC服从矩阵撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/UESC_obeys_matrix_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/UESC_obeys_matrix.md",
-              "image": "/marathon-lore/content/docs/loot/items/UESC_obeys_matrix.webp",
+              "iconImage": "/item-models/00AFB793-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/UESC_obeys_matrix.md",
+              "image": "/item-models/00AFB793.webp",
               "logs": [
                 {
                   "id": "UESC_obeys_matrix",
@@ -820,9 +820,9 @@
               "count": "已完成",
               "summary": "携带预测框架撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/prediction_framework_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/prediction_framework.md",
-              "image": "/marathon-lore/content/docs/loot/items/prediction_framework.webp",
+              "iconImage": "/item-models/8197215A-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/prediction_framework.md",
+              "image": "/item-models/8197215A.webp",
               "logs": [
                 {
                   "id": "prediction_framework",
@@ -841,9 +841,9 @@
               "count": "已完成",
               "summary": "携带弹道涡轮撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/ballistic_turbine_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/ballistic_turbine.md",
-              "image": "/marathon-lore/content/docs/loot/items/ballistic_turbine.webp",
+              "iconImage": "/item-models/58527011-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/ballistic_turbine.md",
+              "image": "/item-models/58527011.webp",
               "logs": [
                 {
                   "id": "ballistic_turbine",
@@ -862,9 +862,9 @@
               "count": "已完成",
               "summary": "携带反射线圈撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/reflective_coil_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/reflective_coil.md",
-              "image": "/marathon-lore/content/docs/loot/items/reflective_coil.webp",
+              "iconImage": "/item-models/C7933042-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/reflective_coil.md",
+              "image": "/item-models/C7933042.webp",
               "logs": [
                 {
                   "id": "reflective_coil",
@@ -883,9 +883,9 @@
               "count": "已完成",
               "summary": "携带生物透镜种子撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/biological_lens_seeds_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/biological_lens_seeds.md",
-              "image": "/marathon-lore/content/docs/loot/items/biological_lens_seeds.webp",
+              "iconImage": "/item-models/103ED98C-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/biological_lens_seeds.md",
+              "image": "/item-models/103ED98C.webp",
               "logs": [
                 {
                   "id": "biological_lens_seeds",
@@ -904,9 +904,9 @@
               "count": "已完成",
               "summary": "携带神经绝缘体撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/neural_insulator_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/neural_insulator.md",
-              "image": "/marathon-lore/content/docs/loot/items/neural_insulator.webp",
+              "iconImage": "/item-models/8D9CB271-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/neural_insulator.md",
+              "image": "/item-models/8D9CB271.webp",
               "logs": [
                 {
                   "id": "neural_insulator",
@@ -925,9 +925,9 @@
               "count": "已完成",
               "summary": "携带酶复制器撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/enzyme_replicator_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/enzyme_replicator.md",
-              "image": "/marathon-lore/content/docs/loot/items/enzyme_replicator.webp",
+              "iconImage": "/item-models/CF31FEA3-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/enzyme_replicator.md",
+              "image": "/item-models/CF31FEA3.webp",
               "logs": [
                 {
                   "id": "enzyme_replicator",
@@ -946,9 +946,9 @@
               "count": "已完成",
               "summary": "携带外壳ID撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/shell_ID_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/shell_ID.md",
-              "image": "/marathon-lore/content/docs/loot/items/shell_ID.webp",
+              "iconImage": "/item-models/7CF7C6E9-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/shell_ID.md",
+              "image": "/item-models/7CF7C6E9.webp",
               "logs": [
                 {
                   "id": "shell_ID",
@@ -967,9 +967,9 @@
               "count": "已完成",
               "summary": "携带外星合金撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/alien_alloy_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/alien_alloy.md",
-              "image": "/marathon-lore/content/docs/loot/items/alien_alloy.webp",
+              "iconImage": "/item-models/E177E437-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/alien_alloy.md",
+              "image": "/item-models/E177E437.webp",
               "logs": [
                 {
                   "id": "alien_alloy",
@@ -988,9 +988,9 @@
               "count": "已完成",
               "summary": "携带危害胶囊撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/hazard_capsule_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/hazard_capsule.md",
-              "image": "/marathon-lore/content/docs/loot/items/hazard_capsule.webp",
+              "iconImage": "/item-models/5305788E-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/hazard_capsule.md",
+              "image": "/item-models/5305788E.webp",
               "logs": [
                 {
                   "id": "hazard_capsule",
@@ -1009,9 +1009,9 @@
               "count": "已完成",
               "summary": "携带突触立方撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/synaptic_cube_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/synaptic_cube.md",
-              "image": "/marathon-lore/content/docs/loot/items/synaptic_cube.webp",
+              "iconImage": "/item-models/79096BBC-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/synaptic_cube.md",
+              "image": "/item-models/79096BBC.webp",
               "logs": [
                 {
                   "id": "synaptic_cube",
@@ -1030,9 +1030,9 @@
               "count": "已完成",
               "summary": "携带编译者神经节撤离。",
               "icon": "badge",
-              "iconImage":"/marathon-lore/content/docs/loot/items/compiler's_ganglion_icon.webp",
-              "bodyFile":"/marathon-lore/content/docs/loot/items/compiler's_ganglion.md",
-              "image": "/marathon-lore/content/docs/loot/items/compiler's_ganglion.webp",
+              "iconImage": "/item-models/99139134-small.webp",
+              "bodyFile": "/marathon-lore/content/docs/loot/items/compiler's_ganglion.md",
+              "image": "/item-models/99139134.webp",
               "logs": [
                 {
                   "id": "compiler's_ganglion",
@@ -1045,8 +1045,8 @@
                 }
               ]
             }
-          ] 
-        }        
+          ]
+        }
       ]
     },
     {
@@ -1126,7 +1126,7 @@
                 }
               ]
             }
-          ] 
+          ]
         },
         {
           "id": "mastery",
@@ -1138,9 +1138,10 @@
               "count": "已完成",
               "summary": "完成所有摇篮精通挑战。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/master_of_weaving_insects_icon.webp",
+              "iconImage": "/cosmetics/94E60BB2.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/master_of_weaving_insects.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/master_of_weaving_insects.webp"
+              "image": "/cosmetics/94E60BB2.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "that_honey",
@@ -1148,9 +1149,9 @@
               "count": "已完成",
               "summary": "转换一件尊享稀有度物品。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/that_honey_icon.webp",
+              "iconImage": "/item-models/83FDAB08-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/that_honey.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/that_honey.webp"
+              "image": "/item-models/83FDAB08.webp"
             },
             {
               "id": "worm_world",
@@ -1158,9 +1159,9 @@
               "count": "已完成",
               "summary": "摇篮等级达到60。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/worm_world_icon.webp",
+              "iconImage": "/item-models/95CDA7CE-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/worm_world.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/worm_world.webp"
+              "image": "/item-models/95CDA7CE.webp"
             },
             {
               "id": "crowded_cradle",
@@ -1204,7 +1205,7 @@
               "count": "已完成",
               "summary": "转换装备或消耗品。"
             }
-          ] 
+          ]
         },
         {
           "id": "cradle_reset",
@@ -1216,9 +1217,10 @@
               "count": "1 / 1",
               "summary": "在任意赛季重置你的摇篮。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_triage_icon.webp",
+              "iconImage": "/item-models/11319F58-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_triage.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/cradle_triage.webp"
+              "showroom": true,
+              "image": "/item-models/11319F58.webp"
             },
             {
               "id": "reset_2",
@@ -1226,9 +1228,10 @@
               "count": "2 / 2",
               "summary": "在任意赛季重置你的摇篮。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_destroyer_icon.webp",
+              "iconImage": "/item-models/51075B24-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_destroyer.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/cradle_destroyer.webp"
+              "showroom": true,
+              "image": "/item-models/51075B24.webp"
             },
             {
               "id": "reset_3",
@@ -1236,9 +1239,10 @@
               "count": "3 / 3",
               "summary": "在任意赛季重置你的摇篮。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_recon_icon.webp",
+              "iconImage": "/item-models/56E37725-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_recon.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/cradle_recon.webp"
+              "showroom": true,
+              "image": "/item-models/56E37725.webp"
             },
             {
               "id": "reset_4",
@@ -1246,9 +1250,10 @@
               "count": "4 / 4",
               "summary": "在任意赛季重置你的摇篮。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_riot_icon.webp",
+              "iconImage": "/item-models/3C308842-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_riot.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/cradle_riot.webp"
+              "showroom": true,
+              "image": "/item-models/3C308842.webp"
             },
             {
               "id": "reset_5",
@@ -1256,9 +1261,10 @@
               "count": "5 / 5",
               "summary": "在任意赛季重置你的摇篮。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_assassin_icon.webp",
+              "iconImage": "/item-models/8BB04E05-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_assassin.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/cradle_assassin.webp"
+              "showroom": true,
+              "image": "/item-models/8BB04E05.webp"
             },
             {
               "id": "reset_6",
@@ -1266,9 +1272,10 @@
               "count": "6 / 6",
               "summary": "在任意赛季重置你的摇篮。",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/loot/cradle/cradle_thief_icon.webp",
+              "iconImage": "/item-models/A8031C7A-small.webp",
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_thief.md",
-              "image": "/marathon-lore/content/docs/loot/cradle/cradle_thief.webp"
+              "showroom": true,
+              "image": "/item-models/A8031C7A.webp"
             },
             {
               "id": "reset_7",
@@ -1280,8 +1287,8 @@
               "bodyFile": "/marathon-lore/content/docs/loot/cradle/cradle_title.md",
               "image": "/marathon-lore/content/docs/loot/cradle/cradle_title.webp"
             }
-          ] 
-        }         
+          ]
+        }
       ]
     }
   ]

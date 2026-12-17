@@ -7,6 +7,7 @@ import { buildNewsIndex } from './build-news-index.mjs';
 import { buildLore } from './build-lore.mjs';
 import { prerender } from './prerender.mjs';
 import { applySiteShell } from './site-shell.mjs';
+import { itemModels } from '../source/equipment/item-models.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const sourceDir = path.join(root, 'source');
@@ -22,10 +23,26 @@ const newsCovers = await fs.readFile(path.join(sourceDir, 'news/assets/cover-ind
 await checkContent();
 if (path.dirname(publicDir) !== root || path.basename(publicDir) !== 'public') throw new Error('Invalid build output directory');
 await fs.rm(publicDir, { recursive: true, force: true });
-// 互动地图仍保留在源码中，暂停发布。
-const PAUSED_SECTIONS = new Set(['map']);
+const atlas = JSON.parse(await fs.readFile(path.join(sourceDir, 'map/atlas/zones.json'), 'utf8'));
 const factionData = JSON.parse(await fs.readFile(path.join(sourceDir, 'factions/data.json'), 'utf8'));
 const factionArt = new Set([...Object.values(factionData.materials), ...Object.values(factionData.rewardImages)]);
+// Keep the original screenshots available in source, but only ship the artwork
+// referenced by live archive modules, including nested logs and bundle covers.
+const archiveArt = new Set();
+for (const model of Object.values(itemModels)) {
+  archiveArt.add('/item-models/' + model + '.webp');
+  archiveArt.add('/item-models/' + model + '-small.webp');
+}
+for (const section of ['marathon-lore', 'store']) {
+  const dir = path.join(sourceDir, section, 'content/modules');
+  for (const file of await fs.readdir(dir)) {
+    if (!file.endsWith('.json')) continue;
+    JSON.parse(await fs.readFile(path.join(dir, file), 'utf8'), (_, value) => {
+      if (typeof value === 'string' && value.endsWith('.webp')) archiveArt.add(value);
+      return value;
+    });
+  }
+}
 const SOURCE_ONLY_PATHS = new Set([
   'factions/factions', // 第二赛季手工配置
   // 经典终端使用独立的文本和插图，整页截图、原始包和维护文件留在源码中。
@@ -51,9 +68,12 @@ await fs.cp(sourceDir, publicDir, {
   filter: async file => {
     const name = path.basename(file);
     const relative = path.relative(sourceDir, file).replaceAll(path.sep, '/');
-    if (PAUSED_SECTIONS.has(relative.split('/')[0]) || SOURCE_ONLY_PATHS.has(relative)) return false;
+    if (SOURCE_ONLY_PATHS.has(relative)) return false;
+    // Retain the old 2D sources for comparison without shipping the old tiles or scripts.
+    if (relative.startsWith('map/') && !/^map\/(?:index\.html$|atlas(?:\/|$))/.test(relative)) return false;
     // Only publish cost and reward thumbnails used by the current upgrade tree.
     if (/^factions\/(data|rewards)\//.test(relative) && !factionArt.has('/' + relative)) return false;
+    if (/^((marathon-lore|store)\/content\/docs|item-models|cosmetics)\/.*\.webp$/i.test(relative) && !archiveArt.has('/' + relative)) return false;
     if (/\.bmp$/i.test(name) && await fs.stat(file.replace(/\.bmp$/i, '.webp')).then(() => true, () => false)) return false;
     return !(/^README(?:\.|$)/i.test(name) || name.endsWith('.sync-report.json') || name === '_data' || name === 'templete.json');
   },
@@ -61,6 +81,14 @@ await fs.cp(sourceDir, publicDir, {
 await buildNewsIndex(root);
 await buildLore(root);
 
+// The original map links and direct links to individual zones open the same viewer.
+for (const zone of atlas.zones) {
+  if (!/^[a-z0-9-]+$/.test(zone.slug)) throw new Error('Invalid zone slug');
+  const dir = path.join(publicDir, 'map', zone.slug);
+  await fs.mkdir(dir, { recursive: true });
+  const page = await fs.readFile(path.join(publicDir, 'map/index.html'), 'utf8');
+  await fs.writeFile(path.join(dir, 'index.html'), page.replace('<title>', '<title>' + zone.name + ' · '));
+}
 async function listFiles(dir, result = []) {
   for (const entry of await fs.readdir(dir, { withFileTypes: true })) {
     const file = path.join(dir, entry.name);
@@ -80,7 +108,7 @@ for (const file of files.filter(file => /\.(?:m?js|css)$/.test(file)).sort()) {
 const version = hash.digest('hex').slice(0, 12);
 for (const file of files.filter(file => /\.(?:m?js)$/.test(file))) {
   const text = await fs.readFile(file, 'utf8');
-  const updated = text.replace(/(from\s+['"]\.\/archive-[\w-]+\.mjs)(['"])/g, `$1?v=${version}$2`);
+  const updated = text.replace(/(from\s+['"]\.\/(?:(?:archive-[\w-]+|item-models)\.mjs|(?:terrain|camera|regions|floors|routes|structure|pins)\.js))(['"])/g, `$1?v=${version}$2`);
   if (text !== updated) await fs.writeFile(file, updated);
 }
 const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}"></script>

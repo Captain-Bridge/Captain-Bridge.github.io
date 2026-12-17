@@ -167,16 +167,18 @@ async function buildStore(sourceDir) {
   if (!data) return '';
   const items = Array.isArray(data.items) ? data.items : [];
   const bundles = Array.isArray(data.bundles) ? data.bundles : [];
+  const catalogCount = items.filter(item => item.availability !== 'archive').length;
   const itemRows = items.map((item) => {
-    const meta = [item.category, item.price ? `价格 ${item.price}` : '组合包限定'].filter(Boolean).join(' · ');
+    const meta = [item.category, item.availability === 'archive' && '历史收录',
+      item.acquisition === 'bundle-only' ? '组合包限定' : item.price ? `参考价 ${item.price}` : ''].filter(Boolean).join(' · ');
     return `  <li><strong>${esc(item.title || item.id)}</strong>${meta ? ` — ${esc(meta)}` : ''}</li>`;
   }).join('\n');
   const bundleRows = bundles.map((bundle) => {
-    const meta = [bundle.category, bundle.price ? `价格 ${bundle.price}` : ''].filter(Boolean).join(' · ');
+    const meta = [bundle.category, bundle.price ? `参考价 ${bundle.price}` : ''].filter(Boolean).join(' · ');
     return `  <li><strong>${esc(bundle.title || bundle.id)}</strong>${meta ? ` — ${esc(meta)}` : ''}</li>`;
   }).join('\n');
   return [
-    `<h2>商店目录（${items.length} 件商品，${bundles.length} 个组合包）</h2>`,
+    `<h2>商店目录（${catalogCount} 件商店藏品，${bundles.length} 个组合包）</h2>`,
     `<p>${esc(data.summary || '浏览《失落星船：马拉松》的商品、武器风格、外壳与组合包。')}</p>`,
     items.length ? `<section><h3>商品</h3><ul>\n${itemRows}\n</ul></section>` : '',
     bundles.length ? `<section><h3>组合包</h3><ul>\n${bundleRows}\n</ul></section>` : '',
@@ -241,7 +243,7 @@ const LANDING_SEO = {
   },
   '/news/': { title: '最新消息 - 《失落星船：马拉松》中文站', description: '按时间整理 Bungie Marathon 官方新闻、赛季更新、补丁说明与开发者消息。', type: 'CollectionPage' },
   '/marathon-lore/': { title: '百科 - 《失落星船：马拉松》中文站', description: '《失落星船：马拉松》中文百科，收录世界观、任务、收藏品、装备与赛季资料。', type: 'CollectionPage' },
-  '/store/': { title: '商店 - 《失落星船：马拉松》中文站', description: '《失落星船：马拉松》商店目录，查看组合包、武器风格、外壳与档案收藏品。', type: 'CollectionPage' },
+  '/store/': { title: '商店 - 《失落星船：马拉松》中文站', description: '浏览《失落星船：马拉松》商店组合包、疾行者外壳、武器风格、挂件、贴纸、档案徽标和背景，按名称或型号查找外观。', type: 'CollectionPage' },
   '/about/': { title: '社区内容 - 《失落星船：马拉松》中文站', description: '了解《失落星船：马拉松》中文站、官方入口、站点作者与推荐社区资源。', type: 'CollectionPage' },
   '/Classic-marathon/': { title: '经典 Marathon 终端中文资料 - 《失落星船：马拉松》中文站', description: '浏览 Marathon 1、Marathon 2 与 Marathon Infinity 的章节、终端文本和图像记录。', type: 'CollectionPage' },
 };

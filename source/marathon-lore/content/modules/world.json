@@ -18,10 +18,10 @@
               "title": "外围区域：启动",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_init/perimeter_init_icon.webp",
+              "iconImage": "/cosmetics/FBD8AA97-small.webp",
               "summary": "在外围区域完成一次疾行。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_init/perimeter_init.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_init/perimeter_init.webp",
+              "image": "/cosmetics/FBD8AA97.webp",
               "logs": [
                 {
                   "id": "perimeter",
@@ -32,17 +32,20 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/FBD8AA97-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "perimeter_extract",
               "title": "外围区域：撤离",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_extract_icon.webp",
+              "iconImage": "/cosmetics/63BE2843.webp",
               "summary": "从外围区域成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_extract.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_extract.webp"
+              "image": "/cosmetics/63BE2843.webp",
+              "cosmeticType": "emblem"
             }
           ]
         },
@@ -55,10 +58,12 @@
               "title": "探索外围区域",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/explore/explore_perimeter_icon.webp",
+              "iconImage": "/cosmetics/FBD8AA94-small.webp",
               "summary": "完成外围区域的所有探索挑战。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/explore/explore_perimeter.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/explore/explore_perimeter.webp"
+              "image": "/cosmetics/FBD8AA94.webp",
+              "bannerImage": "/cosmetics/FBD8AA94-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "tracker",
@@ -190,10 +195,10 @@
               "title": "投诉日志记录",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/complaint_log/complaint_log_icon.webp",
+              "iconImage": "/item-models/A3690D02-small.webp",
               "summary": "携带投诉日志记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/complaint_log/complaint_log.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/complaint_log/complaint_log.webp",
+              "image": "/item-models/A3690D02.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/complaint_log/complaint_log_icon.webp",
@@ -244,10 +249,10 @@
               "title": "真空封装盆栽树",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree_icon.webp",
+              "iconImage": "/item-models/A3690D01-small.webp",
               "summary": "携带真空封装盆栽树撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree.webp",
+              "image": "/item-models/A3690D01.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree_icon.webp",
@@ -312,10 +317,10 @@
               "title": "专利资产",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/patent_assets_icon.webp",
+              "iconImage": "/item-models/A3690D00-small.webp",
               "summary": "携带专利资产撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/patent_assets.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/patent_assets.webp",
+              "image": "/item-models/A3690D00.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/patent_assets/patent_assets_icon.webp",
@@ -370,10 +375,10 @@
               "title": "勘测无人机装载匣",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/UAV_carrier/UAV_carrier_icon.webp",
+              "iconImage": "/item-models/A3690D06-small.webp",
               "summary": "携带勘测无人机装载匣撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/UAV_carrier/UAV_carrier.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/UAV_carrier/UAV_carrier.webp",
+              "image": "/item-models/A3690D06.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/UAV_carrier/UAV_carrier_icon.webp",
@@ -445,10 +450,10 @@
               "title": "B·施特劳斯，《论人工智能》",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/On_AI/On_AI_icon.webp",
+              "iconImage": "/item-models/A3690D03-small.webp",
               "summary": "携带B · 施特劳斯，《论人工智能》的副本撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/On_AI/On_AI.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/On_AI/On_AI.webp",
+              "image": "/item-models/A3690D03.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/On_AI/On_AI_icon.webp",
@@ -528,10 +533,10 @@
               "title": "可饮用芝士汉堡",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/cheese_burger_icon.webp",
+              "iconImage": "/item-models/A3690D07-small.webp",
               "summary": "携带可饮用芝士汉堡撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/cheese_burger.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/cheese_burger.webp",
+              "image": "/item-models/A3690D07.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/cheese_burger_icon.webp",
@@ -599,10 +604,10 @@
               "title": "证据文件夹",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/evidence_files_icon.webp",
+              "iconImage": "/item-models/64BFE36D-small.webp",
               "summary": "携带证据文件夹撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/evidence_files.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/evidence_files.webp",
+              "image": "/item-models/64BFE36D.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/evidence_files_icon.webp",
@@ -690,10 +695,10 @@
               "title": "个人日志：I·库兹明",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm_icon.webp",
+              "iconImage": "/item-models/64BFE36C-small.webp",
               "summary": "携带I·库兹明撰写的个人日志撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm.webp",
+              "image": "/item-models/64BFE36C.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/perimeter/collection/I_zkm/I_zkm_icon.webp",
@@ -754,10 +759,10 @@
               "title": "菌丝碎片",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_icon.webp",
+              "iconImage": "/item-models/0DA2FD95-small.webp",
               "summary": "携带菌丝碎片撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments.webp",
+              "image": "/item-models/0DA2FD95.webp",
               "logs": [
                 {
                   "id": "mycelial_fragments_01",
@@ -836,10 +841,10 @@
               "title": "真菌渗透",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_icon.webp",
+              "iconImage": "/item-models/BC6C83E7-small.webp",
               "summary": "携带真菌渗透文件撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration.webp",
+              "image": "/item-models/BC6C83E7.webp",
               "logs": [
                 {
                   "id": "Fungal_Infiltration_01",
@@ -907,10 +912,10 @@
               "title": "超越计划",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_icon.webp",
+              "iconImage": "/item-models/9E3A6378-small.webp",
               "summary": "携带超越计划撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond.webp",
+              "image": "/item-models/9E3A6378.webp",
               "logs": [
                 {
                   "id": "project_beyond_01",
@@ -1005,10 +1010,10 @@
               "title": "健康记录",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_icon.webp",
+              "iconImage": "/item-models/0DA2FD94-small.webp",
               "summary": "携带健康记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records.webp",
+              "image": "/item-models/0DA2FD94.webp",
               "logs": [
                 {
                   "id": "health_records_01",
@@ -1101,10 +1106,10 @@
               "title": "虱虫秘闻",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_icon.webp",
+              "iconImage": "/item-models/0DA2FD97-small.webp",
               "summary": "携带虱虫秘闻撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets.md",
-              "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets.webp",
+              "image": "/item-models/0DA2FD97.webp",
               "logs": [
                 {
                   "id": "tick_secrets_01",
@@ -1198,10 +1203,10 @@
               "title": "恐怖沼泽：启动",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_init_icon.webp",
+              "iconImage": "/cosmetics/1E4616CC-small.webp",
               "summary": "在恐怖沼泽完成一次疾行。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_init.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_init.webp",
+              "image": "/cosmetics/1E4616CC.webp",
               "logs": [
                 {
                   "id": "dire_marsh",
@@ -1212,17 +1217,20 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/1E4616CC-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "dire_marsh_extract",
               "title": "恐怖沼泽：撤离",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_extract_icon.webp",
+              "iconImage": "/cosmetics/FBF9C13B.webp",
               "summary": "从恐怖沼泽成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_extract.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_extract.webp"
+              "image": "/cosmetics/FBF9C13B.webp",
+              "cosmeticType": "emblem"
             }
           ]
         },
@@ -1235,10 +1243,12 @@
               "title": "探索恐怖沼泽",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/explore/explore_dire_marsh_icon.webp",
+              "iconImage": "/cosmetics/1E4616CF-small.webp",
               "summary": "完成恐怖沼泽的所有探索挑战。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/explore/explore_dire_marsh.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/explore/explore_dire_marsh.webp"
+              "image": "/cosmetics/1E4616CF.webp",
+              "bannerImage": "/cosmetics/1E4616CF-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "dire_marsh_algae_pond",
@@ -1370,10 +1380,10 @@
               "title": "B级异常材料",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/B_Anomaly_icon.webp",
+              "iconImage": "/item-models/B640A25D-small.webp",
               "summary": "携带B级异常材料撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/B_Anomaly.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/B_Anomaly.webp",
+              "image": "/item-models/B640A25D.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/B_Anomaly_icon.webp",
@@ -1435,10 +1445,10 @@
               "title": "优质虱虫奶",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/louse_milk_icon.webp",
+              "iconImage": "/item-models/B640A25E-small.webp",
               "summary": "携带优质虱虫奶撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/louse_milk.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/louse_milk.webp",
+              "image": "/item-models/B640A25E.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/louse_milk_icon.webp",
@@ -1506,10 +1516,10 @@
               "title": "青少年历史读物",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/teen_history_book/teen_history_book_icon.webp",
+              "iconImage": "/item-models/B640A25F-small.webp",
               "summary": "携带青少年历史读物的副本撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/teen_history_book/teen_history_book.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/teen_history_book/teen_history_book.webp",
+              "image": "/item-models/B640A25F.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/teen_history_book/teen_history_book_icon.webp",
@@ -1568,10 +1578,10 @@
               "title": "生物合成宠物原型",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/bio_pet_prototype/bio_pet_prototype_icon.webp",
+              "iconImage": "/item-models/B640A25C-small.webp",
               "summary": "携带生物合成宠物原型撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/bio_pet_prototype/bio_pet_prototype.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/bio_pet_prototype/bio_pet_prototype.webp",
+              "image": "/item-models/B640A25C.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/bio_pet_prototype/bio_pet_prototype_icon.webp",
@@ -1642,10 +1652,10 @@
               "title": "隐士口粮",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations_icon.webp",
+              "iconImage": "/item-models/B640A25B-small.webp",
               "summary": "携带收集隐士口粮撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations.webp",
+              "image": "/item-models/B640A25B.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations_icon.webp",
@@ -1702,10 +1712,10 @@
               "title": "脑域记录",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record_icon.webp",
+              "iconImage": "/item-models/316E11C9-small.webp",
               "summary": "携带脑域记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record.webp",
+              "image": "/item-models/316E11C9.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/brain_record/brain_record_icon.webp",
@@ -1820,10 +1830,10 @@
               "title": "情感支持毛绒玩具",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_icon.webp",
+              "iconImage": "/item-models/316E11CB-small.webp",
               "summary": "携带情感支持毛绒玩具撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy.webp",
+              "image": "/item-models/316E11CB.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_icon.webp",
@@ -1901,10 +1911,10 @@
               "title": "织虫淤结",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/worm_siltation/worm_siltation_icon.webp",
+              "iconImage": "/item-models/316E11C8-small.webp",
               "summary": "携带织虫淤结撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/worm_siltation/worm_siltation.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/worm_siltation/worm_siltation.webp",
+              "image": "/item-models/316E11C8.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/worm_siltation/worm_siltation_icon.webp",
@@ -1976,10 +1986,10 @@
               "title": "已损坏的人工智能数据日志",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_icon.webp",
+              "iconImage": "/item-models/EB0B25A9-small.webp",
               "summary": "携带已损坏的人工智能数据日志撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log.webp",
+              "image": "/item-models/EB0B25A9.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_icon.webp",
@@ -2083,10 +2093,10 @@
               "title": "恐怖沼泽（夜间）：启动",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_init/dire_marsh_night_init_icon.webp",
+              "iconImage": "/cosmetics/3A9A5116-small.webp",
               "summary": "在恐怖沼泽（夜间）完成一次疾行。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_init/dire_marsh_night_init.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_init/dire_marsh_night_init.webp",
+              "image": "/cosmetics/3A9A5116.webp",
               "logs": [
                 {
                   "id": "dire_marsh_night",
@@ -2096,17 +2106,20 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/3A9A5116-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "dire_marsh_night_extract",
               "title": "恐怖沼泽（夜间）：撤离",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_extract_icon.webp",
+              "iconImage": "/cosmetics/CD5A13F6.webp",
               "summary": "从恐怖沼泽（夜间）成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_extract.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_extract.webp"
+              "image": "/cosmetics/CD5A13F6.webp",
+              "cosmeticType": "emblem"
             }
           ]
         },
@@ -2119,10 +2132,12 @@
               "title": "探索恐怖沼泽（夜间）",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/explore/explore_dmn_icon.webp",
+              "iconImage": "/cosmetics/3A9A5114-small.webp",
               "summary": "完成恐怖沼泽（夜间）的所有探索挑战。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/explore/explore_dmn.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/explore/explore_dmn.webp"
+              "image": "/cosmetics/3A9A5114.webp",
+              "bannerImage": "/cosmetics/3A9A5114-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "dmn_algae_pond",
@@ -2254,10 +2269,10 @@
               "title": "斯克拉克研究",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_icon.webp",
+              "iconImage": "/item-models/62B4F825-small.webp",
               "summary": "携带斯克拉克研究撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research.webp",
+              "image": "/item-models/62B4F825.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_icon.webp",
@@ -2335,10 +2350,10 @@
               "title": "事件重构指南",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide_icon.webp",
+              "iconImage": "/item-models/62B4F824-small.webp",
               "summary": "携带事件重构指南撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide.webp",
+              "image": "/item-models/62B4F824.webp",
               "logs": [
                 {
                   "id": "event_refactoring_guide_log1",
@@ -2413,10 +2428,10 @@
               "title": "隔离记录",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/iso_record/iso_record_icon.webp",
+              "iconImage": "/item-models/62B4F827-small.webp",
               "summary": "携带隔离记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/iso_record/iso_record.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/iso_record/iso_record.webp",
+              "image": "/item-models/62B4F827.webp",
               "logs": [
                 {
                   "id": "iso_record_log1",
@@ -2486,10 +2501,10 @@
               "title": "V·科尔的录音",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_icon.webp",
+              "iconImage": "/item-models/62B4F826-small.webp",
               "summary": "携带V · 科尔的录音撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record.webp",
+              "image": "/item-models/62B4F826.webp",
               "logs": [
                 {
                   "id": "V_record_log1",
@@ -2568,10 +2583,10 @@
               "title": "秘密传递点消息",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/dead_end/dead_end_icon.webp",
+              "iconImage": "/item-models/62B4F821-small.webp",
               "summary": "携带疾行者地理藏宝撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/dead_end/dead_end.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/dead_end/dead_end.webp",
+              "image": "/item-models/62B4F821.webp",
               "logs": [
                 {
                   "id": "dead_end_log1",
@@ -2645,10 +2660,10 @@
               "title": "赛博艾克米疾行者外展服务",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service_icon.webp",
+              "iconImage": "/item-models/B80E0757-small.webp",
               "summary": "携带赛博艾克米疾行者外展服务撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service.webp",
+              "image": "/item-models/B80E0757.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service_icon.webp",
@@ -2732,10 +2747,10 @@
               "title": "UESC外展服务",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_icon.webp",
+              "iconImage": "/item-models/B80E0756-small.webp",
               "summary": "携带UESC外展服务撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service.webp",
+              "image": "/item-models/B80E0756.webp",
               "logs": [
                 {
                   "id": "UESC_service_log1",
@@ -2826,10 +2841,10 @@
               "title": "阿拉克尼信条",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/arachne_requiem/arachne_requiem_icon.webp",
+              "iconImage": "/item-models/05E382BB-small.webp",
               "summary": "携带阿拉克尼信条撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/arachne_requiem/arachne_requiem.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/arachne_requiem/arachne_requiem.webp",
+              "image": "/item-models/05E382BB.webp",
               "logs": [
                 {
                   "id": "arachne_requiem_log1",
@@ -2888,10 +2903,10 @@
               "title": "殖民地异常点研究",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/col_anomalous_research/col_anomalous_research_icon.webp",
+              "iconImage": "/item-models/B80E0755-small.webp",
               "summary": "携带殖民地异常点研究撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/col_anomalous_research/col_anomalous_research.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/col_anomalous_research/col_anomalous_research.webp",
+              "image": "/item-models/B80E0755.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh_night/collection/col_anomalous_research/col_anomalous_research_icon.webp",
@@ -2982,10 +2997,10 @@
               "title": "UESC异常点调查",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_anomalous_research/UESC_anomalous_research_icon.webp",
+              "iconImage": "/item-models/B80E0754-small.webp",
               "summary": "携UESC异常点调查撤离",
               "bodyFile": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_anomalous_research/UESC_anomalous_research.md",
-              "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_anomalous_research/UESC_anomalous_research.webp",
+              "image": "/item-models/B80E0754.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_anomalous_research/UESC_anomalous_research_icon.webp",
@@ -3082,10 +3097,10 @@
               "title": "前哨：启动",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_init_icon.webp",
+              "iconImage": "/cosmetics/785EEDAC-small.webp",
               "summary": "在前哨完成一次疾行。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_init.md",
-              "image": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_init.webp",
+              "image": "/cosmetics/785EEDAC.webp",
               "logs": [
                 {
                   "id": "out_post",
@@ -3096,17 +3111,20 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/785EEDAC-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "out_post_extract",
               "title": "前哨：撤离",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_extract_icon.webp",
+              "iconImage": "/cosmetics/CED6B588.webp",
               "summary": "从前哨成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_extract.md",
-              "image": "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_extract.webp"
+              "image": "/cosmetics/CED6B588.webp",
+              "cosmeticType": "emblem"
             }
           ]
         },
@@ -3119,10 +3137,12 @@
               "title": "探索前哨",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/explore/out_post_explore_icon.webp",
+              "iconImage": "/cosmetics/785EEDAF-small.webp",
               "summary": "完成前哨的所有探索挑战。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/explore/out_post_explore.md",
-              "image": "/marathon-lore/content/docs/world/out_post/explore/out_post_explore.webp"
+              "image": "/cosmetics/785EEDAF.webp",
+              "bannerImage": "/cosmetics/785EEDAF-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "out_post_airport",
@@ -3198,9 +3218,10 @@
               "count": "已完成",
               "icon": "badge",
               "summary": "欢迎来到牲_畜。",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/explore/cow_icon.webp",
+              "iconImage": "/cosmetics/2D0EDA88.webp",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/explore/cow.md",
-              "image": "/marathon-lore/content/docs/world/out_post/explore/cow.webp"
+              "image": "/cosmetics/2D0EDA88.webp",
+              "cosmeticType": "sticker"
             }
           ]
         },
@@ -3213,10 +3234,10 @@
               "title": "个人日志：里德将军",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_icon.webp",
+              "iconImage": "/item-models/9E3A6378-small.webp",
               "summary": "携带“个人日志：里德将军”撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed.webp",
+              "image": "/item-models/9E3A6378.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_icon.webp",
@@ -3312,10 +3333,10 @@
               "title": "断绝双生",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/cut_off_twins/cut_off_twins_icon.webp",
+              "iconImage": "/item-models/97A8AC08-small.webp",
               "summary": "携带断绝双生的副本撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/cut_off_twins/cut_off_twins.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/cut_off_twins/cut_off_twins.webp",
+              "image": "/item-models/97A8AC08.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/cut_off_twins/cut_off_twins_icon.webp",
@@ -3384,10 +3405,10 @@
               "title": "被没收的殖民地民俗故事",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/folk_stories/folk_stories_icon.webp",
+              "iconImage": "/item-models/9E3A637F-small.webp",
               "summary": "携带被没收的殖民地民俗故事撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/folk_stories/folk_stories.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/folk_stories/folk_stories.webp",
+              "image": "/item-models/9E3A637F.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/folk_stories/folk_stories_icon.webp",
@@ -3447,10 +3468,10 @@
               "title": "欢迎包",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/welcome_pack_icon.webp",
+              "iconImage": "/item-models/9E3A637A-small.webp",
               "summary": "携带欢迎包撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/welcome_pack.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/welcome_pack.webp",
+              "image": "/item-models/9E3A637A.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/welcome_pack_icon.webp",
@@ -3530,10 +3551,10 @@
               "title": "殖民地安全报告",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/col_security_report/col_security_report_icon.webp",
+              "iconImage": "/item-models/9E3A6379-small.webp",
               "summary": "携带殖民地安全报告撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/col_security_report/col_security_report.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/col_security_report/col_security_report.webp",
+              "image": "/item-models/9E3A6379.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/col_security_report/col_security_report_icon.webp",
@@ -3620,10 +3641,10 @@
               "title": "异种活检",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/heterologous_biopsy/heterologous_biopsy_icon.webp",
+              "iconImage": "/item-models/EC3B0CE1-small.webp",
               "summary": "携带异种活检撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/heterologous_biopsy/heterologous_biopsy.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/heterologous_biopsy/heterologous_biopsy.webp",
+              "image": "/item-models/EC3B0CE1.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/heterologous_biopsy/heterologous_biopsy_icon.webp",
@@ -3715,10 +3736,10 @@
               "title": "真理蠕虫.exe",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/truth_worm_icon.webp",
+              "iconImage": "/item-models/EC3B0CE2-small.webp",
               "summary": "携带真理蠕虫.exe文件撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/truth_worm.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/truth_worm.webp",
+              "image": "/item-models/EC3B0CE2.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/truth_worm_icon.webp",
@@ -3799,10 +3820,10 @@
               "title": "监控记录",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device_icon.webp",
+              "iconImage": "/item-models/9E3A637E-small.webp",
               "summary": "携带监控记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device.webp",
+              "image": "/item-models/9E3A637E.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device_icon.webp",
@@ -3881,10 +3902,10 @@
               "title": "共享噩梦现象学",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_icon.webp",
+              "iconImage": "/item-models/EC3B0CE3-small.webp",
               "summary": "携带共享噩梦现象学记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare.webp",
+              "image": "/item-models/EC3B0CE3.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_icon.webp",
@@ -3971,10 +3992,10 @@
               "title": "档案公告记录",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_icon.webp",
+              "iconImage": "/item-models/9E3A637B-small.webp",
               "summary": "携带档案公告记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement.md",
-              "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement.webp",
+              "image": "/item-models/9E3A637B.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_icon.webp",
@@ -4055,10 +4076,10 @@
               "title": "低温档案室：启动",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_init_icon.webp",
+              "iconImage": "/cosmetics/0AF23206-small.webp",
               "summary": "在低温档案室完成一次疾行。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_init.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_init.webp",
+              "image": "/cosmetics/0AF23206.webp",
               "logs": [
                 {
                   "id": "cryo_archive",
@@ -4069,17 +4090,20 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "bannerImage": "/cosmetics/0AF23206-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "cryo_archive_extract",
               "title": "低温档案室：撤离",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_extract_icon.webp",
+              "iconImage": "/cosmetics/A1D062CC.webp",
               "summary": "从低温档案室成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_extract.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_extract.webp"
+              "image": "/cosmetics/A1D062CC.webp",
+              "cosmeticType": "emblem"
             }
           ]
         },
@@ -4092,10 +4116,12 @@
               "title": "探索低温档案室",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/explore/cryo_archive_explore_icon.webp",
+              "iconImage": "/cosmetics/0AF23207-small.webp",
               "summary": "完成低温档案室的所有探索挑战。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/explore/cryo_archive_explore.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/explore/cryo_archive_explore.webp"
+              "image": "/cosmetics/0AF23207.webp",
+              "bannerImage": "/cosmetics/0AF23207-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "cryo_archive_control",
@@ -4227,10 +4253,10 @@
               "title": "远征名单",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_icon.webp",
+              "iconImage": "/item-models/2D05F760-small.webp",
               "summary": "携带远征名单撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list.webp",
+              "image": "/item-models/2D05F760.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_icon.webp",
@@ -4325,10 +4351,10 @@
               "title": "UESC马拉松号模型",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/uesc_marathon_model_icon.webp",
+              "iconImage": "/item-models/4B07A9F8-small.webp",
               "summary": "携带UESC马拉松号模型撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/uesc_marathon_model.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/uesc_marathon_model.webp",
+              "image": "/item-models/4B07A9F8.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_marathon_model/uesc_marathon_model_icon.webp",
@@ -4429,10 +4455,10 @@
               "title": "低温保护剂",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection_icon.webp",
+              "iconImage": "/item-models/4B07A9FA-small.webp",
               "summary": "携带低温保护剂单位撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection.webp",
+              "image": "/item-models/4B07A9FA.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection_icon.webp",
@@ -4488,10 +4514,10 @@
               "title": "UESC战术记录",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_tatical_record/uesc_tatical_record_icon.webp",
+              "iconImage": "/item-models/2D05F762-small.webp",
               "summary": "携带UESC战术记录撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_tatical_record/uesc_tatical_record.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_tatical_record/uesc_tatical_record.webp",
+              "image": "/item-models/2D05F762.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/uesc_tatical_record/uesc_tatical_record_icon.webp",
@@ -4599,10 +4625,10 @@
               "title": "编译者踪迹",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/compiler_trace/compiler_trace_icon.webp",
+              "iconImage": "/item-models/2B0E2A88-small.webp",
               "summary": "携带编译者踪迹撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/compiler_trace/compiler_trace.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/compiler_trace/compiler_trace.webp",
+              "image": "/item-models/2B0E2A88.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/compiler_trace/compiler_trace_icon.webp",
@@ -4657,10 +4683,10 @@
               "title": "伯纳德·施特劳斯日志",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record_icon.webp",
+              "iconImage": "/item-models/4B07A9FB-small.webp",
               "summary": "携带伯纳德 · 施特劳斯日志撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record.webp",
+              "image": "/item-models/4B07A9FB.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record_icon.webp",
@@ -4746,10 +4772,10 @@
               "title": "未知幻梦",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/unknown_dream/unknown_dream_icon.webp",
+              "iconImage": "/item-models/4475F288-small.webp",
               "summary": "携带未知幻梦撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/unknown_dream/unknown_dream.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/unknown_dream/unknown_dream.webp",
+              "image": "/item-models/4475F288.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/unknown_dream/unknown_dream_icon.webp",
@@ -4804,10 +4830,10 @@
               "title": "加密公报",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/encrypted_bulletin/encrypted_bulletin_icon.webp",
+              "iconImage": "/item-models/2D05F761-small.webp",
               "summary": "携带加密公报撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/encrypted_bulletin/encrypted_bulletin.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/encrypted_bulletin/encrypted_bulletin.webp",
+              "image": "/item-models/2D05F761.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/encrypted_bulletin/encrypted_bulletin_icon.webp",
@@ -4895,10 +4921,10 @@
               "title": "个人日志：U·派克",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_icon.webp",
+              "iconImage": "/item-models/2D05F763-small.webp",
               "summary": "收集尤利西斯 · 派克撰写的个人日志。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike.webp",
+              "image": "/item-models/2D05F763.webp",
               "logs": [
                 {
                   "icon": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_icon.webp",
@@ -5056,9 +5082,9 @@
               "count": "已完成",
               "icon": "badge",
               "summary": "带着人工智能子程序[低温维护室01]撤离",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_icon.webp",
+              "iconImage": "/item-models/CD5C2EA1-small.webp",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_01.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess.webp"
+              "image": "/item-models/CD5C2EA1.webp"
             },
             {
               "id": "vault_02",
@@ -5066,9 +5092,9 @@
               "count": "已完成",
               "icon": "badge",
               "summary": "带着人工智能子程序[发电机室02]撤离",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_icon.webp",
+              "iconImage": "/item-models/CD5C2EA1-small.webp",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_02.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess.webp"
+              "image": "/item-models/CD5C2EA1.webp"
             },
             {
               "id": "vault_03",
@@ -5076,9 +5102,9 @@
               "count": "已完成",
               "icon": "badge",
               "summary": "带着人工智能子程序[泵站03]撤离",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_icon.webp",
+              "iconImage": "/item-models/CD5C2EA1-small.webp",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_03.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess.webp"
+              "image": "/item-models/CD5C2EA1.webp"
             },
             {
               "id": "vault_04",
@@ -5086,9 +5112,9 @@
               "count": "已完成",
               "icon": "badge",
               "summary": "带着人工智能子程序[低温监控04]撤离",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_icon.webp",
+              "iconImage": "/item-models/CD5C2EA1-small.webp",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_04.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess.webp"
+              "image": "/item-models/CD5C2EA1.webp"
             },
             {
               "id": "vault_05",
@@ -5096,9 +5122,9 @@
               "count": "已完成",
               "icon": "badge",
               "summary": "带着人工智能子程序[秘密货舱05]撤离",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_icon.webp",
+              "iconImage": "/item-models/CD5C2EA1-small.webp",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_05.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess.webp"
+              "image": "/item-models/CD5C2EA1.webp"
             },
             {
               "id": "vault_06",
@@ -5106,9 +5132,9 @@
               "count": "已完成",
               "icon": "badge",
               "summary": "带着人工智能子程序[低温实验室06]撤离",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_icon.webp",
+              "iconImage": "/item-models/CD5C2EA1-small.webp",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess_06.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/cryo_archive_vault/sub_subcess.webp"
+              "image": "/item-models/CD5C2EA1.webp"
             },
             {
               "id": "DNA_access",
@@ -5127,70 +5153,77 @@
               "title": "斯费特杀手：暴徒",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_vandal_icon.webp",
+              "iconImage": "/item-models/621A0009-small.webp",
               "summary": "在撤离模式中，使用暴徒外壳消灭一名编译者并从低温档案室撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_vandal.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_vandal.webp"
+              "showroom": true,
+              "image": "/item-models/621A0009.webp"
             },
             {
               "id": "sphet_killer_triage",
               "title": "斯费特杀手：救援",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_triage_icon.webp",
+              "iconImage": "/item-models/4E90E453-small.webp",
               "summary": "在撤离模式中，使用救援外壳消灭一名编译者并从低温档案室撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_triage.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_triage.webp"
+              "showroom": true,
+              "image": "/item-models/4E90E453.webp"
             },
             {
               "id": "sphet_killer_destroyer",
               "title": "斯费特杀手：毁灭者",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_destroyer_icon.webp",
+              "iconImage": "/item-models/7E584787-small.webp",
               "summary": "在撤离模式中，使用毁灭者外壳消灭一名编译者并从低温档案室撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_destroyer.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_destroyer.webp"
+              "showroom": true,
+              "image": "/item-models/7E584787.webp"
             },
             {
               "id": "sphet_killer_assassin",
               "title": "斯费特杀手：刺客",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_assassin_icon.webp",
+              "iconImage": "/item-models/A62F484E-small.webp",
               "summary": "在撤离模式中，使用刺客外壳消灭一名编译者并从低温档案室撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_assassin.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_assassin.webp"
+              "showroom": true,
+              "image": "/item-models/A62F484E.webp"
             },
             {
               "id": "sphet_killer_thief",
               "title": "斯费特杀手：盗贼",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_thief_icon.webp",
+              "iconImage": "/item-models/9521F481-small.webp",
               "summary": "在撤离模式中，使用盗贼外壳消灭一名编译者并从低温档案室撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_thief.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_thief.webp"
+              "showroom": true,
+              "image": "/item-models/9521F481.webp"
             },
             {
               "id": "sphet_killer_recon",
               "title": "斯费特杀手：侦察",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_recon_icon.webp",
+              "iconImage": "/item-models/4E1930EE-small.webp",
               "summary": "在撤离模式中，使用侦察外壳消灭一名编译者并从低温档案室撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_recon.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_recon.webp"
+              "showroom": true,
+              "image": "/item-models/4E1930EE.webp"
             },
             {
               "id": "sphet_killer_sentinel",
               "title": "斯费特杀手：哨兵",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_sentinel_icon.webp",
+              "iconImage": "/item-models/170F6D41-small.webp",
               "summary": "在撤离模式中，使用哨兵外壳消灭一名编译者并从低温档案室撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_sentinel.md",
-              "image": "/marathon-lore/content/docs/world/cryo_archive/sphet_killer/sphet_killer_sentinel.webp"
+              "showroom": true,
+              "image": "/item-models/170F6D41.webp"
             }
           ]
         }
@@ -5210,10 +5243,10 @@
               "title": "对抗意图",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/world/threats/UESC/adversarial_intent_icon.webp",
+              "iconImage": "/item-models/6817C98E-small.webp",
               "summary": "完成15项UESC挑战",
               "bodyFile": "/marathon-lore/content/docs/world/threats/UESC/adversarial_intent.md",
-              "image": "/marathon-lore/content/docs/world/threats/UESC/adversarial_intent.webp"
+              "image": "/item-models/6817C98E.webp"
             },
             {
               "id": "uesc_casualties",
@@ -5459,7 +5492,7 @@
               "id": "tick_queen",
               "title": "虱虫女王",
               "count": "已完成",
-              "summary": "消灭一名虱虫女王",
+              "summary": "消灭一名虱虫女王。",
               "logs": [
                 {
                   "id": "perimeter_tick_queen",
@@ -5470,7 +5503,12 @@
                     "疾行者指南"
                   ]
                 }
-              ]
+              ],
+              "icon": "badge",
+              "bodyFile": "/marathon-lore/content/docs/world/threats/Tauceti_animal/extinction_protocol.md",
+              "image": "/cosmetics/8DF03CEB.webp",
+              "iconImage": "/cosmetics/8DF03CEB.webp",
+              "cosmeticType": "emblem"
             }
           ]
         },

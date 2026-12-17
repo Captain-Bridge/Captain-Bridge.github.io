@@ -4,7 +4,7 @@
   "icon": "/marathon-lore/assets/images/icons/activities.svg",
   "summary": "不定期更新的活动。",
   "sections": [
-   {
+    {
       "id": "year_1",
       "title": "第一年",
       "icon": "/marathon-lore/assets/images/icons/activities.svg",
@@ -18,40 +18,43 @@
               "title": "破库者",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_icon.webp",
+              "iconImage": "/cosmetics/32316EA2.webp",
               "summary": "游玩破库者",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker.webp"
+              "image": "/cosmetics/32316EA2.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "vault_breaker_learner",
               "title": "学徒破库者",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_learner_icon.webp",
+              "iconImage": "/cosmetics/44F23962-small.webp",
               "summary": "在破库者活动中破解保险库01或保险库02并成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_learner.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_learner.webp"
+              "image": "/cosmetics/44F23962.webp",
+              "bannerImage": "/cosmetics/44F23962-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "vault_breaker_qualified",
               "title": "认证破库者",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_qualified_icon.webp",
+              "iconImage": "/item-models/B0BF707F-small.webp",
               "summary": "在破库者活动中破解保险库03或保险库05并成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_qualified.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_qualified.webp"
+              "image": "/item-models/B0BF707F.webp"
             },
             {
               "id": "vault_breaker_master",
               "title": "大师破库者",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_master_icon.webp",
+              "iconImage": "/item-models/88DDCAA2-small.webp",
               "summary": "在破库者活动中破解保险库7并成功撤离。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_master.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_master.webp"
+              "image": "/item-models/88DDCAA2.webp"
             }
           ]
         },
@@ -64,50 +67,55 @@
               "title": "代码兑换者",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer_icon.webp",
+              "iconImage": "/cosmetics/D3613195.webp",
               "summary": "在bung.ie/crewup激活“组队”代码",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer.webp"
+              "image": "/cosmetics/D3613195.webp",
+              "cosmeticType": "sticker"
             },
             {
               "id": "team_goal",
               "title": "小队目标",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal_icon.webp",
+              "iconImage": "/cosmetics/51C15759.webp",
               "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，完成团队目标。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal.webp"
+              "image": "/cosmetics/51C15759.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "Escape_Together",
               "title": "联手逃脱",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together_icon.webp",
+              "iconImage": "/item-models/0F354AE5-small.webp",
               "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队撤离。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Escape_Together.webp"
+              "image": "/item-models/0F354AE5.webp"
             },
             {
               "id": "powerful_partnership",
               "title": "强强联手",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership_icon.webp",
+              "iconImage": "/cosmetics/415902B5-small.webp",
               "summary": "在远征中，与一名值得信赖的疾行者（疾行者连接）组队，收集闪刷加成。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership.webp"
+              "image": "/cosmetics/415902B5.webp",
+              "bannerImage": "/cosmetics/415902B5-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "successful_Robbery",
               "title": "成功盗劫",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery_icon.webp",
+              "iconImage": "/item-models/3F2009C1-small.webp",
               "summary": "与一名值得信赖的疾行者（疾行者连接）组队，成功完成远征中的挑战疾行。",
               "bodyFile": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery.md",
-              "image": "/marathon-lore/content/docs/activities/year_1/crew_up/successful_Robbery.webp"
+              "showroom": true,
+              "image": "/item-models/3F2009C1.webp"
             },
             {
               "id": "Extinction_team",
@@ -120,7 +128,7 @@
               "image": "/marathon-lore/content/docs/activities/year_1/crew_up/Extinction_team.webp"
             }
           ]
-        }      
+        }
       ]
     }
   ]

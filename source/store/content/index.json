@@ -1,1 +1,11 @@
-[{"id":"store","title":"商店","count":"更新至2026年8月15日","icon":"/store/assets/images/icons/store.svg","summary":"浏览藏品与组合包。","module":"/store/content/modules/store.json","view":"store"}]
+[
+  {
+    "id": "store",
+    "title": "商店",
+    "count": "234 件商店藏品",
+    "icon": "/store/assets/images/icons/store.svg",
+    "summary": "收录游戏内标注商店来源的外观。组合包与价格为历史记录，当前轮换以游戏内为准。",
+    "module": "/store/content/modules/store.json",
+    "view": "store"
+  }
+]

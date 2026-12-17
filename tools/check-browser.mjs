@@ -61,7 +61,13 @@ const routes = [
   ['home', '/', '.shell'], ['news', '/news/', '.article-card'],
   ['article', '/news/articles/marathon-update-1-1-0/', '.story-content'],
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
+  ['lore-artwork', '/marathon-lore/#marathon-lore/force/cyac/sponsor_kit/cyac_randal/__variant_b', '.visual-media.showroom img[src="/item-models/BFCD7ED3.webp"]'],
+  ['store-artwork', '/store/#catalog/Alatavectus_Recon', '.store-detail-visual.showroom img[src="/item-models/D34B20FA.webp"]'],
+  ['lore-profile', '/marathon-lore/#marathon-lore/runner/rook/welcome_center/mainly_rook/__variant_b', '.profile-art.background img[src="/cosmetics/3A077DA0-wide.webp"]'],
+  ['store-sticker', '/store/#catalog/white_rabbit_recon_bundle_Unrestrained', '.store-detail-visual[data-group="sticker"] img'],
+  ['store-style', '/store/#catalog/Cyber_Red_Blade_retaliator_LMG', '.store-detail-visual.showroom img[src="/item-models/15E22ADB.webp"]'],
   ['lore-detail', '/marathon-lore/#marathon-lore/loot/weapon/secret_collection/biotoxic_disinjector/__variant_b', '.detail-copy'],
+  ['lore-collection', '/marathon-lore/#marathon-lore/world/perimeter/perimeter_collection/vacuum_tree/__variant_b', '.visual-media img[src="/item-models/A3690D01.webp"]'],
   ['lore-title', '/marathon-lore/#marathon-lore/career/titles/spy_master/masterpiece/__variant_b', '.visual-media img'],
   ['lore-recording', '/marathon-lore/#marathon-lore/world/perimeter/perimeter_collection/vacuum_tree/vacuum_tree_log1', '.detail-copy.terminal'],
   ['lore-ranked', '/marathon-lore/#marathon-lore/season/rating/season_one_skin', '.entry-card'],
@@ -69,6 +75,7 @@ const routes = [
   ['tags', '/marathon-lore/#marathon-lore/tags', '.tag-item'],
   ['flash-boosts', '/flash-boosts/', '.boost-card'],
   ['equipment', '/equipment/', '.gear-row'],
+  ['atlas', '/map/', '.map-plane[data-renderer]'],
   ['factions', '/factions/', '.fac-node[aria-pressed="true"]'],
   ['store', '/store/', '.store-card'], ['bundles', '/store/#bundles', '.store-bundle-card'],
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
@@ -97,6 +104,9 @@ try {
       }
       try {
         await client.send('Page.enable');
+        // Hidden headless tabs suspend animation frames during rapid route changes.
+        await client.send('Page.bringToFront');
+        await client.send('Emulation.setFocusEmulationEnabled', { enabled: true });
         await client.send('Runtime.enable');
         await client.send('Log.enable');
         await client.send('Network.enable');
@@ -131,6 +141,39 @@ try {
               getComputedStyle(inner).scrollbarColor === 'rgb(' + thumb + ') rgb(' + track + ')';
           })()`);
           if (!themedScrollbars) errors.push('Page or inner scrollbar did not use the shared theme');
+        }
+        if (ready && name === 'lore-profile') {
+          const contained = await evaluate(`(async () => {
+            const art = document.querySelector('.profile-art');
+            const images = [...art.querySelectorAll('img')];
+            await Promise.all(images.map(image => image.decode()));
+            return images.length === 2 && art.parentElement.clientHeight >= art.offsetHeight &&
+              art.scrollWidth <= art.clientWidth && images[0].getBoundingClientRect().bottom <= images[1].getBoundingClientRect().top;
+          })()`);
+          if (!contained) errors.push('Archive portrait and banner do not fit their panel');
+        }
+        if (ready && name === 'store-sticker') {
+          const single = await evaluate(`(async () => {
+            const image = document.querySelector('.store-detail-image img');
+            await image.decode();
+            return image.naturalWidth === 512 && image.naturalHeight === 256 &&
+              document.querySelector('.store-acquisition-note') && !document.querySelector('.store-price');
+          })()`);
+          if (!single) errors.push('Expected the individual Unrestrained preview and bundle-only label');
+        }
+        if (ready && ['lore-artwork', 'store-artwork', 'store-style'].includes(name)) {
+          const fits = await evaluate(`(async () => {
+            const frame = document.querySelector('.showroom');
+            const image = frame.querySelector('img');
+            await image.decode();
+            const box = frame.getBoundingClientRect();
+            const art = image.getBoundingClientRect();
+            return !frame.querySelector('button') && image.naturalWidth > 0 &&
+              getComputedStyle(image).objectFit === 'contain' &&
+              art.width > 0 && art.height > 0 && art.left >= box.left - 1 &&
+              art.right <= box.right + 1 && art.bottom <= box.bottom + 1;
+          })()`);
+          if (!fits) errors.push('Expected a complete model preview without image controls');
         }
         if (ready && name === 'lore-title') {
           if (!await waitFor(`document.querySelector('.visual-media img').naturalWidth > 0`)) {
@@ -192,8 +235,36 @@ try {
         }
         if (ready && (name === 'store' || name === 'bundles')) {
           const columns = await evaluate(`getComputedStyle(document.querySelector('.store-grid')).gridTemplateColumns.trim().split(/\\s+/).length`);
-          const expected = width > 1000 ? 4 : width > 700 ? 2 : 1;
+          const expected = width > 1000 ? 4 : width > 700 ? 3 : 2;
           if (columns !== expected) errors.push(`Store grid has ${columns} columns; expected ${expected}`);
+          if (name === 'store') {
+            const filtered = await evaluate(`(() => {
+              const cards = () => [...document.querySelectorAll('.store-card:not([hidden])')];
+              const search = document.querySelector('.shop-search input');
+              const type = q => { search.value = q; search.dispatchEvent(new Event('input')); };
+              if (cards().length !== 234) return 'Wrong source catalog count';
+              document.querySelector('[data-shop-pick="sticker"]').click();
+              if (cards().length !== 29 || cards().some(c => c.dataset.group !== 'sticker')) return 'Sticker filter failed';
+              type('软柿子');
+              if (cards().length !== 1 || cards()[0].querySelector('.store-price,.shop-exclusive')) return 'Unverified price or acquisition';
+              type('ZZ_NO_MATCH');
+              if (cards().length || document.querySelector('.shop-empty').hidden) return 'Store empty state failed';
+              document.querySelector('.shop-empty button').click();
+              document.querySelector('[data-shop-group="background"]').click();
+              type('酸蚀深渊');
+              if (cards().length !== 1 || !cards()[0].querySelector('img[src$="-wide.webp"]')) return 'Banner search failed';
+              cards()[0].click();
+              return '';
+            })()`);
+            if (filtered) errors.push(filtered);
+            if (!await waitFor(`Boolean(document.querySelector('.store-detail-banner img') && document.querySelector('.store-detail-image img'))`)) {
+              errors.push('Missing profile compositions');
+            } else {
+              await evaluate(`document.querySelector('.shop-return').click()`);
+              if (!await waitFor(`document.querySelector('.shop-search input')?.value === '酸蚀深渊' && document.querySelectorAll('.store-card:not([hidden])').length === 1`)) errors.push('Store filters lost on return');
+              await evaluate(`{ const input = document.querySelector('.shop-search input'); input.value = ''; input.dispatchEvent(new Event('input')); document.querySelector('[data-shop-group="all"]').click(); window.scrollTo(0,0); }`);
+            }
+          }
         }
         if (name === 'classic') {
           const terminal = await evaluate(`({width:document.querySelector('.terminal-screen').getBoundingClientRect().width,color:getComputedStyle(document.querySelector('.terminal-body')).color,font:getComputedStyle(document.querySelector('.terminal-body')).fontFamily})`);
@@ -285,6 +356,24 @@ try {
             }
             const shot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
             await fs.writeFile(path.join(output, `${name}-detail-${width}.png`), Buffer.from(shot.data, 'base64'));
+            if (name === 'store') {
+              await evaluate('history.back()');
+              if (!await waitFor(`Boolean(document.querySelector('.store-grid'))`)) {
+                errors.push('Browser back did not reopen the store');
+              } else {
+                await evaluate(`document.querySelector('[data-shop-pick="sticker"]').click()`);
+                const top = await evaluate(`(() => {
+                  const card = document.querySelector('[data-store-id="cosmetic_6F114FD0"]');
+                  card.scrollIntoView({block:'center'});
+                  const y = scrollY;
+                  card.click();
+                  return y;
+                })()`);
+                if (!await waitFor(`Boolean(document.querySelector('.store-detail-visual'))`)) errors.push('Sticker detail failed');
+                await evaluate('history.back()');
+                if (!await waitFor(`document.querySelector('[data-shop-group="sticker"]')?.getAttribute('aria-pressed') === 'true' && Math.abs(scrollY - ${top}) < 2`)) errors.push('Store position lost on browser back');
+              }
+            }
           }
           if (name === 'news') {
             const cardLinks = `[...document.querySelectorAll('.article-title a')].map(link => link.href)`;
@@ -316,6 +405,294 @@ try {
               if (!await waitFor(`document.querySelectorAll('#series-switch button')[${index}]?.getAttribute('aria-pressed')==='true' && Boolean(document.querySelector('#terminal-body .doc-section'))`)) errors.push(`Classic series ${index + 1} failed`);
             }
           }
+        }
+        if (ready && name === 'atlas') {
+          const overview = await evaluate(`(async () => {
+            const el = selector => document.querySelector(selector);
+            const count = selector => document.querySelectorAll(selector).length;
+            const tick = () => new Promise(resolve => setTimeout(() => requestAnimationFrame(resolve), 65));
+            if (el('.site-navigation [aria-current="page"]').pathname !== '/map/') return 'Missing active map navigation';
+            if (count('.zone-tabs a') !== 6 || !count('.pin.named:not([hidden])')) return 'Missing map selector or labels';
+            if (!el('.structure .model-tools')?.offsetWidth || !el('[data-model=outside][aria-pressed=true]') ||
+                el('.floor-controls').offsetWidth || el('.model-tools').scrollWidth > el('.model-tools').clientWidth + 1)
+              return 'Default building view is unavailable or obstructed';
+            for (let i=0; i<180 && !el('.scene-loading').hidden; i++)
+              await new Promise(done=>setTimeout(done,65));
+            await tick();
+            const files=performance.getEntriesByType('resource').map(r=>r.name);
+            if (!el('.model-texture[aria-pressed=true]') || el('.map-plane canvas').hidden ||
+              !files.some(name=>name.includes('.paint.webp')) || !files.some(name=>name.includes('.land.webp')))
+              return 'Default 3D overview is missing game materials';
+            if (innerWidth<=1000) el('.open-list').click();
+            const search=el('#model-query');
+            if (!search.offsetWidth || !el('[data-layer-key=hazard][aria-pressed=false]')) return 'Initial filter state';
+            el('#pin-none').click();
+            el('[data-layer-key=DCON]').click();
+            if (count('.model-sites .point-node')!==4 || count('.pin')!==4) return 'Independent facility filters';
+            search.value='TAD';
+            search.dispatchEvent(new Event('input'));
+            if (count('.model-sites .point-node')!==15) return 'TAD search failed';
+            el('.model-sites .point-node').click();
+            await tick();
+            if (el('.point-card').hidden || !el('.point-card h2').textContent.includes('目标锁定装置') ||
+                !location.search.includes('site=')) return 'Incorrect 3D details or share URL';
+            el('#pin-found').click();
+            if(!el('.model-sites .visited[aria-current]')) return 'Unable to record explored points';
+            el('#pin-hide-found').click();
+            if(count('.model-sites .point-node')!==14) return 'Could not hide explored point';
+            el('#pin-hide-found').click();
+            el('.model-sites .visited').click();
+            el('#pin-found').click();
+            el('#pin-near').click();
+            if (el('.pin-group').hidden || !el('.pin-group-items button small')?.textContent.includes(' m'))
+              return 'Missing distance and height for nearby points';
+            el('.pin-group-items button').click();
+            if (el('.point-card').hidden || !el('.pin[aria-current]')) return 'Missing nearby position';
+            el('.point-cut').click();
+            if (!el('[data-look=top][aria-pressed=true]') || !location.search.includes('at=point'))
+              return 'Cannot reveal the selected location under the roof';
+            el('#model-back').click();
+            el('#pin-all').click();
+            await tick();
+            const cluster=el('.pin[data-count]:not([hidden])');
+            if(!cluster) return 'Missing map clusters';
+            cluster.click();
+            if (el('.pin-group').hidden || count('.pin-group-items button')!==+cluster.dataset.count)
+              return 'Unable to inspect stacked points';
+            const oldWidth=el('.map-scale span').style.width;
+            const oldScaleLabel=el('.map-scale').textContent;
+            el('#pin-expand').click();
+            await tick();
+            if (!el('.pin-group').hidden || (oldWidth===el('.map-scale span').style.width &&
+                oldScaleLabel===el('.map-scale').textContent)) return 'Cluster did not zoom in';
+            el('#model-reset').click();
+            el('#pin-main').click();
+            return '';
+          })()`);
+          if (overview) errors.push(overview);
+          const issue = await evaluate(`(async () => {
+            const el = selector => document.querySelector(selector);
+            const count = selector => document.querySelectorAll(selector).length;
+            const tick = () => new Promise(resolve => setTimeout(() => requestAnimationFrame(resolve), 65));
+            el('#experience').click();
+            await tick();
+            if (!el('#walkable[aria-pressed=true]') || !el('.floor-controls').offsetWidth)
+              return 'Could not switch to the walkable guide';
+            if (innerWidth <= 1000) {
+              if (!el('.open-list').offsetWidth) return 'Missing mobile index';
+              el('.open-list').click();
+            }
+            const field = el('#poi-query');
+            if (!field.offsetWidth) return 'Hidden map search';
+            field.value = '储水库仓库';
+            field.dispatchEvent(new Event('input'));
+            if (count('.poi-results button') !== 1) return 'Search across map layers failed';
+            el('.poi-results button').click();
+            await tick();
+            if (el('.point-card').hidden || !location.search.includes('point=') || !el('.pin[aria-current]')) return 'Point selection failed';
+            if (innerWidth <= 1000 && el('.atlas-index').offsetWidth) return 'Index covered the point card';
+            el('.close-card').click();
+            if (location.search.includes('point=')) return 'Stale point link';
+            field.value = '';
+            field.dispatchEvent(new Event('input'));
+            const exits = el('.poi-kinds [data-type=exit]');
+            exits.click();
+            if (exits.getAttribute('aria-pressed') !== 'true') return 'Extraction filter did not toggle';
+            el('#view-top').click();
+            el('#scene-mode').click();
+            for (let i=0; i<120 && !el('#scene-mode[aria-pressed=true]'); i++)
+              await new Promise(done => setTimeout(done,50));
+            if (!el('#scene-mode[aria-pressed=true]') || !el('.map-height').offsetWidth) return 'Failed to load scene on demand';
+            el('[data-action=rotate]').click();
+            el('#ceiling').value = '-10';
+            el('#ceiling').dispatchEvent(new Event('input'));
+            await tick();
+            if (!el('#view-top[aria-pressed=true]') || !el('#scene-mode[aria-pressed=true]') ||
+              !el('.map-height output').textContent.includes('-10')) return 'Floor cut or view toggle failed';
+            el('[data-action=reset]').click();
+            await tick();
+            if (el('.map-height output').textContent !== '全部' || el('#walkable[aria-pressed=true]')) return 'View reset failed';
+            const totals = el('#result-total').textContent;
+            el('#pin-toggle').click();
+            if (el('.map-pins').offsetWidth || el('#result-total').textContent !== totals) return 'Marker visibility changed the filters';
+            const plane = el('.map-plane');
+            const rect = plane.getBoundingClientRect();
+            const scale = () => el('.map-scale span').style.width;
+            const before = scale();
+            plane.dispatchEvent(new MouseEvent('dblclick', {
+              clientX: rect.x + rect.width * .5, clientY: rect.y + rect.height * .5, bubbles: true,
+            }));
+            await tick();
+            if (before === scale()) return 'Cannot pick a surface to orbit';
+            el('#view-fly').click();
+            await tick();
+            if (!el('#view-fly[aria-pressed=true]') || el('.map-scale').offsetWidth ||
+                document.activeElement !== plane) return 'Free flight was not activated';
+            if (innerWidth <= 1000 && !el('.fly-stick').offsetWidth) return 'Missing mobile flight controls';
+            el('#pin-toggle').click();
+            el('[data-action=reset]').click();
+            await tick();
+            if (!el('#view-3d[aria-pressed=true]') || !el('.map-pins').offsetWidth || el('.fly-stick').offsetWidth)
+              return 'Could not leave flight mode';
+            el('#walkable').click();
+            await tick();
+            exits.click();
+            const oldScale = scale();
+            const pin = el('.pin[title^="单独查看"]:not([hidden])');
+            if (!pin) return 'No visible landmark marker';
+            pin.click();
+            await tick();
+            const area = () => new URL(location.href).searchParams.get('area');
+            if (el('.region-bar').hidden || area() !== pin.dataset.id || !el('.region-name').offsetWidth)
+              return 'Landmark did not open from a map marker';
+            const floor = () => el('.floor-current').textContent;
+            const original = floor();
+            if (!original.includes(' m') || el('.result-heading h3').textContent !== '区域内点位')
+              return 'Missing local navigation level';
+            el(el('.floor-up').disabled ? '.floor-down' : '.floor-up').click();
+            await tick();
+            if (original===floor()) return 'Could not change navigation level';
+            el('.floor-all').click();
+            if (!el('.floor-all[aria-pressed=true]')) return 'Could not restore all levels';
+            el('.region-next').click();
+            await tick();
+            if (!area() || area() === pin.dataset.id) return 'Cannot switch landmarks';
+            plane.dispatchEvent(new KeyboardEvent('keydown', {key:'[',bubbles:true}));
+            el('.region-info').click();
+            await tick();
+            if (area() !== pin.dataset.id || el('.point-card').hidden || !location.search.includes('point='))
+              return 'Regional details or link lost';
+            plane.dispatchEvent(new KeyboardEvent('keydown', {key:'Escape',bubbles:true}));
+            if (area() !== pin.dataset.id || !el('.point-card').hidden || location.search.includes('point='))
+              return 'Escape should dismiss details without leaving the region';
+            el('#scene-mode').click();
+            el('#material-toggle').click();
+            await tick();
+            if (!el('#material-toggle[aria-pressed=false]')) return 'Could not turn off materials';
+            el('#material-toggle').click();
+            el('.region-exit').click();
+            await tick();
+            if (!el('.region-bar').hidden || area() || new URL(location.href).searchParams.has('point') ||
+                scale() !== oldScale || !el('.point-card').hidden)
+              return 'Full map did not restore the previous view';
+            if (el('.map-plane canvas').getContext('webgl2')?.getError()) return 'WebGL error drawing map';
+            return '';
+          })()`);
+          if (issue) errors.push(issue);
+          const routing = await evaluate(`(async () => {
+            const el = s => document.querySelector(s);
+            const tick = () => new Promise(resolve => setTimeout(() => requestAnimationFrame(resolve), 65));
+            const pick = (key, id) => {
+              const input = el('#route-' + key);
+              input.value = id;
+              input.dispatchEvent(new Event('change'));
+            };
+            const read = () => new URL(location.href).searchParams.get('route');
+            el('#routes-toggle').click();
+            for (let i=0; i<70 && el('#route-from').disabled; i++) await tick();
+            await tick();
+            if (!el('.routing .route-panel')?.offsetWidth || !el('.trace').getAttribute('d') ||
+              !el('.route-label.endpoint') || el('.map-pins').offsetWidth) return 'Route view failed to open';
+            if (el('.route-panel').scrollWidth > el('.route-panel').clientWidth + 1)
+              return 'Route planner overflows the page';
+            if (el('#route-display').offsetWidth) {
+              el('#route-display').click();
+              if (!el('.route-options').offsetWidth) return 'Missing mobile route display settings';
+              el('#route-display').click();
+            }
+            if (el('#route-expand').offsetWidth) {
+              el('#route-expand').click();
+              if (!el('.route-note').offsetWidth) return 'Cannot expand route details';
+              el('#route-expand').click();
+            }
+            pick('to', 6);
+            await tick();
+            if (read()!=='0-6' || !el('.trace-gap').getAttribute('d') || !el('#route-gap').offsetWidth ||
+              document.querySelectorAll('.rupture').length!==2) return 'Missing surface discontinuity';
+            const trace = () => el('.trace').getAttribute('d');
+            const before = trace();
+            el('#route-gap').click();
+            await tick();
+            if (trace()===before) return 'Did not focus on the route break';
+            el('#route-swap').click();
+            if (read()!=='6-0') return 'Route direction was not reversed';
+            pick('from', 2);
+            el('#route-section').click();
+            el('[data-layer=nav]').click();
+            el('.route-palette button').click();
+            await tick();
+            if (read()!=='2-0' || el('.trace-gap').getAttribute('d') || el('#route-gap').offsetWidth ||
+                !el('#route-section[aria-pressed=true]')) return 'Connected segments did not replace break';
+            el('#route-overview').click();
+            await tick();
+            el('.route-label:not(.endpoint):not([hidden])').click();
+            if (read()==='2-0') return 'Map labels cannot set a route endpoint';
+            el('#routes-toggle').click();
+            await tick();
+            if (read() || el('.routing') || !el('.map-pins').offsetWidth || !el('.floor-controls').offsetWidth)
+              return 'Could not return from routes to landmark map';
+            if (el('.map-plane canvas').getContext('webgl2')?.getError()) return 'WebGL error drawing routes';
+            return '';
+          })()`);
+          if (routing) errors.push(routing);
+          const buildings = await evaluate(`(async () => {
+            const el = s => document.querySelector(s);
+            const tick = () => new Promise(done=>setTimeout(()=>requestAnimationFrame(done),75));
+            el('#experience').click();
+            await tick();
+            if (innerWidth<=1000) el('.open-list').click();
+            if (!el('.model-index').offsetWidth) return 'Missing building index';
+            el('.model-sites button:nth-child(2)').click();
+            await tick();
+            const site = new URL(location.href).searchParams.get('site');
+            if (!site || el('.model-local').hidden || el('#model-locator').hidden || !el('.map-pins').offsetWidth ||
+                !el('#model-crop[aria-pressed=false]')) return 'Landmark should retain its surroundings';
+            el('#model-crop').click();
+            if (!location.search.includes('crop=1')) return 'Could not isolate the first landmark';
+            el('#model-crop').click();
+            const size = el('.model-local span').textContent;
+            el('#model-more').click();
+            if (el('.model-local span').textContent===size) return 'Cannot resize building footprint';
+            el('[data-model=cut]').click();
+            for (const axis of ['x','y','z']) {
+              const input = el('#model-axis');
+              input.value=axis;
+              input.dispatchEvent(new Event('change'));
+              const slice=el('#model-slice');
+              slice.value=(Number(slice.min)+Number(slice.max))/2;
+              slice.dispatchEvent(new Event('input'));
+              if (!slice.offsetWidth || !slice.getAttribute('aria-valuetext')) return 'Missing cut slider';
+              await tick();
+            }
+            el('#model-flip').click();
+            if (!el('#model-flip[aria-pressed=true]')) return 'Reverse cut failed';
+            el('[data-model=split]').click();
+            await tick();
+            if (!el('.model-expanded') || !el('.model-labels button') ||
+                document.querySelectorAll('.model-bands button').length!==4) return 'Missing separated decks';
+            el('.model-bands button:nth-child(2)').click();
+            el('[data-look=top]').click();
+            await tick();
+            if (el('.model-expanded') || !el('[data-look=top][aria-pressed=true]') ||
+                !el('.model-bands button:nth-child(2)[aria-pressed=true]')) return 'Could not inspect a single deck';
+            const reading = () => el('.model-heights strong').textContent;
+            const startHeight = reading();
+            el('#model-above').click();
+            await tick();
+            if (!startHeight || reading()===startHeight) return 'No adjacent walkable height';
+            el('#model-below').click();
+            if (startHeight!==reading()) return 'Did not restore the same horizontal slice';
+            el('[data-model=outside]').click();
+            el('[data-look=side]').click();
+            el('#model-back').click();
+            el('#model-reset').click();
+            await tick();
+            if (!el('.model-local').hidden || !el('.pin.named:not([hidden])') || location.search)
+              return 'Did not return to building overview';
+            if (el('.map-plane canvas').getContext('webgl2')?.getError()) return 'WebGL error drawing buildings';
+            return '';
+          })()`);
+          if (buildings) errors.push(buildings);
         }
         if (ready && name === 'factions') {
           await client.send('Emulation.setFocusEmulationEnabled', { enabled: true });
@@ -526,6 +903,11 @@ try {
             el('.gear-row').click();
             const tierNames = () => [...document.querySelectorAll('.gear-tiers a')].map(a => a.textContent).join();
             if (location.hash !== '#7ED391CE' || tierNames() !== '标准,强化,豪华,卓越,尊享') return 'Implant default tier failed';
+            if (!el('.gear-photo').src.includes('/item-models/')) return 'Implant model missing';
+            el('[data-zoom]').click();
+            if (!el('#gear-viewer').open || el('#gear-viewer img').src !== el('.gear-photo').src ||
+                el('#gear-view-title').textContent !== '毒素注射') return 'Implant viewer mismatch';
+            el('#gear-viewer button').click();
             el('.gear-tiers a:last-child').click();
             if (location.hash !== '#7ED391CA' || !el('.gear-stats').textContent.includes('+50') ||
                 el('.gear-row[aria-current]')?.dataset.id !== '7ED391CA' || !fits()) return 'Implant tier failed';

@@ -68,7 +68,11 @@ export async function buildLore(root) {
       return terminal ? markdownToParagraphs(text).join('\n') : markdownToHtml(text);
     }
     function image(item) {
-      return item.image ? `<img class="lore-article-image" src="${esc(item.image)}" alt="${esc(item.title || entry.title)}" loading="lazy" decoding="async">` : '';
+      if (!item.image) return '';
+      const image = `<img class="lore-article-image${item.showroom ? ' showroom' : ''}" src="${esc(item.image)}" alt="${esc(item.title || entry.title)}" loading="lazy" decoding="async">`;
+      if (!item.cosmeticType) return image;
+      const banner = item.bannerImage ? `<img src="${esc(item.bannerImage)}" alt="横版档案背景" loading="lazy">` : '';
+      return `<figure class="profile-art ${esc(item.cosmeticType)}">${image}${banner}</figure>`;
     }
     function audio(item) {
       const media = item.audio;

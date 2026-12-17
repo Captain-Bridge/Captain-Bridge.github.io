@@ -223,6 +223,52 @@
 .site-design.marathon-lore-page .detail-stage-body.variant-b .visual-media img {
   max-height: calc(var(--visual-pane-max-height) - 2 * var(--visual-pane-padding));
 }
+.site-design.site-lore .variant-b .visual-pane:has(.profile-art) { max-height: none; height: auto; flex: none; }
+.site-design.site-lore .variant-b .visual-media.profile-art,
+.site-design.site-lore figure.profile-art {
+  display: grid;
+  place-items: center;
+  gap: 14px;
+  margin: 0;
+  padding: 16px;
+  min-height: 260px;
+  background: radial-gradient(ellipse, #293b33, #111a15);
+}
+.site-design.site-lore .profile-art img { max-width: 100%; margin: 0; object-fit: contain; filter: none; transform: none; }
+.site-design.site-lore .variant-b .visual-media.profile-art.background img:first-child,
+.site-design.site-lore figure.profile-art.background img:first-child { max-height: 394px; }
+.site-design.site-lore .variant-b .visual-media.profile-art.background img:last-child,
+.site-design.site-lore figure.profile-art.background img:last-child { max-height: 126px; }
+.site-design.site-lore .profile-art.emblem img { width: 156px; height: auto; box-shadow: 0 0 0 5px #090e0b, 0 0 0 6px #a0bdad66; }
+.site-design.site-lore :is(.profile-art.emblem img, .profile-badge) { border-radius: 50% !important; }
+.site-design.site-lore .variant-b .visual-media.profile-art.sticker img,
+.site-design.site-lore figure.profile-art.sticker img { max-width: 82%; max-height: 390px; }
+.site-design.site-lore :is(.hero-badge, .card-icon) img[src^="/cosmetics/"] { object-fit: contain; filter: none; }
+/* Only light the transparent model renders. Logs and bundle artwork have
+   their own backgrounds and aspect ratios. */
+.site-design.marathon-lore-page .visual-media:has(> img[src^="/item-models/"]) {
+  background:
+    linear-gradient(#c6f8ce08 1px, transparent 1px) center / 32px 32px,
+    linear-gradient(90deg, #c6f8ce08 1px, transparent 1px) center / 32px 32px,
+    radial-gradient(ellipse at 48% 44%, #41524b, #18251f 68%, #101813);
+}
+.site-design.marathon-lore-page .variant-b .visual-media:has(> img[src^="/item-models/"]) {
+  aspect-ratio: 1;
+  max-height: calc(var(--visual-pane-max-height) - 2 * var(--visual-pane-padding));
+  align-items: center;
+}
+.site-design.marathon-lore-page .variant-b .visual-media img[src^="/item-models/"] {
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: 7%;
+  object-fit: contain;
+  filter: drop-shadow(2px 10px 10px #050b086b);
+}
+.site-design.marathon-lore-page :is(.hero-badge, .card-icon) img[src^="/item-models/"] {
+  object-fit: contain;
+  filter: drop-shadow(0 4px 4px #0006);
+}
 /* Let native scrolling reach the page at panel edges, including short entries. */
 .site-design.marathon-lore-page .detail-copy,
 .site-design.marathon-lore-page .visual-pane,
@@ -296,36 +342,6 @@
 .site-design.marathon-lore-page .tag-result h3 { color: #f0f3ed; font-size: 19px; }.site-design.marathon-lore-page .tag-result p { color: #aeb9b0; font-size: 12px; }
 .site-design.marathon-lore-page .load-error { padding: 32px; background: #101813; border: 1px solid #35473c; color: #f0f3ed; }
 .site-design.marathon-lore-page .load-error a { color: #aeb9b0; }
-
-/* Collection catalog and item editorial. */
-.site-design.site-store .store-header, .site-design.site-store .store-detail-header { padding: 18px 0; border-top: 1px solid #35473c; border-bottom: 1px solid #35473c; margin: 0 0 22px; background: none; }
-.site-design.site-store .store-header h2 { color: #f0f3ed; font-size: 20px; }
-.site-design.site-store .view.view-store { background: transparent; }
-.site-design.site-store .store-tabs { border: 1px solid #35473c; background: transparent; width: auto; min-width: 220px; }
-.site-design.site-store .store-tab { min-height: 42px; color: #aeb9b0; padding: 0 30px; font-size: 13px; }
-.site-design.site-store .store-tab.is-active { background: #121b15; color: #f0f3ed; box-shadow: none; }
-.site-design.site-store .store-grid { --store-grid-columns: 4; --store-grid-gap: 20px; overflow: visible; flex: none; }
-.site-design.site-store .store-bundle-grid { grid-template-columns: repeat(var(--store-grid-columns), minmax(0, 1fr)) !important; }
-.site-design.site-store .store-bundle-grid .store-bundle-featured { grid-column: 1 / -1 !important; }
-.site-design.site-store .store-bundle-grid .store-bundle-small { grid-column: span 1 !important; }
-.site-design.site-store .store-card { display: grid; grid-template-rows: minmax(0, 1fr) auto; border-color: #35473c; background: #101813; box-shadow: none; }
-.site-design.site-store .store-card-media { position: relative; width: 100%; height: 100%; padding: 0; }
-.site-design.site-store .store-card:hover { border-color: #35473c; transform: translateY(-3px); box-shadow: 0 7px 0 #cbd7b7; }
-.site-design.site-store .store-card-footer { position: static; background: #101813; border-top: 1px solid #35473c; color: #f0f3ed; padding: 10px 12px; }
-.site-design.site-store .store-card-copy { padding: 0; }
-.site-design.site-store .store-card-copy > * { max-width: 100%; }
-.site-design.site-store .store-card-copy strong { color: #f0f3ed; font-size: 17px; }.site-design.site-store .store-card-copy small { color: #aeb9b0; font-size: 10px; }
-.site-design.site-store .store-detail-layout { grid-template-columns: minmax(300px,.85fr) minmax(0,1.15fr); border: 1px solid #35473c; background: #101813; }
-.site-design.site-store .store-title-rail { display: none; }
-.site-design.site-store .store-detail-info { border-right: 1px solid #35473c; background: #101813; color: #f0f3ed; padding: 36px; }
-.site-design.site-store .store-detail-copy > h1 { color: #f0f3ed; font-size: clamp(30px,3vw,46px); }
-.site-design.site-store .store-detail-copy, .site-design.site-store .store-markdown, .site-design.site-store .store-selected-description { color: #aeb9b0; line-height: 1.9; }
-.site-design.site-store .store-markdown h2 { color: #aeb9b0; }.site-design.site-store .store-markdown strong { color: #f0f3ed; }
-.site-design.site-store .store-detail-visual { width: 100%; height: auto; min-height: 540px; max-height: 800px; background: #101813; }
-.site-design.site-store .store-detail-image { object-fit: contain; }
-.site-design.site-store .store-membership button, .site-design.site-store .store-member { background: #101813; border-color: #35473c; color: #aeb9b0; }
-.site-design.site-store .store-member.is-active { border-color: #35473c; background: #101813; }
-.site-design.site-store .store-price { background: #101813; border-color: #35473c; color: #f0f3ed; }
 
 /* News: image-led index and a quiet, readable article layout. */
 .site-design.site-news .news-shell { display: block; max-width: 1600px; margin: 0 auto; padding: 0 48px; }
@@ -541,7 +557,6 @@ html:has(.site-header--news-article) {
   .site-design.marathon-lore-page .tag-layout { grid-template-columns: 190px minmax(0,1fr); }.site-design.marathon-lore-page .tag-grid { grid-template-columns: minmax(0,1fr); }
   .site-design.marathon-lore-page .tag-search-input { font-size: 16px; }
   .site-design.marathon-lore-page .action-key, .site-design.site-news .action-link, .site-design.site-news.site-article .language-button { min-height: 44px; }
-  .site-design.site-store .store-grid { --store-grid-columns: 2; }.site-design.site-store .store-detail-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); }.site-design.site-store .store-detail-info { padding: 26px; }
   .site-design.site-news .news-grid { --news-grid-columns: 2; }
   .site-design.site-news .feature-strip { grid-template-columns: minmax(0, 1fr); }
   .site-design.site-news .feature-media { aspect-ratio: 21 / 9; }
@@ -588,9 +603,6 @@ html:has(.site-header--news-article) {
   .site-design.marathon-lore-page .frame-view-meta:not([hidden]) { padding: 0; }.site-design.marathon-lore-page .frame-view-meta-row { flex-wrap: wrap; gap: 6px; }.site-design.marathon-lore-page .frame-view-meta-summary { font-size: 11px; }
   .site-design.marathon-lore-page .tag-layout { display: flex; flex-direction: column; gap: 16px; }.site-design.marathon-lore-page .view.view-tags .tag-rail { display: flex; flex-direction: row; max-height: none; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
   .site-design.marathon-lore-page .tag-item { flex: 0 0 auto; width: auto; padding: 12px 16px; border: 1px solid #35473c; }.site-design.marathon-lore-page .tag-grid { grid-template-columns: minmax(0,1fr); }
-  .site-design.site-store .store-header { align-items: flex-start; gap: 18px; }.site-design.site-store .store-tabs { width: 100%; }.site-design.site-store .store-tab { flex: 1; }
-  .site-design.site-store .store-grid { --store-grid-columns: 1; --store-grid-gap: 16px; }.site-design.site-store .store-detail-layout { grid-template-columns: minmax(0,1fr); }.site-design.site-store .store-detail-info { padding: 24px; border: 0; border-bottom: 1px solid #35473c; }
-  .site-design.site-store .store-detail-visual { min-height: 0; max-height: 480px; }.site-design.site-store .store-detail-header { gap: 8px; }
   .site-design.site-news .news-grid { --news-grid-columns: 1; gap: 28px; }.site-design.site-news .feature-media { aspect-ratio: 16/10; }.site-design.site-news .feature-copy { padding: 22px; }.site-design.site-news .feature-copy h2 { font-size: 25px; }
   .site-design.site-news .feature-copy .feature-preview { display: none; }.site-design.site-news .article-title { font-size: 23px; }.site-design.site-news .article-summary { font-size: 13px; }.site-design.site-news .pagination { gap: 18px; }
   .site-design.site-news.site-article .news-shell { padding-top: 20px; }.site-design.site-news .story-title { font-size: 29px; }.site-design.site-news .story-subtitle { font-size: 16px; }.site-design.site-news .story-content { font-size: 16px; }
@@ -662,6 +674,12 @@ html:has(.site-header--news-article) {
 .explore-grid > .explore-feature { grid-column: span 2; }
 .explore-grid > .explore-map { grid-column: span 2; min-height: 330px; background: #101a13; }
 .explore-grid > .explore-small { grid-column: span 1; }
+.explore-grid > .explore-atlas { grid-column: 1 / -1; }
+@media (min-width: 720px) {
+  .explore-grid > .explore-atlas { min-height: 132px; flex-direction: row; align-items: center; gap: 28px; }
+  .explore-grid .explore-atlas .explore-module-icon { margin: 0; }
+  .explore-grid .explore-atlas .explore-cta { margin: 0 0 0 auto; }
+}
 .explore-grid h3 { color: #f2f6ed; font-size: 24px; transition: color .3s ease; }
 .explore-grid p { color: #aeb9b0; font-size: 13px; transition: color .3s ease; }
 .explore-grid small { color: #aeb9b0; font-size: 11px; transition: color .3s ease; }
@@ -690,7 +708,6 @@ html:has(.site-header--news-article) {
 .site-design.marathon-lore-page .view:has(> .top-grid) > .section-header .section-header-copy { justify-content: flex-end; }
 .site-design .lore-directory-link, .site-design .entry-permalink { color: #c1fe00; }
 .site-design.marathon-lore-page .tab-btn.is-active, .site-design.marathon-lore-page .tab-btn:hover,
-.site-design.site-store .store-tab.is-active,
 .site-design.site-news .page-button.is-current,
 .site-design.site-news.site-article .language-button[aria-pressed="true"],
 .site-design.site-map .map-tab.is-active { background: #c1fe00; color: #080b09; border-color: #c1fe00; }

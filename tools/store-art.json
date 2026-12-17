@@ -1,0 +1,899 @@
+{
+  "build": "27320986",
+  "entries": {
+    "activities/year_1/crew_up/Code_Redeemer": "D3613195",
+    "activities/year_1/crew_up/powerful_partnership": "415902B5",
+    "activities/year_1/crew_up/team_goal": "51C15759",
+    "activities/year_1/vault_breaker/vault_breaker": "32316EA2",
+    "activities/year_1/vault_breaker/vault_breaker_learner": "44F23962",
+    "career/bungie_rewards/symbisis/Targeted_Growth": "00978D2B",
+    "career/mastery/legendary/VIP": "24B5AA31",
+    "career/mastery/legendary/diplomat": "5196C081",
+    "career/mastery/legendary/runner_never_dies": "24B5AA30",
+    "career/mastery/legendary/struggle_escape": "BEC41522",
+    "career/mastery/welcome-center/escape_make_me": "24B5AA34",
+    "career/mastery/welcome-center/far_from_end": "2D0EDA89",
+    "career/mastery/welcome-center/half_mec_requiem": "BEC41525",
+    "career/mastery/welcome-center/low_profile_tools": "2D0EDA8A",
+    "career/mastery/welcome-center/patching_up": "2D0EDA8B",
+    "career/mastery/welcome-center/this_is_marathon": "BEC41520",
+    "career/mode/Expedition/goal_accomplished": "128D947A",
+    "career/mode/Expedition/vault_breaker": "D32C0C7E",
+    "career/mode/team_death_match/Dome Terminator": "780C945E",
+    "career/mode/team_death_match/Ritual Victory": "83B03481",
+    "career/mode/team_death_match/eye_for_an_eye": "780C945D",
+    "career/season-rank/achievements/nightfall-accomplisher": "29CD5126",
+    "career/season-rank/achievements/season-one-accomplisher": "24B5AA37",
+    "career/season-rank/achievements/season-two-accomplisher": "94E60BB1",
+    "career/season-rank/achievements/symbisis-accomplisher": "8DF03CE8",
+    "career/titles/CR_expert/blasting_ventilation_core": "A1D062CB",
+    "career/titles/CR_expert/curiosity_bloom": "2D0EDA8C",
+    "career/titles/archivist/CR_info": "A1D062CA",
+    "career/titles/night_hunter/high_profile_route": "CD5A13F5",
+    "career/titles/night_hunter/silent_route": "3A9A5115",
+    "career/titles/night_hunter/stargazer": "CD5A13F4",
+    "career/titles/regional_warden/all_for_nothing": "2D0EDA8F",
+    "career/titles/regional_warden/hidden_strike": "2D0EDA8E",
+    "career/titles/regional_warden/luminous_double_star": "BEC41524",
+    "career/titles/regional_warden/mark_on_triple_star": "BEC41527",
+    "career/titles/regional_warden/tough_or_hot": "24B5AA33",
+    "career/titles/spy_master/beat_rook": "2D0EDA84",
+    "career/titles/spy_master/gaming_burnout": "0AF23200",
+    "career/titles/spy_master/injured_extraction": "0AF23205",
+    "career/titles/spy_master/seven_colum": "A1D062C9",
+    "career/titles/tomb_raider/collector": "24B5AA36",
+    "career/titles/tomb_raider/emotional_value": "24B5AA32",
+    "career/titles/tomb_raider/high_end_robbery": "BEC41523",
+    "career/titles/tomb_raider/locksmith": "2D0EDA85",
+    "force/arrchne/arrchne_level/arrchne_II": "1993DEA2",
+    "force/arrchne/arrchne_level/arrchne_X": "5196C080",
+    "force/arrchne/arrchne_level/arrchne_XX": "177E3B6C",
+    "force/arrchne/arrchne_level/arrchne_early_VIP": "DEAF9D72",
+    "force/arrchne/arrchne_level_up/arrchne_level_up": "1A93E016",
+    "force/cyac/cyac_level/cyac_II": "1993DEA6",
+    "force/cyac/cyac_level/cyac_X": "5196C084",
+    "force/cyac/cyac_level/cyac_XX": "177E3B68",
+    "force/cyac/cyac_level/cyac_early_VIP": "DEAF9D71",
+    "force/cyac/cyac_level_up/cyac_level_up": "1A93E017",
+    "force/mida/mida_level/mida_II": "1993DEA0",
+    "force/mida/mida_level/mida_X": "5196C082",
+    "force/mida/mida_level/mida_XX": "177E3B6E",
+    "force/mida/mida_level/mida_early_VIP": "DEAF9D70",
+    "force/mida/mida_level_up/mida_level_up": "1993DEAC",
+    "force/nv/nv_level/nv_II": "1993DEA5",
+    "force/nv/nv_level/nv_X": "5196C087",
+    "force/nv/nv_level/nv_XX": "177E3B6B",
+    "force/nv/nv_level/nv_early_VIP": "DEAF9D77",
+    "force/nv/nv_level_up/nv_level_up": "1993DEA3",
+    "force/sekiguchi/sekiguchi_level/sekiguchi_II": "1993DEA1",
+    "force/sekiguchi/sekiguchi_level/sekiguchi_X": "5196C083",
+    "force/sekiguchi/sekiguchi_level/sekiguchi_XX": "177E3B6F",
+    "force/sekiguchi/sekiguchi_level/sekiguchi_early_VIP": "DEAF9D76",
+    "force/sekiguchi/sekiguchi_level_up/sekiguchi_level_up": "1A93E015",
+    "force/terex/terex_level/terex_II": "1993DEA7",
+    "force/terex/terex_level/terex_X": "5196C085",
+    "force/terex/terex_level/terex_XX": "177E3B69",
+    "force/terex/terex_level/terex_early_VIP": "DEAF9D75",
+    "force/terex/terex_level_up/terex_level_up": "1993DEAD",
+    "loot/cradle/mastery/master_of_weaving_insects": "94E60BB2",
+    "runner/assassin/welcome_center/assassin_extraction": "A13E718B",
+    "runner/assassin/welcome_center/mainly_assassin": "3A077DAE",
+    "runner/bishop/welcome_center/bishop_extraction": "8F2F4D1E",
+    "runner/bishop/welcome_center/mainly_bishop": "F7315AFE",
+    "runner/destroyer/welcome_center/destroyer_extraction": "A13E718E",
+    "runner/destroyer/welcome_center/mainly_destroyer": "3A077DA9",
+    "runner/recon/welcome_center/mainly_recon": "3A077DAB",
+    "runner/recon/welcome_center/recon_extraction": "A13E718C",
+    "runner/rook/mastery/rook_mastery_1": "A13E718F",
+    "runner/rook/mastery/rook_mastery_3": "3A077DAF",
+    "runner/rook/mastery/rook_mastery_4": "A13E7181",
+    "runner/rook/welcome_center/mainly_rook": "3A077DA0",
+    "runner/rook/welcome_center/rook_extraction": "A13E7180",
+    "runner/sentinel/welcome_center/mainly_sentinel": "7F5267F0",
+    "runner/sentinel/welcome_center/sentinel_extraction": "32CC076C",
+    "runner/thief/welcome_center/mainly_thief": "3A077DAD",
+    "runner/thief/welcome_center/thief_extraction": "A13E718D",
+    "runner/triage/welcome_center/mainly_triage": "3A077DAC",
+    "runner/triage/welcome_center/triage_extraction": "A13E718A",
+    "runner/vandal/welcome_center/mainly_vandal": "3A077DAA",
+    "runner/vandal/welcome_center/vandal_extraction": "A13E7189",
+    "season/rating/emblem/brozon": "0ECCC9D2",
+    "season/rating/emblem/diamond": "0ECCC9D6",
+    "season/rating/emblem/gold": "0ECCC9D0",
+    "season/rating/emblem/perfection": "0ECCC9D5",
+    "season/rating/emblem/platinum": "0ECCC9D7",
+    "season/rating/emblem/s2_bronze": "21A191D7",
+    "season/rating/emblem/s2_diamond": "21A191D3",
+    "season/rating/emblem/s2_gold": "21A191D5",
+    "season/rating/emblem/s2_perfection": "21A191D0",
+    "season/rating/emblem/s2_platinum": "21A191D2",
+    "season/rating/emblem/s2_silver": "21A191D4",
+    "season/rating/emblem/silver": "0ECCC9D1",
+    "season/rating/emblem/symbiosis_bronze": "5E02DB10",
+    "season/rating/emblem/symbiosis_diamond": "5E02DB14",
+    "season/rating/emblem/symbiosis_gold": "5E02DB12",
+    "season/rating/emblem/symbiosis_perfection": "5E02DB17",
+    "season/rating/emblem/symbiosis_platinum": "5E02DB15",
+    "season/rating/emblem/symbiosis_silver": "5E02DB13",
+    "season/rating/season_one_skin/season_one_silver": "81ECBCFE",
+    "season/rating/season_symbisis/symbisis_silver": "0A0DC9F0",
+    "season/rating/season_two_skin/season_two_silver": "6897CCB7",
+    "season/seasonal_goal/level_one/level_one_runner": "D32C0C7D",
+    "season/seasonal_goal/level_three/level_three_challenger": "A4CCA3EE",
+    "season/seasonal_goal/level_two/level_two_goal": "128D9479",
+    "store/11th_Moon_Descendants": "FAF16878",
+    "store/Acid_Etched_Abyss_card": "0A4B1F28",
+    "store/Acid_Etched_Abyss_emblem": "ABF5ABDC",
+    "store/Angry_faced_yokai_Clan": "FBF169E3",
+    "store/Battlefield_Mastery": "FBF169EA",
+    "store/Blade_of_Fusion": "E0B039B1",
+    "store/Coin_Synthesis": "C532ADAE",
+    "store/Crush_the_coffin_bundle_3000_bullets": "C09ED103",
+    "store/Crush_the_coffin_bundle_ZR30": "C09ED102",
+    "store/Crush_the_coffin_card": "06496066",
+    "store/Cyber_Red_Blade_card": "06496063",
+    "store/Distortion_synchronization": "C532ADAF",
+    "store/Ebony_shroud": "7DA642E1",
+    "store/Fire_car_yokai_clan": "FBF169EC",
+    "store/Fuchen_flight": "0E5680F7",
+    "store/Ghostly_smile": "75977F20",
+    "store/Healing_Brilliance": "74977DB4",
+    "store/Luxury_palace_card": "06496064",
+    "store/Nameless_Rabbit": "FBF169ED",
+    "store/New_brain_domain": "75977F22",
+    "store/No_edge_no_blade": "75977F25",
+    "store/Orbital_loop": "FBF169EF",
+    "store/Planetary_Center": "75977F23",
+    "store/Playful_Bunny_emblem": "75977F21",
+    "store/Radiant_brilliance": "75977F2E",
+    "store/Rage_Leaves_a_Mark": "C19ED2F2",
+    "store/Retro_Remix_emblem": "75977F24",
+    "store/Retro_Remix_sentinal_bundle_gear_structure": "C19ED2F6",
+    "store/Style_Task": "FBF169E8",
+    "store/The_Offspring_of_the_Sixth_Red_Sun": "FBF169E2",
+    "store/X": "C19ED2FD",
+    "store/X_ray_eye": "0E5680F6",
+    "store/arachne_emblem": "ABF5ABDF",
+    "store/arachne_flag": "0A4B1F2B",
+    "store/black_brain_domain": "FBF169EE",
+    "store/cosmetic_217A9CF4": "217A9CF4",
+    "store/cosmetic_217A9CF7": "217A9CF7",
+    "store/cosmetic_6CF2F732": "6CF2F732",
+    "store/cosmetic_6CF2F733": "6CF2F733",
+    "store/cosmetic_6CF2F738": "6CF2F738",
+    "store/cosmetic_6CF2F739": "6CF2F739",
+    "store/cosmetic_6CF2F73A": "6CF2F73A",
+    "store/cosmetic_6CF2F73C": "6CF2F73C",
+    "store/cosmetic_6CF2F73D": "6CF2F73D",
+    "store/cosmetic_6CF2F73E": "6CF2F73E",
+    "store/cosmetic_6CF2F73F": "6CF2F73F",
+    "store/cosmetic_6F114FD0": "6F114FD0",
+    "store/cosmetic_6F114FD1": "6F114FD1",
+    "store/cosmetic_6F114FD3": "6F114FD3",
+    "store/cosmetic_6F114FD6": "6F114FD6",
+    "store/cosmetic_C09ED101": "C09ED101",
+    "store/cosmetic_C09ED106": "C09ED106",
+    "store/cosmetic_C19ED2F1": "C19ED2F1",
+    "store/cosmetic_C19ED2F7": "C19ED2F7",
+    "store/cosmetic_C19ED2FC": "C19ED2FC",
+    "store/cosmetic_E914934C": "E914934C",
+    "store/cosmetic_E914934F": "E914934F",
+    "store/cosmetic_EA4C1F36": "EA4C1F36",
+    "store/fire_car_yokai_bundle_flower_of_he": "C19ED2F3",
+    "store/hell_fire_emblem": "75977F2F",
+    "store/lucky_star": "C532ADA9",
+    "store/lucky_step": "C19ED2F0",
+    "store/operational_metrics": "C532ADA8",
+    "store/precious_clothes": "FBF169E9",
+    "store/prototype_synthesis_card": "06496060",
+    "store/speeding_TSL_card": "06496067",
+    "store/tatical_R8": "C532ADAC",
+    "store/universal_constant": "C532ADAB",
+    "store/white_rabbit_card": "06496061",
+    "store/white_rabbit_recon_bundle_Unrestrained": "C19ED2F4",
+    "store/winking_eye": "75977F26",
+    "world/cryo_archive/cryo_archive_explore/explore_cryo_archive": "0AF23207",
+    "world/cryo_archive/cryo_archive_weclome_center/cryo_archive_extract": "A1D062CC",
+    "world/cryo_archive/cryo_archive_weclome_center/cryo_archive_init": "0AF23206",
+    "world/dire_marsh/dire_marsh_explore/explore_dire_marsh": "1E4616CF",
+    "world/dire_marsh/dire_marsh_weclome_center/dire_marsh_extract": "FBF9C13B",
+    "world/dire_marsh/dire_marsh_weclome_center/dire_marsh_init": "1E4616CC",
+    "world/dire_marsh_night/dire_marsh_night_explore/explore_dmn": "3A9A5114",
+    "world/dire_marsh_night/dire_marsh_night_weclome_center/dire_marsh_night_extract": "CD5A13F6",
+    "world/dire_marsh_night/dire_marsh_night_weclome_center/dire_marsh_night_init": "3A9A5116",
+    "world/out_post/out_post_explore/cow": "2D0EDA88",
+    "world/out_post/out_post_explore/explore_out_post": "785EEDAF",
+    "world/out_post/out_post_weclome_center/out_post_extract": "CED6B588",
+    "world/out_post/out_post_weclome_center/out_post_init": "785EEDAC",
+    "world/perimeter/perimeter_explore/explore_perimeter": "FBD8AA94",
+    "world/perimeter/perimeter_welcome_center/perimeter_extract": "63BE2843",
+    "world/perimeter/perimeter_welcome_center/perimeter_init": "FBD8AA97",
+    "world/threats/Tauceti_animal/tick_queen": "8DF03CEB"
+  },
+  "references": {
+    "00978D2B": [
+      "/marathon-lore/content/docs/career/bungie_rewards/symbisis/Targeted_Growth_icon.webp",
+      "/marathon-lore/content/docs/career/bungie_rewards/symbisis/Targeted_Growth.webp"
+    ],
+    "06496060": [
+      "/store/content/docs/store/items/prototype_synthesis_card_icon.webp",
+      "/store/content/docs/store/items/prototype_synthesis_card.webp"
+    ],
+    "06496061": [
+      "/store/content/docs/store/items/white_rabbit_card_icon.webp",
+      "/store/content/docs/store/items/white_rabbit_card.webp"
+    ],
+    "06496063": [
+      "/store/content/docs/store/items/Cyber_Red_Blade_card_icon.webp",
+      "/store/content/docs/store/items/Cyber_Red_Blade_card.webp"
+    ],
+    "06496064": [
+      "/store/content/docs/store/items/Luxury_palace_card_icon.webp",
+      "/store/content/docs/store/items/Luxury_palace_card.webp"
+    ],
+    "06496066": [
+      "/store/content/docs/store/items/Crush_the_coffin_card_icon.webp",
+      "/store/content/docs/store/items/Crush_the_coffin_card.webp"
+    ],
+    "06496067": [
+      "/store/content/docs/store/items/speeding_TSL_card_icon.webp",
+      "/store/content/docs/store/items/speeding_TSL_card.webp"
+    ],
+    "0A0DC9F0": [
+      "/marathon-lore/content/docs/career/rating/symbisis/symbisis_silver_icon.webp",
+      "/marathon-lore/content/docs/career/rating/symbisis/symbisis_silver.webp"
+    ],
+    "0A4B1F28": [
+      "/store/content/docs/store/items/Acid_Etched_Abyss_card_icon.webp",
+      "/store/content/docs/store/items/Acid_Etched_Abyss_card.webp"
+    ],
+    "0A4B1F2B": [
+      "/store/content/docs/store/items/arachne_flag_icon.webp",
+      "/store/content/docs/store/items/arachne_flag.webp"
+    ],
+    "0AF23200": [
+      "/marathon-lore/content/docs/career/titles/spy_master/gaming_burnout_icon.webp",
+      "/marathon-lore/content/docs/career/titles/spy_master/gaming_burnout.webp"
+    ],
+    "0AF23205": [
+      "/marathon-lore/content/docs/career/titles/spy_master/injured_extraction_icon.webp",
+      "/marathon-lore/content/docs/career/titles/spy_master/injured_extraction.webp"
+    ],
+    "0AF23206": [
+      "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_init_icon.webp",
+      "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_init.webp"
+    ],
+    "0AF23207": [
+      "/marathon-lore/content/docs/world/cryo_archive/explore/cryo_archive_explore_icon.webp",
+      "/marathon-lore/content/docs/world/cryo_archive/explore/cryo_archive_explore.webp"
+    ],
+    "0E5680F6": [
+      "/store/content/docs/store/bundles/ENDOFLEX_Thief_bundle/X_ray_eye_icon.webp",
+      "/store/content/docs/store/bundles/ENDOFLEX_Thief_bundle/X_ray_eye.webp"
+    ],
+    "0E5680F7": [
+      "/store/content/docs/store/bundles/Fuchen_D01_Destroyer_bundle/Fuchen_flight_icon.webp",
+      "/store/content/docs/store/bundles/Fuchen_D01_Destroyer_bundle/Fuchen_flight.webp"
+    ],
+    "128D9479": [
+      "/marathon-lore/content/docs/season/seasonal_goal/level_two_goal_icon.webp",
+      "/marathon-lore/content/docs/season/seasonal_goal/level_two_goal.webp"
+    ],
+    "128D947A": [
+      "/marathon-lore/content/docs/career/mode/Expedition/goal_accomplished_icon.webp",
+      "/marathon-lore/content/docs/career/mode/Expedition/goal_accomplished.webp"
+    ],
+    "177E3B68": [
+      "/marathon-lore/content/docs/forces/cyac/cyac_XX_icon.webp",
+      "/marathon-lore/content/docs/forces/cyac/cyac_XX.webp"
+    ],
+    "177E3B69": [
+      "/marathon-lore/content/docs/forces/terex/terex_XX_icon.webp",
+      "/marathon-lore/content/docs/forces/terex/terex_XX.webp"
+    ],
+    "177E3B6B": [
+      "/marathon-lore/content/docs/forces/nv/nv_XX_icon.webp",
+      "/marathon-lore/content/docs/forces/nv/nv_XX.webp"
+    ],
+    "177E3B6C": [
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_XX_icon.webp",
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_XX.webp"
+    ],
+    "177E3B6E": [
+      "/marathon-lore/content/docs/forces/mida/mida_XX_icon.webp",
+      "/marathon-lore/content/docs/forces/mida/mida_XX.webp"
+    ],
+    "177E3B6F": [
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_XX_icon.webp",
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_XX.webp"
+    ],
+    "1993DEA0": [
+      "/marathon-lore/content/docs/forces/mida/mida_II_icon.webp",
+      "/marathon-lore/content/docs/forces/mida/mida_II.webp"
+    ],
+    "1993DEA1": [
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_II_icon.webp",
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_II.webp"
+    ],
+    "1993DEA2": [
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_II_icon.webp",
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_II.webp"
+    ],
+    "1993DEA3": [
+      "/marathon-lore/content/docs/forces/nv/nv_level_up_icon.webp",
+      "/marathon-lore/content/docs/forces/nv/nv_level_up.webp"
+    ],
+    "1993DEA5": [
+      "/marathon-lore/content/docs/forces/nv/nv_II_icon.webp",
+      "/marathon-lore/content/docs/forces/nv/nv_II.webp"
+    ],
+    "1993DEA6": [
+      "/marathon-lore/content/docs/forces/cyac/cyac_II_icon.webp",
+      "/marathon-lore/content/docs/forces/cyac/cyac_II.webp"
+    ],
+    "1993DEA7": [
+      "/marathon-lore/content/docs/forces/terex/terex_II_icon.webp",
+      "/marathon-lore/content/docs/forces/terex/terex_II.webp"
+    ],
+    "1993DEAC": [
+      "/marathon-lore/content/docs/forces/mida/mida_level_up_icon.webp",
+      "/marathon-lore/content/docs/forces/mida/mida_level_up.webp"
+    ],
+    "1993DEAD": [
+      "/marathon-lore/content/docs/forces/terex/terex_level_up_icon.webp",
+      "/marathon-lore/content/docs/forces/terex/terex_level_up.webp"
+    ],
+    "1A93E015": [
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_level_up_icon.webp",
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_level_up.webp"
+    ],
+    "1A93E016": [
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_level_up_icon.webp",
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_level_up.webp"
+    ],
+    "1A93E017": [
+      "/marathon-lore/content/docs/forces/cyac/cyac_level_up_icon.webp",
+      "/marathon-lore/content/docs/forces/cyac/cyac_level_up.webp"
+    ],
+    "1E4616CC": [
+      "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_init_icon.webp",
+      "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_init.webp"
+    ],
+    "1E4616CF": [
+      "/marathon-lore/content/docs/world/dire_marsh/explore/explore_dire_marsh_icon.webp",
+      "/marathon-lore/content/docs/world/dire_marsh/explore/explore_dire_marsh.webp"
+    ],
+    "21A191D0": [
+      "/marathon-lore/content/docs/career/rating/emblem/perfection_icon.webp",
+      "/marathon-lore/content/docs/career/rating/emblem/perfection.webp"
+    ],
+    "21A191D2": [
+      "/marathon-lore/content/docs/career/rating/emblem/platinum_icon.webp",
+      "/marathon-lore/content/docs/career/rating/emblem/platinum.webp"
+    ],
+    "21A191D3": [
+      "/marathon-lore/content/docs/career/rating/emblem/diamond_icon.webp",
+      "/marathon-lore/content/docs/career/rating/emblem/diamond.webp"
+    ],
+    "21A191D4": [
+      "/marathon-lore/content/docs/career/rating/emblem/silver_icon.webp",
+      "/marathon-lore/content/docs/career/rating/emblem/silver.webp"
+    ],
+    "21A191D5": [
+      "/marathon-lore/content/docs/career/rating/emblem/gold_icon.webp",
+      "/marathon-lore/content/docs/career/rating/emblem/gold.webp"
+    ],
+    "21A191D7": [
+      "/marathon-lore/content/docs/career/rating/emblem/brozon_icon.webp",
+      "/marathon-lore/content/docs/career/rating/emblem/brozon.webp"
+    ],
+    "24B5AA30": [
+      "/marathon-lore/content/docs/career/mastery/legendary/runner_never_dies_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/legendary/runner_never_dies.webp"
+    ],
+    "24B5AA31": [
+      "/marathon-lore/content/docs/career/mastery/legendary/VIP_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/legendary/VIP.webp"
+    ],
+    "24B5AA32": [
+      "/marathon-lore/content/docs/career/titles/tomb_raider/emotional_value_icon.webp",
+      "/marathon-lore/content/docs/career/titles/tomb_raider/emotional_value.webp"
+    ],
+    "24B5AA33": [
+      "/marathon-lore/content/docs/career/titles/regional_warden/tough_or_hot_icon.webp",
+      "/marathon-lore/content/docs/career/titles/regional_warden/tough_or_hot.webp"
+    ],
+    "24B5AA34": [
+      "/marathon-lore/content/docs/career/mastery/welcome_center/escape_make_me_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/welcome_center/escape_make_me.webp"
+    ],
+    "24B5AA36": [
+      "/marathon-lore/content/docs/career/titles/tomb_raider/collector_icon.webp",
+      "/marathon-lore/content/docs/career/titles/tomb_raider/collector.webp"
+    ],
+    "24B5AA37": [
+      "/marathon-lore/content/docs/career/season-rank/achievement/百年老手_icon.webp",
+      "/marathon-lore/content/docs/career/season-rank/achievement/百年老手.webp"
+    ],
+    "29CD5126": [
+      "/marathon-lore/content/docs/career/season-rank/achievement/百年老手III_icon.webp",
+      "/marathon-lore/content/docs/career/season-rank/achievement/百年老手III.webp"
+    ],
+    "2D0EDA84": [
+      "/marathon-lore/content/docs/career/titles/spy_master/beat_rook_icon.webp",
+      "/marathon-lore/content/docs/career/titles/spy_master/beat_rook.webp"
+    ],
+    "2D0EDA85": [
+      "/marathon-lore/content/docs/career/titles/tomb_raider/locksmith_icon.webp",
+      "/marathon-lore/content/docs/career/titles/tomb_raider/locksmith.webp"
+    ],
+    "2D0EDA88": [
+      "/marathon-lore/content/docs/world/out_post/explore/cow_icon.webp",
+      "/marathon-lore/content/docs/world/out_post/explore/cow.webp"
+    ],
+    "2D0EDA89": [
+      "/marathon-lore/content/docs/career/mastery/welcome_center/far_from_end_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/welcome_center/far_from_end.webp"
+    ],
+    "2D0EDA8A": [
+      "/marathon-lore/content/docs/career/mastery/welcome_center/low_profile_tools_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/welcome_center/low_profile_tools.webp"
+    ],
+    "2D0EDA8B": [
+      "/marathon-lore/content/docs/career/mastery/welcome_center/patching_up_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/welcome_center/patching_up.webp"
+    ],
+    "2D0EDA8C": [
+      "/marathon-lore/content/docs/career/titles/CR_expert/curiosity_bloom_icon.webp",
+      "/marathon-lore/content/docs/career/titles/CR_expert/curiosity_bloom.webp"
+    ],
+    "2D0EDA8E": [
+      "/marathon-lore/content/docs/career/titles/regional_warden/hidden_strike_icon.webp",
+      "/marathon-lore/content/docs/career/titles/regional_warden/hidden_strike.webp"
+    ],
+    "2D0EDA8F": [
+      "/marathon-lore/content/docs/career/titles/regional_warden/all_for_nothing_icon.webp",
+      "/marathon-lore/content/docs/career/titles/regional_warden/all_for_nothing.webp"
+    ],
+    "32316EA2": [
+      "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_icon.webp",
+      "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker.webp"
+    ],
+    "32CC076C": [
+      "/marathon-lore/content/docs/runner/sentinel/sentinel_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/sentinel/sentinel_extraction.webp"
+    ],
+    "3A077DA0": [
+      "/marathon-lore/content/docs/runner/rook/mainly_rook_icon.webp",
+      "/marathon-lore/content/docs/runner/rook/mainly_rook.webp"
+    ],
+    "3A077DA9": [
+      "/marathon-lore/content/docs/runner/destroyer/mainly_destroyer_icon.webp",
+      "/marathon-lore/content/docs/runner/destroyer/mainly_destroyer.webp"
+    ],
+    "3A077DAA": [
+      "/marathon-lore/content/docs/runner/vandal/mainly_vandal_icon.webp",
+      "/marathon-lore/content/docs/runner/vandal/mainly_vandal.webp"
+    ],
+    "3A077DAB": [
+      "/marathon-lore/content/docs/runner/recon/mainly_recon_icon.webp",
+      "/marathon-lore/content/docs/runner/recon/mainly_recon.webp"
+    ],
+    "3A077DAC": [
+      "/marathon-lore/content/docs/runner/triage/mainly_triage_icon.webp",
+      "/marathon-lore/content/docs/runner/triage/mainly_triage.webp"
+    ],
+    "3A077DAD": [
+      "/marathon-lore/content/docs/runner/thief/mainly_thief_icon.webp",
+      "/marathon-lore/content/docs/runner/thief/mainly_thief.webp"
+    ],
+    "3A077DAE": [
+      "/marathon-lore/content/docs/runner/assassin/mainly_assassin_icon.webp",
+      "/marathon-lore/content/docs/runner/assassin/mainly_assassin.webp"
+    ],
+    "3A077DAF": [
+      "/marathon-lore/content/docs/runner/rook/rook_mastery_3_icon.webp",
+      "/marathon-lore/content/docs/runner/rook/rook_mastery_3.webp"
+    ],
+    "3A9A5114": [
+      "/marathon-lore/content/docs/world/dire_marsh_night/explore/explore_dmn_icon.webp",
+      "/marathon-lore/content/docs/world/dire_marsh_night/explore/explore_dmn.webp"
+    ],
+    "3A9A5115": [
+      "/marathon-lore/content/docs/career/titles/night_hunter/silent_route_icon.webp",
+      "/marathon-lore/content/docs/career/titles/night_hunter/silent_route.webp"
+    ],
+    "3A9A5116": [
+      "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_init/dire_marsh_night_init_icon.webp",
+      "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_init/dire_marsh_night_init.webp"
+    ],
+    "415902B5": [
+      "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership_icon.webp",
+      "/marathon-lore/content/docs/activities/year_1/crew_up/powerful_partnership.webp"
+    ],
+    "44F23962": [
+      "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_learner_icon.webp",
+      "/marathon-lore/content/docs/activities/year_1/vault_breaker/vault_breaker_learner.webp"
+    ],
+    "5196C080": [
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_X_icon.webp",
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_X.webp"
+    ],
+    "5196C081": [
+      "/marathon-lore/content/docs/career/mastery/legendary/diplomat_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/legendary/diplomat.webp"
+    ],
+    "5196C082": [
+      "/marathon-lore/content/docs/forces/mida/mida_X_icon.webp",
+      "/marathon-lore/content/docs/forces/mida/mida_X.webp"
+    ],
+    "5196C083": [
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_X_icon.webp",
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_X.webp"
+    ],
+    "5196C084": [
+      "/marathon-lore/content/docs/forces/cyac/cyac_X_icon.webp",
+      "/marathon-lore/content/docs/forces/cyac/cyac_X.webp"
+    ],
+    "5196C085": [
+      "/marathon-lore/content/docs/forces/terex/terex_X_icon.webp",
+      "/marathon-lore/content/docs/forces/terex/terex_X.webp"
+    ],
+    "5196C087": [
+      "/marathon-lore/content/docs/forces/nv/nv_X_icon.webp",
+      "/marathon-lore/content/docs/forces/nv/nv_X.webp"
+    ],
+    "51C15759": [
+      "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal_icon.webp",
+      "/marathon-lore/content/docs/activities/year_1/crew_up/team_goal.webp"
+    ],
+    "63BE2843": [
+      "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_extract_icon.webp",
+      "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_extract.webp"
+    ],
+    "6897CCB7": [
+      "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_silver_icon.webp",
+      "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_silver.webp"
+    ],
+    "74977DB4": [
+      "/store/content/docs/store/items/Healing_Brilliance_icon.webp",
+      "/store/content/docs/store/items/Healing_Brilliance.webp"
+    ],
+    "75977F20": [
+      "/store/content/docs/store/items/Ghostly_smile_icon.webp",
+      "/store/content/docs/store/items/Ghostly_smile.webp"
+    ],
+    "75977F21": [
+      "/store/content/docs/store/items/Playful_Bunny_emblem_icon.webp",
+      "/store/content/docs/store/items/Playful_Bunny_emblem.webp"
+    ],
+    "75977F22": [
+      "/store/content/docs/store/items/New_brain_domain_icon.webp",
+      "/store/content/docs/store/items/New_brain_domain.webp"
+    ],
+    "75977F23": [
+      "/store/content/docs/store/items/Planetary_Center_icon.webp",
+      "/store/content/docs/store/items/Planetary_Center.webp"
+    ],
+    "75977F24": [
+      "/store/content/docs/store/items/Retro_Remix_emblem_icon.webp",
+      "/store/content/docs/store/items/Retro_Remix_emblem.webp"
+    ],
+    "75977F25": [
+      "/store/content/docs/store/items/No_edge_no_blade_icon.webp",
+      "/store/content/docs/store/items/No_edge_no_blade.webp"
+    ],
+    "75977F26": [
+      "/store/content/docs/store/items/winking_eye_icon.webp",
+      "/store/content/docs/store/items/winking_eye.webp"
+    ],
+    "75977F2E": [
+      "/store/content/docs/store/items/Radiant_brilliance_icon.webp",
+      "/store/content/docs/store/items/Radiant_brilliance.webp"
+    ],
+    "75977F2F": [
+      "/store/content/docs/store/items/hell_fire_emblem_icon.webp",
+      "/store/content/docs/store/items/hell_fire_emblem.webp"
+    ],
+    "780C945D": [
+      "/marathon-lore/content/docs/career/mode/team_death_match/eye_for_an_eye_icon.webp",
+      "/marathon-lore/content/docs/career/mode/team_death_match/eye_for_an_eye.webp"
+    ],
+    "780C945E": [
+      "/marathon-lore/content/docs/career/mode/team_death_match/dome_terminator_icon.webp",
+      "/marathon-lore/content/docs/career/mode/team_death_match/dome_terminator.webp"
+    ],
+    "785EEDAC": [
+      "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_init_icon.webp",
+      "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_init.webp"
+    ],
+    "785EEDAF": [
+      "/marathon-lore/content/docs/world/out_post/explore/out_post_explore_icon.webp",
+      "/marathon-lore/content/docs/world/out_post/explore/out_post_explore.webp"
+    ],
+    "7DA642E1": [
+      "/store/content/docs/store/items/Ebony_shroud_icon.webp",
+      "/store/content/docs/store/items/Ebony_shroud.webp"
+    ],
+    "7F5267F0": [
+      "/marathon-lore/content/docs/runner/sentinel/mainly_sentinel_icon.webp",
+      "/marathon-lore/content/docs/runner/sentinel/mainly_sentinel.webp"
+    ],
+    "81ECBCFE": [
+      "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_silver_icon.webp",
+      "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_silver.webp"
+    ],
+    "83B03481": [
+      "/marathon-lore/content/docs/career/mode/team_death_match/ritual_victory_icon.webp",
+      "/marathon-lore/content/docs/career/mode/team_death_match/ritual_victory.webp"
+    ],
+    "8DF03CE8": [
+      "/marathon-lore/content/docs/career/season-rank/achievement/百年老手III_icon.webp",
+      "/marathon-lore/content/docs/career/season-rank/achievement/百年老手III.webp"
+    ],
+    "8F2F4D1E": [
+      "/marathon-lore/content/docs/runner/bishop/bishop_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/bishop/bishop_extraction.webp"
+    ],
+    "94E60BB1": [
+      "/marathon-lore/content/docs/career/season-rank/achievement/百年老手II_icon.webp",
+      "/marathon-lore/content/docs/career/season-rank/achievement/百年老手II.webp"
+    ],
+    "94E60BB2": [
+      "/marathon-lore/content/docs/loot/cradle/master_of_weaving_insects_icon.webp",
+      "/marathon-lore/content/docs/loot/cradle/master_of_weaving_insects.webp"
+    ],
+    "A13E7180": [
+      "/marathon-lore/content/docs/runner/rook/rook_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/rook/rook_extraction.webp"
+    ],
+    "A13E7181": [
+      "/marathon-lore/content/docs/runner/rook/rook_mastery_4_icon.webp",
+      "/marathon-lore/content/docs/runner/rook/rook_mastery_4.webp"
+    ],
+    "A13E7189": [
+      "/marathon-lore/content/docs/runner/vandal/vandal_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/vandal/vandal_extraction.webp"
+    ],
+    "A13E718A": [
+      "/marathon-lore/content/docs/runner/triage/triage_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/triage/triage_extraction.webp"
+    ],
+    "A13E718B": [
+      "/marathon-lore/content/docs/runner/assassin/assassin_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/assassin/assassin_extraction.webp"
+    ],
+    "A13E718C": [
+      "/marathon-lore/content/docs/runner/recon/recon_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/recon/recon_extraction.webp"
+    ],
+    "A13E718D": [
+      "/marathon-lore/content/docs/runner/thief/thief_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/thief/thief_extraction.webp"
+    ],
+    "A13E718E": [
+      "/marathon-lore/content/docs/runner/destroyer/destroyer_extraction_icon.webp",
+      "/marathon-lore/content/docs/runner/destroyer/destroyer_extraction.webp"
+    ],
+    "A13E718F": [
+      "/marathon-lore/content/docs/runner/rook/rook_mastery_1_icon.webp",
+      "/marathon-lore/content/docs/runner/rook/rook_mastery_1.webp"
+    ],
+    "A1D062C9": [
+      "/marathon-lore/content/docs/career/titles/spy_master/seven_colum_icon.webp",
+      "/marathon-lore/content/docs/career/titles/spy_master/seven_colum.webp"
+    ],
+    "A1D062CA": [
+      "/marathon-lore/content/docs/career/titles/archivist/CR_info_logo.webp",
+      "/marathon-lore/content/docs/career/titles/archivist/CR_info.webp"
+    ],
+    "A1D062CB": [
+      "/marathon-lore/content/docs/career/titles/CR_expert/blasting_ventilation_core_icon.webp",
+      "/marathon-lore/content/docs/career/titles/CR_expert/blasting_ventilation_core.webp"
+    ],
+    "A1D062CC": [
+      "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_extract_icon.webp",
+      "/marathon-lore/content/docs/world/cryo_archive/welcome_center/cryo_archive_extract.webp"
+    ],
+    "A4CCA3EE": [
+      "/marathon-lore/content/docs/season/seasonal_goal/level_three_challenger_icon.webp",
+      "/marathon-lore/content/docs/season/seasonal_goal/level_three_challenger.webp"
+    ],
+    "ABF5ABDC": [
+      "/store/content/docs/store/items/Acid_Etched_Abyss_emblem_icon.webp",
+      "/store/content/docs/store/items/Acid_Etched_Abyss_emblem.webp"
+    ],
+    "ABF5ABDF": [
+      "/store/content/docs/store/items/arachne_emblem_icon.webp",
+      "/store/content/docs/store/items/arachne_emblem.webp"
+    ],
+    "BEC41520": [
+      "/marathon-lore/content/docs/career/mastery/welcome_center/this_is_marathon_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/welcome_center/this_is_marathon.webp"
+    ],
+    "BEC41522": [
+      "/marathon-lore/content/docs/career/mastery/legendary/struggle_escape_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/legendary/struggle_escape.webp"
+    ],
+    "BEC41523": [
+      "/marathon-lore/content/docs/career/titles/tomb_raider/high_end_robbery_icon.webp",
+      "/marathon-lore/content/docs/career/titles/tomb_raider/high_end_robbery.webp"
+    ],
+    "BEC41524": [
+      "/marathon-lore/content/docs/career/titles/regional_warden/luminous_double_star_icon.webp",
+      "/marathon-lore/content/docs/career/titles/regional_warden/luminous_double_star.webp"
+    ],
+    "BEC41525": [
+      "/marathon-lore/content/docs/career/mastery/welcome_center/half_mec_requiem_icon.webp",
+      "/marathon-lore/content/docs/career/mastery/welcome_center/half_mec_requiem.webp"
+    ],
+    "BEC41527": [
+      "/marathon-lore/content/docs/career/titles/regional_warden/mark_on_triple_star_icon.webp",
+      "/marathon-lore/content/docs/career/titles/regional_warden/mark_on_triple_star.webp"
+    ],
+    "C09ED102": [
+      "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_ZR30_icon.webp",
+      "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_ZR30.webp"
+    ],
+    "C09ED103": [
+      "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_3000_bullets_icon.webp",
+      "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_3000_bullets.webp"
+    ],
+    "C19ED2F0": [
+      "/store/content/docs/store/bundles/white_rabbit_vandal_bundle/lucky_step_icon.webp",
+      "/store/content/docs/store/bundles/white_rabbit_vandal_bundle/lucky_step.webp"
+    ],
+    "C19ED2F2": [
+      "/store/content/docs/store/bundles/yokai_of_Wrath_Appearance_bundle/Rage_Leaves_a_Mark_icon.webp",
+      "/store/content/docs/store/bundles/yokai_of_Wrath_Appearance_bundle/Rage_Leaves_a_Mark.webp"
+    ],
+    "C19ED2F3": [
+      "/store/content/docs/store/bundles/fire_car_yokai_bundle/flower_of_he_icon.webp",
+      "/store/content/docs/store/bundles/fire_car_yokai_bundle/flower_of_he.webp"
+    ],
+    "C19ED2F4": [
+      "/store/content/docs/store/bundles/white_rabbit_recon_bundle/Unrestrained_icon.webp",
+      "/store/content/docs/store/bundles/white_rabbit_recon_bundle/Unrestrained.webp"
+    ],
+    "C19ED2F6": [
+      "/store/content/docs/store/bundles/Retro_Remix_sentinal_bundle/gear_structure_icon.webp",
+      "/store/content/docs/store/bundles/Retro_Remix_sentinal_bundle/gear_structure.webp"
+    ],
+    "C19ED2FD": [
+      "/store/content/docs/store/bundles/Holy_talisman_Assassin_bundle/X_icon.webp",
+      "/store/content/docs/store/bundles/Holy_talisman_Assassin_bundle/X.webp"
+    ],
+    "C532ADA8": [
+      "/store/content/docs/store/items/operational_metrics_icon.webp",
+      "/store/content/docs/store/items/operational_metrics.webp"
+    ],
+    "C532ADA9": [
+      "/store/content/docs/store/items/lucky_star_icon.webp",
+      "/store/content/docs/store/items/lucky_star.webp"
+    ],
+    "C532ADAB": [
+      "/store/content/docs/store/items/universal_constant_icon.webp",
+      "/store/content/docs/store/items/universal_constant.webp"
+    ],
+    "C532ADAC": [
+      "/store/content/docs/store/items/tatical_R8_icon.webp",
+      "/store/content/docs/store/items/tatical_R8.webp"
+    ],
+    "C532ADAE": [
+      "/store/content/docs/store/items/Coin_Synthesis_icon.webp",
+      "/store/content/docs/store/items/Coin_Synthesis.webp"
+    ],
+    "C532ADAF": [
+      "/store/content/docs/store/items/Distortion_synchronization_icon.webp",
+      "/store/content/docs/store/items/Distortion_synchronization.webp"
+    ],
+    "CD5A13F4": [
+      "/marathon-lore/content/docs/career/titles/night_hunter/stargazer_icon.webp",
+      "/marathon-lore/content/docs/career/titles/night_hunter/stargazer.webp"
+    ],
+    "CD5A13F5": [
+      "/marathon-lore/content/docs/career/titles/night_hunter/high_profile_route_icon.webp",
+      "/marathon-lore/content/docs/career/titles/night_hunter/high_profile_route.webp"
+    ],
+    "CD5A13F6": [
+      "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_extract_icon.webp",
+      "/marathon-lore/content/docs/world/dire_marsh_night/welcome_center/dire_marsh_night_extract.webp"
+    ],
+    "CED6B588": [
+      "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_extract_icon.webp",
+      "/marathon-lore/content/docs/world/out_post/welcome_center/out_post_extract.webp"
+    ],
+    "D32C0C7D": [
+      "/marathon-lore/content/docs/season/seasonal_goal/level_one_runner_icon.webp",
+      "/marathon-lore/content/docs/season/seasonal_goal/level_one_runner.webp"
+    ],
+    "D3613195": [
+      "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer_icon.webp",
+      "/marathon-lore/content/docs/activities/year_1/crew_up/Code_Redeemer.webp"
+    ],
+    "DEAF9D70": [
+      "/marathon-lore/content/docs/forces/mida/mida_early_VIP_icon.webp",
+      "/marathon-lore/content/docs/forces/mida/mida_early_VIP.webp"
+    ],
+    "DEAF9D71": [
+      "/marathon-lore/content/docs/forces/cyac/cyac_early_VIP_icon.webp",
+      "/marathon-lore/content/docs/forces/cyac/cyac_early_VIP.webp"
+    ],
+    "DEAF9D72": [
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_early_VIP_icon.webp",
+      "/marathon-lore/content/docs/forces/arrchne/arrchne_early_VIP.webp"
+    ],
+    "DEAF9D75": [
+      "/marathon-lore/content/docs/forces/terex/terex_early_VIP_icon.webp",
+      "/marathon-lore/content/docs/forces/terex/terex_early_VIP.webp"
+    ],
+    "DEAF9D76": [
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_early_VIP_icon.webp",
+      "/marathon-lore/content/docs/forces/sekiguchi/sekiguchi_early_VIP.webp"
+    ],
+    "DEAF9D77": [
+      "/marathon-lore/content/docs/forces/nv/nv_early_VIP_icon.webp",
+      "/marathon-lore/content/docs/forces/nv/nv_early_VIP.webp"
+    ],
+    "E0B039B1": [
+      "/store/content/docs/store/items/Blade_of_Fusion_icon.webp",
+      "/store/content/docs/store/items/Blade_of_Fusion.webp"
+    ],
+    "F7315AFE": [
+      "/marathon-lore/content/docs/runner/bishop/mainly_bishop_icon.webp",
+      "/marathon-lore/content/docs/runner/bishop/mainly_bishop.webp"
+    ],
+    "FAF16878": [
+      "/store/content/docs/store/items/11th_Moon_Descendants_icon.webp",
+      "/store/content/docs/store/items/11th_Moon_Descendants.webp"
+    ],
+    "FBD8AA94": [
+      "/marathon-lore/content/docs/world/perimeter/explore/explore_perimeter_icon.webp",
+      "/marathon-lore/content/docs/world/perimeter/explore/explore_perimeter.webp"
+    ],
+    "FBD8AA97": [
+      "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_init/perimeter_init_icon.webp",
+      "/marathon-lore/content/docs/world/perimeter/welcome_center/perimeter_init/perimeter_init.webp"
+    ],
+    "FBF169E2": [
+      "/store/content/docs/store/items/The_Offspring_of_the_Sixth_Red_Sun_icon.webp",
+      "/store/content/docs/store/items/The_Offspring_of_the_Sixth_Red_Sun.webp"
+    ],
+    "FBF169E3": [
+      "/store/content/docs/store/items/Angry_faced_yokai_Clan_icon.webp",
+      "/store/content/docs/store/items/Angry_faced_yokai_Clan.webp"
+    ],
+    "FBF169E8": [
+      "/store/content/docs/store/items/Style_Task_icon.webp",
+      "/store/content/docs/store/items/Style_Task.webp"
+    ],
+    "FBF169E9": [
+      "/store/content/docs/store/items/precious_clothes_icon.webp",
+      "/store/content/docs/store/items/precious_clothes.webp"
+    ],
+    "FBF169EA": [
+      "/store/content/docs/store/items/Battlefield_Mastery_icon.webp",
+      "/store/content/docs/store/items/Battlefield_Mastery.webp"
+    ],
+    "FBF169EC": [
+      "/store/content/docs/store/items/Fire_car_yokai_clan_icon.webp",
+      "/store/content/docs/store/items/Fire_car_yokai_clan.webp"
+    ],
+    "FBF169ED": [
+      "/store/content/docs/store/items/Nameless_Rabbit_icon.webp",
+      "/store/content/docs/store/items/Nameless_Rabbit.webp"
+    ],
+    "FBF169EE": [
+      "/store/content/docs/store/items/black_brain_domain_icon.webp",
+      "/store/content/docs/store/items/black_brain_domain.webp"
+    ],
+    "FBF169EF": [
+      "/store/content/docs/store/items/Orbital_loop_icon.webp",
+      "/store/content/docs/store/items/Orbital_loop.webp"
+    ],
+    "FBF9C13B": [
+      "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_extract_icon.webp",
+      "/marathon-lore/content/docs/world/dire_marsh/welcome_center/dire_marsh_extract.webp"
+    ]
+  }
+}

@@ -195,7 +195,7 @@ test('factions are reachable in the build without the old hand-written trees or 
   assert.match(await read('public/index.html'), /class="explore-small" href="\/factions\/"/);
   assert.match(await read('public/factions/index.html'), /href="\/factions\/" class="is-current"/);
   assert.deepEqual(JSON.parse(await read('public/factions/data.json')).factions, factions);
-  for (const path of ['factions/factions/cyac.json', 'factions/data/background/cyac_bg.webp', 'map/index.html']) {
+  for (const path of ['factions/factions/cyac.json', 'factions/data/background/cyac_bg.webp', 'map/tiles/perimeter/full.webp']) {
     await assert.rejects(read('public/' + path), { code: 'ENOENT' });
   }
 });

@@ -1,5 +1,6 @@
 import { getEntryDisplayIconImage, normalizeTagList, getTagKey, getSectionItems, getNodeChildren, isDetailNode, hasVariantAData, hasVariantBData, normalizeEntryRecord, getLogs, getPreviewBodyFile, loreEntryUrl, unpackTagIndex } from './archive-data.mjs';
 import { escapeHtml, stripHtmlTags, markdownToHtml, markdownToParagraphs, getPreviewAccent } from './archive-markdown.mjs';
+import { mountStore, storeDetailVisual, storeGroup, storeImageMarkup, storePriceMarkup } from './archive-store.mjs';
 const isStandaloneStore = document.body.dataset.archive === 'store' || location.pathname.startsWith('/store/');
 let categoryData = [];
 const categoryModuleCache = new Map();
@@ -29,7 +30,6 @@ let tagSearchQuery = '';
 let tagRailScrollTop = 0;
 let selectedStoreItemId = null;
 const storeGridScrollTopBySection = new Map();
-let storeGridLayoutRaf = null;
 let previewTooltip = null;
 let activePreviewAnchor = null;
 let activePreviewToken = 0;
@@ -104,18 +104,8 @@ function restoreTagRailScroll() {
   }
 }
 
-function rememberStoreGridScroll(sectionId = state.sectionId) {
-  const storeGrid = appView.querySelector('.store-grid');
-  if (storeGrid) {
-    storeGridScrollTopBySection.set(sectionId === 'bundles' ? 'bundles' : 'catalog', storeGrid.scrollTop);
-  }
-}
-
-function restoreStoreGridScroll(sectionId = state.sectionId) {
-  const storeGrid = appView.querySelector('.store-grid');
-  if (!storeGrid) return;
-  const key = sectionId === 'bundles' ? 'bundles' : 'catalog';
-  storeGrid.scrollTop = storeGridScrollTopBySection.get(key) || 0;
+function rememberStoreGridScroll() {
+  if (state.view === 'store') storeGridScrollTopBySection.set(state.sectionId, window.scrollY);
 }
 
 function ensureFrameHeaderStack() {
@@ -213,7 +203,7 @@ function isCustomIconAsset(value) {
 function iconVisual(item) {
   const iconName = item?.icon;
   if (item?.iconImage) {
-    return `<img src="${item.iconImage}" alt="${item.title || 'Icon'}">`;
+    return `<img${item.cosmeticType === 'emblem' ? ' class="profile-badge"' : ''} src="${escapeHtml(item.iconImage)}" alt="${escapeHtml(item.title || 'Icon')}">`;
   }
 
   if (iconName == null || iconName === 'None' || iconName === 'none') {
@@ -303,14 +293,10 @@ function normalizeStoreCategory(category) {
       console.warn(`[store] Ignoring item with missing or duplicate id: ${id || '(empty)'}`);
       continue;
     }
-    const size = Number(item?.layout?.size) === 2 ? 2 : 1;
-    const direction = item?.layout?.direction === 'vertical' ? 'vertical' : 'horizontal';
     const normalizedItem = {
       ...item,
       id,
-      acquisition: item?.acquisition === 'bundle-only' ? 'bundle-only' : 'catalog',
-      layout: { size, direction },
-      imageFit: item?.imageFit === 'cover' ? 'cover' : 'contain'
+      acquisition: item?.acquisition === 'bundle-only' ? 'bundle-only' : 'catalog'
     };
     itemIds.add(id);
     itemMap.set(id, normalizedItem);
@@ -572,7 +558,7 @@ function setHash() {
 
   if (state.categoryId === 'store' && (state.view === 'store' || state.view === 'store-detail')) {
     if (isStandaloneStore && state.view === 'store' && state.sectionId !== 'bundles') {
-      if (location.hash) history.replaceState(null, '', `${location.pathname}${location.search}`);
+      if (location.hash) history.pushState(null, '', `${location.pathname}${location.search}`);
       return;
     }
     if (!isStandaloneStore) parts.push('store');
@@ -582,7 +568,7 @@ function setHash() {
     }
     const nextHash = parts.join('/');
     if (location.hash.replace(/^#/, '') !== nextHash) {
-      location.hash = nextHash;
+      history.pushState(null, '', '#' + nextHash);
     }
     return;
   }
@@ -768,7 +754,7 @@ function resetStateToRoot() {
 }
 
 async function syncStateFromHash() {
-  if (!location.hash || location.hash === '#') {
+  if (!isStandaloneStore && (!location.hash || location.hash === '#')) {
     resetStateToRoot();
     return;
   }
@@ -800,8 +786,9 @@ function visual(item, footerMarkup = '') {
   if (item.image) {
     return `
       <div class="visual-pane scrollbar ${accentClass} ${imageModeClass}">
-        <div class="visual-media">
-          <img src="${item.image}" alt="${item.title}">
+        <div class="visual-media${item.showroom && item.image.startsWith('/item-models/') ? ' showroom' : ''}${item.cosmeticType ? ' profile-art ' + escapeHtml(item.cosmeticType) : ''}">
+          <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}">
+          ${item.bannerImage ? `<img src="${escapeHtml(item.bannerImage)}" alt="横版档案背景">` : ''}
         </div>
         ${footer}
       </div>
@@ -1837,139 +1824,8 @@ function entriesView() {
   `;
 }
 
-function storeImageMarkup(src, alt, className = '', decorative = false) {
-  const safeAlt = escapeHtml(alt || '商品图片');
-  const safeSrc = escapeHtml(src || '');
-  return `
-    <span class="store-image-frame ${className} ${safeSrc ? '' : 'is-error'}"${decorative ? ' aria-hidden="true"' : ''}>
-      ${safeSrc ? `<img class="store-image" src="${safeSrc}" alt="${decorative ? '' : safeAlt}">` : ''}
-      <span class="store-image-fallback" aria-hidden="true">
-        <span>${iconMarkup('archive')}</span>
-        <small>NO VISUAL</small>
-      </span>
-    </span>
-  `;
-}
-
-function storePriceMarkup(price, label) {
-  return `
-    <span class="store-price" aria-label="${escapeHtml(label)}价格 ${escapeHtml(price)}">
-      <img class="store-price-mark" src="/images/laxury_coin.svg" alt="" aria-hidden="true">
-      <strong>${escapeHtml(price)}</strong>
-    </span>
-  `;
-}
-
-function storeTabs(activeTab) {
-  return `
-    <nav class="store-tabs" aria-label="商店视图">
-      <button class="store-tab ${activeTab === 'catalog' ? 'is-active' : ''}" type="button" data-kind="store-tab" data-store-tab="catalog" aria-current="${activeTab === 'catalog' ? 'page' : 'false'}">目录</button>
-      <button class="store-tab ${activeTab === 'bundles' ? 'is-active' : ''}" type="button" data-kind="store-tab" data-store-tab="bundles" aria-current="${activeTab === 'bundles' ? 'page' : 'false'}">组合包</button>
-    </nav>
-  `;
-}
-
-function updateStoreGridLayout(root = appView) {
-  root.querySelectorAll('.store-square-grid').forEach(grid => {
-    const styles = getComputedStyle(grid);
-    const columns = Math.max(1, Number.parseInt(styles.getPropertyValue('--store-grid-columns'), 10) || 1);
-    const gap = Number.parseFloat(styles.columnGap) || 0;
-    const padding = (Number.parseFloat(styles.paddingLeft) || 0) + (Number.parseFloat(styles.paddingRight) || 0);
-    const availableWidth = grid.clientWidth - padding - gap * (columns - 1);
-    if (availableWidth <= 0) return;
-
-    let unit = availableWidth / columns;
-    const isCatalog = grid.classList.contains('store-catalog-grid');
-    const isBundle = grid.classList.contains('store-bundle-grid');
-    if (isCatalog && columns >= 4) {
-      const gridTop = grid.getBoundingClientRect().top;
-      const bottomReserve = 16;
-      const availableHeight = window.innerHeight - gridTop - bottomReserve;
-      const twoRowUnit = (availableHeight - gap) / 2;
-      if (twoRowUnit > 0) unit = Math.min(unit, twoRowUnit);
-    }
-
-    if (isBundle && window.matchMedia('(max-width: 900px)').matches) {
-      grid.style.removeProperty('grid-template-rows');
-      grid.style.removeProperty('grid-auto-rows');
-    } else if (isBundle && grid.querySelector('.store-bundle-small')) {
-      const featuredAspect = 1672 / 744;
-      const smallAspect = 558 / 744;
-      const fullWidth = grid.clientWidth - padding;
-      const featuredHeight = fullWidth / featuredAspect;
-      // availableWidth already excludes the inter-column gaps.
-      const smallWidth = availableWidth / columns;
-      const smallHeight = smallWidth / smallAspect;
-      grid.style.setProperty('--store-bundle-featured-height', `${featuredHeight}px`);
-      grid.style.setProperty('--store-bundle-small-height', `${smallHeight}px`);
-      grid.style.gridTemplateRows = `${featuredHeight}px`;
-      grid.style.gridAutoRows = `${smallHeight}px`;
-    }
-
-    grid.style.setProperty('--store-grid-unit', `${unit}px`);
-  });
-}
-
-function scheduleStoreGridLayout() {
-  if (storeGridLayoutRaf !== null) cancelAnimationFrame(storeGridLayoutRaf);
-  storeGridLayoutRaf = requestAnimationFrame(() => {
-    storeGridLayoutRaf = null;
-    updateStoreGridLayout();
-  });
-}
-
-function storeCardMarkup(record, kind) {
-  const isBundle = kind === 'bundle';
-  const dataKind = isBundle ? 'store-bundle' : 'store-item';
-  const layoutClass = isBundle
-    ? (record.featured ? 'store-bundle-featured' : 'store-bundle-small')
-    : (record.layout?.size === 2
-      ? (record.layout.direction === 'vertical' ? 'store-tile-tall' : 'store-tile-wide')
-      : 'store-tile-single');
-  const imageFitClass = record.imageFit === 'cover' ? 'store-image-fit-cover' : 'store-image-fit-contain';
-  const profileClass = record.category === '档案徽标' ? 'store-emblem' : record.category === '档案背景' ? 'store-banner' : '';
-  const eyebrow = isBundle
-    ? `${record.itemIds?.length || 0} 件藏品`
-    : (record.category || '商店藏品');
-
-  return `
-    <button class="store-card ${isBundle ? 'store-bundle-card' : 'store-item-card'} ${layoutClass}" type="button" data-kind="${dataKind}" data-store-id="${escapeHtml(record.id)}">
-      ${storeImageMarkup(record.coverImage, record.title, `store-card-media ${imageFitClass} ${profileClass}`, true)}
-      <span class="store-card-footer">
-        ${(profileClass || isBundle) && record.price ? storePriceMarkup(record.price, record.title) : ''}
-        <span class="store-card-copy">
-          <small>${escapeHtml(eyebrow)}</small>
-          <strong>${escapeHtml(record.title)}</strong>
-        </span>
-      </span>
-    </button>
-  `;
-}
-
 function storeView() {
-  const category = getCategory('store');
-  const activeTab = state.sectionId === 'bundles' ? 'bundles' : 'catalog';
-  const records = activeTab === 'bundles'
-    ? (category?.bundles || [])
-    : (category?.items || []).filter(item => item.acquisition !== 'bundle-only');
-  const emptyLabel = activeTab === 'bundles' ? '暂无组合包' : '暂无商店藏品';
-
-  appView.innerHTML = `
-    <div class="view view-store">
-      <header class="store-header">
-        <div class="store-header-copy">
-          ${buildBreadcrumbs(['百科', '商店'])}
-          <h2>商店</h2>
-        </div>
-        ${storeTabs(activeTab)}
-      </header>
-      <div class="store-grid store-square-grid ${activeTab === 'bundles' ? 'store-bundle-grid' : 'store-catalog-grid'} scrollbar">
-        ${records.length
-          ? records.map(record => storeCardMarkup(record, activeTab === 'bundles' ? 'bundle' : 'item')).join('')
-          : `<div class="store-empty"><span>${iconMarkup('archive')}</span><strong>${emptyLabel}</strong></div>`}
-      </div>
-    </div>
-  `;
+  mountStore(appView, getCategory('store'), state.sectionId === 'bundles' ? 'bundles' : 'catalog');
 }
 
 async function loadStoreMarkdown(bodyFile) {
@@ -1978,156 +1834,91 @@ async function loadStoreMarkdown(bodyFile) {
     return await loadMarkdownDoc(bodyFile);
   } catch (error) {
     console.warn(`[store] Failed to load Markdown "${bodyFile}".`, error);
-    return '<p class="store-load-error" role="status">说明文档暂时无法载入。</p>';
+    return '<p role="status">说明文档暂时无法载入。</p>';
   }
 }
 
-async function loadStoreTagline(bodyFile) {
-  if (!bodyFile) return '';
-  try {
-    const markdown = await loadMarkdownSource(bodyFile);
-    return extractMarkdownPreview(markdown).footer;
-  } catch (error) {
-    console.warn(`[store] Failed to load item tagline "${bodyFile}".`, error);
-    return '';
-  }
-}
-
-async function loadStoreShellDescription(bodyFile) {
-  if (!bodyFile) return '';
-  try {
-    const markdown = await loadMarkdownSource(bodyFile);
-    const lines = markdown.replace(/\r\n?/g, '\n').split('\n');
-    const dividerIndex = lines.findIndex(line => (
-      /<span\b[^>]*color\s*:\s*rgb\(\s*26\s*,\s*122\s*,\s*215\s*\)[^>]*>/i.test(line)
-    ));
-    if (dividerIndex < 0) return '';
-    const description = lines.slice(dividerIndex + 1).join('\n').trim();
-    return description ? markdownToHtml(description) : '';
-  } catch (error) {
-    console.warn(`[store] Failed to load shell description "${bodyFile}".`, error);
-    return '';
-  }
-}
-
-function storeDetailVisual(item) {
-  if (!item) {
-    return `<div class="store-detail-visual store-detail-visual-empty">${storeImageMarkup('', '暂无商品图片', 'store-detail-image')}</div>`;
-  }
-  return `
-    <section class="store-detail-visual" aria-label="${escapeHtml(item.title)}详情图片">
-      <span class="store-visual-code" aria-hidden="true">COL-NET // OBJECT VIEW</span>
-      ${storeImageMarkup(item.detailImage, item.title, 'store-detail-image')}
-    </section>
-  `;
-}
-
-function storeTitleRail(title) {
-  const safeTitle = escapeHtml(title || 'UNKNOWN');
-  const sequence = Array.from({ length: 6 }, () => `
-    <span class="store-title-rail-name">${safeTitle}</span>
-    <span class="store-title-rail-separator">X</span>
-  `).join('');
-
-  return `
-    <div class="store-title-rail" aria-hidden="true">
-      <div class="store-title-rail-track">
-        <div class="store-title-rail-sequence">${sequence}</div>
-        <div class="store-title-rail-sequence">${sequence}</div>
-      </div>
-    </div>
-  `;
+function storeDetailHeader(tab) {
+  return `<header class="shop-heading">
+    <button type="button" class="shop-return" data-kind="store-tab" data-store-tab="${tab}">← 返回${tab === 'catalog' ? '目录' : '组合包'}</button>
+    <span class="shop-note">价格仅供参考，轮换以游戏内为准</span>
+  </header>`;
 }
 
 async function storeItemDetailView(category, item, generation) {
-  const bodyContent = await loadStoreMarkdown(item.bodyFile);
+  const content = await loadStoreMarkdown(item.bodyFile);
   const bundleIds = storeMembershipByItem.get(item.id) || [];
   const bundles = bundleIds.map(id => getStoreBundle(category, id)).filter(Boolean);
-
+  const sameSeries = category.items.filter(other => other.id !== item.id &&
+    other.title === item.title && other.availability !== 'archive');
   if (generation !== renderGeneration) return;
+
   appView.innerHTML = `
     <div class="view view-store store-detail-view">
-      <header class="store-detail-header">
-        ${storeTabs('catalog')}
-        <span>${item.title}</span>
-      </header>
+      ${storeDetailHeader('catalog')}
       <div class="store-detail-layout">
-        <aside class="store-detail-info scrollbar">
+        <aside class="store-detail-info">
           <div class="store-detail-copy">
-            ${buildBreadcrumbs(['商店', '目录', item.title])}
+            <div class="shop-kicker">商店 / 藏品目录${item.availability === 'archive' ? ' / 历史收录' : ''}</div>
             <h1>${escapeHtml(item.title)}</h1>
-            <div class="store-markdown markdown-body">${bodyContent}</div>
+            <div class="store-markdown markdown-body">${content}</div>
           </div>
           <div class="store-detail-controls">
-            ${bundles.length ? `
-              <div class="store-membership">
-                <small>所属组合包</small>
-                ${bundles.map(bundle => `<button type="button" data-kind="store-bundle-link" data-store-id="${escapeHtml(bundle.id)}"><span>${escapeHtml(bundle.title)}</span><span aria-hidden="true">→</span></button>`).join('')}
-              </div>
-            ` : ''}
-            <div class="store-single-icon" aria-label="商品图标">
-              ${storeImageMarkup(item.iconImage, `${item.title}图标`, 'store-member-image')}
-            </div>
+            ${sameSeries.length ? `<div class="store-member-heading">同名外观</div>
+              <div class="store-member-strip scrollbar">
+                ${sameSeries.map(other => `<button type="button" class="store-member" data-kind="store-item" data-store-id="${escapeHtml(other.id)}" data-group="${storeGroup(other)}">
+                  ${storeImageMarkup(other.iconImage, '', 'store-member-image')}
+                  <span>${escapeHtml(other.category)}</span></button>`).join('')}
+              </div>` : ''}
+            ${bundles.length ? `<div class="store-membership">
+              <small>所属组合包</small>
+              ${bundles.map(bundle => `<button type="button" data-kind="store-bundle-link" data-store-id="${escapeHtml(bundle.id)}">${escapeHtml(bundle.title)}<span aria-hidden="true">↗</span></button>`).join('')}
+            </div>` : ''}
             ${item.acquisition === 'bundle-only' ? '<small class="store-acquisition-note">仅限组合包获取</small>' : storePriceMarkup(item.price, item.title)}
           </div>
         </aside>
-        ${storeTitleRail(item.title)}
         ${storeDetailVisual(item)}
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 async function storeBundleDetailView(category, bundle, generation) {
-  const members = (bundle.itemIds || []).map(itemId => getStoreItem(category, itemId)).filter(Boolean);
-  const activeItem = members.find(item => item.id === selectedStoreItemId) || members[0] || null;
-  selectedStoreItemId = activeItem?.id || null;
-  const showFullMemberBody = activeItem?.category?.includes('疾行者外壳') || false;
-
-  const [bodyContent, selectedBody, tagline] = await Promise.all([
-    loadStoreMarkdown(bundle.bodyFile),
-    showFullMemberBody ? loadStoreShellDescription(activeItem?.bodyFile) : Promise.resolve(''),
-    loadStoreTagline(activeItem?.bodyFile)
+  const members = bundle.itemIds.map(id => getStoreItem(category, id)).filter(Boolean);
+  const active = members.find(item => item.id === selectedStoreItemId) || members[0];
+  selectedStoreItemId = active?.id || null;
+  const [body, description] = await Promise.all([
+    loadStoreMarkdown(bundle.bodyFile), loadStoreMarkdown(active?.bodyFile)
   ]);
-
   if (generation !== renderGeneration) return;
   appView.innerHTML = `
     <div class="view view-store store-detail-view">
-      <header class="store-detail-header">
-        ${storeTabs('bundles')}
-        <span>组合包详情</span>
-      </header>
+      ${storeDetailHeader('bundles')}
       <div class="store-detail-layout">
-        <aside class="store-detail-info scrollbar">
+        <aside class="store-detail-info">
           <div class="store-detail-copy">
-            ${buildBreadcrumbs(['商店', '组合包', bundle.title])}
+            <div class="shop-kicker">商店 / 组合包</div>
             <h1>${escapeHtml(bundle.title)}</h1>
-            <div class="store-markdown markdown-body">${bodyContent}</div>
-            ${selectedBody
-              ? `<div class="store-selected-description store-markdown markdown-body">${selectedBody}</div>`
-              : (tagline ? `<p class="store-selected-description">${escapeHtml(tagline)}</p>` : '')}
+            <div class="store-markdown markdown-body">${body}</div>
           </div>
           <div class="store-detail-controls">
-            <div class="store-member-heading">
-              <span>组合包藏品</span>
-              <small>${members.length} 件</small>
-            </div>
+            <div class="store-member-heading">组合包藏品 <small>${members.length} 件</small></div>
             <div class="store-member-strip scrollbar" aria-label="组合包藏品">
               ${members.map(item => `
-                <button class="store-member ${item.id === activeItem?.id ? 'is-active' : ''}" type="button" data-kind="store-member" data-store-item-id="${escapeHtml(item.id)}" aria-pressed="${item.id === activeItem?.id}">
-                  ${storeImageMarkup(item.iconImage, item.title, 'store-member-image', true)}
+                <button class="store-member ${item === active ? 'is-active' : ''}" type="button" data-kind="store-member" data-store-item-id="${escapeHtml(item.id)}" data-group="${storeGroup(item)}" aria-pressed="${item === active}">
+                  ${storeImageMarkup(item.iconImage, '', 'store-member-image')}
                   <span>${escapeHtml(item.title)}</span>
-                </button>
-              `).join('')}
+                </button>`).join('')}
             </div>
             ${storePriceMarkup(bundle.price, bundle.title)}
+            <div class="store-selected-description">
+              <strong>${escapeHtml(active?.title || '')}</strong>
+              <div class="store-markdown markdown-body">${description}</div>
+            </div>
           </div>
         </aside>
-        ${storeTitleRail(activeItem?.title || bundle.title)}
-        ${storeDetailVisual(activeItem)}
+        ${storeDetailVisual(active)}
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 async function storeDetailView(generation) {
@@ -2201,6 +1992,8 @@ async function detailView(generation) {
   const visualSource = {
     ...(isVariantB ? (entry.variantB || entry) : (activeLog || entry.variantA || entry)),
     ...entry,
+    cosmeticType: isVariantB ? entry.cosmeticType : null,
+    bannerImage: isVariantB ? entry.bannerImage : null,
     image: isVariantB
       ? (entry.variantB?.image || entry.image)
       : (activeLog?.image || entry.variantA?.image),
@@ -2373,6 +2166,7 @@ function bind() {
         state.entryVariant = entryVariant || 'a';
         state.tag = null;
       } else if (type === 'store-tab') {
+        rememberStoreGridScroll();
         state.view = 'store';
         state.categoryId = 'store';
         state.sectionId = node.dataset.storeTab === 'bundles' ? 'bundles' : 'catalog';
@@ -2382,7 +2176,7 @@ function bind() {
         state.tag = null;
         selectedStoreItemId = null;
       } else if (type === 'store-item' || type === 'store-bundle' || type === 'store-bundle-link') {
-        if (type !== 'store-bundle-link') rememberStoreGridScroll(type === 'store-bundle' ? 'bundles' : 'catalog');
+        rememberStoreGridScroll();
         const isBundle = type !== 'store-item';
         state.view = 'store-detail';
         state.categoryId = 'store';
@@ -2398,7 +2192,7 @@ function bind() {
       }
 
       await render();
-
+      if (state.view === 'store-detail' && storeMemberScrollLeft === null) window.scrollTo(0, 0);
       if (storeMemberScrollLeft !== null) {
         const memberStrip = appView.querySelector('.store-member-strip');
         const activeMember = memberStrip?.querySelector('.store-member.is-active');
@@ -2419,14 +2213,8 @@ function bind() {
 
   appView.querySelectorAll('.store-image').forEach(image => {
     const markFailed = () => image.closest('.store-image-frame')?.classList.add('is-error');
-    const syncDetailAspect = () => {
-      if (!image.naturalWidth || !image.naturalHeight) return;
-      image.closest('.store-detail-visual')?.style.setProperty('--store-detail-aspect', image.naturalWidth / image.naturalHeight);
-    };
     image.addEventListener('error', markFailed, { once: true });
-    image.addEventListener('load', syncDetailAspect, { once: true });
     if (image.complete && image.naturalWidth === 0) markFailed();
-    if (image.complete && image.naturalWidth > 0) syncDetailAspect();
   });
 
   appView.querySelectorAll('[data-preview-body-file]').forEach(node => {
@@ -2505,10 +2293,8 @@ async function renderView(generation) {
   }
   applyManifestLayout(appView);
   refreshDetailTickers(appView);
-  scheduleStoreGridLayout();
   if (state.view === 'store') {
-    restoreStoreGridScroll();
-    requestAnimationFrame(() => restoreStoreGridScroll());
+    window.scrollTo(0, storeGridScrollTopBySection.get(state.sectionId) || 0);
   }
   setTimeout(() => refreshDetailTickers(appView), 120);
   setTimeout(() => refreshDetailTickers(appView), 500);
@@ -2562,6 +2348,7 @@ if (backButton) {
 
 window.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
+    if (event.target.matches?.('.shop-search input')) return;
     hidePreviewTooltip();
     back();
   }
@@ -2578,12 +2365,10 @@ window.addEventListener('hashchange', async () => {
 
 window.addEventListener('resize', () => {
   scheduleDetailTickerRefresh();
-  scheduleStoreGridLayout();
 });
 
 window.addEventListener('orientationchange', () => {
   scheduleDetailTickerRefresh();
-  scheduleStoreGridLayout();
 });
 
 async function bootstrap() {
@@ -2597,18 +2382,6 @@ async function bootstrap() {
   tagIndex = [];
   tagIndexRequest = null;
   await syncStateFromHash();
-  // The standalone store has no category-selection layer: open the catalog
-  // directly when entering /store/ without a deep-link hash.
-  if (isStandaloneStore && (!location.hash || location.hash === '#')) {
-    await ensureCategoryLoaded('store');
-    state.view = 'store';
-    state.categoryId = 'store';
-    state.sectionId = 'catalog';
-    state.nodePath = [];
-    state.logId = null;
-    state.entryVariant = null;
-    state.tag = null;
-  }
   await render();
 }
 

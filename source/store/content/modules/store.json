@@ -1,2452 +1,2765 @@
 {
   "id": "store",
   "title": "商店",
-  "count": "施工中",
+  "count": "234 件商店藏品",
   "icon": "/marathon-lore/assets/images/icons/store.svg",
-  "summary": "浏览藏品与组合包。",
+  "summary": "收录游戏内标注商店来源的外观。组合包与价格为历史记录，当前轮换以游戏内为准。",
   "view": "store",
+  "build": "27320986",
+  "rotation": [],
+  "spotlight": {
+    "background": "Acid_Etched_Abyss_card",
+    "emblem": "Acid_Etched_Abyss_emblem",
+    "stickers": [
+      "cosmetic_6CF2F73D",
+      "cosmetic_6F114FD1",
+      "cosmetic_6F114FD0",
+      "cosmetic_6CF2F733"
+    ]
+  },
+  "highlights": [
+    "cosmetic_863AEB93",
+    "cosmetic_CBFBF70B",
+    "cosmetic_E914934C",
+    "cosmetic_6CF2F73F",
+    "cosmetic_217A9CF4",
+    "cosmetic_60A4F0BE",
+    "cosmetic_FBAE4CD4",
+    "cosmetic_B8CC878E"
+  ],
   "items": [
     {
       "id": "Crush_the_coffin_bundle_ZR30",
       "title": "ZR30进取者",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_ZR30_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_ZR30.webp",
+      "iconImage": "/cosmetics/C09ED102.webp",
+      "detailImage": "/cosmetics/C09ED102.webp",
       "bodyFile": "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_ZR30.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/C09ED102.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Crush_the_coffin_bundle_3000_bullets",
       "title": "3000子弹",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_3000_bullets_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_3000_bullets.webp",
+      "iconImage": "/cosmetics/C09ED103.webp",
+      "detailImage": "/cosmetics/C09ED103.webp",
       "bodyFile": "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_3000_bullets.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/C09ED103.webp",
+      "rarity": "豪华"
     },
     {
       "id": "fire_car_yokai_bundle_flower_of_he",
       "title": "和之花",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/fire_car_yokai_bundle/flower_of_he_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/fire_car_yokai_bundle/flower_of_he.webp",
+      "iconImage": "/cosmetics/C19ED2F3.webp",
+      "detailImage": "/cosmetics/C19ED2F3.webp",
       "bodyFile": "/store/content/docs/store/bundles/fire_car_yokai_bundle/flower_of_he.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/C19ED2F3.webp",
+      "rarity": "豪华"
     },
     {
       "id": "white_rabbit_recon_bundle_Unrestrained",
       "title": "无拘",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/white_rabbit_recon_bundle/Unrestrained_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/white_rabbit_recon_bundle/Unrestrained.webp",
+      "iconImage": "/cosmetics/C19ED2F4.webp",
+      "detailImage": "/cosmetics/C19ED2F4.webp",
       "bodyFile": "/store/content/docs/store/bundles/white_rabbit_recon_bundle/Unrestrained.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/C19ED2F4.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Retro_Remix_sentinal_bundle_gear_structure",
-      "title": "齿轮构造",
+      "title": "齿轮机造",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/Retro_Remix_sentinal_bundle/gear_structure_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/Retro_Remix_sentinal_bundle/gear_structure.webp",
+      "iconImage": "/cosmetics/C19ED2F6.webp",
+      "detailImage": "/cosmetics/C19ED2F6.webp",
       "bodyFile": "/store/content/docs/store/bundles/Retro_Remix_sentinal_bundle/gear_structure.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/C19ED2F6.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Rage_Leaves_a_Mark",
       "title": "怒意留痕",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/yokai_of_Wrath_Appearance_bundle/Rage_Leaves_a_Mark_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/yokai_of_Wrath_Appearance_bundle/Rage_Leaves_a_Mark.webp",
+      "iconImage": "/cosmetics/C19ED2F2.webp",
+      "detailImage": "/cosmetics/C19ED2F2.webp",
       "bodyFile": "/store/content/docs/store/bundles/yokai_of_Wrath_Appearance_bundle/Rage_Leaves_a_Mark.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/C19ED2F2.webp",
+      "rarity": "豪华"
     },
     {
       "id": "lucky_step",
       "title": "幸运步履",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/white_rabbit_vandal_bundle/lucky_step_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/white_rabbit_vandal_bundle/lucky_step.webp",
+      "iconImage": "/cosmetics/C19ED2F0.webp",
+      "detailImage": "/cosmetics/C19ED2F0.webp",
       "bodyFile": "/store/content/docs/store/bundles/white_rabbit_vandal_bundle/lucky_step.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/C19ED2F0.webp",
+      "rarity": "豪华"
     },
     {
       "id": "X",
       "title": "X",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/Holy_talisman_Assassin_bundle/X_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/Holy_talisman_Assassin_bundle/X.webp",
+      "iconImage": "/cosmetics/C19ED2FD.webp",
+      "detailImage": "/cosmetics/C19ED2FD.webp",
       "bodyFile": "/store/content/docs/store/bundles/Holy_talisman_Assassin_bundle/X.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/C19ED2FD.webp",
+      "rarity": "豪华"
     },
     {
       "id": "X_ray_eye",
       "title": "X光眼",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/ENDOFLEX_Thief_bundle/X_ray_eye_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/ENDOFLEX_Thief_bundle/X_ray_eye.webp",
+      "iconImage": "/cosmetics/0E5680F6.webp",
+      "detailImage": "/cosmetics/0E5680F6.webp",
       "bodyFile": "/store/content/docs/store/bundles/ENDOFLEX_Thief_bundle/X_ray_eye.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/0E5680F6.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Fuchen_flight",
       "title": "富克伦飞行",
       "category": "武器贴纸",
-      "imageFit": "contain",
-      "iconImage": "/store/content/docs/store/bundles/Fuchen_D01_Destroyer_bundle/Fuchen_flight_icon.webp",
-      "detailImage": "/store/content/docs/store/bundles/Fuchen_D01_Destroyer_bundle/Fuchen_flight.webp",
+      "iconImage": "/cosmetics/0E5680F7.webp",
+      "detailImage": "/cosmetics/0E5680F7.webp",
       "bodyFile": "/store/content/docs/store/bundles/Fuchen_D01_Destroyer_bundle/Fuchen_flight.md",
-      "acquisition": "bundle-only"
+      "acquisition": "bundle-only",
+      "coverImage": "/cosmetics/0E5680F7.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Alatavectus_Triage",
       "title": "阿拉塔 · 维克图斯",
       "price": "1,100",
       "category": "救援疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction":"vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_Triage_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_Triage_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_Triage.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_Triage.md"
+      "coverImage": "/item-models/2591B14E.webp",
+      "iconImage": "/item-models/2591B14E-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/2591B14E.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_Triage.md",
+      "rarity": "卓越"
     },
     {
       "id": "Alatavectus_Double_Tap",
       "title": "阿拉塔 · 维克图斯",
       "price": "400",
       "category": "双击重型战斗步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction":"horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_Double_Tap_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_Double_Tap_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_Double_Tap.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_Double_Tap.md"
+      "coverImage": "/item-models/C29CB7E9.webp",
+      "iconImage": "/item-models/C29CB7E9-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/C29CB7E9.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_Double_Tap.md",
+      "rarity": "豪华"
     },
     {
       "id": "Ebony_shroud",
       "title": "乌木裹尸布",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Ebony_shroud_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Ebony_shroud_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Ebony_shroud.webp",
-      "bodyFile": "/store/content/docs/store/items/Ebony_shroud.md"
+      "coverImage": "/cosmetics/7DA642E1-wide.webp",
+      "iconImage": "/cosmetics/7DA642E1-small.webp",
+      "detailImage": "/cosmetics/7DA642E1.webp",
+      "bodyFile": "/store/content/docs/store/items/Ebony_shroud.md",
+      "bannerImage": "/cosmetics/7DA642E1-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Alatavectus_Repeater",
       "title": "阿拉塔 · 维克图斯",
       "price": "400",
       "category": "连击者重型精密步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction":"horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_Repeater_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_Repeater_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_Repeater.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_Repeater.md"
+      "coverImage": "/item-models/7204C7C7.webp",
+      "iconImage": "/item-models/7204C7C7-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/7204C7C7.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_Repeater.md",
+      "rarity": "豪华"
     },
     {
       "id": "Blade_of_Fusion",
       "title": "合体之刃",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Blade_of_Fusion_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Blade_of_Fusion_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Blade_of_Fusion.webp",
-      "bodyFile": "/store/content/docs/store/items/Blade_of_Fusion.md"
+      "coverImage": "/cosmetics/E0B039B1.webp",
+      "iconImage": "/cosmetics/E0B039B1.webp",
+      "detailImage": "/cosmetics/E0B039B1.webp",
+      "bodyFile": "/store/content/docs/store/items/Blade_of_Fusion.md",
+      "rarity": "豪华"
     },
     {
       "id": "ENDOFLEX_Thief",
       "title": "ENDOFLEX",
       "price": "1,100",
       "category": "盗贼疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction":"vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/ENDOFLEX_Thief_cover.webp",
-      "iconImage": "/store/content/docs/store/items/ENDOFLEX_Thief_icon.webp",
-      "detailImage": "/store/content/docs/store/items/ENDOFLEX_Thief.webp",
-      "bodyFile": "/store/content/docs/store/items/ENDOFLEX_Thief.md"
+      "coverImage": "/item-models/84054E5C.webp",
+      "iconImage": "/item-models/84054E5C-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/84054E5C.webp",
+      "bodyFile": "/store/content/docs/store/items/ENDOFLEX_Thief.md",
+      "rarity": "卓越"
     },
     {
       "id": "ENDOWEAVE_V66",
-      "title": "ENDOWEAVE",
+      "title": "endoWEAVE[瞭望]",
       "price": "400",
       "category": "V66瞭望武器风格",
-      "layout": {
-        "size": 2,
-        "direction":"horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/ENDOWEAVE_V66_cover.webp",
-      "iconImage": "/store/content/docs/store/items/ENDOWEAVE_V66_icon.webp",
-      "detailImage": "/store/content/docs/store/items/ENDOWEAVE_V66.webp",
-      "bodyFile": "/store/content/docs/store/items/ENDOWEAVE_V66.md"
+      "coverImage": "/item-models/5C318472.webp",
+      "iconImage": "/item-models/5C318472-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5C318472.webp",
+      "bodyFile": "/store/content/docs/store/items/ENDOWEAVE_V66.md",
+      "rarity": "卓越"
     },
     {
       "id": "ENDOWEAVE_pendant",
       "title": "ENDOWEAVE",
       "price": "400",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/ENDOWEAVE_pendant_cover.webp",
-      "iconImage": "/store/content/docs/store/items/ENDOWEAVE_pendant_icon.webp",
-      "detailImage": "/store/content/docs/store/items/ENDOWEAVE_pendant.webp",
-      "bodyFile": "/store/content/docs/store/items/ENDOWEAVE_pendant.md"
+      "coverImage": "/item-models/922E6A06.webp",
+      "iconImage": "/item-models/922E6A06-small.webp",
+      "detailImage": "/item-models/922E6A06.webp",
+      "bodyFile": "/store/content/docs/store/items/ENDOWEAVE_pendant.md",
+      "rarity": "豪华"
     },
     {
       "id": "Fuchen_D01_Destroyer",
       "title": "富克伦-D01",
       "price": "1,100",
       "category": "毁灭者疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction":"vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Fuchen_D01_Destroyer_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Fuchen_D01_Destroyer_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Fuchen_D01_Destroyer.webp",
-      "bodyFile": "/store/content/docs/store/items/Fuchen_D01_Destroyer.md"
+      "coverImage": "/item-models/6A63D8A1.webp",
+      "iconImage": "/item-models/6A63D8A1-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/6A63D8A1.webp",
+      "bodyFile": "/store/content/docs/store/items/Fuchen_D01_Destroyer.md",
+      "rarity": "卓越"
     },
     {
       "id": "Advanced_Combat_Artillery",
       "title": "高级战斗炮兵",
       "price": "600",
       "category": "ARES电磁炮武器风格",
-      "layout": {
-        "size": 2,
-        "direction":"horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Advanced_Combat_Artillery_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Advanced_Combat_Artillery_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Advanced_Combat_Artillery.webp",
-      "bodyFile": "/store/content/docs/store/items/Advanced_Combat_Artillery.md"
+      "coverImage": "/item-models/0105F192.webp",
+      "iconImage": "/item-models/0105F192-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/0105F192.webp",
+      "bodyFile": "/store/content/docs/store/items/Advanced_Combat_Artillery.md",
+      "rarity": "卓越"
     },
     {
       "id": "Security_label",
       "title": "安全标签",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Security_label_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Security_label_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Security_label.webp",
-      "bodyFile": "/store/content/docs/store/items/Security_label.md"
+      "coverImage": "/item-models/922E6A00.webp",
+      "iconImage": "/item-models/922E6A00-small.webp",
+      "detailImage": "/item-models/922E6A00.webp",
+      "bodyFile": "/store/content/docs/store/items/Security_label.md",
+      "rarity": "豪华"
     },
     {
       "id": "white_rabbit_vandal",
       "title": "白兔",
       "price": "1,500",
       "category": "暴徒疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction":"vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/white_rabbit_vandal_cover.webp",
-      "iconImage": "/store/content/docs/store/items/white_rabbit_vandal_icon.webp",
-      "detailImage": "/store/content/docs/store/items/white_rabbit_vandal.webp",
-      "bodyFile": "/store/content/docs/store/items/white_rabbit_vandal.md"
+      "coverImage": "/item-models/863AEB90.webp",
+      "iconImage": "/item-models/863AEB90-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/863AEB90.webp",
+      "bodyFile": "/store/content/docs/store/items/white_rabbit_vandal.md",
+      "rarity": "卓越"
     },
     {
       "id": "Playful_Bunny_WSTR",
       "title": "嬉游兔兔",
       "price": "600",
       "category": "WSTR战斗霰弹枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction":"horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Playful_Bunny_WSTR_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Playful_Bunny_WSTR_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Playful_Bunny_WSTR.webp",
-      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_WSTR.md"
+      "coverImage": "/item-models/C6F56FCF.webp",
+      "iconImage": "/item-models/C6F56FCF-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/C6F56FCF.webp",
+      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_WSTR.md",
+      "rarity": "卓越"
     },
     {
       "id": "evil_thought",
       "title": "恶念",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/evil_thought_cover.webp",
-      "iconImage": "/store/content/docs/store/items/evil_thought_icon.webp",
-      "detailImage": "/store/content/docs/store/items/evil_thought.webp",
-      "bodyFile": "/store/content/docs/store/items/evil_thought.md"
+      "coverImage": "/item-models/98736588.webp",
+      "iconImage": "/item-models/98736588-small.webp",
+      "detailImage": "/item-models/98736588.webp",
+      "bodyFile": "/store/content/docs/store/items/evil_thought.md",
+      "rarity": "豪华"
     },
     {
       "id": "Nameless_Rabbit",
       "title": "无名兔",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Nameless_Rabbit_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Nameless_Rabbit_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Nameless_Rabbit.webp",
-      "bodyFile": "/store/content/docs/store/items/Nameless_Rabbit.md"
+      "coverImage": "/cosmetics/FBF169ED-wide.webp",
+      "iconImage": "/cosmetics/FBF169ED-small.webp",
+      "detailImage": "/cosmetics/FBF169ED.webp",
+      "bodyFile": "/store/content/docs/store/items/Nameless_Rabbit.md",
+      "bannerImage": "/cosmetics/FBF169ED-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Playful_Bunny_emblem",
       "title": "嬉游兔兔",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Playful_Bunny_emblem_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Playful_Bunny_emblem_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Playful_Bunny_emblem.webp",
-      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_emblem.md"
+      "coverImage": "/cosmetics/75977F21.webp",
+      "iconImage": "/cosmetics/75977F21.webp",
+      "detailImage": "/cosmetics/75977F21.webp",
+      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_emblem.md",
+      "rarity": "豪华"
     },
     {
       "id": "yokai_of_Wrath_Appearance",
       "title": "怒之相妖怪",
       "price": "1,500",
       "category": "毁灭者疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction":"vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/yokai_of_Wrath_Appearance_cover.webp",
-      "iconImage": "/store/content/docs/store/items/yokai_of_Wrath_Appearance_icon.webp",
-      "detailImage": "/store/content/docs/store/items/yokai_of_Wrath_Appearance.webp",
-      "bodyFile": "/store/content/docs/store/items/yokai_of_Wrath_Appearance.md"
+      "coverImage": "/item-models/B9E85B32.webp",
+      "iconImage": "/item-models/B9E85B32-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/B9E85B32.webp",
+      "bodyFile": "/store/content/docs/store/items/yokai_of_Wrath_Appearance.md",
+      "rarity": "卓越"
     },
     {
       "id": "The_posion_of_yokai",
       "title": "妖怪之毒",
       "price": "600",
       "category": "铜斑蛇速射武器风格",
-      "layout": {
-        "size": 2,
-        "direction":"horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_posion_of_yokai_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_posion_of_yokai_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_posion_of_yokai.webp",
-      "bodyFile": "/store/content/docs/store/items/The_posion_of_yokai.md"
+      "coverImage": "/item-models/CFF73F95.webp",
+      "iconImage": "/item-models/CFF73F95-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/CFF73F95.webp",
+      "bodyFile": "/store/content/docs/store/items/The_posion_of_yokai.md",
+      "rarity": "卓越"
     },
     {
       "id": "The_Heart_in_Bondage",
       "title": "束缚之心",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_Heart_in_Bondage_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_Heart_in_Bondage_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_Heart_in_Bondage.webp",
-      "bodyFile": "/store/content/docs/store/items/The_Heart_in_Bondage.md"
+      "coverImage": "/item-models/9873658A.webp",
+      "iconImage": "/item-models/9873658A-small.webp",
+      "detailImage": "/item-models/9873658A.webp",
+      "bodyFile": "/store/content/docs/store/items/The_Heart_in_Bondage.md",
+      "rarity": "豪华"
     },
     {
       "id": "Angry_faced_yokai_Clan",
       "title": "怒之相妖怪氏族",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Angry_faced_yokai_Clan_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Angry_faced_yokai_Clan_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Angry_faced_yokai_Clan.webp",
-      "bodyFile": "/store/content/docs/store/items/Angry_faced_yokai_Clan.md"
+      "coverImage": "/cosmetics/FBF169E3-wide.webp",
+      "iconImage": "/cosmetics/FBF169E3-small.webp",
+      "detailImage": "/cosmetics/FBF169E3.webp",
+      "bodyFile": "/store/content/docs/store/items/Angry_faced_yokai_Clan.md",
+      "bannerImage": "/cosmetics/FBF169E3-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "hell_fire_emblem",
       "title": "地狱业火",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/hell_fire_emblem_cover.webp",
-      "iconImage": "/store/content/docs/store/items/hell_fire_emblem_icon.webp",
-      "detailImage": "/store/content/docs/store/items/hell_fire_emblem.webp",
-      "bodyFile": "/store/content/docs/store/items/hell_fire_emblem.md"
+      "coverImage": "/cosmetics/75977F2F.webp",
+      "iconImage": "/cosmetics/75977F2F.webp",
+      "detailImage": "/cosmetics/75977F2F.webp",
+      "bodyFile": "/store/content/docs/store/items/hell_fire_emblem.md",
+      "rarity": "豪华"
     },
     {
       "id": "Crush_the_coffin_v75",
       "title": "碾压棺椁",
       "price": "600",
       "category": "v75 SCAR武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Crush_the_coffin_V75_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Crush_the_coffin_V75_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Crush_the_coffin_V75.webp",
-      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_V75.md"
+      "coverImage": "/item-models/29574D31.webp",
+      "iconImage": "/item-models/29574D31-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/29574D31.webp",
+      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_V75.md",
+      "rarity": "卓越"
     },
     {
       "id": "Crush_the_coffin_HBR",
       "title": "碾压棺椁",
       "price": "600",
       "category": "冲击重型突击步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Crush_the_coffin_HBR_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Crush_the_coffin_HBR_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Crush_the_coffin_HBR.webp",
-      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_HBR.md"
+      "coverImage": "/item-models/2B32346F.webp",
+      "iconImage": "/item-models/2B32346F-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/2B32346F.webp",
+      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_HBR.md",
+      "rarity": "卓越"
     },
     {
       "id": "Crush_the_coffin_M77",
-
       "title": "碾压棺椁",
       "price": "600",
       "category": "M77突击步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Crush_the_coffin_M77_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Crush_the_coffin_M77_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Crush_the_coffin_M77.webp",
-      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_M77.md"
+      "coverImage": "/item-models/227879B0.webp",
+      "iconImage": "/item-models/227879B0-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/227879B0.webp",
+      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_M77.md",
+      "rarity": "卓越"
     },
     {
       "id": "Crush_the_coffin_overrun",
       "title": "碾压棺椁",
       "price": "600",
       "category": "奔袭突击步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Crush_the_coffin_overrun_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Crush_the_coffin_overrun_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Crush_the_coffin_overrun.webp",
-      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_overrun.md"
+      "coverImage": "/item-models/C4E8969F.webp",
+      "iconImage": "/item-models/C4E8969F-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/C4E8969F.webp",
+      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_overrun.md",
+      "rarity": "卓越"
     },
     {
       "id": "igniter",
       "title": "点火器",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/igniter_cover.webp",
-      "iconImage": "/store/content/docs/store/items/igniter_icon.webp",
-      "detailImage": "/store/content/docs/store/items/igniter.webp",
-      "bodyFile": "/store/content/docs/store/items/igniter.md"
+      "coverImage": "/item-models/9773641A.webp",
+      "iconImage": "/item-models/9773641A-small.webp",
+      "detailImage": "/item-models/9773641A.webp",
+      "bodyFile": "/store/content/docs/store/items/igniter.md",
+      "rarity": "豪华"
     },
     {
       "id": "New_Dark_Cave_Assassin",
       "title": "新暗窟",
       "price": "1,100",
       "category": "刺客疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/New_Dark_Cave_Assassin_cover.webp",
-      "iconImage": "/store/content/docs/store/items/New_Dark_Cave_Assassin_icon.webp",
-      "detailImage": "/store/content/docs/store/items/New_Dark_Cave_Assassin.webp",
-      "bodyFile": "/store/content/docs/store/items/New_Dark_Cave_Assassin.md"
+      "coverImage": "/item-models/B0C9FBD9.webp",
+      "iconImage": "/item-models/B0C9FBD9-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/B0C9FBD9.webp",
+      "bodyFile": "/store/content/docs/store/items/New_Dark_Cave_Assassin.md",
+      "rarity": "卓越"
     },
     {
       "id": "New_brain_domain_Recon",
       "title": "新脑域",
       "price": "1,100",
       "category": "侦察疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/New_brain_domain_Recon_cover.webp",
-      "iconImage": "/store/content/docs/store/items/New_brain_domain_Recon_icon.webp",
-      "detailImage": "/store/content/docs/store/items/New_brain_domain_Recon.webp",
-      "bodyFile": "/store/content/docs/store/items/New_brain_domain_Recon.md"
+      "coverImage": "/item-models/D34B20FB.webp",
+      "iconImage": "/item-models/D34B20FB-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/D34B20FB.webp",
+      "bodyFile": "/store/content/docs/store/items/New_brain_domain_Recon.md",
+      "rarity": "卓越"
     },
     {
       "id": "black_brain_domain",
       "title": "黑色脑域",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/black_brain_domain_cover.webp",
-      "iconImage": "/store/content/docs/store/items/black_brain_domain_icon.webp",
-      "detailImage": "/store/content/docs/store/items/black_brain_domain.webp",
-      "bodyFile": "/store/content/docs/store/items/black_brain_domain.md"
+      "coverImage": "/cosmetics/FBF169EE-wide.webp",
+      "iconImage": "/cosmetics/FBF169EE-small.webp",
+      "detailImage": "/cosmetics/FBF169EE.webp",
+      "bodyFile": "/store/content/docs/store/items/black_brain_domain.md",
+      "bannerImage": "/cosmetics/FBF169EE-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "New_brain_domain",
       "title": "新脑域",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/New_brain_domain_cover.webp",
-      "iconImage": "/store/content/docs/store/items/New_brain_domain_icon.webp",
-      "detailImage": "/store/content/docs/store/items/New_brain_domain.webp",
-      "bodyFile": "/store/content/docs/store/items/New_brain_domain.md"
+      "coverImage": "/cosmetics/75977F22.webp",
+      "iconImage": "/cosmetics/75977F22.webp",
+      "detailImage": "/cosmetics/75977F22.webp",
+      "bodyFile": "/store/content/docs/store/items/New_brain_domain.md",
+      "rarity": "豪华"
     },
     {
       "id": "Dreaming_Spider",
       "title": "梦眠之蛛",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Dreaming_Spider_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Dreaming_Spider_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Dreaming_Spider.webp",
-      "bodyFile": "/store/content/docs/store/items/Dreaming_Spider.md"
+      "coverImage": "/item-models/9773641B.webp",
+      "iconImage": "/item-models/9773641B-small.webp",
+      "detailImage": "/item-models/9773641B.webp",
+      "bodyFile": "/store/content/docs/store/items/Dreaming_Spider.md",
+      "rarity": "豪华"
     },
     {
       "id": "Alatavectus_demolition_HMG",
       "title": "阿拉塔 · 维克图斯",
       "price": "600",
       "category": "爆破重机枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_demolition_HMG_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_demolition_HMG_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_demolition_HMG.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_demolition_HMG.md"
+      "coverImage": "/item-models/BFE2ABED.webp",
+      "iconImage": "/item-models/BFE2ABED-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/BFE2ABED.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_demolition_HMG.md",
+      "rarity": "卓越"
     },
     {
       "id": "Alatavectus_conquest_LMG",
       "title": "阿拉塔 · 维克图斯",
       "price": "600",
       "category": "征服轻机枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_conquest_LMG_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_conquest_LMG_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_conquest_LMG.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_conquest_LMG.md"
+      "coverImage": "/item-models/32F01B3E.webp",
+      "iconImage": "/item-models/32F01B3E-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/32F01B3E.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_conquest_LMG.md",
+      "rarity": "卓越"
     },
     {
       "id": "Alatavectus_retaliator_LMG",
       "title": "阿拉塔 · 维克图斯",
       "price": "600",
       "category": "复仇者轻机枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_retaliator_LMG_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_retaliator_LMG_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_retaliator_LMG.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_retaliator_LMG.md"
+      "coverImage": "/item-models/1422320A.webp",
+      "iconImage": "/item-models/1422320A-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/1422320A.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_retaliator_LMG.md",
+      "rarity": "卓越"
     },
     {
       "id": "Alatavectus_bully_SMG",
       "title": "阿拉塔 · 维克图斯",
       "price": "600",
       "category": "恶霸冲锋枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_bully_SMG_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_bully_SMG_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_bully_SMG.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_bully_SMG.md"
+      "coverImage": "/item-models/3BF163E6.webp",
+      "iconImage": "/item-models/3BF163E6-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/3BF163E6.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_bully_SMG.md",
+      "rarity": "卓越"
     },
     {
       "id": "Secondary_Secret_knife",
       "title": "次级秘奥",
       "price": "800",
       "category": "多功能匕首武器风格",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Secondary_Secret_knife_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Secondary_Secret_knife_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Secondary_Secret_knife.webp",
-      "bodyFile": "/store/content/docs/store/items/Secondary_Secret_knife.md"
+      "coverImage": "/item-models/5FA2276A.webp",
+      "iconImage": "/item-models/5FA2276A-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5FA2276A.webp",
+      "bodyFile": "/store/content/docs/store/items/Secondary_Secret_knife.md",
+      "rarity": "卓越"
     },
     {
       "id": "Secondary_Secret_magnum",
       "title": "次级秘奥",
       "price": "600",
-      "category": "马格南巨极武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Secondary_Secret_magnum_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Secondary_Secret_magnum_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Secondary_Secret_magnum.webp",
-      "bodyFile": "/store/content/docs/store/items/Secondary_Secret_magnum.md"
+      "category": "马格南巨级武器风格",
+      "coverImage": "/item-models/2B88B647.webp",
+      "iconImage": "/item-models/2B88B647-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/2B88B647.webp",
+      "bodyFile": "/store/content/docs/store/items/Secondary_Secret_magnum.md",
+      "rarity": "卓越"
     },
     {
       "id": "starlight_crown",
       "title": "星光之冠",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/starlight_crown_cover.webp",
-      "iconImage": "/store/content/docs/store/items/starlight_crown_icon.webp",
-      "detailImage": "/store/content/docs/store/items/starlight_crown.webp",
-      "bodyFile": "/store/content/docs/store/items/starlight_crown.md"
+      "coverImage": "/item-models/98736584.webp",
+      "iconImage": "/item-models/98736584-small.webp",
+      "detailImage": "/item-models/98736584.webp",
+      "bodyFile": "/store/content/docs/store/items/starlight_crown.md",
+      "rarity": "豪华"
     },
     {
       "id": "highest_arcane_V99",
       "title": "至高奥术",
       "price": "600",
       "category": "V99聚能步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/highest_arcane_V99_cover.webp",
-      "iconImage": "/store/content/docs/store/items/highest_arcane_V99_icon.webp",
-      "detailImage": "/store/content/docs/store/items/highest_arcane_V99.webp",
-      "bodyFile": "/store/content/docs/store/items/highest_arcane_V99.md"
+      "coverImage": "/item-models/4A11B579.webp",
+      "iconImage": "/item-models/4A11B579-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/4A11B579.webp",
+      "bodyFile": "/store/content/docs/store/items/highest_arcane_V99.md",
+      "rarity": "卓越"
     },
     {
       "id": "Secondary_Secret_bully_SMG",
       "title": "次级秘奥",
       "price": "600",
       "category": "恶霸冲锋枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Secondary_Secret_bully_SMG_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Secondary_Secret_bully_SMG_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Secondary_Secret_bully_SMG.webp",
-      "bodyFile": "/store/content/docs/store/items/Secondary_Secret_bully_SMG.md"
+      "coverImage": "/item-models/3BF163E5.webp",
+      "iconImage": "/item-models/3BF163E5-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/3BF163E5.webp",
+      "bodyFile": "/store/content/docs/store/items/Secondary_Secret_bully_SMG.md",
+      "rarity": "卓越"
     },
     {
       "id": "Secondary_Secret_BRRT",
       "title": "次级秘奥",
       "price": "600",
       "category": "BRRT冲锋枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Secondary_Secret_BRRT_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Secondary_Secret_BRRT_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Secondary_Secret_BRRT.webp",
-      "bodyFile": "/store/content/docs/store/items/Secondary_Secret_BRRT.md"
+      "coverImage": "/item-models/790EC141.webp",
+      "iconImage": "/item-models/790EC141-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/790EC141.webp",
+      "bodyFile": "/store/content/docs/store/items/Secondary_Secret_BRRT.md",
+      "rarity": "卓越"
     },
     {
       "id": "Holy_Seal_triage",
       "title": "圣印",
       "price": "1,500",
       "category": "救援疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Holy_Seal_triage_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Holy_Seal_triage_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Holy_Seal_triage.webp",
-      "bodyFile": "/store/content/docs/store/items/Holy_Seal_triage.md"
+      "coverImage": "/item-models/503858CD.webp",
+      "iconImage": "/item-models/503858CD-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/503858CD.webp",
+      "bodyFile": "/store/content/docs/store/items/Holy_Seal_triage.md",
+      "rarity": "尊享"
     },
     {
       "id": "11th_Moon_Descendants",
-      "title": "第十一明月之裔",
+      "title": "第11明月之裔",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/11th_Moon_Descendants_cover.webp",
-      "iconImage": "/store/content/docs/store/items/11th_Moon_Descendants_icon.webp",
-      "detailImage": "/store/content/docs/store/items/11th_Moon_Descendants.webp",
-      "bodyFile": "/store/content/docs/store/items/11th_Moon_Descendants.md"
+      "coverImage": "/cosmetics/FAF16878-wide.webp",
+      "iconImage": "/cosmetics/FAF16878-small.webp",
+      "detailImage": "/cosmetics/FAF16878.webp",
+      "bodyFile": "/store/content/docs/store/items/11th_Moon_Descendants.md",
+      "bannerImage": "/cosmetics/FAF16878-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Interstellar_Revenge_M1T",
       "title": "星际复仇",
       "price": "600",
       "category": "风行者M1T武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Interstellar_Revenge_M1T_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Interstellar_Revenge_M1T_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Interstellar_Revenge_M1T.webp",
-      "bodyFile": "/store/content/docs/store/items/Interstellar_Revenge_M1T.md"
+      "coverImage": "/item-models/7C0AE607.webp",
+      "iconImage": "/item-models/7C0AE607-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/7C0AE607.webp",
+      "bodyFile": "/store/content/docs/store/items/Interstellar_Revenge_M1T.md",
+      "rarity": "卓越"
     },
     {
       "id": "Healing_Brilliance",
       "title": "治愈光辉",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Healing_Brilliance_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Healing_Brilliance_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Healing_Brilliance.webp",
-      "bodyFile": "/store/content/docs/store/items/Healing_Brilliance.md"
+      "coverImage": "/cosmetics/74977DB4.webp",
+      "iconImage": "/cosmetics/74977DB4.webp",
+      "detailImage": "/cosmetics/74977DB4.webp",
+      "bodyFile": "/store/content/docs/store/items/Healing_Brilliance.md",
+      "rarity": "豪华"
     },
     {
       "id": "Alatavectus_Recon",
       "title": "阿拉塔 · 维克图斯",
       "price": "1,100",
       "category": "侦察疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_Recon_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_Recon_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_Recon.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_Recon.md"
+      "coverImage": "/item-models/D34B20FA.webp",
+      "iconImage": "/item-models/D34B20FA-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/D34B20FA.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_Recon.md",
+      "rarity": "卓越"
     },
     {
       "id": "Alatavectus_V66",
       "title": "阿拉塔 · 维克图斯",
       "price": "600",
       "category": "V66瞭望武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_V66_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_V66_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_V66.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_V66.md"
+      "coverImage": "/item-models/A09DBD26.webp",
+      "iconImage": "/item-models/A09DBD26-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/A09DBD26.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_V66.md",
+      "rarity": "卓越"
     },
     {
       "id": "Broken_blade",
       "title": "断绝锋刃",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Broken_blade_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Broken_blade_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Broken_blade.webp",
-      "bodyFile": "/store/content/docs/store/items/Broken_blade.md"
+      "coverImage": "/item-models/9873658F.webp",
+      "iconImage": "/item-models/9873658F-small.webp",
+      "detailImage": "/item-models/9873658F.webp",
+      "bodyFile": "/store/content/docs/store/items/Broken_blade.md",
+      "rarity": "豪华"
     },
     {
       "id": "precious_clothes",
       "title": "珍慕之裳",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/precious_clothes_cover.webp",
-      "iconImage": "/store/content/docs/store/items/precious_clothes_icon.webp",
-      "detailImage": "/store/content/docs/store/items/precious_clothes.webp",
-      "bodyFile": "/store/content/docs/store/items/precious_clothes.md"
+      "coverImage": "/cosmetics/FBF169E9-wide.webp",
+      "iconImage": "/cosmetics/FBF169E9-small.webp",
+      "detailImage": "/cosmetics/FBF169E9.webp",
+      "bodyFile": "/store/content/docs/store/items/precious_clothes.md",
+      "bannerImage": "/cosmetics/FBF169E9-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "No_edge_no_blade",
       "title": "无边不刃",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/No_edge_no_blade_cover.webp",
-      "iconImage": "/store/content/docs/store/items/No_edge_no_blade_icon.webp",
-      "detailImage": "/store/content/docs/store/items/No_edge_no_blade.webp",
-      "bodyFile": "/store/content/docs/store/items/No_edge_no_blade.md"
+      "coverImage": "/cosmetics/75977F25.webp",
+      "iconImage": "/cosmetics/75977F25.webp",
+      "detailImage": "/cosmetics/75977F25.webp",
+      "bodyFile": "/store/content/docs/store/items/No_edge_no_blade.md",
+      "rarity": "豪华"
     },
     {
       "id": "Holy_talisman_Assassin",
       "title": "圣符",
       "price": "1,100",
       "category": "刺客疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Holy_talisman_Assassin_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Holy_talisman_Assassin_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Holy_talisman_Assassin.webp",
-      "bodyFile": "/store/content/docs/store/items/Holy_talisman_Assassin.md"
+      "coverImage": "/item-models/B0C9FBDA.webp",
+      "iconImage": "/item-models/B0C9FBDA-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/B0C9FBDA.webp",
+      "bodyFile": "/store/content/docs/store/items/Holy_talisman_Assassin.md",
+      "rarity": "尊享"
     },
     {
       "id": "Holy_talisman_extension_ARES",
       "title": "圣符延伸",
       "price": "600",
       "category": "ARES电磁炮武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Holy_talisman_extension_ARES_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Holy_talisman_extension_ARES_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Holy_talisman_extension_ARES.webp",
-      "bodyFile": "/store/content/docs/store/items/Holy_talisman_extension_ARES.md"
+      "coverImage": "/item-models/FD03ADF4.webp",
+      "iconImage": "/item-models/FD03ADF4-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/FD03ADF4.webp",
+      "bodyFile": "/store/content/docs/store/items/Holy_talisman_extension_ARES.md",
+      "rarity": "卓越"
     },
     {
       "id": "Starlight_Jar",
       "title": "星光之瓮",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Starlight_Jar_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Starlight_Jar_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Starlight_Jar.webp",
-      "bodyFile": "/store/content/docs/store/items/Starlight_Jar.md"
+      "coverImage": "/item-models/98736585.webp",
+      "iconImage": "/item-models/98736585-small.webp",
+      "detailImage": "/item-models/98736585.webp",
+      "bodyFile": "/store/content/docs/store/items/Starlight_Jar.md",
+      "rarity": "豪华"
     },
     {
       "id": "The_Offspring_of_the_Sixth_Red_Sun",
       "title": "第6红日之裔",
       "price": "200",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_Offspring_of_the_Sixth_Red_Sun_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_Offspring_of_the_Sixth_Red_Sun_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_Offspring_of_the_Sixth_Red_Sun.webp",
-      "bodyFile": "/store/content/docs/store/items/The_Offspring_of_the_Sixth_Red_Sun.md"
+      "coverImage": "/cosmetics/FBF169E2-wide.webp",
+      "iconImage": "/cosmetics/FBF169E2-small.webp",
+      "detailImage": "/cosmetics/FBF169E2.webp",
+      "bodyFile": "/store/content/docs/store/items/The_Offspring_of_the_Sixth_Red_Sun.md",
+      "bannerImage": "/cosmetics/FBF169E2-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Radiant_brilliance",
       "title": "盛放光辉",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Radiant_brilliance_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Radiant_brilliance_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Radiant_brilliance.webp",
-      "bodyFile": "/store/content/docs/store/items/Radiant_brilliance.md"
+      "coverImage": "/cosmetics/75977F2E.webp",
+      "iconImage": "/cosmetics/75977F2E.webp",
+      "detailImage": "/cosmetics/75977F2E.webp",
+      "bodyFile": "/store/content/docs/store/items/Radiant_brilliance.md",
+      "rarity": "豪华"
     },
     {
       "id": "Devouring_celestial_bodies_[356]",
       "title": "噬星体[356]",
       "price": "1,100",
       "category": "救援疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Devouring_celestial_bodies_[356]_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Devouring_celestial_bodies_[356]_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Devouring_celestial_bodies_[356].webp",
-      "bodyFile": "/store/content/docs/store/items/Devouring_celestial_bodies_[356].md"
+      "coverImage": "/item-models/503858CE.webp",
+      "iconImage": "/item-models/503858CE-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/503858CE.webp",
+      "bodyFile": "/store/content/docs/store/items/Devouring_celestial_bodies_[356].md",
+      "rarity": "卓越"
     },
     {
       "id": "Five_point_star_chain",
       "title": "五点星链",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Five_point_star_chain_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Five_point_star_chain_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Five_point_star_chain.webp",
-      "bodyFile": "/store/content/docs/store/items/Five_point_star_chain.md"
+      "coverImage": "/item-models/98736589.webp",
+      "iconImage": "/item-models/98736589-small.webp",
+      "detailImage": "/item-models/98736589.webp",
+      "bodyFile": "/store/content/docs/store/items/Five_point_star_chain.md",
+      "rarity": "豪华"
     },
     {
       "id": "Star_Map",
       "title": "星图[937]",
       "price": "600",
-      "category": "马格南巨极武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Star_Map_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Star_Map_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Star_Map.webp",
-      "bodyFile": "/store/content/docs/store/items/Star_Map.md"
+      "category": "马格南巨级武器风格",
+      "coverImage": "/item-models/2B88B644.webp",
+      "iconImage": "/item-models/2B88B644-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/2B88B644.webp",
+      "bodyFile": "/store/content/docs/store/items/Star_Map.md",
+      "rarity": "卓越"
     },
     {
       "id": "Orbital_loop",
       "title": "轨道回环",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Orbital_loop_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Orbital_loop_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Orbital_loop.webp",
-      "bodyFile": "/store/content/docs/store/items/Orbital_loop.md"
+      "coverImage": "/cosmetics/FBF169EF-wide.webp",
+      "iconImage": "/cosmetics/FBF169EF-small.webp",
+      "detailImage": "/cosmetics/FBF169EF.webp",
+      "bodyFile": "/store/content/docs/store/items/Orbital_loop.md",
+      "bannerImage": "/cosmetics/FBF169EF-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Planetary_Center",
       "title": "行星中心",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Planetary_Center_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Planetary_Center_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Planetary_Center.webp",
-      "bodyFile": "/store/content/docs/store/items/Planetary_Center.md"
+      "coverImage": "/cosmetics/75977F23.webp",
+      "iconImage": "/cosmetics/75977F23.webp",
+      "detailImage": "/cosmetics/75977F23.webp",
+      "bodyFile": "/store/content/docs/store/items/Planetary_Center.md",
+      "rarity": "豪华"
     },
     {
       "id": "The_will_of_yokai",
       "title": "妖怪之意",
       "price": "600",
       "category": "多功能匕首武器风格",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_will_of_yokai_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_will_of_yokai_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_will_of_yokai.webp",
-      "bodyFile": "/store/content/docs/store/items/The_will_of_yokai.md"
+      "coverImage": "/item-models/5FA22769.webp",
+      "iconImage": "/item-models/5FA22769-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5FA22769.webp",
+      "bodyFile": "/store/content/docs/store/items/The_will_of_yokai.md",
+      "rarity": "卓越"
     },
     {
       "id": "The_pain_of_yokai",
       "title": "妖怪之痛",
       "price": "600",
       "category": "复仇者轻机枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_pain_of_yokai_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_pain_of_yokai_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_pain_of_yokai.webp",
-      "bodyFile": "/store/content/docs/store/items/The_pain_of_yokai.md"
+      "coverImage": "/item-models/1422320B.webp",
+      "iconImage": "/item-models/1422320B-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/1422320B.webp",
+      "bodyFile": "/store/content/docs/store/items/The_pain_of_yokai.md",
+      "rarity": "卓越"
     },
     {
       "id": "The_teeth_of_yokai",
       "title": "妖怪之牙",
       "price": "600",
       "category": "双击重型战斗步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_teeth_of_yokai_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_teeth_of_yokai_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_teeth_of_yokai.webp",
-      "bodyFile": "/store/content/docs/store/items/The_teeth_of_yokai.md"
+      "coverImage": "/item-models/DA7BAF95.webp",
+      "iconImage": "/item-models/DA7BAF95-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/DA7BAF95.webp",
+      "bodyFile": "/store/content/docs/store/items/The_teeth_of_yokai.md",
+      "rarity": "卓越"
     },
     {
       "id": "The_paw_of_yokai",
       "title": "妖怪之爪",
       "price": "600",
       "category": "米斯利亚2442武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_paw_of_yokai_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_paw_of_yokai_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_paw_of_yokai.webp",
-      "bodyFile": "/store/content/docs/store/items/The_paw_of_yokai.md"
+      "coverImage": "/item-models/DBE9DC58.webp",
+      "iconImage": "/item-models/DBE9DC58-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/DBE9DC58.webp",
+      "bodyFile": "/store/content/docs/store/items/The_paw_of_yokai.md",
+      "rarity": "卓越"
     },
     {
       "id": "The_rage_of_yokai",
       "title": "妖怪之怒",
       "price": "600",
       "category": "BRRT冲锋枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_rage_of_yokai_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_rage_of_yokai_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_rage_of_yokai.webp",
-      "bodyFile": "/store/content/docs/store/items/The_rage_of_yokai.md"
+      "coverImage": "/item-models/790EC142.webp",
+      "iconImage": "/item-models/790EC142-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/790EC142.webp",
+      "bodyFile": "/store/content/docs/store/items/The_rage_of_yokai.md",
+      "rarity": "卓越"
     },
     {
       "id": "The_yokai_of_fire_and_car",
       "title": "火之车妖怪",
       "price": "1,500",
       "category": "盗贼疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_yokai_of_fire_and_car_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_yokai_of_fire_and_car_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_yokai_of_fire_and_car.webp",
-      "bodyFile": "/store/content/docs/store/items/The_yokai_of_fire_and_car.md"
+      "coverImage": "/item-models/1A1FF138.webp",
+      "iconImage": "/item-models/1A1FF138-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/1A1FF138.webp",
+      "bodyFile": "/store/content/docs/store/items/The_yokai_of_fire_and_car.md",
+      "rarity": "尊享"
     },
     {
       "id": "hell_fire",
       "title": "地狱业火",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/hell_fire_cover.webp",
-      "iconImage": "/store/content/docs/store/items/hell_fire_icon.webp",
-      "detailImage": "/store/content/docs/store/items/hell_fire.webp",
-      "bodyFile": "/store/content/docs/store/items/hell_fire.md"
+      "coverImage": "/item-models/9873658B.webp",
+      "iconImage": "/item-models/9873658B-small.webp",
+      "detailImage": "/item-models/9873658B.webp",
+      "bodyFile": "/store/content/docs/store/items/hell_fire.md",
+      "rarity": "豪华"
     },
     {
       "id": "The_tart_of_yokai",
       "title": "妖怪之挞",
       "price": "600",
       "category": "V00 ZEUS电磁炮武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/The_tart_of_yokai_cover.webp",
-      "iconImage": "/store/content/docs/store/items/The_tart_of_yokai_icon.webp",
-      "detailImage": "/store/content/docs/store/items/The_tart_of_yokai.webp",
-      "bodyFile": "/store/content/docs/store/items/The_tart_of_yokai.md"
+      "coverImage": "/item-models/3BC26890.webp",
+      "iconImage": "/item-models/3BC26890-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/3BC26890.webp",
+      "bodyFile": "/store/content/docs/store/items/The_tart_of_yokai.md",
+      "rarity": "卓越"
     },
     {
       "id": "Fire_car_yokai_clan",
       "title": "火之车妖怪氏族",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Fire_car_yokai_clan_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Fire_car_yokai_clan_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Fire_car_yokai_clan.webp",
-      "bodyFile": "/store/content/docs/store/items/Fire_car_yokai_clan.md"
+      "coverImage": "/cosmetics/FBF169EC-wide.webp",
+      "iconImage": "/cosmetics/FBF169EC-small.webp",
+      "detailImage": "/cosmetics/FBF169EC.webp",
+      "bodyFile": "/store/content/docs/store/items/Fire_car_yokai_clan.md",
+      "bannerImage": "/cosmetics/FBF169EC-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Ghostly_smile",
       "title": "鬼面微笑",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Ghostly_smile_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Ghostly_smile_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Ghostly_smile.webp",
-      "bodyFile": "/store/content/docs/store/items/Ghostly_smile.md"
+      "coverImage": "/cosmetics/75977F20.webp",
+      "iconImage": "/cosmetics/75977F20.webp",
+      "detailImage": "/cosmetics/75977F20.webp",
+      "bodyFile": "/store/content/docs/store/items/Ghostly_smile.md",
+      "rarity": "豪华"
     },
     {
       "id": "white_rabbit_recon",
       "title": "白兔",
       "price": "1,100",
       "category": "侦察疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/white_rabbit_recon_cover.webp",
-      "iconImage": "/store/content/docs/store/items/white_rabbit_recon_icon.webp",
-      "detailImage": "/store/content/docs/store/items/white_rabbit_recon.webp",
-      "bodyFile": "/store/content/docs/store/items/white_rabbit_recon.md"
+      "coverImage": "/item-models/D34B20F9.webp",
+      "iconImage": "/item-models/D34B20F9-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/D34B20F9.webp",
+      "bodyFile": "/store/content/docs/store/items/white_rabbit_recon.md",
+      "rarity": "卓越"
     },
     {
       "id": "Crazy_Rabbit",
       "title": "狂徒兔兔",
       "price": "600",
       "category": "复仇者轻机枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Crazy_Rabbit_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Crazy_Rabbit_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Crazy_Rabbit.webp",
-      "bodyFile": "/store/content/docs/store/items/Crazy_Rabbit.md"
+      "coverImage": "/item-models/14223209.webp",
+      "iconImage": "/item-models/14223209-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/14223209.webp",
+      "bodyFile": "/store/content/docs/store/items/Crazy_Rabbit.md",
+      "rarity": "卓越"
     },
     {
       "id": "Innocence",
       "title": "无邪",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Innocence_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Innocence_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Innocence.webp",
-      "bodyFile": "/store/content/docs/store/items/Innocence.md"
+      "coverImage": "/item-models/9873658C.webp",
+      "iconImage": "/item-models/9873658C-small.webp",
+      "detailImage": "/item-models/9873658C.webp",
+      "bodyFile": "/store/content/docs/store/items/Innocence.md",
+      "rarity": "豪华"
     },
     {
       "id": "Battlefield_Mastery",
       "title": "纵横战场",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Battlefield_Mastery_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Battlefield_Mastery_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Battlefield_Mastery.webp",
-      "bodyFile": "/store/content/docs/store/items/Battlefield_Mastery.md"
+      "coverImage": "/cosmetics/FBF169EA-wide.webp",
+      "iconImage": "/cosmetics/FBF169EA-small.webp",
+      "detailImage": "/cosmetics/FBF169EA.webp",
+      "bodyFile": "/store/content/docs/store/items/Battlefield_Mastery.md",
+      "bannerImage": "/cosmetics/FBF169EA-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "winking_eye",
       "title": "眨眨眼",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/winking_eye_cover.webp",
-      "iconImage": "/store/content/docs/store/items/winking_eye_icon.webp",
-      "detailImage": "/store/content/docs/store/items/winking_eye.webp",
-      "bodyFile": "/store/content/docs/store/items/winking_eye.md"
+      "coverImage": "/cosmetics/75977F26.webp",
+      "iconImage": "/cosmetics/75977F26.webp",
+      "detailImage": "/cosmetics/75977F26.webp",
+      "bodyFile": "/store/content/docs/store/items/winking_eye.md",
+      "rarity": "豪华"
     },
     {
       "id": "Playful_Bunny_iron_scout_rifle",
       "title": "嬉游兔兔",
       "price": "600",
       "category": "铁律精密步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Playful_Bunny_iron_scout_rifle_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Playful_Bunny_iron_scout_rifle_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Playful_Bunny_iron_scout_rifle.webp",
-      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_iron_scout_rifle.md"
+      "coverImage": "/item-models/93285F7C.webp",
+      "iconImage": "/item-models/93285F7C-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/93285F7C.webp",
+      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_iron_scout_rifle.md",
+      "rarity": "卓越"
     },
     {
       "id": "Playful_Bunny_repeater",
       "title": "嬉游兔兔",
       "price": "600",
       "category": "连击者重型精密步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Playful_Bunny_repeater_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Playful_Bunny_repeater_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Playful_Bunny_repeater.webp",
-      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_repeater.md"
+      "coverImage": "/item-models/EE3CB24B.webp",
+      "iconImage": "/item-models/EE3CB24B-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/EE3CB24B.webp",
+      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_repeater.md",
+      "rarity": "卓越"
     },
     {
       "id": "Playful_Bunny_carry_V99",
       "title": "嬉游兔兔",
       "price": "600",
       "category": "V99聚能步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Playful_Bunny_carry_V99_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Playful_Bunny_carry_V99_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Playful_Bunny_carry_V99.webp",
-      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_carry_V99.md"
+      "coverImage": "/item-models/4A11B57A.webp",
+      "iconImage": "/item-models/4A11B57A-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/4A11B57A.webp",
+      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_carry_V99.md",
+      "rarity": "卓越"
     },
     {
       "id": "Playful_Bunny_far_range",
       "title": "嬉游兔兔",
       "price": "600",
       "category": "远征武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Playful_Bunny_far_range_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Playful_Bunny_far_range_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Playful_Bunny_far_range.webp",
-      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_far_range.md"
+      "coverImage": "/item-models/4153DCE5.webp",
+      "iconImage": "/item-models/4153DCE5-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/4153DCE5.webp",
+      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_far_range.md",
+      "rarity": "卓越"
     },
     {
       "id": "Playful_Bunny_boundary",
       "title": "嬉游兔兔",
       "price": "600",
       "category": "边界武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Playful_Bunny_boundary_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Playful_Bunny_boundary_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Playful_Bunny_boundary.webp",
-      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_boundary.md"
+      "coverImage": "/item-models/F51DA3AA.webp",
+      "iconImage": "/item-models/F51DA3AA-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/F51DA3AA.webp",
+      "bodyFile": "/store/content/docs/store/items/Playful_Bunny_boundary.md",
+      "rarity": "卓越"
     },
     {
       "id": "Retro_Remix_sentinal",
       "title": "复古_混音",
       "price": "1,100",
       "category": "哨兵疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Retro_Remix_sentinal_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Retro_Remix_sentinal_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Retro_Remix_sentinal.webp",
-      "bodyFile": "/store/content/docs/store/items/Retro_Remix_sentinal.md"
+      "coverImage": "/item-models/20B0D696.webp",
+      "iconImage": "/item-models/20B0D696-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/20B0D696.webp",
+      "bodyFile": "/store/content/docs/store/items/Retro_Remix_sentinal.md",
+      "rarity": "卓越"
     },
     {
       "id": "cube",
       "title": "立方体",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/cube_cover.webp",
-      "iconImage": "/store/content/docs/store/items/cube_icon.webp",
-      "detailImage": "/store/content/docs/store/items/cube.webp",
-      "bodyFile": "/store/content/docs/store/items/cube.md"
+      "coverImage": "/item-models/9873658E.webp",
+      "iconImage": "/item-models/9873658E-small.webp",
+      "detailImage": "/item-models/9873658E.webp",
+      "bodyFile": "/store/content/docs/store/items/cube.md",
+      "rarity": "豪华"
     },
     {
       "id": "Retro_Remix_V22",
       "title": "复古_混音",
       "price": "600",
       "category": "V22伏特放射器武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Retro_Remix_V22_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Retro_Remix_V22_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Retro_Remix_V22.webp",
-      "bodyFile": "/store/content/docs/store/items/Retro_Remix_V22.md"
+      "coverImage": "/item-models/B3319BBC.webp",
+      "iconImage": "/item-models/B3319BBC-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/B3319BBC.webp",
+      "bodyFile": "/store/content/docs/store/items/Retro_Remix_V22.md",
+      "rarity": "卓越"
     },
     {
       "id": "Style_Task",
       "title": "风格任务",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Style_Task_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Style_Task_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Style_Task.webp",
-      "bodyFile": "/store/content/docs/store/items/Style_Task.md"
+      "coverImage": "/cosmetics/FBF169E8-wide.webp",
+      "iconImage": "/cosmetics/FBF169E8-small.webp",
+      "detailImage": "/cosmetics/FBF169E8.webp",
+      "bodyFile": "/store/content/docs/store/items/Style_Task.md",
+      "bannerImage": "/cosmetics/FBF169E8-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Retro_Remix_emblem",
       "title": "复古_混音",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Retro_Remix_emblem_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Retro_Remix_emblem_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Retro_Remix_emblem.webp",
-      "bodyFile": "/store/content/docs/store/items/Retro_Remix_emblem.md"
+      "coverImage": "/cosmetics/75977F24.webp",
+      "iconImage": "/cosmetics/75977F24.webp",
+      "detailImage": "/cosmetics/75977F24.webp",
+      "bodyFile": "/store/content/docs/store/items/Retro_Remix_emblem.md",
+      "rarity": "豪华"
     },
     {
       "id": "Retro_Remix_V00",
       "title": "复古_混音",
       "price": "600",
       "category": "V00 ZEUS电磁炮武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Retro_Remix_V00_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Retro_Remix_V00_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Retro_Remix_V00.webp",
-      "bodyFile": "/store/content/docs/store/items/Retro_Remix_V00.md"
+      "coverImage": "/item-models/3BC26893.webp",
+      "iconImage": "/item-models/3BC26893-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/3BC26893.webp",
+      "bodyFile": "/store/content/docs/store/items/Retro_Remix_V00.md",
+      "rarity": "卓越"
     },
     {
       "id": "Acid_Etched_Abyss_emblem",
       "title": "酸蚀深渊",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Acid_Etched_Abyss_emblem_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Acid_Etched_Abyss_emblem_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Acid_Etched_Abyss_emblem.webp",
-      "bodyFile": "/store/content/docs/store/items/Acid_Etched_Abyss_emblem.md"
+      "coverImage": "/cosmetics/ABF5ABDC.webp",
+      "iconImage": "/cosmetics/ABF5ABDC.webp",
+      "detailImage": "/cosmetics/ABF5ABDC.webp",
+      "bodyFile": "/store/content/docs/store/items/Acid_Etched_Abyss_emblem.md",
+      "rarity": "豪华"
     },
     {
       "id": "Retro_Remix_V85",
       "title": "复古_混音",
       "price": "600",
       "category": "V85断路器武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Retro_Remix_V85_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Retro_Remix_V85_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Retro_Remix_V85.webp",
-      "bodyFile": "/store/content/docs/store/items/Retro_Remix_V85.md"
+      "coverImage": "/item-models/A4ED791B.webp",
+      "iconImage": "/item-models/A4ED791B-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/A4ED791B.webp",
+      "bodyFile": "/store/content/docs/store/items/Retro_Remix_V85.md",
+      "rarity": "卓越"
     },
     {
       "id": "Retro_Remix_WSTR",
       "title": "复古_混音",
       "price": "600",
       "category": "WSTR战斗霰弹枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Retro_Remix_WSTR_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Retro_Remix_WSTR_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Retro_Remix_WSTR.webp",
-      "bodyFile": "/store/content/docs/store/items/Retro_Remix_WSTR.md"
+      "coverImage": "/item-models/C6F56FCC.webp",
+      "iconImage": "/item-models/C6F56FCC-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/C6F56FCC.webp",
+      "bodyFile": "/store/content/docs/store/items/Retro_Remix_WSTR.md",
+      "rarity": "卓越"
     },
     {
       "id": "Retro_Remix_2442",
       "title": "复古_混音",
       "price": "600",
       "category": "米斯利亚2442武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Retro_Remix_2442_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Retro_Remix_2442_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Retro_Remix_2442.webp",
-      "bodyFile": "/store/content/docs/store/items/Retro_Remix_2442.md"
+      "coverImage": "/item-models/DBE9DC5B.webp",
+      "iconImage": "/item-models/DBE9DC5B-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/DBE9DC5B.webp",
+      "bodyFile": "/store/content/docs/store/items/Retro_Remix_2442.md",
+      "rarity": "卓越"
     },
     {
       "id": "Retro_Remix_copperhead",
       "title": "复古_混音",
       "price": "600",
       "category": "铜斑蛇速射武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Retro_Remix_copperhead_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Retro_Remix_copperhead_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Retro_Remix_copperhead.webp",
-      "bodyFile": "/store/content/docs/store/items/Retro_Remix_copperhead.md"
+      "coverImage": "/item-models/CFF73F96.webp",
+      "iconImage": "/item-models/CFF73F96-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/CFF73F96.webp",
+      "bodyFile": "/store/content/docs/store/items/Retro_Remix_copperhead.md",
+      "rarity": "卓越"
     },
     {
       "id": "Alatavectus_assassin",
       "title": "阿拉塔 · 维克图斯",
       "price": "1,500",
       "category": "刺客疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Alatavectus_assassin_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Alatavectus_assassin_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Alatavectus_assassin.webp",
-      "bodyFile": "/store/content/docs/store/items/Alatavectus_assassin.md"
+      "coverImage": "/item-models/8CAE6677.webp",
+      "iconImage": "/item-models/8CAE6677-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/8CAE6677.webp",
+      "bodyFile": "/store/content/docs/store/items/Alatavectus_assassin.md",
+      "rarity": "尊享"
     },
     {
       "id": "Vectus_Talisman",
       "title": "维克图斯护符",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Vectus_Talisman_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Vectus_Talisman_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Vectus_Talisman.webp",
-      "bodyFile": "/store/content/docs/store/items/Vectus_Talisman.md"
+      "coverImage": "/item-models/8868949D.webp",
+      "iconImage": "/item-models/8868949D-small.webp",
+      "detailImage": "/item-models/8868949D.webp",
+      "bodyFile": "/store/content/docs/store/items/Vectus_Talisman.md",
+      "rarity": "豪华"
     },
     {
       "id": "arachne_flag",
       "title": "阿拉克尼旗帜",
       "price": "200",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/arachne_flag_cover.webp",
-      "iconImage": "/store/content/docs/store/items/arachne_flag_icon.webp",
-      "detailImage": "/store/content/docs/store/items/arachne_flag.webp",
-      "bodyFile": "/store/content/docs/store/items/arachne_flag.md"
+      "coverImage": "/cosmetics/0A4B1F2B-wide.webp",
+      "iconImage": "/cosmetics/0A4B1F2B-small.webp",
+      "detailImage": "/cosmetics/0A4B1F2B.webp",
+      "bodyFile": "/store/content/docs/store/items/arachne_flag.md",
+      "bannerImage": "/cosmetics/0A4B1F2B-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "arachne_emblem",
       "title": "阿拉克尼印章",
       "price": "100",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/arachne_emblem_cover.webp",
-      "iconImage": "/store/content/docs/store/items/arachne_emblem_icon.webp",
-      "detailImage": "/store/content/docs/store/items/arachne_emblem.webp",
-      "bodyFile": "/store/content/docs/store/items/arachne_emblem.md"
+      "coverImage": "/cosmetics/ABF5ABDF.webp",
+      "iconImage": "/cosmetics/ABF5ABDF.webp",
+      "detailImage": "/cosmetics/ABF5ABDF.webp",
+      "bodyFile": "/store/content/docs/store/items/arachne_emblem.md",
+      "rarity": "豪华"
     },
     {
       "id": "Acid_Etched_Abyss_thief",
       "title": "酸蚀深渊",
       "price": "1,100",
       "category": "盗贼疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Acid_Etched_Abyss_thief_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Acid_Etched_Abyss_thief_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Acid_Etched_Abyss_thief.webp",
-      "bodyFile": "/store/content/docs/store/items/Acid_Etched_Abyss_thief.md"
+      "coverImage": "/item-models/03365E92.webp",
+      "iconImage": "/item-models/03365E92-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/03365E92.webp",
+      "bodyFile": "/store/content/docs/store/items/Acid_Etched_Abyss_thief.md",
+      "rarity": "卓越"
     },
     {
       "id": "Acid_Etched_Abyss_M1T",
       "title": "酸蚀深渊",
       "price": "600",
       "category": "风行者M1T武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Acid_Etched_Abyss_M1T_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Acid_Etched_Abyss_M1T_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Acid_Etched_Abyss_M1T.webp",
-      "bodyFile": "/store/content/docs/store/items/Acid_Etched_Abyss_M1T.md"
+      "coverImage": "/item-models/CB7BD3A7.webp",
+      "iconImage": "/item-models/CB7BD3A7-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/CB7BD3A7.webp",
+      "bodyFile": "/store/content/docs/store/items/Acid_Etched_Abyss_M1T.md",
+      "rarity": "豪华",
+      "availability": "archive"
     },
     {
       "id": "Sputtering_acid",
       "title": "溅射酸液",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Sputtering_acid_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Sputtering_acid_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Sputtering_acid.webp",
-      "bodyFile": "/store/content/docs/store/items/Sputtering_acid.md"
+      "coverImage": "/item-models/8868949E.webp",
+      "iconImage": "/item-models/8868949E-small.webp",
+      "detailImage": "/item-models/8868949E.webp",
+      "bodyFile": "/store/content/docs/store/items/Sputtering_acid.md",
+      "rarity": "豪华"
     },
     {
       "id": "Acid_Etched_Abyss_card",
       "title": "酸蚀深渊",
       "price": "100",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Acid_Etched_Abyss_card_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Acid_Etched_Abyss_card_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Acid_Etched_Abyss_card.webp",
-      "bodyFile": "/store/content/docs/store/items/Acid_Etched_Abyss_card.md"
+      "coverImage": "/cosmetics/0A4B1F28-wide.webp",
+      "iconImage": "/cosmetics/0A4B1F28-small.webp",
+      "detailImage": "/cosmetics/0A4B1F28.webp",
+      "bodyFile": "/store/content/docs/store/items/Acid_Etched_Abyss_card.md",
+      "bannerImage": "/cosmetics/0A4B1F28-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Brutal_Deterrence_riot",
       "title": "残酷威慑",
       "price": "500",
       "category": "暴徒疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Brutal_Deterrence_riot_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Brutal_Deterrence_riot_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Brutal_Deterrence_riot.webp",
-      "bodyFile": "/store/content/docs/store/items/Brutal_Deterrence_riot.md"
+      "coverImage": "/item-models/AA3783FD.webp",
+      "iconImage": "/item-models/AA3783FD-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/AA3783FD.webp",
+      "bodyFile": "/store/content/docs/store/items/Brutal_Deterrence_riot.md",
+      "rarity": "豪华"
     },
     {
       "id": "Brutal_Deterrence_br33",
       "title": "残酷威慑",
       "price": "500",
       "category": "BR33连发步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Brutal_Deterrence_br33_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Brutal_Deterrence_br33_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Brutal_Deterrence_br33.webp",
-      "bodyFile": "/store/content/docs/store/items/Brutal_Deterrence_br33.md"
+      "coverImage": "/item-models/AEA8DE76.webp",
+      "iconImage": "/item-models/AEA8DE76-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/AEA8DE76.webp",
+      "bodyFile": "/store/content/docs/store/items/Brutal_Deterrence_br33.md",
+      "rarity": "豪华"
     },
     {
       "id": "Vector_Block",
       "title": "矢量方块",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Vector_Block_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Vector_Block_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Vector_Block.webp",
-      "bodyFile": "/store/content/docs/store/items/Vector_Block.md"
+      "coverImage": "/item-models/07B39D35.webp",
+      "iconImage": "/item-models/07B39D35-small.webp",
+      "detailImage": "/item-models/07B39D35.webp",
+      "bodyFile": "/store/content/docs/store/items/Vector_Block.md",
+      "rarity": "豪华"
     },
     {
       "id": "Brutal_Deterrence_overrun",
       "title": "残酷威慑",
       "price": "500",
       "category": "奔袭突击步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Brutal_Deterrence_overrun_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Brutal_Deterrence_overrun_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Brutal_Deterrence_overrun.webp",
-      "bodyFile": "/store/content/docs/store/items/Brutal_Deterrence_overrun.md"
+      "coverImage": "/item-models/6B498CDA.webp",
+      "iconImage": "/item-models/6B498CDA-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/6B498CDA.webp",
+      "bodyFile": "/store/content/docs/store/items/Brutal_Deterrence_overrun.md",
+      "rarity": "豪华"
     },
     {
       "id": "Dexterous_Harvester_thief",
       "title": "灵巧收割者",
       "price": "500",
       "category": "盗贼疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Dexterous_Harvester_thief_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Dexterous_Harvester_thief_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Dexterous_Harvester_thief.webp",
-      "bodyFile": "/store/content/docs/store/items/Dexterous_Harvester_thief.md"
+      "coverImage": "/item-models/A6B7EBC5.webp",
+      "iconImage": "/item-models/A6B7EBC5-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/A6B7EBC5.webp",
+      "bodyFile": "/store/content/docs/store/items/Dexterous_Harvester_thief.md",
+      "rarity": "豪华"
     },
     {
       "id": "exit_strategy",
       "title": "退出策略",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/exit_strategy_cover.webp",
-      "iconImage": "/store/content/docs/store/items/exit_strategy_icon.webp",
-      "detailImage": "/store/content/docs/store/items/exit_strategy.webp",
-      "bodyFile": "/store/content/docs/store/items/exit_strategy.md"
+      "coverImage": "/item-models/06B39B4B.webp",
+      "iconImage": "/item-models/06B39B4B-small.webp",
+      "detailImage": "/item-models/06B39B4B.webp",
+      "bodyFile": "/store/content/docs/store/items/exit_strategy.md",
+      "rarity": "豪华"
     },
     {
       "id": "Newly_Cast_Winter_demolition_HMG",
       "title": "新铸寒冬",
       "price": "500",
       "category": "爆破重机枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Newly_Cast_Winter_demolition_HMG_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Newly_Cast_Winter_demolition_HMG_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Newly_Cast_Winter_demolition_HMG.webp",
-      "bodyFile": "/store/content/docs/store/items/Newly_Cast_Winter_demolition_HMG.md"
+      "coverImage": "/item-models/603F85EB.webp",
+      "iconImage": "/item-models/603F85EB-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/603F85EB.webp",
+      "bodyFile": "/store/content/docs/store/items/Newly_Cast_Winter_demolition_HMG.md",
+      "rarity": "卓越"
     },
     {
       "id": "Mist_Assassin_shell",
       "title": "迷雾杀机",
       "price": "500",
       "category": "刺客疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Mist_Assassin_shell_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Mist_Assassin_shell_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Mist_Assassin_shell.webp",
-      "bodyFile": "/store/content/docs/store/items/Mist_Assassin_shell.md"
+      "coverImage": "/item-models/B9ABFFAC.webp",
+      "iconImage": "/item-models/B9ABFFAC-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/B9ABFFAC.webp",
+      "bodyFile": "/store/content/docs/store/items/Mist_Assassin_shell.md",
+      "rarity": "豪华"
     },
     {
       "id": "Dexterous_Harvester_conquest_LMG",
       "title": "灵巧收割者",
       "price": "500",
       "category": "征服轻机枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Dexterous_Harvester_conquest_LMG_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Dexterous_Harvester_conquest_LMG_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Dexterous_Harvester_conquest_LMG.webp",
-      "bodyFile": "/store/content/docs/store/items/Dexterous_Harvester_conquest_LMG.md"
+      "coverImage": "/item-models/B9F46CF4.webp",
+      "iconImage": "/item-models/B9F46CF4-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/B9F46CF4.webp",
+      "bodyFile": "/store/content/docs/store/items/Dexterous_Harvester_conquest_LMG.md",
+      "rarity": "卓越"
     },
     {
       "id": "dimensionality_reduction_strike",
       "title": "降维打击",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/dimensionality_reduction_strike_cover.webp",
-      "iconImage": "/store/content/docs/store/items/dimensionality_reduction_strike_icon.webp",
-      "detailImage": "/store/content/docs/store/items/dimensionality_reduction_strike.webp",
-      "bodyFile": "/store/content/docs/store/items/dimensionality_reduction_strike.md"
+      "coverImage": "/item-models/06B39B4A.webp",
+      "iconImage": "/item-models/06B39B4A-small.webp",
+      "detailImage": "/item-models/06B39B4A.webp",
+      "bodyFile": "/store/content/docs/store/items/dimensionality_reduction_strike.md",
+      "rarity": "豪华"
     },
     {
       "id": "Mist_Assassin_impact",
       "title": "迷雾杀机",
       "price": "500",
       "category": "冲击重型突击步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Mist_Assassin_impact_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Mist_Assassin_impact_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Mist_Assassin_impact.webp",
-      "bodyFile": "/store/content/docs/store/items/Mist_Assassin_impact.md"
+      "coverImage": "/item-models/9FF03365.webp",
+      "iconImage": "/item-models/9FF03365-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/9FF03365.webp",
+      "bodyFile": "/store/content/docs/store/items/Mist_Assassin_impact.md",
+      "rarity": "卓越"
     },
     {
       "id": "Mist_Assassin_magnum",
       "title": "迷雾杀机",
       "price": "500",
-      "category": "马格南巨极武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Mist_Assassin_magnum_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Mist_Assassin_magnum_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Mist_Assassin_magnum.webp",
-      "bodyFile": "/store/content/docs/store/items/Mist_Assassin_magnum.md"
+      "category": "马格南巨级武器风格",
+      "coverImage": "/item-models/4C0B77BA.webp",
+      "iconImage": "/item-models/4C0B77BA-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/4C0B77BA.webp",
+      "bodyFile": "/store/content/docs/store/items/Mist_Assassin_magnum.md",
+      "rarity": "豪华"
     },
     {
       "id": "solo_crusher_riot",
       "title": "独行粉碎者",
       "price": "500",
       "category": "暴徒疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/solo_crusher_riot_cover.webp",
-      "iconImage": "/store/content/docs/store/items/solo_crusher_riot_icon.webp",
-      "detailImage": "/store/content/docs/store/items/solo_crusher_riot.webp",
-      "bodyFile": "/store/content/docs/store/items/solo_crusher_riot.md"
+      "coverImage": "/item-models/AA3783FF.webp",
+      "iconImage": "/item-models/AA3783FF-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/AA3783FF.webp",
+      "bodyFile": "/store/content/docs/store/items/solo_crusher_riot.md",
+      "rarity": "豪华"
     },
     {
       "id": "solo_crusher_2442",
       "title": "独行粉碎者",
       "price": "500",
       "category": "米斯利亚2442武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/solo_crusher_2442_cover.webp",
-      "iconImage": "/store/content/docs/store/items/solo_crusher_2442_icon.webp",
-      "detailImage": "/store/content/docs/store/items/solo_crusher_2442.webp",
-      "bodyFile": "/store/content/docs/store/items/solo_crusher_2442.md"
+      "coverImage": "/item-models/8068D185.webp",
+      "iconImage": "/item-models/8068D185-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/8068D185.webp",
+      "bodyFile": "/store/content/docs/store/items/solo_crusher_2442.md",
+      "rarity": "豪华"
     },
     {
       "id": "solo_crusher_knife",
       "title": "独行粉碎者",
       "price": "800",
       "category": "多功能匕首武器风格",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/solo_crusher_knife_cover.webp",
-      "iconImage": "/store/content/docs/store/items/solo_crusher_knife_icon.webp",
-      "detailImage": "/store/content/docs/store/items/solo_crusher_knife.webp",
-      "bodyFile": "/store/content/docs/store/items/solo_crusher_knife.md"
+      "coverImage": "/item-models/5730D151.webp",
+      "iconImage": "/item-models/5730D151-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5730D151.webp",
+      "bodyFile": "/store/content/docs/store/items/solo_crusher_knife.md",
+      "rarity": "豪华"
     },
     {
       "id": "face_centered_cubic",
       "title": "定心立方",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/face_centered_cubic_cover.webp",
-      "iconImage": "/store/content/docs/store/items/face_centered_cubic_icon.webp",
-      "detailImage": "/store/content/docs/store/items/face_centered_cubic.webp",
-      "bodyFile": "/store/content/docs/store/items/face_centered_cubic.md"
+      "coverImage": "/item-models/07B39D30.webp",
+      "iconImage": "/item-models/07B39D30-small.webp",
+      "detailImage": "/item-models/07B39D30.webp",
+      "bodyFile": "/store/content/docs/store/items/face_centered_cubic.md",
+      "rarity": "豪华"
     },
     {
       "id": "Invasion_Protocol_thief",
       "title": "入侵协议",
       "price": "500",
       "category": "盗贼疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Invasion_Protocol_thief_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Invasion_Protocol_thief_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Invasion_Protocol_thief.webp",
-      "bodyFile": "/store/content/docs/store/items/Invasion_Protocol_thief.md"
+      "coverImage": "/item-models/A6B7EBC6.webp",
+      "iconImage": "/item-models/A6B7EBC6-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/A6B7EBC6.webp",
+      "bodyFile": "/store/content/docs/store/items/Invasion_Protocol_thief.md",
+      "rarity": "豪华"
     },
     {
       "id": "Invasion_Protocol_knife",
       "title": "入侵协议",
       "price": "800",
       "category": "多功能匕首武器风格",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Invasion_Protocol_knife_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Invasion_Protocol_knife_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Invasion_Protocol_knife.webp",
-      "bodyFile": "/store/content/docs/store/items/Invasion_Protocol_knife.md"
+      "coverImage": "/item-models/5730D152.webp",
+      "iconImage": "/item-models/5730D152-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5730D152.webp",
+      "bodyFile": "/store/content/docs/store/items/Invasion_Protocol_knife.md",
+      "rarity": "豪华"
     },
     {
       "id": "Dont_slack_off",
       "title": "\"别松懈。\"",
       "price": "600",
       "category": "BRRT冲锋枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Dont_slack_off_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Dont_slack_off_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Dont_slack_off.webp",
-      "bodyFile": "/store/content/docs/store/items/Dont_slack_off.md"
+      "coverImage": "/item-models/58F3CC8A.webp",
+      "iconImage": "/item-models/58F3CC8A-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/58F3CC8A.webp",
+      "bodyFile": "/store/content/docs/store/items/Dont_slack_off.md",
+      "rarity": "卓越"
     },
     {
       "id": "Invasion_Protocol_Charm",
       "title": "入侵协议",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Invasion_Protocol_Charm_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Invasion_Protocol_Charm_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Invasion_Protocol_Charm.webp",
-      "bodyFile": "/store/content/docs/store/items/Invasion_Protocol_Charm.md"
+      "coverImage": "/item-models/06B39B43.webp",
+      "iconImage": "/item-models/06B39B43-small.webp",
+      "detailImage": "/item-models/06B39B43.webp",
+      "bodyFile": "/store/content/docs/store/items/Invasion_Protocol_Charm.md",
+      "rarity": "豪华"
     },
     {
       "id": "Azure_Sky_triage",
       "title": "青冥",
       "price": "500",
       "category": "救援疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Azure_Sky_triage_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Azure_Sky_triage_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Azure_Sky_triage.webp",
-      "bodyFile": "/store/content/docs/store/items/Azure_Sky_triage.md"
+      "coverImage": "/item-models/792F4913.webp",
+      "iconImage": "/item-models/792F4913-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/792F4913.webp",
+      "bodyFile": "/store/content/docs/store/items/Azure_Sky_triage.md",
+      "rarity": "豪华"
     },
     {
       "id": "Azure_Sky_ARES",
       "title": "青冥",
       "price": "600",
       "category": "ARES电磁炮武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Azure_Sky_ARES_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Azure_Sky_ARES_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Azure_Sky_ARES.webp",
-      "bodyFile": "/store/content/docs/store/items/Azure_Sky_ARES.md"
+      "coverImage": "/item-models/21EE1222.webp",
+      "iconImage": "/item-models/21EE1222-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/21EE1222.webp",
+      "bodyFile": "/store/content/docs/store/items/Azure_Sky_ARES.md",
+      "rarity": "卓越"
     },
     {
       "id": "Azure_Sky_knife",
       "title": "青冥",
       "price": "800",
       "category": "多功能匕首武器风格",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Azure_Sky_knife_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Azure_Sky_knife_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Azure_Sky_knife.webp",
-      "bodyFile": "/store/content/docs/store/items/Azure_Sky_knife.md"
+      "coverImage": "/item-models/5730D153.webp",
+      "iconImage": "/item-models/5730D153-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5730D153.webp",
+      "bodyFile": "/store/content/docs/store/items/Azure_Sky_knife.md",
+      "rarity": "卓越"
     },
     {
       "id": "Multiple_Labels_4l",
-      "title": "多重标记4l",
+      "title": "多重标记4I",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Multiple_Labels_4l_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Multiple_Labels_4l_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Multiple_Labels_4l.webp",
-      "bodyFile": "/store/content/docs/store/items/Multiple_Labels_4l.md"
+      "coverImage": "/item-models/07B39D34.webp",
+      "iconImage": "/item-models/07B39D34-small.webp",
+      "detailImage": "/item-models/07B39D34.webp",
+      "bodyFile": "/store/content/docs/store/items/Multiple_Labels_4l.md",
+      "rarity": "豪华"
     },
     {
       "id": "Carbon_Bloom_recon",
       "title": "碳素绽放",
       "price": "500",
       "category": "侦察疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Carbon_Bloom_recon_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Carbon_Bloom_recon_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Carbon_Bloom_recon.webp",
-      "bodyFile": "/store/content/docs/store/items/Carbon_Bloom_recon.md"
+      "coverImage": "/item-models/5C2DEDCC.webp",
+      "iconImage": "/item-models/5C2DEDCC-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5C2DEDCC.webp",
+      "bodyFile": "/store/content/docs/store/items/Carbon_Bloom_recon.md",
+      "rarity": "豪华"
     },
     {
       "id": "Carbon_Bloom_knife",
       "title": "碳素绽放",
       "price": "800",
       "category": "多功能匕首武器风格",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Carbon_Bloom_knife_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Carbon_Bloom_knife_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Carbon_Bloom_knife.webp",
-      "bodyFile": "/store/content/docs/store/items/Carbon_Bloom_knife.md"
+      "coverImage": "/item-models/5730D154.webp",
+      "iconImage": "/item-models/5730D154-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5730D154.webp",
+      "bodyFile": "/store/content/docs/store/items/Carbon_Bloom_knife.md",
+      "rarity": "卓越"
     },
     {
       "id": "Carbon_Bloom_M77",
       "title": "碳素绽放",
       "price": "600",
       "category": "M77突击步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Carbon_Bloom_M77_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Carbon_Bloom_M77_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Carbon_Bloom_M77.webp",
-      "bodyFile": "/store/content/docs/store/items/Carbon_Bloom_M77.md"
+      "coverImage": "/item-models/EE39D6F6.webp",
+      "iconImage": "/item-models/EE39D6F6-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/EE39D6F6.webp",
+      "bodyFile": "/store/content/docs/store/items/Carbon_Bloom_M77.md",
+      "rarity": "卓越"
     },
     {
       "id": "Signal_focusing",
       "title": "信号聚焦",
       "price": "600",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Signal_focusing_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Signal_focusing_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Signal_focusing.webp",
-      "bodyFile": "/store/content/docs/store/items/Signal_focusing.md"
+      "coverImage": "/item-models/07B39D37.webp",
+      "iconImage": "/item-models/07B39D37-small.webp",
+      "detailImage": "/item-models/07B39D37.webp",
+      "bodyFile": "/store/content/docs/store/items/Signal_focusing.md",
+      "rarity": "豪华"
     },
     {
       "id": "Azazel_assassin",
       "title": "阿撒兹勒",
       "price": "500",
       "category": "刺客疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Azazel_assassin_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Azazel_assassin_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Azazel_assassin.webp",
-      "bodyFile": "/store/content/docs/store/items/Azazel_assassin.md"
+      "coverImage": "/item-models/B9ABFFAF.webp",
+      "iconImage": "/item-models/B9ABFFAF-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/B9ABFFAF.webp",
+      "bodyFile": "/store/content/docs/store/items/Azazel_assassin.md",
+      "rarity": "豪华"
     },
     {
       "id": "Azazel_boundary",
       "title": "阿撒兹勒",
       "price": "600",
       "category": "边界武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Azazel_boundary_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Azazel_boundary_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Azazel_boundary.webp",
-      "bodyFile": "/store/content/docs/store/items/Azazel_boundary.md"
+      "coverImage": "/item-models/635D22A6.webp",
+      "iconImage": "/item-models/635D22A6-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/635D22A6.webp",
+      "bodyFile": "/store/content/docs/store/items/Azazel_boundary.md",
+      "rarity": "卓越"
     },
     {
       "id": "Azazel_knife",
       "title": "阿撒兹勒",
       "price": "800",
       "category": "多功能匕首武器风格",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Azazel_knife_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Azazel_knife_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Azazel_knife.webp",
-      "bodyFile": "/store/content/docs/store/items/Azazel_knife.md"
+      "coverImage": "/item-models/5730D155.webp",
+      "iconImage": "/item-models/5730D155-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5730D155.webp",
+      "bodyFile": "/store/content/docs/store/items/Azazel_knife.md",
+      "rarity": "卓越"
     },
     {
       "id": "recycle",
       "title": "回收",
       "price": "200",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/recycle_cover.webp",
-      "iconImage": "/store/content/docs/store/items/recycle_icon.webp",
-      "detailImage": "/store/content/docs/store/items/recycle.webp",
-      "bodyFile": "/store/content/docs/store/items/recycle.md"
+      "coverImage": "/item-models/07B39D31.webp",
+      "iconImage": "/item-models/07B39D31-small.webp",
+      "detailImage": "/item-models/07B39D31.webp",
+      "bodyFile": "/store/content/docs/store/items/recycle.md",
+      "rarity": "豪华"
     },
     {
       "id": "speeding_TSL_triage",
       "title": "超速-TSL",
       "price": "1,120",
       "category": "救援疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/speeding_TSL_triage_cover.webp",
-      "iconImage": "/store/content/docs/store/items/speeding_TSL_triage_icon.webp",
-      "detailImage": "/store/content/docs/store/items/speeding_TSL_triage.webp",
-      "bodyFile": "/store/content/docs/store/items/speeding_TSL_triage.md"
+      "coverImage": "/item-models/792F4910.webp",
+      "iconImage": "/item-models/792F4910-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/792F4910.webp",
+      "bodyFile": "/store/content/docs/store/items/speeding_TSL_triage.md",
+      "rarity": "卓越"
     },
     {
       "id": "Type7_0",
       "title": "类型7.0",
       "price": "210",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Type7_0_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Type7_0_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Type7_0.webp",
-      "bodyFile": "/store/content/docs/store/items/Type7_0.md"
+      "coverImage": "/item-models/06B39B47.webp",
+      "iconImage": "/item-models/06B39B47-small.webp",
+      "detailImage": "/item-models/06B39B47.webp",
+      "bodyFile": "/store/content/docs/store/items/Type7_0.md",
+      "rarity": "豪华"
     },
     {
       "id": "speeding_TSL_far_range",
       "title": "超速-TSL",
       "price": "540",
       "category": "远征武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/speeding_TSL_far_range_cover.webp",
-      "iconImage": "/store/content/docs/store/items/speeding_TSL_far_range_icon.webp",
-      "detailImage": "/store/content/docs/store/items/speeding_TSL_far_range.webp",
-      "bodyFile": "/store/content/docs/store/items/speeding_TSL_far_range.md"
+      "coverImage": "/item-models/D7FD9049.webp",
+      "iconImage": "/item-models/D7FD9049-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/D7FD9049.webp",
+      "bodyFile": "/store/content/docs/store/items/speeding_TSL_far_range.md",
+      "rarity": "豪华"
     },
     {
       "id": "speeding_TSL_card",
       "title": "超速-TSL",
       "price": "120",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/speeding_TSL_card_cover.webp",
-      "iconImage": "/store/content/docs/store/items/speeding_TSL_card_icon.webp",
-      "detailImage": "/store/content/docs/store/items/speeding_TSL_card.webp",
-      "bodyFile": "/store/content/docs/store/items/speeding_TSL_card.md"
+      "coverImage": "/cosmetics/06496067-wide.webp",
+      "iconImage": "/cosmetics/06496067-small.webp",
+      "detailImage": "/cosmetics/06496067.webp",
+      "bodyFile": "/store/content/docs/store/items/speeding_TSL_card.md",
+      "bannerImage": "/cosmetics/06496067-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Distortion_synchronization",
       "title": "畸变.同步",
       "price": "110",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Distortion_synchronization_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Distortion_synchronization_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Distortion_synchronization.webp",
-      "bodyFile": "/store/content/docs/store/items/Distortion_synchronization.md"
+      "coverImage": "/cosmetics/C532ADAF.webp",
+      "iconImage": "/cosmetics/C532ADAF.webp",
+      "detailImage": "/cosmetics/C532ADAF.webp",
+      "bodyFile": "/store/content/docs/store/items/Distortion_synchronization.md",
+      "rarity": "豪华"
     },
     {
       "id": "Luxury_palace_recon",
       "title": "豪华宫殿",
       "price": "1,120",
       "category": "侦察疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Luxury_palace_recon_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Luxury_palace_recon_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Luxury_palace_recon.webp",
-      "bodyFile": "/store/content/docs/store/items/Luxury_palace_recon.md"
+      "coverImage": "/item-models/5C2DEDCF.webp",
+      "iconImage": "/item-models/5C2DEDCF-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/5C2DEDCF.webp",
+      "bodyFile": "/store/content/docs/store/items/Luxury_palace_recon.md",
+      "rarity": "卓越"
     },
     {
       "id": "Luxury_palace_CE",
       "title": "豪华宫殿",
       "price": "540",
       "category": "近战战术手枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Luxury_palace_CE_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Luxury_palace_CE_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Luxury_palace_CE.webp",
-      "bodyFile": "/store/content/docs/store/items/Luxury_palace_CE.md"
+      "coverImage": "/item-models/2027255D.webp",
+      "iconImage": "/item-models/2027255D-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/2027255D.webp",
+      "bodyFile": "/store/content/docs/store/items/Luxury_palace_CE.md",
+      "rarity": "豪华"
     },
     {
       "id": "black_bird",
       "title": "布莱克伯德",
       "price": "210",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/black_bird_cover.webp",
-      "iconImage": "/store/content/docs/store/items/black_bird_icon.webp",
-      "detailImage": "/store/content/docs/store/items/black_bird.webp",
-      "bodyFile": "/store/content/docs/store/items/black_bird.md"
+      "coverImage": "/item-models/06B39B44.webp",
+      "iconImage": "/item-models/06B39B44-small.webp",
+      "detailImage": "/item-models/06B39B44.webp",
+      "bodyFile": "/store/content/docs/store/items/black_bird.md",
+      "rarity": "豪华"
     },
     {
       "id": "Luxury_palace_card",
       "title": "豪华宫殿",
       "price": "120",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Luxury_palace_card_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Luxury_palace_card_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Luxury_palace_card.webp",
-      "bodyFile": "/store/content/docs/store/items/Luxury_palace_card.md"
+      "coverImage": "/cosmetics/06496064-wide.webp",
+      "iconImage": "/cosmetics/06496064-small.webp",
+      "detailImage": "/cosmetics/06496064.webp",
+      "bodyFile": "/store/content/docs/store/items/Luxury_palace_card.md",
+      "bannerImage": "/cosmetics/06496064-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "tatical_R8",
       "title": "R8战术",
       "price": "110",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/tatical_R8_cover.webp",
-      "iconImage": "/store/content/docs/store/items/tatical_R8_icon.webp",
-      "detailImage": "/store/content/docs/store/items/tatical_R8.webp",
-      "bodyFile": "/store/content/docs/store/items/tatical_R8.md"
+      "coverImage": "/cosmetics/C532ADAC.webp",
+      "iconImage": "/cosmetics/C532ADAC.webp",
+      "detailImage": "/cosmetics/C532ADAC.webp",
+      "bodyFile": "/store/content/docs/store/items/tatical_R8.md",
+      "rarity": "豪华"
     },
     {
       "id": "Cyber_Red_Blade_destroyer",
       "title": "赛博红刃",
       "price": "1,120",
       "category": "毁灭者疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Cyber_Red_Blade_destroyer_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Cyber_Red_Blade_destroyer_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Cyber_Red_Blade_destroyer.webp",
-      "bodyFile": "/store/content/docs/store/items/Cyber_Red_Blade_destroyer.md"
+      "coverImage": "/item-models/75C43BA4.webp",
+      "iconImage": "/item-models/75C43BA4-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/75C43BA4.webp",
+      "bodyFile": "/store/content/docs/store/items/Cyber_Red_Blade_destroyer.md",
+      "rarity": "卓越"
     },
     {
       "id": "Cyber_Red_Blade_retaliator_LMG",
       "title": "赛博红刃",
       "price": "540",
       "category": "复仇者轻机枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Cyber_Red_Blade_retaliator_LMG_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Cyber_Red_Blade_retaliator_LMG_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Cyber_Red_Blade_retaliator_LMG.webp",
-      "bodyFile": "/store/content/docs/store/items/Cyber_Red_Blade_retaliator_LMG.md"
+      "coverImage": "/item-models/15E22ADB.webp",
+      "iconImage": "/item-models/15E22ADB-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/15E22ADB.webp",
+      "bodyFile": "/store/content/docs/store/items/Cyber_Red_Blade_retaliator_LMG.md",
+      "rarity": "豪华"
     },
     {
       "id": "blood_cube",
       "title": "血立方",
       "price": "210",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/blood_cube_cover.webp",
-      "iconImage": "/store/content/docs/store/items/blood_cube_icon.webp",
-      "detailImage": "/store/content/docs/store/items/blood_cube.webp",
-      "bodyFile": "/store/content/docs/store/items/blood_cube.md"
+      "coverImage": "/item-models/07B39D36.webp",
+      "iconImage": "/item-models/07B39D36-small.webp",
+      "detailImage": "/item-models/07B39D36.webp",
+      "bodyFile": "/store/content/docs/store/items/blood_cube.md",
+      "rarity": "豪华"
     },
     {
       "id": "Cyber_Red_Blade_card",
       "title": "赛博红刃",
       "price": "120",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Cyber_Red_Blade_card_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Cyber_Red_Blade_card_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Cyber_Red_Blade_card.webp",
-      "bodyFile": "/store/content/docs/store/items/Cyber_Red_Blade_card.md"
+      "coverImage": "/cosmetics/06496063-wide.webp",
+      "iconImage": "/cosmetics/06496063-small.webp",
+      "detailImage": "/cosmetics/06496063.webp",
+      "bodyFile": "/store/content/docs/store/items/Cyber_Red_Blade_card.md",
+      "bannerImage": "/cosmetics/06496063-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "universal_constant",
       "title": "普适常数",
       "price": "110",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/universal_constant_cover.webp",
-      "iconImage": "/store/content/docs/store/items/universal_constant_icon.webp",
-      "detailImage": "/store/content/docs/store/items/universal_constant.webp",
-      "bodyFile": "/store/content/docs/store/items/universal_constant.md"
+      "coverImage": "/cosmetics/C532ADAB.webp",
+      "iconImage": "/cosmetics/C532ADAB.webp",
+      "detailImage": "/cosmetics/C532ADAB.webp",
+      "bodyFile": "/store/content/docs/store/items/universal_constant.md",
+      "rarity": "豪华"
     },
     {
       "id": "white_rabbit_thief",
       "title": "白兔",
       "price": "1,120",
       "category": "盗贼疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/white_rabbit_thief_cover.webp",
-      "iconImage": "/store/content/docs/store/items/white_rabbit_thief_icon.webp",
-      "detailImage": "/store/content/docs/store/items/white_rabbit_thief.webp",
-      "bodyFile": "/store/content/docs/store/items/white_rabbit_thief.md"
+      "coverImage": "/item-models/A6B7EBC7.webp",
+      "iconImage": "/item-models/A6B7EBC7-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/A6B7EBC7.webp",
+      "bodyFile": "/store/content/docs/store/items/white_rabbit_thief.md",
+      "rarity": "卓越"
     },
     {
       "id": "pink_mist",
       "title": "粉色迷雾",
       "price": "540",
       "category": "双击重型战斗步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/pink_mist_cover.webp",
-      "iconImage": "/store/content/docs/store/items/pink_mist_icon.webp",
-      "detailImage": "/store/content/docs/store/items/pink_mist.webp",
-      "bodyFile": "/store/content/docs/store/items/pink_mist.md"
+      "coverImage": "/item-models/605F3AE5.webp",
+      "iconImage": "/item-models/605F3AE5-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/605F3AE5.webp",
+      "bodyFile": "/store/content/docs/store/items/pink_mist.md",
+      "rarity": "豪华"
     },
     {
       "id": "rabbits_foot_charm",
       "title": "幸运兔脚",
       "price": "210",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/rabbits_foot_charm_cover.webp",
-      "iconImage": "/store/content/docs/store/items/rabbits_foot_charm_icon.webp",
-      "detailImage": "/store/content/docs/store/items/rabbits_foot_charm.webp",
-      "bodyFile": "/store/content/docs/store/items/rabbits_foot_charm.md"
+      "coverImage": "/item-models/06B39B41.webp",
+      "iconImage": "/item-models/06B39B41-small.webp",
+      "detailImage": "/item-models/06B39B41.webp",
+      "bodyFile": "/store/content/docs/store/items/rabbits_foot_charm.md",
+      "rarity": "豪华"
     },
     {
       "id": "white_rabbit_card",
       "title": "白兔",
       "price": "120",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/white_rabbit_card_cover.webp",
-      "iconImage": "/store/content/docs/store/items/white_rabbit_card_icon.webp",
-      "detailImage": "/store/content/docs/store/items/white_rabbit_card.webp",
-      "bodyFile": "/store/content/docs/store/items/white_rabbit_card.md"
+      "coverImage": "/cosmetics/06496061-wide.webp",
+      "iconImage": "/cosmetics/06496061-small.webp",
+      "detailImage": "/cosmetics/06496061.webp",
+      "bodyFile": "/store/content/docs/store/items/white_rabbit_card.md",
+      "bannerImage": "/cosmetics/06496061-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "lucky_star",
       "title": "幸运星",
       "price": "120",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/lucky_star_cover.webp",
-      "iconImage": "/store/content/docs/store/items/lucky_star_icon.webp",
-      "detailImage": "/store/content/docs/store/items/lucky_star.webp",
-      "bodyFile": "/store/content/docs/store/items/lucky_star.md"
+      "coverImage": "/cosmetics/C532ADA9.webp",
+      "iconImage": "/cosmetics/C532ADA9.webp",
+      "detailImage": "/cosmetics/C532ADA9.webp",
+      "bodyFile": "/store/content/docs/store/items/lucky_star.md",
+      "rarity": "豪华"
     },
     {
       "id": "Crush_the_coffin_riot",
       "title": "碾压棺椁",
       "price": "1,120",
       "category": "暴徒疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Crush_the_coffin_riot_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Crush_the_coffin_riot_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Crush_the_coffin_riot.webp",
-      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_riot.md"
+      "coverImage": "/item-models/AA3783FE.webp",
+      "iconImage": "/item-models/AA3783FE-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/AA3783FE.webp",
+      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_riot.md",
+      "rarity": "卓越"
     },
     {
       "id": "Synchronous_channel",
       "title": "同步通道",
       "price": "210",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Synchronous_channel_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Synchronous_channel_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Synchronous_channel.webp",
-      "bodyFile": "/store/content/docs/store/items/Synchronous_channel.md"
+      "coverImage": "/item-models/06B39B46.webp",
+      "iconImage": "/item-models/06B39B46-small.webp",
+      "detailImage": "/item-models/06B39B46.webp",
+      "bodyFile": "/store/content/docs/store/items/Synchronous_channel.md",
+      "rarity": "豪华"
     },
     {
       "id": "Crush_the_coffin_BRRT",
       "title": "碾压棺椁",
       "price": "540",
       "category": "BRRT冲锋枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Crush_the_coffin_BRRT_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Crush_the_coffin_BRRT_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Crush_the_coffin_BRRT.webp",
-      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_BRRT.md"
+      "coverImage": "/item-models/58F3CC89.webp",
+      "iconImage": "/item-models/58F3CC89-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/58F3CC89.webp",
+      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_BRRT.md",
+      "rarity": "豪华"
     },
     {
       "id": "Crush_the_coffin_card",
       "title": "碾压棺椁",
       "price": "120",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Crush_the_coffin_card_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Crush_the_coffin_card_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Crush_the_coffin_card.webp",
-      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_card.md"
+      "coverImage": "/cosmetics/06496066-wide.webp",
+      "iconImage": "/cosmetics/06496066-small.webp",
+      "detailImage": "/cosmetics/06496066.webp",
+      "bodyFile": "/store/content/docs/store/items/Crush_the_coffin_card.md",
+      "bannerImage": "/cosmetics/06496066-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "Coin_Synthesis",
       "title": "铸币钥匙",
       "price": "110",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Coin_Synthesis_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Coin_Synthesis_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Coin_Synthesis.webp",
-      "bodyFile": "/store/content/docs/store/items/Coin_Synthesis.md"
+      "coverImage": "/cosmetics/C532ADAE.webp",
+      "iconImage": "/cosmetics/C532ADAE.webp",
+      "detailImage": "/cosmetics/C532ADAE.webp",
+      "bodyFile": "/store/content/docs/store/items/Coin_Synthesis.md",
+      "rarity": "豪华"
     },
     {
       "id": "prototype_synthesis_assassin",
       "title": "原型合成",
       "price": "1,120",
       "category": "刺客疾行者外壳",
-      "layout": {
-        "size": 2,
-        "direction": "vertical"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/prototype_synthesis_assassin_cover.webp",
-      "iconImage": "/store/content/docs/store/items/prototype_synthesis_assassin_icon.webp",
-      "detailImage": "/store/content/docs/store/items/prototype_synthesis_assassin.webp",
-      "bodyFile": "/store/content/docs/store/items/prototype_synthesis_assassin.md"
+      "coverImage": "/item-models/B9ABFFAE.webp",
+      "iconImage": "/item-models/B9ABFFAE-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/B9ABFFAE.webp",
+      "bodyFile": "/store/content/docs/store/items/prototype_synthesis_assassin.md",
+      "rarity": "卓越"
     },
     {
       "id": "prototype_synthesis_overrun",
       "title": "原型合成",
       "price": "540",
       "category": "奔袭突击步枪武器风格",
-      "layout": {
-        "size": 2,
-        "direction": "horizontal"
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/prototype_synthesis_overrun_cover.webp",
-      "iconImage": "/store/content/docs/store/items/prototype_synthesis_overrun_icon.webp",
-      "detailImage": "/store/content/docs/store/items/prototype_synthesis_overrun.webp",
-      "bodyFile": "/store/content/docs/store/items/prototype_synthesis_overrun.md"
+      "coverImage": "/item-models/6B498CD9.webp",
+      "iconImage": "/item-models/6B498CD9-small.webp",
+      "showroom": true,
+      "detailImage": "/item-models/6B498CD9.webp",
+      "bodyFile": "/store/content/docs/store/items/prototype_synthesis_overrun.md",
+      "rarity": "豪华"
     },
     {
       "id": "Prototype_sequencer",
       "title": "原型测序仪",
       "price": "210",
       "category": "武器挂件",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/Prototype_sequencer_cover.webp",
-      "iconImage": "/store/content/docs/store/items/Prototype_sequencer_icon.webp",
-      "detailImage": "/store/content/docs/store/items/Prototype_sequencer.webp",
-      "bodyFile": "/store/content/docs/store/items/Prototype_sequencer.md"
+      "coverImage": "/item-models/06B39B40.webp",
+      "iconImage": "/item-models/06B39B40-small.webp",
+      "detailImage": "/item-models/06B39B40.webp",
+      "bodyFile": "/store/content/docs/store/items/Prototype_sequencer.md",
+      "rarity": "豪华"
     },
     {
       "id": "prototype_synthesis_card",
       "title": "原型合成",
       "price": "120",
       "category": "档案背景",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/prototype_synthesis_card_cover.webp",
-      "iconImage": "/store/content/docs/store/items/prototype_synthesis_card_icon.webp",
-      "detailImage": "/store/content/docs/store/items/prototype_synthesis_card.webp",
-      "bodyFile": "/store/content/docs/store/items/prototype_synthesis_card.md"
+      "coverImage": "/cosmetics/06496060-wide.webp",
+      "iconImage": "/cosmetics/06496060-small.webp",
+      "detailImage": "/cosmetics/06496060.webp",
+      "bodyFile": "/store/content/docs/store/items/prototype_synthesis_card.md",
+      "bannerImage": "/cosmetics/06496060-wide.webp",
+      "rarity": "豪华"
     },
     {
       "id": "operational_metrics",
       "title": "运行指标",
       "price": "110",
       "category": "档案徽标",
-      "layout": {
-        "size": 1
-      },
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/items/operational_metrics_cover.webp",
-      "iconImage": "/store/content/docs/store/items/operational_metrics_icon.webp",
-      "detailImage": "/store/content/docs/store/items/operational_metrics.webp",
-      "bodyFile": "/store/content/docs/store/items/operational_metrics.md"
+      "coverImage": "/cosmetics/C532ADA8.webp",
+      "iconImage": "/cosmetics/C532ADA8.webp",
+      "detailImage": "/cosmetics/C532ADA8.webp",
+      "bodyFile": "/store/content/docs/store/items/operational_metrics.md",
+      "rarity": "豪华"
+    },
+    {
+      "id": "cosmetic_233D2C9E",
+      "title": "妖怪之担",
+      "price": "",
+      "category": "背包外观",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_233D2C9E.md",
+      "coverImage": "/item-models/233D2C9E.webp",
+      "detailImage": "/item-models/233D2C9E.webp",
+      "iconImage": "/item-models/233D2C9E-small.webp"
+    },
+    {
+      "id": "cosmetic_06B39B45",
+      "title": "危险代币",
+      "price": "",
+      "category": "武器挂件",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_06B39B45.md",
+      "coverImage": "/item-models/06B39B45.webp",
+      "detailImage": "/item-models/06B39B45.webp",
+      "iconImage": "/item-models/06B39B45-small.webp"
+    },
+    {
+      "id": "cosmetic_FBAE4CD2",
+      "title": "赛贝之冠",
+      "price": "",
+      "category": "武器挂件",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD2.md",
+      "coverImage": "/item-models/FBAE4CD2.webp",
+      "detailImage": "/item-models/FBAE4CD2.webp",
+      "iconImage": "/item-models/FBAE4CD2-small.webp"
+    },
+    {
+      "id": "cosmetic_FBAE4CD1",
+      "title": "狐步日蚀",
+      "price": "",
+      "category": "武器挂件",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD1.md",
+      "coverImage": "/item-models/FBAE4CD1.webp",
+      "detailImage": "/item-models/FBAE4CD1.webp",
+      "iconImage": "/item-models/FBAE4CD1-small.webp"
+    },
+    {
+      "id": "cosmetic_FBAE4CD0",
+      "title": "_陷阱颚.复合体",
+      "price": "",
+      "category": "武器挂件",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD0.md",
+      "coverImage": "/item-models/FBAE4CD0.webp",
+      "detailImage": "/item-models/FBAE4CD0.webp",
+      "iconImage": "/item-models/FBAE4CD0-small.webp"
+    },
+    {
+      "id": "cosmetic_FBAE4CD7",
+      "title": "宇宙爆发",
+      "price": "",
+      "category": "武器挂件",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD7.md",
+      "coverImage": "/item-models/FBAE4CD7.webp",
+      "detailImage": "/item-models/FBAE4CD7.webp",
+      "iconImage": "/item-models/FBAE4CD7-small.webp"
+    },
+    {
+      "id": "cosmetic_FBAE4CD6",
+      "title": "阿尔法狼军旗",
+      "price": "",
+      "category": "武器挂件",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD6.md",
+      "coverImage": "/item-models/FBAE4CD6.webp",
+      "detailImage": "/item-models/FBAE4CD6.webp",
+      "iconImage": "/item-models/FBAE4CD6-small.webp"
+    },
+    {
+      "id": "cosmetic_FBAE4CD5",
+      "title": "备用瞄具",
+      "price": "",
+      "category": "武器挂件",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD5.md",
+      "coverImage": "/item-models/FBAE4CD5.webp",
+      "detailImage": "/item-models/FBAE4CD5.webp",
+      "iconImage": "/item-models/FBAE4CD5-small.webp"
+    },
+    {
+      "id": "cosmetic_FBAE4CD4",
+      "title": "月神蛾",
+      "price": "",
+      "category": "武器挂件",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD4.md",
+      "coverImage": "/item-models/FBAE4CD4.webp",
+      "detailImage": "/item-models/FBAE4CD4.webp",
+      "iconImage": "/item-models/FBAE4CD4-small.webp"
+    },
+    {
+      "id": "cosmetic_863AEB93",
+      "title": "白兔V2",
+      "price": "",
+      "category": "暴徒疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_863AEB93.md",
+      "coverImage": "/item-models/863AEB93.webp",
+      "detailImage": "/item-models/863AEB93.webp",
+      "iconImage": "/item-models/863AEB93-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_FA7225E7",
+      "title": "腐蚀摇篮曲",
+      "price": "",
+      "category": "暴徒疾行者外壳",
+      "rarity": "尊享",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_FA7225E7.md",
+      "coverImage": "/item-models/FA7225E7.webp",
+      "detailImage": "/item-models/FA7225E7.webp",
+      "iconImage": "/item-models/FA7225E7-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_ECEA087C",
+      "title": "endoFLEX",
+      "price": "",
+      "category": "救援疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_ECEA087C.md",
+      "coverImage": "/item-models/ECEA087C.webp",
+      "detailImage": "/item-models/ECEA087C.webp",
+      "iconImage": "/item-models/ECEA087C-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_57CAD550",
+      "title": "赛贝掠夺",
+      "price": "",
+      "category": "毁灭者疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_57CAD550.md",
+      "coverImage": "/item-models/57CAD550.webp",
+      "detailImage": "/item-models/57CAD550.webp",
+      "iconImage": "/item-models/57CAD550-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_57CAD553",
+      "title": "阿尔法狼",
+      "price": "",
+      "category": "毁灭者疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_57CAD553.md",
+      "coverImage": "/item-models/57CAD553.webp",
+      "detailImage": "/item-models/57CAD553.webp",
+      "iconImage": "/item-models/57CAD553-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_60A4F0BE",
+      "title": "猩红猎手",
+      "price": "",
+      "category": "刺客疾行者外壳",
+      "rarity": "尊享",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_60A4F0BE.md",
+      "coverImage": "/item-models/60A4F0BE.webp",
+      "detailImage": "/item-models/60A4F0BE.webp",
+      "iconImage": "/item-models/60A4F0BE-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_A2DB54FA",
+      "title": "阿尔法狐步",
+      "price": "",
+      "category": "盗贼疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_A2DB54FA.md",
+      "coverImage": "/item-models/A2DB54FA.webp",
+      "detailImage": "/item-models/A2DB54FA.webp",
+      "iconImage": "/item-models/A2DB54FA-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_3D0EE215",
+      "title": "富克伦-R01",
+      "price": "",
+      "category": "鲁克疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_3D0EE215.md",
+      "coverImage": "/item-models/3D0EE215.webp",
+      "detailImage": "/item-models/3D0EE215.webp",
+      "iconImage": "/item-models/3D0EE215-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_2AC3F1D1",
+      "title": "貘妖",
+      "price": "",
+      "category": "哨兵疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_2AC3F1D1.md",
+      "coverImage": "/item-models/2AC3F1D1.webp",
+      "detailImage": "/item-models/2AC3F1D1.webp",
+      "iconImage": "/item-models/2AC3F1D1-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_2AC3F1D2",
+      "title": "阿拉塔·维克图斯",
+      "price": "",
+      "category": "哨兵疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_2AC3F1D2.md",
+      "coverImage": "/item-models/2AC3F1D2.webp",
+      "detailImage": "/item-models/2AC3F1D2.webp",
+      "iconImage": "/item-models/2AC3F1D2-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_04FD46FB",
+      "title": "富克伦-B01",
+      "price": "",
+      "category": "毕肖疾行者外壳",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_04FD46FB.md",
+      "coverImage": "/item-models/04FD46FB.webp",
+      "detailImage": "/item-models/04FD46FB.webp",
+      "iconImage": "/item-models/04FD46FB-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_5730D156",
+      "title": "赛博红刃",
+      "price": "",
+      "category": "多功能匕首武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_5730D156.md",
+      "coverImage": "/item-models/5730D156.webp",
+      "detailImage": "/item-models/5730D156.webp",
+      "iconImage": "/item-models/5730D156-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_6F114FD3",
+      "title": "无需造势",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6F114FD3.md",
+      "iconImage": "/cosmetics/6F114FD3.webp",
+      "detailImage": "/cosmetics/6F114FD3.webp",
+      "coverImage": "/cosmetics/6F114FD3.webp"
+    },
+    {
+      "id": "cosmetic_6F114FD0",
+      "title": "软柿子",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6F114FD0.md",
+      "iconImage": "/cosmetics/6F114FD0.webp",
+      "detailImage": "/cosmetics/6F114FD0.webp",
+      "coverImage": "/cosmetics/6F114FD0.webp"
+    },
+    {
+      "id": "cosmetic_6F114FD1",
+      "title": "神经红线",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6F114FD1.md",
+      "iconImage": "/cosmetics/6F114FD1.webp",
+      "detailImage": "/cosmetics/6F114FD1.webp",
+      "coverImage": "/cosmetics/6F114FD1.webp"
+    },
+    {
+      "id": "cosmetic_6F114FD6",
+      "title": "危险逼近",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6F114FD6.md",
+      "iconImage": "/cosmetics/6F114FD6.webp",
+      "detailImage": "/cosmetics/6F114FD6.webp",
+      "coverImage": "/cosmetics/6F114FD6.webp"
+    },
+    {
+      "id": "cosmetic_EA4C1F36",
+      "title": "阿拉克尼印记",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_EA4C1F36.md",
+      "iconImage": "/cosmetics/EA4C1F36.webp",
+      "detailImage": "/cosmetics/EA4C1F36.webp",
+      "coverImage": "/cosmetics/EA4C1F36.webp"
+    },
+    {
+      "id": "cosmetic_C19ED2F7",
+      "title": "第八臂",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_C19ED2F7.md",
+      "iconImage": "/cosmetics/C19ED2F7.webp",
+      "detailImage": "/cosmetics/C19ED2F7.webp",
+      "coverImage": "/cosmetics/C19ED2F7.webp"
+    },
+    {
+      "id": "cosmetic_C19ED2F1",
+      "title": "轨道态势",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_C19ED2F1.md",
+      "iconImage": "/cosmetics/C19ED2F1.webp",
+      "detailImage": "/cosmetics/C19ED2F1.webp",
+      "coverImage": "/cosmetics/C19ED2F1.webp"
+    },
+    {
+      "id": "cosmetic_C19ED2FC",
+      "title": "VII",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_C19ED2FC.md",
+      "iconImage": "/cosmetics/C19ED2FC.webp",
+      "detailImage": "/cosmetics/C19ED2FC.webp",
+      "coverImage": "/cosmetics/C19ED2FC.webp"
+    },
+    {
+      "id": "cosmetic_C09ED101",
+      "title": "阿拉塔·维克图斯",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_C09ED101.md",
+      "iconImage": "/cosmetics/C09ED101.webp",
+      "detailImage": "/cosmetics/C09ED101.webp",
+      "coverImage": "/cosmetics/C09ED101.webp"
+    },
+    {
+      "id": "cosmetic_C09ED106",
+      "title": "无限",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_C09ED106.md",
+      "iconImage": "/cosmetics/C09ED106.webp",
+      "detailImage": "/cosmetics/C09ED106.webp",
+      "coverImage": "/cosmetics/C09ED106.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F73A",
+      "title": "赛贝标记",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73A.md",
+      "iconImage": "/cosmetics/6CF2F73A.webp",
+      "detailImage": "/cosmetics/6CF2F73A.webp",
+      "coverImage": "/cosmetics/6CF2F73A.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F739",
+      "title": "赛贝掠夺",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F739.md",
+      "iconImage": "/cosmetics/6CF2F739.webp",
+      "detailImage": "/cosmetics/6CF2F739.webp",
+      "coverImage": "/cosmetics/6CF2F739.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F738",
+      "title": "单位：K9",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F738.md",
+      "iconImage": "/cosmetics/6CF2F738.webp",
+      "detailImage": "/cosmetics/6CF2F738.webp",
+      "coverImage": "/cosmetics/6CF2F738.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F73F",
+      "title": "妖怪面具",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73F.md",
+      "iconImage": "/cosmetics/6CF2F73F.webp",
+      "detailImage": "/cosmetics/6CF2F73F.webp",
+      "coverImage": "/cosmetics/6CF2F73F.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F73E",
+      "title": "狂野之庭",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73E.md",
+      "iconImage": "/cosmetics/6CF2F73E.webp",
+      "detailImage": "/cosmetics/6CF2F73E.webp",
+      "coverImage": "/cosmetics/6CF2F73E.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F73D",
+      "title": "X光头骨",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73D.md",
+      "iconImage": "/cosmetics/6CF2F73D.webp",
+      "detailImage": "/cosmetics/6CF2F73D.webp",
+      "coverImage": "/cosmetics/6CF2F73D.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F73C",
+      "title": "endoMORPHOSIS",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73C.md",
+      "iconImage": "/cosmetics/6CF2F73C.webp",
+      "detailImage": "/cosmetics/6CF2F73C.webp",
+      "coverImage": "/cosmetics/6CF2F73C.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F733",
+      "title": "_幽灵.pfp",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F733.md",
+      "iconImage": "/cosmetics/6CF2F733.webp",
+      "detailImage": "/cosmetics/6CF2F733.webp",
+      "coverImage": "/cosmetics/6CF2F733.webp"
+    },
+    {
+      "id": "cosmetic_6CF2F732",
+      "title": "_镀金狞笑.sml",
+      "price": "",
+      "category": "武器贴纸",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F732.md",
+      "iconImage": "/cosmetics/6CF2F732.webp",
+      "detailImage": "/cosmetics/6CF2F732.webp",
+      "coverImage": "/cosmetics/6CF2F732.webp"
+    },
+    {
+      "id": "cosmetic_E914934C",
+      "title": "赛贝旗帜",
+      "price": "",
+      "category": "档案背景",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_E914934C.md",
+      "iconImage": "/cosmetics/E914934C-small.webp",
+      "detailImage": "/cosmetics/E914934C.webp",
+      "bannerImage": "/cosmetics/E914934C-wide.webp",
+      "coverImage": "/cosmetics/E914934C-wide.webp"
+    },
+    {
+      "id": "cosmetic_E914934F",
+      "title": "富克伦崛起",
+      "price": "",
+      "category": "档案背景",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_E914934F.md",
+      "iconImage": "/cosmetics/E914934F-small.webp",
+      "detailImage": "/cosmetics/E914934F.webp",
+      "bannerImage": "/cosmetics/E914934F-wide.webp",
+      "coverImage": "/cosmetics/E914934F-wide.webp"
+    },
+    {
+      "id": "cosmetic_217A9CF4",
+      "title": "赛贝凝视",
+      "price": "",
+      "category": "档案徽标",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_217A9CF4.md",
+      "iconImage": "/cosmetics/217A9CF4.webp",
+      "detailImage": "/cosmetics/217A9CF4.webp",
+      "coverImage": "/cosmetics/217A9CF4.webp"
+    },
+    {
+      "id": "cosmetic_217A9CF7",
+      "title": "富克伦获取",
+      "price": "",
+      "category": "档案徽标",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_217A9CF7.md",
+      "iconImage": "/cosmetics/217A9CF7.webp",
+      "detailImage": "/cosmetics/217A9CF7.webp",
+      "coverImage": "/cosmetics/217A9CF7.webp"
+    },
+    {
+      "id": "cosmetic_CBFBF70B",
+      "title": "暮光狩猎",
+      "price": "",
+      "category": "V75 SCAR武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_CBFBF70B.md",
+      "coverImage": "/item-models/CBFBF70B.webp",
+      "detailImage": "/item-models/CBFBF70B.webp",
+      "iconImage": "/item-models/CBFBF70B-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_CB45E1C9",
+      "title": "endoWEAVE[冲击]",
+      "price": "",
+      "category": "冲击重型突击步枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_CB45E1C9.md",
+      "coverImage": "/item-models/CB45E1C9.webp",
+      "detailImage": "/item-models/CB45E1C9.webp",
+      "iconImage": "/item-models/CB45E1C9-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_7E06B97D",
+      "title": "_无情.exe",
+      "price": "",
+      "category": "复仇者轻机枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_7E06B97D.md",
+      "coverImage": "/item-models/7E06B97D.webp",
+      "detailImage": "/item-models/7E06B97D.webp",
+      "iconImage": "/item-models/7E06B97D-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_93CB99BA",
+      "title": "_派对.strtr",
+      "price": "",
+      "category": "征服轻机枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_93CB99BA.md",
+      "coverImage": "/item-models/93CB99BA.webp",
+      "detailImage": "/item-models/93CB99BA.webp",
+      "iconImage": "/item-models/93CB99BA-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_93CB99B9",
+      "title": "赛贝征服",
+      "price": "",
+      "category": "征服轻机枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_93CB99B9.md",
+      "coverImage": "/item-models/93CB99B9.webp",
+      "detailImage": "/item-models/93CB99B9.webp",
+      "iconImage": "/item-models/93CB99B9-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_DA5323BD",
+      "title": "_强烈节拍.exe",
+      "price": "",
+      "category": "爆破重机枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_DA5323BD.md",
+      "coverImage": "/item-models/DA5323BD.webp",
+      "detailImage": "/item-models/DA5323BD.webp",
+      "iconImage": "/item-models/DA5323BD-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_3115AC52",
+      "title": "阿拉塔·维克图斯",
+      "price": "",
+      "category": "BR33连发步枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_3115AC52.md",
+      "coverImage": "/item-models/3115AC52.webp",
+      "detailImage": "/item-models/3115AC52.webp",
+      "iconImage": "/item-models/3115AC52-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_3115AC51",
+      "title": "妖怪之军",
+      "price": "",
+      "category": "BR33连发步枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_3115AC51.md",
+      "coverImage": "/item-models/3115AC51.webp",
+      "detailImage": "/item-models/3115AC51.webp",
+      "iconImage": "/item-models/3115AC51-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_C8CFDDE4",
+      "title": "危害复合体",
+      "price": "",
+      "category": "V11重拳武器风格",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_C8CFDDE4.md",
+      "coverImage": "/item-models/C8CFDDE4.webp",
+      "detailImage": "/item-models/C8CFDDE4.webp",
+      "iconImage": "/item-models/C8CFDDE4-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_EF6F6DF1",
+      "title": "暮光之嚎",
+      "price": "",
+      "category": "V85断路器武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_EF6F6DF1.md",
+      "coverImage": "/item-models/EF6F6DF1.webp",
+      "detailImage": "/item-models/EF6F6DF1.webp",
+      "iconImage": "/item-models/EF6F6DF1-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_37A1FF69",
+      "title": "暮光突击",
+      "price": "",
+      "category": "米斯利亚2442武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_37A1FF69.md",
+      "coverImage": "/item-models/37A1FF69.webp",
+      "detailImage": "/item-models/37A1FF69.webp",
+      "iconImage": "/item-models/37A1FF69-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_572F7ABE",
+      "title": "_派对开场",
+      "price": "",
+      "category": "WSTR战斗霰弹枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_572F7ABE.md",
+      "coverImage": "/item-models/572F7ABE.webp",
+      "detailImage": "/item-models/572F7ABE.webp",
+      "iconImage": "/item-models/572F7ABE-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_572F7ABC",
+      "title": "暮光游行",
+      "price": "",
+      "category": "WSTR战斗霰弹枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_572F7ABC.md",
+      "coverImage": "/item-models/572F7ABC.webp",
+      "detailImage": "/item-models/572F7ABC.webp",
+      "iconImage": "/item-models/572F7ABC-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_6C0F3A79",
+      "title": "endoWEAVE[远征]",
+      "price": "",
+      "category": "远征武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6C0F3A79.md",
+      "coverImage": "/item-models/6C0F3A79.webp",
+      "detailImage": "/item-models/6C0F3A79.webp",
+      "iconImage": "/item-models/6C0F3A79-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_6C0F3A7A",
+      "title": "高级战斗终结者",
+      "price": "",
+      "category": "远征武器风格",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_6C0F3A7A.md",
+      "coverImage": "/item-models/6C0F3A7A.webp",
+      "detailImage": "/item-models/6C0F3A7A.webp",
+      "iconImage": "/item-models/6C0F3A7A-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_2A4C895E",
+      "title": "endoWEAVE[聚能]",
+      "price": "",
+      "category": "V99聚能步枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_2A4C895E.md",
+      "coverImage": "/item-models/2A4C895E.webp",
+      "detailImage": "/item-models/2A4C895E.webp",
+      "iconImage": "/item-models/2A4C895E-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_2A4C895D",
+      "title": "高级战斗发射器",
+      "price": "",
+      "category": "V99聚能步枪武器风格",
+      "rarity": "豪华",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_2A4C895D.md",
+      "coverImage": "/item-models/2A4C895D.webp",
+      "detailImage": "/item-models/2A4C895D.webp",
+      "iconImage": "/item-models/2A4C895D-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_88D3488E",
+      "title": "endoWEAVE[边界]",
+      "price": "",
+      "category": "边界武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_88D3488E.md",
+      "coverImage": "/item-models/88D3488E.webp",
+      "detailImage": "/item-models/88D3488E.webp",
+      "iconImage": "/item-models/88D3488E-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_B8CC878E",
+      "title": "危害复合体",
+      "price": "",
+      "category": "恶霸冲锋枪武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_B8CC878E.md",
+      "coverImage": "/item-models/B8CC878E.webp",
+      "detailImage": "/item-models/B8CC878E.webp",
+      "iconImage": "/item-models/B8CC878E-small.webp",
+      "showroom": true
+    },
+    {
+      "id": "cosmetic_85CB29CA",
+      "title": "暮光饥饿",
+      "price": "",
+      "category": "铜斑蛇速射武器风格",
+      "rarity": "卓越",
+      "bodyFile": "/store/content/docs/store/items/cosmetic_85CB29CA.md",
+      "coverImage": "/item-models/85CB29CA.webp",
+      "detailImage": "/item-models/85CB29CA.webp",
+      "iconImage": "/item-models/85CB29CA-small.webp",
+      "showroom": true
     }
   ],
   "bundles": [
@@ -2464,7 +2777,7 @@
         "Crush_the_coffin_BRRT",
         "Synchronous_channel",
         "Crush_the_coffin_card",
-        "Coin_Synthesis" 
+        "Coin_Synthesis"
       ]
     },
     {
@@ -2481,7 +2794,7 @@
         "Alatavectus_Double_Tap",
         "Alatavectus_Repeater",
         "Ebony_shroud",
-        "Blade_of_Fusion" 
+        "Blade_of_Fusion"
       ]
     },
     {
@@ -2531,7 +2844,7 @@
         "Innocence",
         "white_rabbit_recon_bundle_Unrestrained",
         "Battlefield_Mastery",
-        "winking_eye"      
+        "winking_eye"
       ]
     },
     {

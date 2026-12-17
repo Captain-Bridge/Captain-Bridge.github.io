@@ -17,12 +17,13 @@
               "title": "1阶疾行者",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_one_runner_icon.webp",
+              "iconImage": "/cosmetics/D32C0C7D.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "完成1阶挑战。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_one_runner.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_one_runner.webp"
+              "image": "/cosmetics/D32C0C7D.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "level_one_1",
@@ -147,12 +148,14 @@
               "title": "2阶目标",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_two_goal_icon.webp",
+              "iconImage": "/cosmetics/128D9479-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "完成2阶挑战。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_two_goal.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_two_goal.webp"
+              "image": "/cosmetics/128D9479.webp",
+              "bannerImage": "/cosmetics/128D9479-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "level_two_1",
@@ -245,12 +248,13 @@
               "title": "3阶挑战者",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_three_challenger_icon.webp",
+              "iconImage": "/cosmetics/A4CCA3EE.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "完成3阶挑战。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_three_challenger.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_three_challenger.webp"
+              "image": "/cosmetics/A4CCA3EE.webp",
+              "cosmeticType": "sticker"
             },
             {
               "id": "level_three_1",
@@ -335,12 +339,12 @@
               "title": "T4成就者",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_four_achiever_icon.webp",
+              "iconImage": "/item-models/4FA9ED15-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "完成4阶挑战。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_four_achiever.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_four_achiever.webp"
+              "image": "/item-models/4FA9ED15.webp"
             },
             {
               "id": "level_four_1",
@@ -433,12 +437,12 @@
               "title": "T5专家",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/level_five_expert_icon.webp",
+              "iconImage": "/item-models/4508BAD1-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "完成5阶挑战。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/level_five_expert.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/level_five_expert.webp"
+              "image": "/item-models/4508BAD1.webp"
             },
             {
               "id": "level_five_1",
@@ -530,168 +534,168 @@
               "title": "每周奖励1",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "iconImage": "/item-models/A5997E86-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第1周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_1.md",
-              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+              "image": "/item-models/A5997E86.webp"
             },
             {
               "id": "weekly_rewards_2",
               "title": "每周奖励2",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/green_chest_icon.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第2周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_2.md",
-              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "weekly_rewards_3",
               "title": "每周奖励3",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "iconImage": "/item-models/A5997E86-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第3周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_3.md",
-              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+              "image": "/item-models/A5997E86.webp"
             },
             {
               "id": "weekly_rewards_4",
               "title": "每周奖励4",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/green_chest_icon.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第4周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_4.md",
-              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "weekly_rewards_5",
               "title": "每周奖励5",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "iconImage": "/item-models/A5997E86-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第5周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_5.md",
-              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+              "image": "/item-models/A5997E86.webp"
             },
             {
               "id": "weekly_rewards_6",
               "title": "每周奖励6",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/blue_chest_icon.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第6周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_6.md",
-              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "weekly_rewards_7",
               "title": "每周奖励7",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "iconImage": "/item-models/A5997E86-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第7周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_7.md",
-              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+              "image": "/item-models/A5997E86.webp"
             },
             {
               "id": "weekly_rewards_8",
               "title": "每周奖励8",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/blue_chest_icon.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第8周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_8.md",
-              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "weekly_rewards_9",
               "title": "每周奖励9",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "iconImage": "/item-models/A5997E86-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第9周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_9.md",
-              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+              "image": "/item-models/A5997E86.webp"
             },
             {
               "id": "weekly_rewards_10",
               "title": "每周奖励10",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/purple_chest_icon.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第10周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_10.md",
-              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "weekly_rewards_11",
               "title": "每周奖励11",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "iconImage": "/item-models/A5997E86-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第11周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_11.md",
-              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+              "image": "/item-models/A5997E86.webp"
             },
             {
               "id": "weekly_rewards_12",
               "title": "每周奖励12",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/purple_chest_icon.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第12周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_10.md",
-              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "weekly_rewards_13",
               "title": "每周奖励13",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/gold_chest_icon.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第13周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_13.md",
-              "image": "/marathon-lore/content/docs/season/rewards/chest.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "weekly_rewards_14",
               "title": "每周奖励14",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/rewards/credits_icon.webp",
+              "iconImage": "/item-models/A5997E86-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在当前版本第14周期间或之后登录。",
               "bodyFile": "/marathon-lore/content/docs/season/rewards/weekly_rewards_14.md",
-              "image": "/marathon-lore/content/docs/season/rewards/credits.webp"
+              "image": "/item-models/A5997E86.webp"
             }
           ]
         }
@@ -712,108 +716,108 @@
               "title": "疾行者等级5",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_white.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级5。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-white.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_white.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "season-level-ten",
               "title": "疾行者等级10",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_green.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级10。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-green.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_green.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "season-level-fifteen",
               "title": "疾行者等级15",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_green.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级15。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-green.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_green.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "season-level-twenty",
               "title": "疾行者等级20",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_green.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级20。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-green.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_green.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "season-level-thirty",
               "title": "疾行者等级30",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_blue.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级30。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-blue.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_blue.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "season-level-forty",
               "title": "疾行者等级40",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_blue.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级40。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-blue.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_blue.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "season-level-fifty",
               "title": "疾行者等级50",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_blue.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级50。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-blue.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_blue.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "season-level-seventy-five",
               "title": "疾行者等级75",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_purple.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级75。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-purple.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_purple.webp"
+              "image": "/item-models/3F3515F6.webp"
             },
             {
               "id": "season-level-hundred",
               "title": "疾行者等级100",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_golden.webp",
+              "iconImage": "/item-models/3F3515F6-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "当前版本期间，达到疾行者等级100。",
               "bodyFile": "/marathon-lore/content/docs/career/season-rank/season_one/season-level-golden.md",
-              "image": "/marathon-lore/content/docs/career/season-rank/season_one/season_level_main_golden.webp"
+              "image": "/item-models/3F3515F6.webp"
             }
           ]
         }
@@ -836,7 +840,7 @@
               "title": "第1赛季：白银I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_silver_icon.webp",
+              "iconImage": "/cosmetics/81ECBCFE-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第1赛季中达到白银I。",
@@ -846,14 +850,16 @@
                 "第一赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_silver.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_silver.webp"
+              "image": "/cosmetics/81ECBCFE.webp",
+              "bannerImage": "/cosmetics/81ECBCFE-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "season_one_gold",
               "title": "第1赛季：黄金III",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_goldIII_icon.webp",
+              "iconImage": "/item-models/5DD9CAF2-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第1赛季达到黄金III。",
@@ -863,14 +869,15 @@
                 "第一赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_goldIII.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_goldIII.webp"
+              "showroom": true,
+              "image": "/item-models/5DD9CAF2.webp"
             },
             {
               "id": "season_one_platinumI",
               "title": "第1赛季：白金I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_platinumI_icon.webp",
+              "iconImage": "/item-models/F35B915E-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第1赛季中达到白金I。",
@@ -880,14 +887,14 @@
                 "第一赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_platinumI.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_platinumI.webp"
+              "image": "/item-models/F35B915E.webp"
             },
             {
               "id": "season_one_钻石I",
               "title": "第1赛季：钻石I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_diamondI_icon.webp",
+              "iconImage": "/item-models/34675FAF-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第1赛季中达到钻石I。",
@@ -897,14 +904,14 @@
                 "第一赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_diamondI.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_diamondI.webp"
+              "image": "/item-models/34675FAF.webp"
             },
             {
               "id": "season_one_perfectionI",
               "title": "第1赛季：至臻I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_perfectionI_icon.webp",
+              "iconImage": "/item-models/32BFAF42-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第1赛季中达到至臻I。",
@@ -914,7 +921,7 @@
                 "第一赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_perfectionI.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_one_skin/season_one_perfectionI.webp"
+              "image": "/item-models/32BFAF42.webp"
             }
           ]
         },
@@ -929,7 +936,7 @@
               "title": "第2赛季：白银",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_silver_icon.webp",
+              "iconImage": "/cosmetics/6897CCB7-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第2赛季中达到白银I。",
@@ -939,14 +946,16 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_silver.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_silver.webp"
+              "image": "/cosmetics/6897CCB7.webp",
+              "bannerImage": "/cosmetics/6897CCB7-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "season_two_gold",
               "title": "第2赛季：黄金",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_gold_icon.webp",
+              "iconImage": "/item-models/5AB86E15-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第2赛季中达到黄金I。",
@@ -956,14 +965,15 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_gold.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_gold.webp"
+              "showroom": true,
+              "image": "/item-models/5AB86E15.webp"
             },
             {
               "id": "season_two_platinumI",
               "title": "第2赛季：白金",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_platinum_icon.webp",
+              "iconImage": "/item-models/980B6C93-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第2赛季中达到白金I。",
@@ -973,14 +983,14 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_platinum.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_platinum.webp"
+              "image": "/item-models/980B6C93.webp"
             },
             {
               "id": "season_two_钻石I",
               "title": "第2赛季：钻石",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_diamond_icon.webp",
+              "iconImage": "/item-models/C69699FA-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第2赛季中达到钻石I。",
@@ -990,14 +1000,14 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_diamond.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_diamond.webp"
+              "image": "/item-models/C69699FA.webp"
             },
             {
               "id": "season_two_perfectionI",
               "title": "第2赛季：至臻",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_perfection_icon.webp",
+              "iconImage": "/item-models/7235C86F-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在第2赛季中达到至臻I。",
@@ -1007,7 +1017,7 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_perfection.md",
-              "image": "/marathon-lore/content/docs/career/rating/season_two_skin/season_two_perfection.webp"
+              "image": "/item-models/7235C86F.webp"
             }
           ]
         },
@@ -1021,7 +1031,7 @@
               "title": "共生：白银",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_silver_icon.webp",
+              "iconImage": "/cosmetics/0A0DC9F0-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在共生版本达到白银I。",
@@ -1031,14 +1041,16 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_silver.md",
-              "image": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_silver.webp"
+              "image": "/cosmetics/0A0DC9F0.webp",
+              "bannerImage": "/cosmetics/0A0DC9F0-wide.webp",
+              "cosmeticType": "background"
             },
             {
               "id": "symbisis_gold",
               "title": "共生：黄金",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_gold_icon.webp",
+              "iconImage": "/item-models/47E59307-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在共生版本达到黄金I。",
@@ -1048,14 +1060,15 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_gold.md",
-              "image": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_gold.webp"
+              "showroom": true,
+              "image": "/item-models/47E59307.webp"
             },
             {
               "id": "symbisis_platinumI",
               "title": "共生：白金",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_platinum_icon.webp",
+              "iconImage": "/item-models/D36EC333-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在共生版本达到白金I。",
@@ -1065,14 +1078,14 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_platinum.md",
-              "image": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_platinum.webp"
+              "image": "/item-models/D36EC333.webp"
             },
             {
               "id": "symbisis_钻石I",
               "title": "共生：钻石",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_diamond_icon.webp",
+              "iconImage": "/item-models/3E701D07-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在共生版本达到钻石I。",
@@ -1082,14 +1095,14 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_diamond.md",
-              "image": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_diamond.webp"
+              "image": "/item-models/3E701D07.webp"
             },
             {
               "id": "symbisis_perfectionI",
               "title": "共生：至臻",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_perfection_icon.webp",
+              "iconImage": "/item-models/19248A07-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "在共生版本达到至臻I。",
@@ -1099,7 +1112,7 @@
                 "第二赛季装饰"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_perfection.md",
-              "image": "/marathon-lore/content/docs/career/rating/symbisis/symbisis_perfection.webp"
+              "image": "/item-models/19248A07.webp"
             }
           ]
         },
@@ -1148,7 +1161,7 @@
         {
           "id": "emblem",
           "title": "徽标",
-          "count": "6 / 6",
+          "count": "18 / 18",
           "icon": "/marathon-lore/assets/images/icons/rating.svg",
           "children": [
             {
@@ -1156,102 +1169,324 @@
               "title": "第1赛季青铜I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/emblem/brozon_icon.webp",
+              "iconImage": "/cosmetics/0ECCC9D2.webp",
               "variant": "b",
               "accent": "blue",
-              "summary": "只会授予所达到的最高排位的徽标。",
+              "summary": "根据达到的最高排位发放徽标，可在赛季结束时领取。",
               "meta": [
-                "生涯",
+                "赛季",
                 "排名赛季",
                 "徽标"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/brozon.md",
-              "image": "/marathon-lore/content/docs/career/rating/emblem/brozon.webp"
+              "image": "/cosmetics/0ECCC9D2.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "silver",
               "title": "第1赛季白银I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/emblem/silver_icon.webp",
+              "iconImage": "/cosmetics/0ECCC9D1.webp",
               "variant": "b",
               "accent": "blue",
-              "summary": "只会授予所达到的最高排位的徽标。",
+              "summary": "根据达到的最高排位发放徽标，可在赛季结束时领取。",
               "meta": [
-                "生涯",
+                "赛季",
                 "排名赛季",
                 "徽标"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/silver.md",
-              "image": "/marathon-lore/content/docs/career/rating/emblem/silver.webp"
+              "image": "/cosmetics/0ECCC9D1.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "gold",
               "title": "第1赛季黄金I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/emblem/gold_icon.webp",
+              "iconImage": "/cosmetics/0ECCC9D0.webp",
               "variant": "b",
               "accent": "blue",
-              "summary": "只会授予所达到的最高排位的徽标。",
+              "summary": "根据达到的最高排位发放徽标，可在赛季结束时领取。",
               "meta": [
-                "生涯",
+                "赛季",
                 "排名赛季",
                 "徽标"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/gold.md",
-              "image": "/marathon-lore/content/docs/career/rating/emblem/gold.webp"
+              "image": "/cosmetics/0ECCC9D0.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "platinum",
               "title": "第1赛季白金I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/emblem/platinum_icon.webp",
+              "iconImage": "/cosmetics/0ECCC9D7.webp",
               "variant": "b",
               "accent": "blue",
-              "summary": "只会授予所达到的最高排位的徽标。",
+              "summary": "根据达到的最高排位发放徽标，可在赛季结束时领取。",
               "meta": [
-                "生涯",
+                "赛季",
                 "排名赛季",
                 "徽标"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/platinum.md",
-              "image": "/marathon-lore/content/docs/career/rating/emblem/platinum.webp"
+              "image": "/cosmetics/0ECCC9D7.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "diamond",
               "title": "第1赛季钻石I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/emblem/diamond_icon.webp",
+              "iconImage": "/cosmetics/0ECCC9D6.webp",
               "variant": "b",
               "accent": "blue",
-              "summary": "只会授予所达到的最高排位的徽标。",
+              "summary": "根据达到的最高排位发放徽标，可在赛季结束时领取。",
               "meta": [
-                "生涯",
+                "赛季",
                 "排名赛季",
                 "徽标"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/diamond.md",
-              "image": "/marathon-lore/content/docs/career/rating/emblem/diamond.webp"
+              "image": "/cosmetics/0ECCC9D6.webp",
+              "cosmeticType": "emblem"
             },
             {
               "id": "perfection",
               "title": "第1赛季至臻I",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/career/rating/emblem/perfection_icon.webp",
+              "iconImage": "/cosmetics/0ECCC9D5.webp",
               "variant": "b",
               "accent": "blue",
-              "summary": "只会授予所达到的最高排位的徽标。",
+              "summary": "根据达到的最高排位发放徽标，可在赛季结束时领取。",
               "meta": [
-                "生涯",
+                "赛季",
                 "排名赛季",
                 "徽标"
               ],
               "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/perfection.md",
-              "image": "/marathon-lore/content/docs/career/rating/emblem/perfection.webp"
+              "image": "/cosmetics/0ECCC9D5.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "s2_bronze",
+              "title": "第2赛季青铜I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/21A191D7.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/brozon.md",
+              "image": "/cosmetics/21A191D7.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "s2_silver",
+              "title": "第2赛季白银I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/21A191D4.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/silver.md",
+              "image": "/cosmetics/21A191D4.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "s2_gold",
+              "title": "第2赛季黄金I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/21A191D5.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/gold.md",
+              "image": "/cosmetics/21A191D5.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "s2_platinum",
+              "title": "第2赛季白金I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/21A191D2.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/platinum.md",
+              "image": "/cosmetics/21A191D2.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "s2_diamond",
+              "title": "第2赛季钻石I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/21A191D3.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/diamond.md",
+              "image": "/cosmetics/21A191D3.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "s2_perfection",
+              "title": "第2赛季至臻I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/21A191D0.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/perfection.md",
+              "image": "/cosmetics/21A191D0.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "symbiosis_bronze",
+              "title": "共生青铜I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/5E02DB10.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/brozon.md",
+              "image": "/cosmetics/5E02DB10.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "symbiosis_silver",
+              "title": "共生白银I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/5E02DB13.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/silver.md",
+              "image": "/cosmetics/5E02DB13.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "symbiosis_gold",
+              "title": "共生黄金I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/5E02DB12.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/gold.md",
+              "image": "/cosmetics/5E02DB12.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "symbiosis_platinum",
+              "title": "共生白金I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/5E02DB15.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/platinum.md",
+              "image": "/cosmetics/5E02DB15.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "symbiosis_diamond",
+              "title": "共生钻石I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/5E02DB14.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/diamond.md",
+              "image": "/cosmetics/5E02DB14.webp",
+              "cosmeticType": "emblem"
+            },
+            {
+              "id": "symbiosis_perfection",
+              "title": "共生至臻I",
+              "icon": "badge",
+              "count": "已完成",
+              "iconImage": "/cosmetics/5E02DB17.webp",
+              "variant": "b",
+              "accent": "blue",
+              "summary": "只会授予所达到的最高排位的徽标。",
+              "meta": [
+                "赛季",
+                "排名赛季",
+                "徽标"
+              ],
+              "bodyFile": "/marathon-lore/content/docs/career/rating/emblem/perfection.md",
+              "image": "/cosmetics/5E02DB17.webp",
+              "cosmeticType": "emblem"
             }
           ]
         }
@@ -1271,48 +1506,48 @@
               "title": "低温档案室权限",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_icon.webp",
+              "iconImage": "/item-models/CD5C2EA1-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "完成所有远征低温档案室同调挑战。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization.webp"
+              "image": "/item-models/CD5C2EA1.webp"
             },
             {
               "id": "cryo_authorization_perimeter",
               "title": "外围区域低温权限",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_local_icon.webp",
+              "iconImage": "/item-models/2CCDAA9D-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "携带消化低温钥匙碎片从外围区域撤离。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_perimeter.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_perimeter.webp"
+              "image": "/item-models/2CCDAA9D.webp"
             },
             {
               "id": "cryo_authorization_dire_marsh",
               "title": "恐怖沼泽（夜间）低温权限",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_local_icon.webp",
+              "iconImage": "/item-models/F045E740-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "携带实验室低温钥匙碎片从恐怖沼泽（夜间）撤离。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_dire_marsh.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_dire_marsh.webp"
+              "image": "/item-models/F045E740.webp"
             },
             {
               "id": "cryo_authorization_outpost",
               "title": "前哨低温权限",
               "icon": "badge",
               "count": "已完成",
-              "iconImage": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_local_icon.webp",
+              "iconImage": "/item-models/17D38957-small.webp",
               "variant": "b",
               "accent": "blue",
               "summary": "携带讯问单元低温钥匙碎片从前哨撤离。",
               "bodyFile": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_outpost.md",
-              "image": "/marathon-lore/content/docs/season/seasonal_goal/cryo_authorization_outpost.webp"
+              "image": "/item-models/17D38957.webp"
             }
           ]
         }

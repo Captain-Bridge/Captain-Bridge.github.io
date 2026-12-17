@@ -1,5 +1,6 @@
 import { escapeHtml as esc } from '/js/archive-markdown.mjs';
 import { directoryRows, equipmentDirectory, implantKey, quality } from './archive-equipment.mjs';
+import { itemModels } from './item-models.mjs';
 
 const byId = id => document.getElementById(id);
 const app = byId('gear-app');
@@ -13,7 +14,12 @@ const facets = { weapon: '武器类型', implant: '植入部位', core: '适用�
 const grades = ['基础型', '独特武器', '弹药受限', '标准', '强化', '豪华', '卓越', '尊享', '秘藏', '特殊'];
 const icons = '/marathon-lore/assets/images/icons/';
 const previewVersion = new URL(import.meta.url).search;
-const modelImage = (key, small = false) => `/equipment/models/${key}${small ? '-small' : ''}.webp${previewVersion}`;
+function modelImage(item, small = false) {
+  const frame = catalog.frames[item.frame];
+  const key = frame?.model || itemModels[item.id];
+  if (!key) return '';
+  return `/${frame ? 'equipment/models' : 'item-models'}/${key}${small ? '-small' : ''}.webp${previewVersion}`;
+}
 const metrics = item => item.kind === 'weapon' ? item.panel : item.stats;
 const grade = item => item.rarity ? item.tier + ' · ' + item.rarity : item.tier;
 const unit = name => name === '精准伤害' ? '×' : catalog.units[name] || '';
@@ -73,8 +79,8 @@ function row(variants, position, rows) {
   const merged = variants.length > 1;
   const series = kind === 'weapon';
   const first = series && position > 0 && rows[position - 1][0].frame !== item.frame;
-  const art = catalog.frames[item.frame]?.model;
-  const src = art ? modelImage(art, true) : symbol(item);
+  const art = modelImage(item, true);
+  const src = art || symbol(item);
   let value = price(item);
   if (merged) {
     const prices = variants.map(entry => entry.credits);
@@ -213,7 +219,8 @@ function fixedEffects(item) {
 
 function renderDetail(item) {
   const frame = catalog.frames[item.frame];
-  const art = frame?.model;
+  const art = modelImage(item);
+  const previewName = frame ? frame.name + '系列' : item.name;
   const prefix = item.kind === 'mod' ? '武器模组' : categories[item.kind];
   detail.dataset.tier = quality(item);
   detail.innerHTML = `
@@ -223,8 +230,8 @@ function renderDetail(item) {
       <button class="gear-text" data-share>复制链接 ↗</button>
     </div>
     <div class="gear-stage${art ? ' has-photo' : ''}">
-      ${art ? `<button type="button" class="gear-preview" data-zoom aria-haspopup="dialog" aria-label="放大${esc(frame.name)}系列预览"><img class="gear-photo" src="${modelImage(art)}" alt="${esc(frame.name)}系列模型"></button>
-        <span class="gear-caption">模型预览${frame.skin ? ' · ' + esc(frame.skin) : ''} ↗</span>` :
+      ${art ? `<button type="button" class="gear-preview" data-zoom aria-haspopup="dialog" aria-label="放大${esc(previewName)}预览"><img class="gear-photo" src="${art}" alt="${esc(previewName)}模型"></button>
+        <span class="gear-caption">模型预览${frame?.skin ? ' · ' + esc(frame.skin) : ''} ↗</span>` :
         `<img class="gear-emblem" src="${symbol(item)}" alt="">`}
       <div class="gear-title">
         <p class="gear-eyebrow">${item.mode ? esc(item.mode) + ' / ' : ''}<span>${grade(item)}</span> / ${esc(label(item))}${item.ammo && item.ammo !== item.tier ? ' / ' + esc(item.ammo) : ''}</p>
@@ -393,8 +400,8 @@ function start(data) {
     } else if ('zoom' in data) {
       const viewer = byId('gear-viewer');
       const frame = catalog.frames[current.frame];
-      byId('gear-view-title').textContent = [frame.name, frame.skin].filter(Boolean).join(' · ');
-      viewer.querySelector('img').src = modelImage(frame.model);
+      byId('gear-view-title').textContent = frame ? [frame.name, frame.skin].filter(Boolean).join(' · ') : current.name;
+      viewer.querySelector('img').src = modelImage(current);
       viewer.showModal();
     } else if ('share' in data) share(target);
   });

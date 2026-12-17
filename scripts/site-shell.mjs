@@ -1,10 +1,10 @@
 const links = [
   ['/', '首页'], ['/marathon-lore/', '百科'], ['/news/', '最近消息'],
-  ['/equipment/', '装备图鉴'], ['/factions/', '阵营升级'], ['/flash-boosts/', '闪刷加成'],
+  ['/map/', '互动地图'], ['/equipment/', '装备图鉴'], ['/factions/', '阵营升级'], ['/flash-boosts/', '闪刷加成'],
   ['/store/', '商店'], ['/Classic-marathon/', '经典终端'], ['/about/', '社区内容'],
 ];
 const pages = {
-  lore: '百科', news: '最近消息', store: '商店', classic: '经典马拉松终端',
+  lore: '百科', news: '最近消息', classic: '经典马拉松终端',
 };
 const flashBoostRelatedRoutes = new Set([
   '/marathon-lore/entry/career/symbisis/intelligence/continuous_run/',
