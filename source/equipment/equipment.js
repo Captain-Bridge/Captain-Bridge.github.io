@@ -1,5 +1,5 @@
 import { escapeHtml as esc } from '/js/archive-markdown.mjs';
-import { directoryRows, equipmentDirectory, implantKey, quality } from './archive-equipment.mjs';
+import { directoryRows, equipmentDirectory, implantKey, modKey, modLevel, modName, quality } from './archive-equipment.mjs';
 import { itemModels } from './item-models.mjs';
 
 const byId = id => document.getElementById(id);
@@ -23,7 +23,7 @@ function modelImage(item, small = false) {
 const metrics = item => item.kind === 'weapon' ? item.panel : item.stats;
 const grade = item => item.rarity ? item.tier + ' · ' + item.rarity : item.tier;
 const unit = name => name === '精准伤害' ? '×' : catalog.units[name] || '';
-const normalize = value => value.toLowerCase().replace(/[\s-]/g, '');
+const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s-]/g, '');
 const price = item => item.credits.toLocaleString('zh-CN');
 const label = item => item.kind === 'core' && item.shell ? item.type + '外壳' : item.type;
 const address = item => location.pathname + location.search + (item ? '#' + item.id : '');
@@ -32,9 +32,14 @@ const index = new Map();
 const members = new Map();
 const duplicateLabels = new Set();
 const search = new Map();
+const numberedMods = new Map();
 let catalog, directory, kind, matches, current;
 const rowKey = item => [item.kind, item.name, item.tier, subtitle(item)].join('/');
-const searchTerms = query => query.trim().split(/\s+/).map(normalize);
+function searchTerms(query) {
+  // 完整名称优先精确匹配，避免搜索 I 时把 II 和 III 一起选中。
+  const id = kind === 'mod' && numberedMods.get(normalize(query));
+  return id ? [normalize(id)] : query.trim().split(/\s+/).map(normalize);
+}
 const matchesTerms = (item, terms) => terms.every(term => search.get(item.id).includes(term));
 
 function options(control, text, choices) {
@@ -68,8 +73,13 @@ function subtitle(item) {
   return [label(item), item.ammo === item.tier ? null : item.ammo].filter(Boolean).join(' · ');
 }
 
+function tierLabel(item) {
+  const level = modLevel(item);
+  return level ? level + ' · ' + item.tier : item.tier;
+}
+
 function tierStrip(variants) {
-  const names = variants.map(item => item.tier).join('、');
+  const names = variants.map(tierLabel).join('、');
   return `<span class="gear-strip" role="img" aria-label="${names}" title="${names}">${variants.map(item =>
     `<i data-tier="${item.tier}"></i>`).join('')}</span>`;
 }
@@ -87,12 +97,13 @@ function row(variants, position, rows) {
     value = [...new Set([Math.min(...prices), Math.max(...prices)])].map(v => v.toLocaleString('zh-CN')).join('–');
   }
   const description = series && (item.rarity || item.mode) ? catalog.frames[item.frame].name : subtitle(item);
+  const name = merged && kind === 'mod' ? modName(item) : item.name;
   const number = duplicateLabels.has(rowKey(item)) ? ` <small class="gear-code">#${item.id}</small>` : '';
   return `<a class="gear-row${first ? ' gear-series-start' : ''}" href="#${item.id}" data-id="${item.id}" data-tier="${quality(item)}"
     ${merged ? `data-variants="${variants.map(entry => entry.id).join(' ')}"` : ''}>
     <span class="gear-icon${art ? ' has-art' : ''}"><img loading="lazy" alt="" src="${src}" width="52" height="52"></span>
-    <span class="gear-label"><strong>${esc(item.name)}${number}</strong>
-      ${merged ? `<small class="gear-variants">${esc(label(item))} ${tierStrip(variants)}</small>` :
+    <span class="gear-label"><strong>${esc(name)}${number}</strong>
+      ${merged ? `<small class="gear-variants">${esc(description)} ${tierStrip(variants)}</small>` :
         `<small class="gear-summary"><span>${grade(item)}</span>${esc(description)}</small>`}
       ${item.mode ? `<small class="gear-mode">${esc(item.mode)}</small>` : ''}
     </span>
@@ -108,7 +119,7 @@ function renderList() {
     && (!model || members.get(item.id)?.has(model))
     && matchesTerms(item, terms));
   const rows = directoryRows(kind, matches);
-  byId('gear-count').textContent = categories[kind] + ' / ' + rows.length + (kind === 'implant' ? ' 款' : ' 条');
+  byId('gear-count').textContent = categories[kind] + ' / ' + rows.length + (kind === 'implant' || kind === 'mod' ? ' 款' : ' 条');
   list.innerHTML = rows.map(row).join('') || '<div class="gear-empty">没有匹配的装备。<button class="gear-text" data-clear>清除筛选</button></div>';
   list.scrollTop = 0;
 }
@@ -127,12 +138,12 @@ function comparison(item, id) {
   ).join('')}</dl>`;
 }
 
-function modPreview(item) {
+function modPreview(item, compareId) {
   if (!item.changes) return '';
   const ids = Object.keys(item.changes);
   const first = ids.find(id => index.get(id).name === controls.model.value);
   if (controls.model.value && !first) return '<p class="gear-muted">该型号的已解析面板数值没有变化。</p>';
-  const selected = first || ids[0];
+  const selected = ids.includes(compareId) ? compareId : first || ids[0];
   return `<section class="gear-section">
     <h3>装配前后</h3>
     <select id="gear-preview-model" aria-label="对比武器型号">
@@ -173,12 +184,12 @@ function tagLink(item, title) {
   return `<a class="gear-tag" data-id="${item.id}" href="#${item.id}" ${item === current ? 'aria-current="true"' : ''}>${esc(title)}</a>`;
 }
 
-function implantPicker(item) {
-  if (item.kind !== 'implant') return '';
-  const variants = directory.implants.get(implantKey(item));
-  if (variants.length < 2) return '';
-  return `<div class="gear-tiers" role="group" aria-label="切换植入物品质">${variants.map(entry =>
-    `<a href="#${entry.id}" data-id="${entry.id}" data-tier="${entry.tier}" ${entry === item ? 'aria-current="true"' : ''}>${entry.tier}</a>`
+function tierPicker(item) {
+  const variants = item.kind === 'implant' ? directory.implants.get(implantKey(item))
+    : item.kind === 'mod' ? directory.mods.get(modKey(item)) : null;
+  if (!variants || variants.length < 2) return '';
+  return `<div class="gear-tiers" role="group" aria-label="切换${categories[item.kind]}品质">${variants.map(entry =>
+    `<a href="#${entry.id}" data-id="${entry.id}" data-tier="${entry.tier}" ${entry === item ? 'aria-current="true"' : ''}>${tierLabel(entry)}</a>`
   ).join('')}</div>`;
 }
 
@@ -193,7 +204,8 @@ function related(item) {
       blocks.push(['预装模组', installed.map(mod => tagLink(mod, mod.name + ' · ' + mod.tier)).join('')]);
     }
     if (item.pools) {
-      const count = new Set(item.pools.flatMap(code => catalog.pools[code])).size;
+      const compatible = directory.categories.get('mod').filter(mod => members.get(mod.id)?.has(item.name));
+      const count = directoryRows('mod', compatible).length;
       blocks.push(['关联配件', `<button type="button" class="gear-tag" data-model="${esc(item.name)}">查看模组池（${count}） ↗</button>`]);
     }
   }
@@ -217,7 +229,7 @@ function fixedEffects(item) {
   }).join('');
 }
 
-function renderDetail(item) {
+function renderDetail(item, compareId) {
   const frame = catalog.frames[item.frame];
   const art = modelImage(item);
   const previewName = frame ? frame.name + '系列' : item.name;
@@ -241,17 +253,17 @@ function renderDetail(item) {
       </div>
     </div>
     <div class="gear-body">
-      ${implantPicker(item)}
+      ${tierPicker(item)}
       <p class="gear-effect">${esc(item.effect)}</p>
       ${fixedEffects(item)}
       ${item.count ? `<p class="gear-quantity">${esc(item.count[0])} <strong>${esc(item.count[1])}</strong></p>` : ''}
       ${item.lore ? `<details><summary>展开完整说明</summary><p class="gear-effect">${esc(item.lore)}</p></details>` : ''}
       ${item.note ? `<p class="gear-note">${esc(item.note)}</p>` : ''}
-      ${modPreview(item)}${statistics(item)}${related(item)}
+      ${modPreview(item, compareId)}${statistics(item)}${related(item)}
     </div>`;
 }
 
-function display(item, reveal = false) {
+function display(item, reveal = false, compareId) {
   current = item;
   list.querySelector('[aria-current]')?.removeAttribute('aria-current');
   app.classList.toggle('show-detail', Boolean(item && requested()));
@@ -262,6 +274,9 @@ function display(item, reveal = false) {
     active.dataset.id = item.id;
     active.dataset.tier = item.tier;
     active.href = '#' + item.id;
+    const thumbnail = active.querySelector('img');
+    const src = modelImage(item, true) || symbol(item);
+    if (thumbnail.getAttribute('src') !== src) thumbnail.src = src;
   }
   active?.setAttribute('aria-current', 'true');
   // 通过链接进入时只滚动目录内超出可见区域的距离。
@@ -270,7 +285,7 @@ function display(item, reveal = false) {
     if (active.offsetTop < list.scrollTop) list.scrollTop = active.offsetTop;
     else if (bottom > list.scrollTop + list.clientHeight) list.scrollTop = bottom - list.clientHeight;
   }
-  renderDetail(item);
+  renderDetail(item, compareId);
 }
 
 function refresh() {
@@ -283,20 +298,24 @@ function visit(item, target) {
   const fromList = target.matches('.gear-row');
   const switchingTier = target.matches('.gear-tiers a');
   if (switchingTier && item === current) return;
+  const compareId = switchingTier ? byId('gear-preview-model')?.value : undefined;
   const changeFilters = !matches.includes(item);
   const returnY = mobile.matches && fromList ? window.scrollY :
     switchingTier && !changeFilters ? history.state?.returnY : undefined;
   if (changeFilters) {
     if (switchingTier) {
       if (controls.tier.value) controls.tier.value = item.tier;
-      if (!matchesTerms(item, searchTerms(controls.query.value))) controls.query.value = '';
+      const query = controls.query.value;
+      if (!matchesTerms(item, searchTerms(query))) {
+        controls.query.value = modLevel(item) && numberedMods.has(normalize(query)) ? modName(item) : '';
+      }
     } else {
       configure(item.kind);
     }
     renderList();
   }
   history.pushState({ kind, ...filters(), returnY }, '', address(item));
-  display(item, !fromList && (!switchingTier || changeFilters));
+  display(item, !fromList && (!switchingTier || changeFilters), compareId);
   if (switchingTier) {
     detail.querySelector('.gear-tiers [aria-current]')?.focus({ preventScroll: true });
     return;
@@ -355,13 +374,17 @@ function start(data) {
     const key = rowKey(item);
     if (labels.has(key)) duplicateLabels.add(key);
     labels.add(key);
+    if (modLevel(item)) {
+      numberedMods.set(normalize(item.name), item.id);
+      numberedMods.set(normalize(item.en), item.id);
+    }
     search.set(item.id, normalize([item.name, item.en, item.effect, item.lore, item.ammo, grade(item), item.mode,
       ...(item.builtIn || []).flatMap(parts => [parts.length === 2 ? '双芯片' : '专属效果', ...parts.flat()]),
       item.id, label(item), data.frames[item.frame]?.name, ...(item.count || []), ...Object.keys(metrics(item) || {}),
       ...(members.get(item.id) || [])].join(' ')));
   }
   byId('gear-tabs').innerHTML = Object.entries(categories).map(([key, title]) =>
-    `<button type="button" data-kind="${key}">${title}<span>${key === 'implant' ? directory.implants.size : directory.categories.get(key).length}</span></button>`
+    `<button type="button" data-kind="${key}">${title}<span>${directoryRows(key, directory.categories.get(key)).length}</span></button>`
   ).join('');
   options(controls.model, '全部关联型号', data.items.filter(item => item.pools).map(item => item.name));
   message.hidden = true;

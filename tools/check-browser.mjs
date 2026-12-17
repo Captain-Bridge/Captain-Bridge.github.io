@@ -865,10 +865,61 @@ try {
             el('[data-zoom]').click();
             if (!el('#gear-viewer').open || !fits()) return 'Model viewer failed';
             el('#gear-viewer button').click();
+            if (!el('[data-model]').textContent.includes('（69）')) return 'Weapon link counts individual tiers';
             el('[data-model]').click();
-            if (el('#gear-model').value !== 'M77突击步枪' || !fits()) return 'Model filter failed';
+            if (el('#gear-model').value !== 'M77突击步枪' || results().length !== 69 || !fits()) return 'Model filter failed';
             change('#gear-query', '空心子弹');
-            if (!results().length || !results().every(row => row.textContent.includes('空心子弹'))) return 'Filtered mod list failed';
+            const tierNames = () => [...document.querySelectorAll('.gear-tiers a')].map(a => a.textContent).join();
+            if (results().length !== 1 || el('.gear-row').dataset.variants !== '5899D3E1 5899D3E0 5899D3E3' ||
+                el('.gear-price').textContent !== '345–3,105' || document.querySelectorAll('.gear-strip i').length !== 3) return 'Unmerged mod row';
+            el('.gear-row').click();
+            if (tierNames() !== '强化,豪华,卓越' || el('#gear-preview-model').value !== '6F95AD10') return 'Wrong mod tier or model';
+            change('#gear-preview-model', '6F95AD13');
+            el('.gear-tiers a:last-child').click();
+            if (location.hash !== '#5899D3E3' || el('#gear-preview-model').value !== '6F95AD13' ||
+                !el('#gear-changes').textContent.includes('48米') || el('.gear-value strong').textContent !== '3,105' ||
+                el('.gear-row[aria-current]')?.dataset.id !== '5899D3E3' || !fits()) return 'Mod comparison lost when changing tier';
+            back();
+            change('#gear-tier', '豪华');
+            if (results().length !== 1 || el('.gear-price').textContent !== '1,035' || el('.gear-strip')) return 'Mod tier filter failed';
+            el('.gear-row').click();
+            el('.gear-tiers a:first-child').click();
+            if (el('#gear-query').value !== '空心子弹' || el('#gear-tier').value !== '强化' ||
+                el('#gear-model').value !== 'M77突击步枪' || location.hash !== '#5899D3E1') return 'Mod filters lost';
+            back();
+            history.pushState(null, '', '#A61755F1');
+            dispatchEvent(new PopStateEvent('popstate'));
+            if (results().length !== 187 || el('[data-kind=mod] span').textContent !== '187' ||
+                !el('#gear-count').textContent.includes('187 款') || el('.gear-tiers [aria-current]')?.textContent !== '卓越' ||
+                !el('.gear-row[aria-current] img').src.includes('A61755F1-small.webp')) return 'Wrong mod count or linked tier';
+            el('.gear-tiers a:first-child').click();
+            if (!el('.gear-photo').src.includes('04B4658E.webp') ||
+                !el('.gear-row[aria-current] img').src.includes('04B4658E-small.webp')) return 'Mod art does not match tier';
+            back();
+            change('#gear-query', '稳固枪管');
+            if (results().length !== 1 || el('.gear-row').dataset.variants !== '34510FAE 34510FAF 34510FAC') return 'Barrel tiers split';
+            el('.gear-row').click();
+            const statNames = () => [...document.querySelectorAll('.gear-stats:not(.gear-panel) dt')].map(dt => dt.textContent).join();
+            if (statNames() !== '稳定性') return 'Wrong base barrel effects';
+            el('.gear-tiers a:last-child').click();
+            if (statNames() !== '稳定性,操控性,移动精准度' || location.hash !== '#34510FAC') return 'New barrel effects missing';
+            el('.gear-tiers a:nth-child(2)').click();
+            if (statNames() !== '稳定性,操控性' || location.hash !== '#34510FAF') return 'Higher-grade attributes leaked';
+            back();
+            change('#gear-query', '速填弹匣');
+            if (results().length !== 1 || el('.gear-label strong').textContent !== '速填弹匣' ||
+                el('.gear-row').dataset.variants !== '904E3962 904E3963 904E3960') return 'Numbered magazines split';
+            change('#gear-query', '速填弹匣Ⅱ');
+            if (el('.gear-row').dataset.id !== '904E3963' || el('.gear-strip')) return 'Roman grade search failed';
+            el('.gear-row').click();
+            if (tierNames() !== 'I · 强化,II · 豪华,III · 卓越' || !el('#gear-changes').textContent.includes('弹匣') ||
+                !fits()) return 'Numbered tier picker or preview missing';
+            el('.gear-tiers a:first-child').click();
+            if (el('#gear-query').value !== '速填弹匣' || el('.gear-title h2').textContent !== '速填弹匣I' ||
+                statNames() !== '填装' || el('#gear-changes').textContent.includes('弹匣')) return 'Stale magazine grade';
+            back();
+            change('#gear-query', 'Rangefinder Optic 1.3x II');
+            if (results().length !== 1 || el('.gear-row').dataset.id !== '29B6E7A7' || el('.gear-strip')) return 'English grade lookup failed';
             el('#gear-reset').click();
             change('#gear-query', 'A4F11D4E');
             el('.gear-row').click();
@@ -901,7 +952,6 @@ try {
             change('#gear-query', 'Tox Injectors');
             if (results().length !== 1 || el('.gear-price').textContent !== '125–12,000' || !fits()) return 'Implant price range failed';
             el('.gear-row').click();
-            const tierNames = () => [...document.querySelectorAll('.gear-tiers a')].map(a => a.textContent).join();
             if (location.hash !== '#7ED391CE' || tierNames() !== '标准,强化,豪华,卓越,尊享') return 'Implant default tier failed';
             if (!el('.gear-photo').src.includes('/item-models/')) return 'Implant model missing';
             el('[data-zoom]').click();

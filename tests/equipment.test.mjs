@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { checkEquipment } from '../tools/check-content.mjs';
-import { directoryRows, equipmentDirectory, implantKey, quality } from '../source/equipment/archive-equipment.mjs';
+import { directoryRows, equipmentDirectory, implantKey, modKey, modLevel, modName, quality } from '../source/equipment/archive-equipment.mjs';
 
 const source = new URL('../source/', import.meta.url);
 const catalog = JSON.parse(await readFile(new URL('equipment/equipment.json', source), 'utf8'));
@@ -26,7 +26,7 @@ test('weapon series stay contiguous and follow increasing rarity in the director
   assert.equal(expected.length, original.length);
   assert.deepEqual(weapons.get(49).map(i => i.name), ['M77突击步枪', 'M77暴动者', 'M77全向器']);
   assert.deepEqual(weapons.get(81).map(quality), ['基础型', '豪华', '豪华', '尊享', '弹药受限']);
-  for (const kind of ['core', 'mod']) assert.deepEqual(categories.get(kind), items.filter(i => i.kind === kind));
+  assert.deepEqual(categories.get('core'), items.filter(i => i.kind === 'core'));
 });
 
 test('implant rows group matching grades by name and slot without losing a shareable id', () => {
@@ -47,6 +47,54 @@ test('implant rows group matching grades by name and slot without losing a share
   assert.deepEqual(filtered[0].map(quality), ['强化', '豪华', '卓越', '尊享']);
   assert.equal(tox[0].tier, '标准');
   assert.equal(directoryRows('implant', [...tox, { ...tox[0], type: '腿部' }]).length, 2);
+});
+
+test('mod rows retain every id, compatible weapon and grade in ascending order', () => {
+  const { categories, mods } = equipmentDirectory(items);
+  const original = items.filter(i => i.kind === 'mod');
+  const all = categories.get('mod');
+  const rows = directoryRows('mod', all);
+  assert.equal(rows.length, 187);
+  assert.equal(rows.filter(row => row.length > 1).length, 89);
+  assert.deepEqual(rows, [...mods.values()]);
+  assert.deepEqual(rows.flat().map(i => i.id).sort(), original.map(i => i.id).sort());
+  assert.deepEqual(rows.map(row => modName(row[0])), [...new Set(original.map(modName))]);
+  const poolKeys = item => Object.keys(pools).filter(code => pools[code].includes(item.id));
+  for (const variants of rows) {
+    const grades = variants.map(quality);
+    assert.deepEqual(grades, ['标准', '强化', '豪华', '卓越', '尊享'].filter(g => grades.includes(g)));
+    for (const item of variants.slice(1)) {
+      assert.deepEqual(poolKeys(item), poolKeys(variants[0]), item.name);
+    }
+  }
+  const hollow = all.filter(i => i.name === '空心子弹');
+  assert.deepEqual(directoryRows('mod', hollow).map(row => row.map(i => i.id)), [['5899D3E1', '5899D3E0', '5899D3E3']]);
+  assert.deepEqual(directoryRows('mod', hollow.filter(i => i.tier === '豪华')), [[index.get('5899D3E0')]]);
+  const varying = rows.filter(row => !modLevel(row[0]) &&
+    new Set(row.map(i => Object.keys(i.stats || {}).sort().join())).size > 1);
+  assert.equal(varying.length, 13);
+  const steady = mods.get(modKey(index.get('34510FAC')));
+  assert.deepEqual(steady.map(i => i.stats), [
+    { 稳定性: 30 }, { 稳定性: 50, 操控性: 20 }, { 稳定性: 90, 操控性: 45, 移动精准度: 90 },
+  ]);
+});
+
+test('Roman grades combine only within the matching mod series and preserve optic magnification', () => {
+  const { mods, implants } = equipmentDirectory(items);
+  const numbered = [...mods.values()].filter(row => modLevel(row[0]));
+  assert.deepEqual(numbered.map(row => modName(row[0])), [
+    '增容弹匣', '速填弹匣', '分舱弹匣', '顺滑弹匣', '测距仪瞄具1.3x', '瞄具1.4x', '远程瞄准镜',
+  ]);
+  for (const row of numbered) {
+    assert.deepEqual(row.map(modLevel), ['I', 'II', 'III']);
+    assert.deepEqual(row.map(quality), ['强化', '豪华', '卓越']);
+  }
+  const base = index.get('29B6E7A6');
+  assert.equal(modKey({ ...base, name: '测距仪瞄具1.3x Ⅲ', en: 'Rangefinder Optic 1.3x III' }), modKey(base));
+  assert.notEqual(modKey({ ...base, name: '测距仪瞄具1.4x I' }), modKey(base));
+  assert.notEqual(modKey({ ...base, type: '芯片' }), modKey(base));
+  assert.equal(modName({ name: 'AI' }), 'AI');
+  assert.equal([...implants.values()].filter(row => row[0].type === '护盾').length, 6);
 });
 
 test('static builds reject an unreviewed build, an extra record or a leaked reference', () => {
