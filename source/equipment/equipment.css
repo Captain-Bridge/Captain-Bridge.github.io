@@ -147,6 +147,7 @@
 .gear-panel dd small { color: var(--soft); font: 12px var(--mono); margin-left: 3px; }
 .gear-body details { margin-top: 12px; }
 .gear-body summary { color: var(--acid); font-size: 14px; padding: 7px 0; width: fit-content; }
+.gear-original .gear-effect { color: var(--soft); font-size: 14px; line-height: 1.6; }
 .gear-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .gear-links .gear-tag { padding: 9px 13px; background: var(--raised); border: 1px solid #44584b; font-size: 14px; }
 .gear-links .gear-tag:hover, .gear-tag[aria-current] { border-color: var(--acid); color: var(--acid); }

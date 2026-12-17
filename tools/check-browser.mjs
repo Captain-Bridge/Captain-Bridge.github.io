@@ -63,6 +63,7 @@ const routes = [
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
   ['lore-artwork', '/marathon-lore/#marathon-lore/force/cyac/sponsor_kit/cyac_randal/__variant_b', '.visual-media.showroom img[src="/item-models/BFCD7ED3.webp"]'],
   ['store-artwork', '/store/#catalog/Alatavectus_Recon', '.store-detail-visual.showroom img[src="/item-models/D34B20FA.webp"]'],
+  ['store-backpack', '/store/#catalog/cosmetic_233D2C9E', '.store-detail-visual[data-group="pack"] img[src="/item-models/233D2C9E.webp"]'],
   ['lore-profile', '/marathon-lore/#marathon-lore/runner/rook/welcome_center/mainly_rook/__variant_b', '.profile-art.background img[src="/cosmetics/3A077DA0-wide.webp"]'],
   ['store-sticker', '/store/#catalog/white_rabbit_recon_bundle_Unrestrained', '.store-detail-visual[data-group="sticker"] img'],
   ['store-style', '/store/#catalog/Cyber_Red_Blade_retaliator_LMG', '.store-detail-visual.showroom img[src="/item-models/15E22ADB.webp"]'],
@@ -78,7 +79,7 @@ const routes = [
   ['atlas', '/map/', '.map-plane[data-renderer]'],
   ['factions', '/factions/', '.fac-node[aria-pressed="true"]'],
   ['contracts', '/contracts/', '.ct-step[aria-pressed="true"]'],
-  ['store', '/store/', '.store-card'], ['bundles', '/store/#bundles', '.store-bundle-card'],
+  ['store', '/store/', '.store-card'],
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
 ];
 try {
@@ -115,6 +116,19 @@ try {
         await client.send('Emulation.setDeviceMetricsOverride', { width, height: width === 1440 ? 1000 : width === 844 ? 390 : 844, deviceScaleFactor: 1, mobile: width < 1000 });
         await client.send('Emulation.setTouchEmulationEnabled', { enabled: width < 1000, maxTouchPoints: 5 });
         if (name === 'lore-static') await client.send('Emulation.setScriptExecutionDisabled', { value: true });
+        if (name === 'store-backpack' && width === 320) {
+          // A cached pre-gallery catalog must still open the requested single item.
+          await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `{
+            const originalFetch = window.fetch;
+            window.fetch = async (input, ...args) => {
+              const response = await originalFetch(input, ...args);
+              if (!String(input).includes('/modules/store.json')) return response;
+              const data = await response.json();
+              data.spotlight = { background: 'Acid_Etched_Abyss_card', stickers: [] };
+              return Response.json(data);
+            };
+          }` });
+        }
         await client.send('Page.navigate', { url: base + route });
         const ready = await waitFor(`Boolean(document.querySelector(${JSON.stringify(selector)}))`);
         await evaluate('document.fonts.ready.then(() => true)');
@@ -153,14 +167,42 @@ try {
           })()`);
           if (!contained) errors.push('Archive portrait and banner do not fit their panel');
         }
+        if (ready && name === 'store-backpack' && (width === 390 || width === 1440)) {
+          const dyed = await evaluate(`(async () => {
+            const large = document.querySelector('.store-detail-image img');
+            const small = new Image();
+            small.src = '/item-models/233D2C9E-small.webp';
+            const canvas = document.createElement('canvas');
+            canvas.width = canvas.height = 128;
+            const ctx = canvas.getContext('2d', { willReadFrequently: true });
+            for (const image of [large, small]) {
+              await image.decode();
+              ctx.clearRect(0, 0, 128, 128);
+              ctx.drawImage(image, 0, 0, 128, 128);
+              const pixels = ctx.getImageData(0, 0, 128, 128).data;
+              // A neutral fallback or an opaque decal sheet hides the red mask and blue fabric.
+              let red = 0, blue = 0;
+              for (let i = 0; i < pixels.length; i += 4) {
+                const [r, g, b, a] = pixels.subarray(i, i + 4);
+                if (a < 200) continue;
+                if (r > 125 && r > g*2 && r > b*2) red++;
+                if (b > 85 && b > r+28 && b > g+15) blue++;
+              }
+              if (red < 400 || blue < 900) return false;
+            }
+            return true;
+          })()`);
+          if (!dyed) errors.push('Missing Yokai backpack materials');
+        }
         if (ready && name === 'store-sticker') {
           const single = await evaluate(`(async () => {
             const image = document.querySelector('.store-detail-image img');
             await image.decode();
             return image.naturalWidth === 512 && image.naturalHeight === 256 &&
-              document.querySelector('.store-acquisition-note') && !document.querySelector('.store-price');
+              document.querySelector('.shop-dialog[open] #detail-name')?.textContent === '无拘' &&
+              !document.querySelector('.store-price,.store-acquisition-note');
           })()`);
-          if (!single) errors.push('Expected the individual Unrestrained preview and bundle-only label');
+          if (!single) errors.push('Expected an individual Unrestrained preview');
         }
         if (ready && ['lore-artwork', 'store-artwork', 'store-style'].includes(name)) {
           const fits = await evaluate(`(async () => {
@@ -234,37 +276,55 @@ try {
           })()`);
           if (menus.childTop <= menus.parentBottom || !menus.parentKinds || !menus.childKinds || menus.parentActive === menus.childActive) errors.push('Encyclopedia menu hierarchy is not visually distinct');
         }
-        if (ready && (name === 'store' || name === 'bundles')) {
+        if (ready && name === 'store') {
           const columns = await evaluate(`getComputedStyle(document.querySelector('.store-grid')).gridTemplateColumns.trim().split(/\\s+/).length`);
-          const expected = width > 1000 ? 4 : width > 700 ? 3 : 2;
+          const expected = width >= 1500 ? 5 : width > 1000 ? 4 : width > 740 ? 3 : 2;
           if (columns !== expected) errors.push(`Store grid has ${columns} columns; expected ${expected}`);
-          if (name === 'store') {
-            const filtered = await evaluate(`(() => {
-              const cards = () => [...document.querySelectorAll('.store-card:not([hidden])')];
-              const search = document.querySelector('.shop-search input');
-              const type = q => { search.value = q; search.dispatchEvent(new Event('input')); };
-              if (cards().length !== 234) return 'Wrong source catalog count';
-              document.querySelector('[data-shop-pick="sticker"]').click();
-              if (cards().length !== 29 || cards().some(c => c.dataset.group !== 'sticker')) return 'Sticker filter failed';
-              type('软柿子');
-              if (cards().length !== 1 || cards()[0].querySelector('.store-price,.shop-exclusive')) return 'Unverified price or acquisition';
-              type('ZZ_NO_MATCH');
-              if (cards().length || document.querySelector('.shop-empty').hidden) return 'Store empty state failed';
-              document.querySelector('.shop-empty button').click();
-              document.querySelector('[data-shop-group="background"]').click();
-              type('酸蚀深渊');
-              if (cards().length !== 1 || !cards()[0].querySelector('img[src$="-wide.webp"]')) return 'Banner search failed';
-              cards()[0].click();
-              return '';
-            })()`);
-            if (filtered) errors.push(filtered);
-            if (!await waitFor(`Boolean(document.querySelector('.store-detail-banner img') && document.querySelector('.store-detail-image img'))`)) {
-              errors.push('Missing profile compositions');
-            } else {
-              await evaluate(`document.querySelector('.shop-return').click()`);
-              if (!await waitFor(`document.querySelector('.shop-search input')?.value === '酸蚀深渊' && document.querySelectorAll('.store-card:not([hidden])').length === 1`)) errors.push('Store filters lost on return');
-              await evaluate(`{ const input = document.querySelector('.shop-search input'); input.value = ''; input.dispatchEvent(new Event('input')); document.querySelector('[data-shop-group="all"]').click(); window.scrollTo(0,0); }`);
-            }
+          const filtered = await evaluate(`(() => {
+            const el = selector => document.querySelector(selector);
+            const cards = () => [...document.querySelectorAll('.shop-product:not([hidden]) .store-card')];
+            const type = q => { const input = el('.shop-search input'); input.value = q; input.dispatchEvent(new Event('input')); };
+            const select = (cls, value) => { const menu = el(cls + ' select'); menu.value = value; menu.dispatchEvent(new Event('change')); };
+            if (cards().length !== 234 || /组合包|售价|参考价/.test(document.body.innerText)) return 'Unexpected shop content';
+            const hero = () => el('.shop-feature').dataset.storeId;
+            const first = hero();
+            el('[data-slide="1"]').click();
+            if (hero() === first) return 'Shop poster did not advance';
+            el('[data-slide="-1"]').click();
+            if (hero() !== first) return 'Shop poster did not return';
+            el('[data-shop-group="shell"]').click();
+            select('.shop-model', '暴徒');
+            if (cards().length !== 6) return 'Model filter failed';
+            select('.shop-quality', '尊享');
+            if (!cards().length || cards().some(card => card.parentElement.dataset.rarity !== '尊享')) return 'Rarity filter failed';
+            select('.shop-quality', '');
+            el('[data-shop-group="sticker"]').click();
+            if (cards().length !== 29 || cards().some(c => c.parentElement.dataset.group !== 'sticker')) return 'Sticker filter failed';
+            type('软柿子');
+            if (cards().length !== 1) return 'Sticker search failed';
+            cards()[0].parentElement.querySelector('.shop-save').click();
+            type('');
+            el('.shop-saved').click();
+            if (cards().length !== 1 || !cards()[0].textContent.includes('软柿子')) return 'Favorites filter failed';
+            cards()[0].parentElement.querySelector('.shop-save').click();
+            if (cards().length || el('.shop-empty').hidden) return 'Empty favorites failed';
+            el('.shop-saved').click();
+            type('ZZ_NO_MATCH');
+            if (cards().length || el('.shop-empty').hidden) return 'Store empty state failed';
+            el('.shop-empty button').click();
+            el('[data-shop-group="background"]').click();
+            type('酸蚀深渊');
+            if (cards().length !== 1 || !cards()[0].querySelector('img[src$="-wide.webp"]')) return 'Banner search failed';
+            cards()[0].click();
+            return '';
+          })()`);
+          if (filtered) errors.push(filtered);
+          else if (!await waitFor(`Boolean(document.querySelector('dialog[open] .store-detail-banner img') && document.querySelector('.store-detail-image img'))`)) {
+            errors.push('Missing profile compositions');
+          } else {
+            await evaluate(`document.querySelector('.shop-return').click()`);
+            if (!await waitFor(`!document.querySelector('dialog[open]') && document.querySelector('.shop-search input')?.value === '酸蚀深渊' && document.querySelectorAll('.shop-product:not([hidden])').length === 1`)) errors.push('Store filters lost on return');
+            await evaluate(`{ const input = document.querySelector('.shop-search input'); input.value = ''; input.dispatchEvent(new Event('input')); document.querySelector('[data-shop-group="all"]').click(); window.scrollTo(0,0); }`);
           }
         }
         if (name === 'classic') {
@@ -346,34 +406,34 @@ try {
             await evaluate(`document.querySelector('.tag-result').click()`);
             if (!await waitFor(`Boolean(document.querySelector('.detail-copy'))`)) errors.push('Tag result deep link failed');
           }
-          if (name === 'store' || name === 'bundles') {
+          if (name === 'store') {
             await evaluate(`document.querySelector('.store-card').click()`);
-            if (!await waitFor(`Boolean(document.querySelector('.store-detail-layout'))`)) errors.push('Store detail navigation failed');
+            if (!await waitFor(`document.querySelector('dialog[open] .store-markdown')?.childElementCount > 0`)) errors.push('Store detail navigation failed');
             const detail = await evaluate('({scroll:document.documentElement.scrollWidth,body:document.body.scrollWidth})');
             if (detail.scroll > width + 1 || detail.body > width + 1) errors.push('Store detail overflow');
-            if (name === 'bundles' && await evaluate(`document.querySelectorAll('.store-member').length > 1`)) {
-              await evaluate(`document.querySelectorAll('.store-member')[1].click()`);
-              if (!await waitFor(`document.querySelectorAll('.store-member')[1]?.getAttribute('aria-pressed')==='true'`)) errors.push('Bundle member selection failed');
-            }
             const shot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
             await fs.writeFile(path.join(output, `${name}-detail-${width}.png`), Buffer.from(shot.data, 'base64'));
-            if (name === 'store') {
+            await evaluate('history.back()');
+            if (!await waitFor(`!document.querySelector('dialog[open]')`)) {
+              errors.push('Browser back did not reopen the store');
+            } else {
+              const top = await evaluate(`(() => {
+                document.querySelector('[data-shop-group="sticker"]').click();
+                const card = document.querySelector('.store-card[data-store-id="cosmetic_6F114FD0"]');
+                card.scrollIntoView({block:'center'});
+                const y = scrollY;
+                card.click();
+                return y;
+              })()`);
+              if (!await waitFor(`Boolean(document.querySelector('dialog[open] .store-detail-visual[data-group="sticker"]'))`)) errors.push('Sticker detail failed');
+              await evaluate(`document.querySelector('.shop-zoom').click()`);
+              if (!await evaluate(`!!document.querySelector('.shop-dialog.is-zoomed')`)) errors.push('Full-size preview failed');
+              await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', windowsVirtualKeyCode: 27 });
+              if (!await waitFor(`!!document.querySelector('dialog[open]:not(.is-zoomed)')`)) errors.push('Escape did not exit full-size preview');
+              await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowRight', windowsVirtualKeyCode: 39 });
+              if (!await waitFor(`location.hash.startsWith('#catalog/') && !location.hash.includes('6F114FD0') && !!document.querySelector('dialog[open] .store-detail-visual[data-group="sticker"]')`)) errors.push('Navigation did not stay in filtered results');
               await evaluate('history.back()');
-              if (!await waitFor(`Boolean(document.querySelector('.store-grid'))`)) {
-                errors.push('Browser back did not reopen the store');
-              } else {
-                await evaluate(`document.querySelector('[data-shop-pick="sticker"]').click()`);
-                const top = await evaluate(`(() => {
-                  const card = document.querySelector('[data-store-id="cosmetic_6F114FD0"]');
-                  card.scrollIntoView({block:'center'});
-                  const y = scrollY;
-                  card.click();
-                  return y;
-                })()`);
-                if (!await waitFor(`Boolean(document.querySelector('.store-detail-visual'))`)) errors.push('Sticker detail failed');
-                await evaluate('history.back()');
-                if (!await waitFor(`document.querySelector('[data-shop-group="sticker"]')?.getAttribute('aria-pressed') === 'true' && Math.abs(scrollY - ${top}) < 2`)) errors.push('Store position lost on browser back');
-              }
+              if (!await waitFor(`!document.querySelector('dialog[open]') && document.querySelector('[data-shop-group="sticker"]')?.getAttribute('aria-pressed') === 'true' && Math.abs(scrollY - ${top}) < 2`)) errors.push('Store position lost on browser back');
             }
           }
           if (name === 'news') {
@@ -1066,6 +1126,14 @@ try {
             if (!el('#gear-changes').textContent.includes('66米') || !fits()) return 'Single-mod preview failed';
             back();
             el('#gear-reset').click();
+            change('#gear-query', '矢量弹 零重力弹膛');
+            if (results().length !== 1 || el('.gear-row').dataset.id !== '10C37628') return 'Trait search matched the wrong tier';
+            el('.gear-row').click();
+            if (!el('.gear-extra')?.textContent.includes('矢量弹')) return 'Attachment trait missing';
+            el('.gear-tiers a').click();
+            if (location.hash !== '#10C37629' || el('.gear-extra')) return 'Trait leaked to a lower tier';
+            back();
+            el('#gear-reset').click();
             change('#gear-type', '芯片');
             if (document.querySelectorAll('.gear-row').length !== 60) return 'Wrong chip count';
             change('#gear-query', '堆叠溢出');
@@ -1087,6 +1155,13 @@ try {
             if (!el('.gear-empty')) return 'Resistance shield found';
             change('#gear-type', '头部');
             if (results().length !== 1 || document.querySelectorAll('.gear-strip i').length !== 4) return 'Head implants missing';
+            el('#gear-reset').click();
+            change('#gear-query', '弹道抗性');
+            el('.gear-row').click();
+            if (el('.gear-original').open || el('.gear-body > .gear-effect').textContent !== '减少弹道武器造成的UESC伤害。') return 'Unexpected Simplified Chinese resistance text';
+            el('.gear-original summary').click();
+            if (el('.gear-original [lang=en]').innerText !== 'Reduces incoming UESC damage from ballistic weapons.' || !fits()) return 'Wrong English resistance text';
+            back();
             el('#gear-reset').click();
             change('#gear-query', 'Tox Injectors');
             if (results().length !== 1 || el('.gear-price').textContent !== '125–12,000' || !fits()) return 'Implant price range failed';

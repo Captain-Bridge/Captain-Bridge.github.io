@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 import showroom
+import yokai_pack
 from equipment_models import Models, tag, raster, shade
 from faction_materials import MaterialRenderer, view_basis, OFFSETS
 
@@ -144,12 +145,12 @@ def save_art(folder, code, image, by_pixels):
     return by_pixels[digest]
 
 
-def export(folder, showroom_only=False):
+def export(folder, showroom_only=False, backpack_only=False):
     manifest = json.loads(Path(__file__).with_name('item-models.json').read_bytes())
     catalog = json.loads((SOURCE / 'equipment/equipment.json').read_bytes())
     F.check(catalog['build'] == manifest['build'], '装备与物品图片版本')
     entries = manifest['entries']
-    gear = {item['id']: item for item in catalog['items']}
+    gear = {} if backpack_only else {item['id']: item for item in catalog['items']}
     reader = F.Factions(folder)
     renderer, models = MaterialRenderer(reader), Models(reader)
     indices = {tag(reader.labels, 48+32*i): i for i in range(F.u32(reader.labels, 8))}
@@ -173,7 +174,10 @@ def export(folder, showroom_only=False):
     # A partial run still resolves parents from the same inventory tables.
     # Keep non-store archive equipment on its existing preview pipeline.
     shop = {code for path, code in entries.items() if path.startswith('store/')}
-    if showroom_only:
+    if backpack_only:
+        F.check(yokai_pack.ITEM in shop, '请检查商店背包索引')
+        selected = {yokai_pack.ITEM}
+    elif showroom_only:
         store = json.loads((SOURCE / 'store/content/modules/store.json').read_bytes())
         selected = set(manifest['references']) | {
             entries['store/' + item['id']] for item in store['items'] if item.get('showroom')}
@@ -190,7 +194,10 @@ def export(folder, showroom_only=False):
             continue
         key, _, category, ui, style, pickup = reader.inventory_art(i)
         F.check(key == code, code)
-        if i in parents and code in shop:
+        if code == yokai_pack.ITEM:
+            F.check(category == 41 and style != NONE, '妖怪之担外观索引')
+            image = yokai_pack.render(renderer, i, renderer.style_entity(style))
+        elif i in parents and code in shop:
             image = showroom.render(renderer, i, renderer.style_entity(style), category, parents[i])
         elif i in parents:
             image = weapon(reader, models, i, parents[i])
@@ -220,9 +227,9 @@ def export(folder, showroom_only=False):
         images[code] = save_art(dest, code, image, by_pixels)
         if signature is not None:
             cache[signature] = images[code]
-    if showroom_only:
+    if showroom_only or backpack_only:
         F.check(all(images[k] == k for k in selected), '预览图重复，请执行完整导出')
-        print(f'{len(images)} 组外壳与商店外观预览')
+        print(f'{len(images)} 组外观预览')
         return
     link_images(entries, images)
     lookup = {key: images[key] for key in sorted(equipment)}
@@ -235,6 +242,8 @@ def export(folder, showroom_only=False):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dump', type=Path)
-    parser.add_argument('--showroom', action='store_true', help='只重新导出展示用外壳与商店武器风格')
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument('--showroom', action='store_true', help='只重新导出展示用外壳与商店武器风格')
+    mode.add_argument('--backpack', action='store_true', help='只重新导出商店背包「妖怪之担」')
     args = parser.parse_args()
-    export(args.dump, args.showroom)
+    export(args.dump, args.showroom, args.backpack)

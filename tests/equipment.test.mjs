@@ -127,13 +127,45 @@ test('shields are identified by slot and item id, separately from resistance imp
   assert.deepEqual(items.filter(i => i.type === '近战武器').map(i => i.name), ['多功能匕首']);
 });
 
+test('the four Ballistic Resistance tiers share the same localized perk, not a shield description', () => {
+  const ballistic = items.filter(item => item.name === '弹道抗性');
+  assert.deepEqual(ballistic.map(i => i.id), ['C0CDC497', 'C0CDC494', 'C0CDC495', 'C0CDC492']);
+  for (const item of ballistic) {
+    assert.equal(item.type, '躯干');
+    assert.equal(item.effect, '减少弹道武器造成的UESC伤害。');
+    assert.equal(item.effectEn, 'Reduces incoming UESC damage from ballistic weapons.');
+  }
+});
+
+test('secondary descriptions and traits follow the exact weapon, mod and tier', () => {
+  const limited = items.filter(i => i.tier === '弹药受限');
+  assert.equal(limited.length, 5);
+  assert.ok(limited.every(i => i.lore && i.lore !== i.effect));
+  assert.equal(index.get('4CFFAFDC').lore, '弹道半自动狙击步枪。高伤害，高度自定义。');
+  const traits = items.flatMap(i => i.traits || []);
+  assert.equal(traits.length, 174);
+  for (const { name, effect } of traits) {
+    assert.ok(name.trim() && effect.trim());
+    assert.doesNotMatch(name + effect, /[\uE000-\uF8FF\uFFFD]/);
+  }
+  assert.equal(index.get('B29BAD62').traits[0].name, '基础支持');
+  assert.equal(index.get('DE2F65A5').traits[0].effect, '同时发射3发以扇形散布的子弹。快速完成三次精准命中可向弹匣返还3发弹药。');
+  assert.deepEqual(index.get('4D025B52').traits.map(t => t.owner), ['亡命者枪托', '亡命者枪托']);
+  assert.equal(index.get('10C37629').traits, undefined);
+  assert.equal(index.get('10C37628').traits[0].name, '矢量弹');
+  const barrels = items.filter(i => ['精瞄枪管', '强固枪管', '速射枪管'].includes(i.name));
+  assert.equal(barrels.length, 9);
+  assert.ok(barrels.every(i => i.type === '枪管'));
+  assert.equal(index.get('10C37629').type, '弹膛');
+});
+
 test('equipment catalog preserves item identity and signed stat values', () => {
   assert.equal(index.size, items.length);
   const counts = {};
   for (const item of items) {
     counts[item.kind] = (counts[item.kind] || 0) + 1;
     assert.match(item.id, /^[A-F0-9]{8}$/);
-    for (const field of ['name', 'en', 'type', 'effect', 'tier']) {
+    for (const field of ['name', 'en', 'type', 'effect', 'effectEn', 'tier']) {
       assert.ok(item[field]?.trim(), item.id + ' ' + field);
       assert.doesNotMatch(item[field], /[\uE000-\uF8FF\uFFFD]/);
     }

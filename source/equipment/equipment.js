@@ -218,15 +218,21 @@ function related(item) {
   return blocks.map(([title, content]) => `<section class="gear-section"><h3>${esc(title)}</h3><div class="gear-links">${content}</div></section>`).join('');
 }
 
-function fixedEffects(item) {
-  if (!item.builtIn) return '';
-  return item.builtIn.map(parts => {
-    const title = parts.length === 2 ? '双芯片' : '专属效果';
-    const description = parts.map(([name, effect]) =>
-      `<p class="gear-effect gear-extra"><strong>${esc(name)}</strong><br>${esc(effect)}</p>`
-    ).join('');
-    return `<section class="gear-section"><h3>${title}</h3>${description}</section>`;
-  }).join('');
+function effectSection(title, parts) {
+  const description = parts.map(([name, effect]) =>
+    `<p class="gear-effect gear-extra"><strong>${esc(name)}</strong><br>${esc(effect)}</p>`
+  ).join('');
+  return `<section class="gear-section"><h3>${title}</h3>${description}</section>`;
+}
+
+function extraEffects(item) {
+  const fixed = (item.builtIn || []).map(parts =>
+    effectSection(parts.length === 2 ? '双芯片' : '专属效果', parts)
+  ).join('');
+  if (!item.traits) return fixed;
+  const traits = item.traits.map(({ owner, name, effect }) =>
+    [owner && owner !== name ? owner + ' · ' + name : name, effect]);
+  return fixed + effectSection('装备特性', traits);
 }
 
 function renderDetail(item, compareId) {
@@ -255,10 +261,11 @@ function renderDetail(item, compareId) {
     <div class="gear-body">
       ${tierPicker(item)}
       <p class="gear-effect">${esc(item.effect)}</p>
-      ${fixedEffects(item)}
       ${item.count ? `<p class="gear-quantity">${esc(item.count[0])} <strong>${esc(item.count[1])}</strong></p>` : ''}
-      ${item.lore ? `<details><summary>展开完整说明</summary><p class="gear-effect">${esc(item.lore)}</p></details>` : ''}
+      ${item.effectEn ? `<details class="gear-original"><summary>英文原文</summary><p class="gear-effect" lang="en">${esc(item.effectEn)}</p></details>` : ''}
+      ${item.lore ? `<details><summary>补充说明</summary><p class="gear-effect">${esc(item.lore)}</p></details>` : ''}
       ${item.note ? `<p class="gear-note">${esc(item.note)}</p>` : ''}
+      ${extraEffects(item)}
       ${modPreview(item, compareId)}${statistics(item)}${related(item)}
     </div>`;
 }
@@ -378,7 +385,8 @@ function start(data) {
       numberedMods.set(normalize(item.name), item.id);
       numberedMods.set(normalize(item.en), item.id);
     }
-    search.set(item.id, normalize([item.name, item.en, item.effect, item.lore, item.ammo, grade(item), item.mode,
+    search.set(item.id, normalize([item.name, item.en, item.effect, item.effectEn, item.lore, item.ammo, grade(item), item.mode,
+      ...(item.traits || []).flatMap(({ owner, name, effect }) => [owner, name, effect]),
       ...(item.builtIn || []).flatMap(parts => [parts.length === 2 ? '双芯片' : '专属效果', ...parts.flat()]),
       item.id, label(item), data.frames[item.frame]?.name, ...(item.count || []), ...Object.keys(metrics(item) || {}),
       ...(members.get(item.id) || [])].join(' ')));
@@ -433,7 +441,7 @@ function start(data) {
 }
 
 byId('gear-guide').addEventListener('click', () => byId('gear-info').showModal());
-fetch('/equipment/equipment.json', { cache: 'no-cache' })
+fetch('/equipment/equipment.json' + previewVersion, { cache: 'no-cache' })
   .then(response => {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.json();

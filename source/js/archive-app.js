@@ -1,7 +1,5 @@
 import { getEntryDisplayIconImage, normalizeTagList, getTagKey, getSectionItems, getNodeChildren, isDetailNode, hasVariantAData, hasVariantBData, normalizeEntryRecord, getLogs, getPreviewBodyFile, loreEntryUrl, unpackTagIndex } from './archive-data.mjs';
 import { escapeHtml, stripHtmlTags, markdownToHtml, markdownToParagraphs, getPreviewAccent } from './archive-markdown.mjs';
-import { mountStore, storeDetailVisual, storeGroup, storeImageMarkup, storePriceMarkup } from './archive-store.mjs';
-const isStandaloneStore = document.body.dataset.archive === 'store' || location.pathname.startsWith('/store/');
 let categoryData = [];
 const categoryModuleCache = new Map();
 
@@ -23,13 +21,10 @@ const state = {
 const docCache = new Map();
 const markdownSourceCache = new Map();
 const previewCache = new Map();
-const storeMembershipByItem = new Map();
 let tagIndex = [];
 let tagIndexRequest = null;
 let tagSearchQuery = '';
 let tagRailScrollTop = 0;
-let selectedStoreItemId = null;
-const storeGridScrollTopBySection = new Map();
 let previewTooltip = null;
 let activePreviewAnchor = null;
 let activePreviewToken = 0;
@@ -40,11 +35,8 @@ let renderGeneration = 0;
 
 function syncLayoutState() {
   const isTagsView = state.view === 'tags';
-  const isStoreView = state.view === 'store' || state.view === 'store-detail';
   appView.classList.toggle('is-tags', isTagsView);
-  appView.classList.toggle('is-store', isStoreView);
   viewport?.classList.toggle('is-tags', isTagsView);
-  viewport?.classList.toggle('is-store', isStoreView);
 }
 
 function detachAudioControls() {
@@ -102,10 +94,6 @@ function restoreTagRailScroll() {
   if (tagRail) {
     tagRail.scrollTop = tagRailScrollTop;
   }
-}
-
-function rememberStoreGridScroll() {
-  if (state.view === 'store') storeGridScrollTopBySection.set(state.sectionId, window.scrollY);
 }
 
 function ensureFrameHeaderStack() {
@@ -279,84 +267,6 @@ function mergeCategoryData(baseCategory, loadedCategory) {
   };
 }
 
-function normalizeStoreCategory(category) {
-  const itemIds = new Set();
-  const bundleIds = new Set();
-  const itemMap = new Map();
-  const items = [];
-  const bundles = [];
-  let featuredBundleId = null;
-
-  for (const item of Array.isArray(category?.items) ? category.items : []) {
-    const id = normalizeId(item?.id);
-    if (!id || itemIds.has(id)) {
-      console.warn(`[store] Ignoring item with missing or duplicate id: ${id || '(empty)'}`);
-      continue;
-    }
-    const normalizedItem = {
-      ...item,
-      id,
-      acquisition: item?.acquisition === 'bundle-only' ? 'bundle-only' : 'catalog'
-    };
-    itemIds.add(id);
-    itemMap.set(id, normalizedItem);
-    items.push(normalizedItem);
-  }
-
-  storeMembershipByItem.clear();
-
-  for (const bundle of Array.isArray(category?.bundles) ? category.bundles : []) {
-    const bundleId = normalizeId(bundle?.id);
-    if (!bundleId || bundleIds.has(bundleId)) {
-      console.warn(`[store] Ignoring bundle with missing or duplicate id: ${bundleId || '(empty)'}`);
-      continue;
-    }
-    bundleIds.add(bundleId);
-
-    const memberIds = [];
-    const localIds = new Set();
-    for (const rawItemId of Array.isArray(bundle.itemIds) ? bundle.itemIds : []) {
-      const itemId = normalizeId(rawItemId);
-      if (!itemMap.has(itemId)) {
-        console.warn(`[store] Bundle "${bundleId}" references unknown item "${itemId}".`);
-        continue;
-      }
-      if (localIds.has(itemId)) {
-        console.warn(`[store] Bundle "${bundleId}" repeats item "${itemId}".`);
-        continue;
-      }
-      localIds.add(itemId);
-      memberIds.push(itemId);
-      const memberships = storeMembershipByItem.get(itemId) || [];
-      if (memberships.includes(bundleId)) {
-        console.warn(`[store] Item "${itemId}" repeats membership in bundle "${bundleId}".`);
-        continue;
-      }
-      memberships.push(bundleId);
-      storeMembershipByItem.set(itemId, memberships);
-    }
-
-    let featured = Boolean(bundle.featured);
-    if (featured && featuredBundleId) {
-      console.warn(`[store] Bundle "${bundleId}" is also marked featured; only "${featuredBundleId}" will be featured.`);
-      featured = false;
-    } else if (featured) {
-      featuredBundleId = bundleId;
-    }
-
-    bundles.push({
-      ...bundle,
-      id: bundleId,
-      itemIds: memberIds,
-      featured,
-      imageFit: bundle?.imageFit === 'contain' ? 'contain' : 'cover'
-    });
-  }
-
-  bundles.sort((a, b) => Number(b.featured) - Number(a.featured));
-  return { ...category, items, bundles };
-}
-
 async function ensureCategoryLoaded(categoryId) {
   const category = getCategory(categoryId);
   if (!category?.module) return category;
@@ -374,10 +284,7 @@ async function ensureCategoryLoaded(categoryId) {
       return response.json();
     })
     .then(moduleData => {
-      const mergedCategory = mergeCategoryData(category, moduleData);
-      const merged = mergedCategory.view === 'store'
-        ? normalizeStoreCategory(mergedCategory)
-        : mergedCategory;
+      const merged = mergeCategoryData(category, moduleData);
       const index = categoryData.findIndex(item => item.id === categoryId);
       if (index >= 0) {
         categoryData[index] = merged;
@@ -393,16 +300,6 @@ async function ensureCategoryLoaded(categoryId) {
 function getSection(category, id) {
   const normalizedId = normalizeId(id);
   return category?.sections?.find(item => normalizeId(item.id) === normalizedId) || null;
-}
-
-function getStoreItem(category, id) {
-  const normalizedId = normalizeId(id);
-  return category?.items?.find(item => normalizeId(item.id) === normalizedId) || null;
-}
-
-function getStoreBundle(category, id) {
-  const normalizedId = normalizeId(id);
-  return category?.bundles?.find(item => normalizeId(item.id) === normalizedId) || null;
 }
 
 function matchesTagQuery(value, query) {
@@ -544,7 +441,7 @@ function pathToString(path = []) {
 }
 
 function setHash() {
-  const parts = isStandaloneStore ? [] : ['marathon-lore'];
+  const parts = ['marathon-lore'];
 
   if (state.view === 'tags') {
     parts.push('tags');
@@ -552,23 +449,6 @@ function setHash() {
     const nextHash = parts.join('/');
     if (location.hash.replace(/^#/, '') !== nextHash) {
       location.hash = nextHash;
-    }
-    return;
-  }
-
-  if (state.categoryId === 'store' && (state.view === 'store' || state.view === 'store-detail')) {
-    if (isStandaloneStore && state.view === 'store' && state.sectionId !== 'bundles') {
-      if (location.hash) history.pushState(null, '', `${location.pathname}${location.search}`);
-      return;
-    }
-    if (!isStandaloneStore) parts.push('store');
-    parts.push(state.sectionId === 'bundles' ? 'bundles' : 'catalog');
-    if (state.view === 'store-detail' && state.nodePath[0]) {
-      parts.push(encodeURIComponent(state.nodePath[0]));
-    }
-    const nextHash = parts.join('/');
-    if (location.hash.replace(/^#/, '') !== nextHash) {
-      history.pushState(null, '', '#' + nextHash);
     }
     return;
   }
@@ -602,36 +482,6 @@ function setHash() {
 function parseHash() {
   const parts = location.hash.replace(/^#/, '').split('/').filter(Boolean).map(decodeHashPart);
 
-  if (isStandaloneStore && !parts.length) {
-    state.view = 'store';
-    state.categoryId = 'store';
-    state.sectionId = 'catalog';
-    state.nodePath = [];
-    state.logId = null;
-    state.entryVariant = null;
-    state.tag = null;
-    return;
-  }
-
-  // Standalone store hash: #catalog, #bundles, or #catalog/<item-id>.
-  if (isStandaloneStore && (parts[0] === 'catalog' || parts[0] === 'bundles')) {
-    const activeTab = parts[0];
-    const category = getCategory('store');
-    const recordId = normalizeId(parts[1]);
-    const record = activeTab === 'bundles'
-      ? getStoreBundle(category, recordId)
-      : getStoreItem(category, recordId);
-    state.view = record ? 'store-detail' : 'store';
-    state.categoryId = 'store';
-    state.sectionId = activeTab;
-    state.nodePath = record ? [record.id] : [];
-    state.logId = null;
-    state.entryVariant = null;
-    state.tag = null;
-    selectedStoreItemId = null;
-    return;
-  }
-
   if (parts[0] !== 'marathon-lore') {
     return;
   }
@@ -648,24 +498,6 @@ function parseHash() {
   }
 
   const category = getCategory(parts[1]);
-
-  if (category?.view === 'store') {
-    const activeTab = parts[2] === 'bundles' ? 'bundles' : 'catalog';
-    const recordId = normalizeId(parts[3]);
-    const record = activeTab === 'bundles'
-      ? getStoreBundle(category, recordId)
-      : getStoreItem(category, recordId);
-
-    state.view = record ? 'store-detail' : 'store';
-    state.categoryId = 'store';
-    state.sectionId = activeTab;
-    state.nodePath = record ? [record.id] : [];
-    state.logId = null;
-    state.entryVariant = null;
-    state.tag = null;
-    selectedStoreItemId = null;
-    return;
-  }
 
   const section = getSection(category, parts[2]);
   const remainder = parts.slice(3);
@@ -750,11 +582,10 @@ function resetStateToRoot() {
   state.entryVariant = null;
   state.tag = null;
   tagSearchQuery = '';
-  selectedStoreItemId = null;
 }
 
 async function syncStateFromHash() {
-  if (!isStandaloneStore && (!location.hash || location.hash === '#')) {
+  if (!location.hash || location.hash === '#') {
     resetStateToRoot();
     return;
   }
@@ -1824,123 +1655,6 @@ function entriesView() {
   `;
 }
 
-function storeView() {
-  mountStore(appView, getCategory('store'), state.sectionId === 'bundles' ? 'bundles' : 'catalog');
-}
-
-async function loadStoreMarkdown(bodyFile) {
-  if (!bodyFile) return '';
-  try {
-    return await loadMarkdownDoc(bodyFile);
-  } catch (error) {
-    console.warn(`[store] Failed to load Markdown "${bodyFile}".`, error);
-    return '<p role="status">说明文档暂时无法载入。</p>';
-  }
-}
-
-function storeDetailHeader(tab) {
-  return `<header class="shop-heading">
-    <button type="button" class="shop-return" data-kind="store-tab" data-store-tab="${tab}">← 返回${tab === 'catalog' ? '目录' : '组合包'}</button>
-    <span class="shop-note">价格仅供参考，轮换以游戏内为准</span>
-  </header>`;
-}
-
-async function storeItemDetailView(category, item, generation) {
-  const content = await loadStoreMarkdown(item.bodyFile);
-  const bundleIds = storeMembershipByItem.get(item.id) || [];
-  const bundles = bundleIds.map(id => getStoreBundle(category, id)).filter(Boolean);
-  const sameSeries = category.items.filter(other => other.id !== item.id &&
-    other.title === item.title && other.availability !== 'archive');
-  if (generation !== renderGeneration) return;
-
-  appView.innerHTML = `
-    <div class="view view-store store-detail-view">
-      ${storeDetailHeader('catalog')}
-      <div class="store-detail-layout">
-        <aside class="store-detail-info">
-          <div class="store-detail-copy">
-            <div class="shop-kicker">商店 / 藏品目录${item.availability === 'archive' ? ' / 历史收录' : ''}</div>
-            <h1>${escapeHtml(item.title)}</h1>
-            <div class="store-markdown markdown-body">${content}</div>
-          </div>
-          <div class="store-detail-controls">
-            ${sameSeries.length ? `<div class="store-member-heading">同名外观</div>
-              <div class="store-member-strip scrollbar">
-                ${sameSeries.map(other => `<button type="button" class="store-member" data-kind="store-item" data-store-id="${escapeHtml(other.id)}" data-group="${storeGroup(other)}">
-                  ${storeImageMarkup(other.iconImage, '', 'store-member-image')}
-                  <span>${escapeHtml(other.category)}</span></button>`).join('')}
-              </div>` : ''}
-            ${bundles.length ? `<div class="store-membership">
-              <small>所属组合包</small>
-              ${bundles.map(bundle => `<button type="button" data-kind="store-bundle-link" data-store-id="${escapeHtml(bundle.id)}">${escapeHtml(bundle.title)}<span aria-hidden="true">↗</span></button>`).join('')}
-            </div>` : ''}
-            ${item.acquisition === 'bundle-only' ? '<small class="store-acquisition-note">仅限组合包获取</small>' : storePriceMarkup(item.price, item.title)}
-          </div>
-        </aside>
-        ${storeDetailVisual(item)}
-      </div>
-    </div>`;
-}
-
-async function storeBundleDetailView(category, bundle, generation) {
-  const members = bundle.itemIds.map(id => getStoreItem(category, id)).filter(Boolean);
-  const active = members.find(item => item.id === selectedStoreItemId) || members[0];
-  selectedStoreItemId = active?.id || null;
-  const [body, description] = await Promise.all([
-    loadStoreMarkdown(bundle.bodyFile), loadStoreMarkdown(active?.bodyFile)
-  ]);
-  if (generation !== renderGeneration) return;
-  appView.innerHTML = `
-    <div class="view view-store store-detail-view">
-      ${storeDetailHeader('bundles')}
-      <div class="store-detail-layout">
-        <aside class="store-detail-info">
-          <div class="store-detail-copy">
-            <div class="shop-kicker">商店 / 组合包</div>
-            <h1>${escapeHtml(bundle.title)}</h1>
-            <div class="store-markdown markdown-body">${body}</div>
-          </div>
-          <div class="store-detail-controls">
-            <div class="store-member-heading">组合包藏品 <small>${members.length} 件</small></div>
-            <div class="store-member-strip scrollbar" aria-label="组合包藏品">
-              ${members.map(item => `
-                <button class="store-member ${item === active ? 'is-active' : ''}" type="button" data-kind="store-member" data-store-item-id="${escapeHtml(item.id)}" data-group="${storeGroup(item)}" aria-pressed="${item === active}">
-                  ${storeImageMarkup(item.iconImage, '', 'store-member-image')}
-                  <span>${escapeHtml(item.title)}</span>
-                </button>`).join('')}
-            </div>
-            ${storePriceMarkup(bundle.price, bundle.title)}
-            <div class="store-selected-description">
-              <strong>${escapeHtml(active?.title || '')}</strong>
-              <div class="store-markdown markdown-body">${description}</div>
-            </div>
-          </div>
-        </aside>
-        ${storeDetailVisual(active)}
-      </div>
-    </div>`;
-}
-
-async function storeDetailView(generation) {
-  const category = getCategory('store');
-  const recordId = state.nodePath[0];
-  const isBundle = state.sectionId === 'bundles';
-  const record = isBundle ? getStoreBundle(category, recordId) : getStoreItem(category, recordId);
-
-  if (!record) {
-    state.view = 'store';
-    state.nodePath = [];
-    storeView();
-    return;
-  }
-
-  if (isBundle) {
-    await storeBundleDetailView(category, record, generation);
-  } else {
-    await storeItemDetailView(category, record, generation);
-  }
-}
-
 async function detailView(generation) {
   detachAudioControls();
   const category = getCategory(state.categoryId) || categoryData[0];
@@ -2100,18 +1814,15 @@ function bind() {
       const path = (node.dataset.path || '').split('/').filter(Boolean);
       const logId = node.dataset.logId || null;
       const entryVariant = node.dataset.entryVariant || null;
-      let storeMemberScrollLeft = null;
 
       if (type === 'category') {
-        const category = getCategory(categoryId);
-        state.view = category?.view === 'store' ? 'store' : 'sections';
+        state.view = 'sections';
         state.categoryId = categoryId;
-        state.sectionId = category?.view === 'store' ? 'catalog' : null;
+        state.sectionId = null;
         state.nodePath = [];
         state.logId = null;
         state.entryVariant = null;
         state.tag = null;
-        selectedStoreItemId = null;
       } else if (type === 'tags') {
         state.view = 'tags';
         state.categoryId = null;
@@ -2165,40 +1876,9 @@ function bind() {
         state.logId = logId;
         state.entryVariant = entryVariant || 'a';
         state.tag = null;
-      } else if (type === 'store-tab') {
-        rememberStoreGridScroll();
-        state.view = 'store';
-        state.categoryId = 'store';
-        state.sectionId = node.dataset.storeTab === 'bundles' ? 'bundles' : 'catalog';
-        state.nodePath = [];
-        state.logId = null;
-        state.entryVariant = null;
-        state.tag = null;
-        selectedStoreItemId = null;
-      } else if (type === 'store-item' || type === 'store-bundle' || type === 'store-bundle-link') {
-        rememberStoreGridScroll();
-        const isBundle = type !== 'store-item';
-        state.view = 'store-detail';
-        state.categoryId = 'store';
-        state.sectionId = isBundle ? 'bundles' : 'catalog';
-        state.nodePath = [node.dataset.storeId].filter(Boolean);
-        state.logId = null;
-        state.entryVariant = null;
-        state.tag = null;
-        selectedStoreItemId = null;
-      } else if (type === 'store-member') {
-        storeMemberScrollLeft = node.closest('.store-member-strip')?.scrollLeft ?? 0;
-        selectedStoreItemId = node.dataset.storeItemId || null;
       }
 
       await render();
-      if (state.view === 'store-detail' && storeMemberScrollLeft === null) window.scrollTo(0, 0);
-      if (storeMemberScrollLeft !== null) {
-        const memberStrip = appView.querySelector('.store-member-strip');
-        const activeMember = memberStrip?.querySelector('.store-member.is-active');
-        activeMember?.focus({ preventScroll: true });
-        if (memberStrip) memberStrip.scrollLeft = storeMemberScrollLeft;
-      }
     });
   });
 
@@ -2209,12 +1889,6 @@ function bind() {
       event.stopPropagation();
       node.click();
     });
-  });
-
-  appView.querySelectorAll('.store-image').forEach(image => {
-    const markFailed = () => image.closest('.store-image-frame')?.classList.add('is-error');
-    image.addEventListener('error', markFailed, { once: true });
-    if (image.complete && image.naturalWidth === 0) markFailed();
   });
 
   appView.querySelectorAll('[data-preview-body-file]').forEach(node => {
@@ -2266,11 +1940,7 @@ async function renderView(generation) {
   }
   if (generation !== renderGeneration) return;
 
-  if (state.view === 'store') {
-    storeView();
-  } else if (state.view === 'store-detail') {
-    await storeDetailView(generation);
-  } else if (state.view === 'sections') {
+  if (state.view === 'sections') {
     sectionsView();
   } else if (state.view === 'tags') {
     await ensureTagIndex();
@@ -2293,23 +1963,13 @@ async function renderView(generation) {
   }
   applyManifestLayout(appView);
   refreshDetailTickers(appView);
-  if (state.view === 'store') {
-    window.scrollTo(0, storeGridScrollTopBySection.get(state.sectionId) || 0);
-  }
   setTimeout(() => refreshDetailTickers(appView), 120);
   setTimeout(() => refreshDetailTickers(appView), 500);
   setHash();
 }
 
 function back() {
-  if (state.view === 'store-detail') {
-    state.view = 'store';
-    state.nodePath = [];
-    selectedStoreItemId = null;
-  } else if (state.view === 'store') {
-    if (isStandaloneStore) { location.href = '/'; return; }
-    resetStateToRoot();
-  } else if (state.view === 'detail') {
+  if (state.view === 'detail') {
     state.view = 'entries';
     state.nodePath = state.nodePath.slice(0, -1);
     state.logId = null;
@@ -2372,7 +2032,7 @@ window.addEventListener('orientationchange', () => {
 });
 
 async function bootstrap() {
-  const response = await fetch(isStandaloneStore ? '/store/content/index.json' : '/marathon-lore/content/index.json');
+  const response = await fetch('/marathon-lore/content/index.json');
   if (!response.ok) {
     throw new Error('Failed to load lore index.json');
   }

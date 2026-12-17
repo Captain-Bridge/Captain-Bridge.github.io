@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { itemModels } from '../source/equipment/item-models.mjs';
+import { escapeHtml } from '../source/js/archive-markdown.mjs';
 
 const read = async file => JSON.parse(await readFile(new URL('../' + file, import.meta.url), 'utf8'));
 const catalog = await read('source/equipment/equipment.json');
@@ -102,9 +103,8 @@ test('archive, store and equipment reference complete pairs of published renders
     models.add(detail.split('/').pop().slice(0, 8));
   }
   for (const item of store.items) {
-    if (/挂件|武器风格|疾行者外壳/.test(item.category)) assert.ok(manifest.entries['store/' + item.id], item.id);
+    if (/挂件|武器风格|疾行者外壳|背包外观/.test(item.category)) assert.ok(manifest.entries['store/' + item.id], item.id);
   }
-  assert.ok(store.bundles.every(bundle => !bundle.coverImage.startsWith('/item-models/')));
   const published = new Set(await readdir(new URL('../public/item-models/', import.meta.url)));
   assert.deepEqual(published, new Set([...models].flatMap(id => [id + '.webp', id + '-small.webp'])));
 });
@@ -163,27 +163,52 @@ test('profile art and sticker exports preserve the inventory mapping on all arch
   }
 });
 
-test('store catalog keeps unpriced records distinct from bundle-only rewards', async () => {
-  const { storePriceMarkup, storeGroup } = await import('../source/js/archive-store.mjs');
-  assert.equal(storePriceMarkup('', '未标价'), '');
-  assert.equal(storePriceMarkup(undefined, '未标价'), '');
-  assert.match(storePriceMarkup('1,100', '外观'), /1,100/);
+test('store publishes individual cosmetics, their own renders and only the referenced documents', async () => {
+  const { storeGroup, storeDescription, shopMarkup, catalogRows } = await import('../source/js/archive-store.mjs');
   const byId = new Map(store.items.map(item => [item.id, item]));
   const active = store.items.filter(i => i.availability !== 'archive');
   assert.equal(active.length, 234);
-  assert.equal(byId.size, store.items.length);
+  assert.equal(byId.size, 235);
+  assert.equal(store.items.length, byId.size);
+  assert.equal(active.filter(i => i.id.startsWith('cosmetic_')).length, 64);
   assert.ok(active.every(i => i.title && storeGroup(i) !== 'other' && i.detailImage && i.iconImage && i.coverImage));
-  assert.equal(active.filter(i => i.acquisition === 'bundle-only').length, 10);
-  const additions = active.filter(i => i.id.startsWith('cosmetic_'));
-  assert.equal(additions.length, 64);
-  assert.ok(additions.every(i => Object.hasOwn(i, 'price') && i.acquisition !== 'bundle-only'));
-  for (const id of [...store.highlights, ...store.bundles.flatMap(b => b.itemIds)]) assert.ok(byId.has(id), id);
-  for (const id of store.rotation) assert.ok(byId.has(id) || store.bundles.some(b => b.id === id), id);
-  assert.equal(storeGroup(byId.get(store.spotlight.background)), 'background');
-  assert.equal(storeGroup(byId.get(store.spotlight.emblem)), 'emblem');
-  assert.ok(store.spotlight.stickers.every(id => storeGroup(byId.get(id)) === 'sticker'));
-  const html = await readFile(new URL('../public/store/index.html', import.meta.url), 'utf8');
-  for (const item of additions.filter(i => !i.price)) {
-    assert.ok(html.includes(`<strong>${item.title}</strong> — ${item.category}</li>`), item.id);
+  assert.ok(byId.has('white_rabbit_recon_bundle_Unrestrained'));
+  assert.deepEqual(await read('public/store/content/modules/store.json'), store);
+  assert.doesNotMatch(JSON.stringify(store), /"(?:price|acquisition|bundles|itemIds|rotation)"\s*:/);
+  assert.ok(store.spotlight.length > 0);
+  for (const id of [...store.highlights, ...store.spotlight.map(pick => pick.id)]) {
+    assert.ok(active.includes(byId.get(id)), id);
   }
+  const html = await readFile(new URL('../public/store/index.html', import.meta.url), 'utf8');
+  const main = await readFile(new URL('../public/index.html', import.meta.url), 'utf8');
+  assert.doesNotMatch(html + main + shopMarkup(catalogRows(store)), /组合包|参考价|售价|laxury_coin|store-price/);
+  const root = new URL('../public/store/content/docs/', import.meta.url);
+  const published = (await readdir(root, { recursive: true })).filter(name => name.endsWith('.md'));
+  assert.equal(published.length, byId.size);
+  await Promise.all(store.items.map(async item => {
+    assert.ok(html.includes(`<strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.category)} · ${item.rarity}`), item.id);
+    assert.match(item.detailImage, /^\/(?:item-models|cosmetics)\//);
+    const source = await readFile(new URL('../public' + item.bodyFile, import.meta.url), 'utf8');
+    const prose = storeDescription(source);
+    assert.ok(prose.trim(), item.id);
+    assert.doesNotMatch(prose, /<h[12]>|组合包|参考价|售价/);
+  }));
+});
+
+test('store filters combine type, model, rarity, favorites and normalized search', async () => {
+  const { catalogRows, filterRows } = await import('../source/js/archive-store.mjs');
+  const rows = catalogRows(store);
+  const archive = rows.find(r => r.item.availability === 'archive');
+  const saved = new Set([archive.item.id, 'cosmetic_863AEB93']);
+  const list = filters => filterRows(rows, { group: 'all', query: '', ...filters }, saved);
+  assert.equal(list({}).length, 234);
+  assert.equal(list({ group: 'weapon' }).length, 84);
+  assert.equal(list({ group: 'weapon', model: 'V75 SCAR' }).length, 2);
+  assert.equal(list({ group: 'shell', model: '暴徒' }).length, 6);
+  assert.equal(list({ group: 'sticker' }).length, 29);
+  assert.deepEqual(list({ query: 'Ｍ１Ｔ 酸蚀' }), [archive]);
+  assert.deepEqual(list({ query: '白兔 v-2', group: 'shell', model: '暴徒', rarity: '卓越' }).map(r => r.item.id), ['cosmetic_863AEB93']);
+  assert.equal(list({ query: '白兔v2', rarity: '尊享' }).length, 0);
+  assert.equal(list({ saved: true }).length, 2);
+  assert.deepEqual(list({ saved: true, group: 'weapon' }), [archive]);
 });

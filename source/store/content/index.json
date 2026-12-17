@@ -4,7 +4,7 @@
     "title": "商店",
     "count": "234 件商店藏品",
     "icon": "/store/assets/images/icons/store.svg",
-    "summary": "收录游戏内标注商店来源的外观。组合包与价格为历史记录，当前轮换以游戏内为准。",
+    "summary": "收录游戏内的商店外观，可按类别、型号和稀有度浏览，查看单品大图和背景故事。",
     "module": "/store/content/modules/store.json",
     "view": "store"
   }

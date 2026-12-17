@@ -3,29 +3,56 @@
   "title": "商店",
   "count": "234 件商店藏品",
   "icon": "/marathon-lore/assets/images/icons/store.svg",
-  "summary": "收录游戏内标注商店来源的外观。组合包与价格为历史记录，当前轮换以游戏内为准。",
+  "summary": "收录游戏内的商店外观，可按类别、型号和稀有度浏览，查看单品大图和背景故事。",
   "view": "store",
   "build": "27320986",
-  "rotation": [],
-  "spotlight": {
-    "background": "Acid_Etched_Abyss_card",
-    "emblem": "Acid_Etched_Abyss_emblem",
-    "stickers": [
-      "cosmetic_6CF2F73D",
-      "cosmetic_6F114FD1",
-      "cosmetic_6F114FD0",
-      "cosmetic_6CF2F733"
-    ]
-  },
+  "spotlight": [
+    {
+      "id": "cosmetic_863AEB93",
+      "theme": "iris"
+    },
+    {
+      "id": "Crush_the_coffin_overrun",
+      "theme": "coral"
+    },
+    {
+      "id": "The_yokai_of_fire_and_car",
+      "theme": "amber"
+    },
+    {
+      "id": "Azure_Sky_ARES",
+      "theme": "aqua"
+    }
+  ],
   "highlights": [
+    "cosmetic_60A4F0BE",
+    "Playful_Bunny_iron_scout_rifle",
+    "cosmetic_6CF2F73D",
+    "cosmetic_2AC3F1D1",
+    "Azure_Sky_ARES",
+    "Acid_Etched_Abyss_card",
+    "cosmetic_6CF2F733",
+    "The_yokai_of_fire_and_car",
+    "Innocence",
+    "Crush_the_coffin_M77",
+    "white_rabbit_thief",
+    "cosmetic_217A9CF4",
     "cosmetic_863AEB93",
     "cosmetic_CBFBF70B",
-    "cosmetic_E914934C",
-    "cosmetic_6CF2F73F",
-    "cosmetic_217A9CF4",
-    "cosmetic_60A4F0BE",
-    "cosmetic_FBAE4CD4",
-    "cosmetic_B8CC878E"
+    "Invasion_Protocol_Charm",
+    "Crush_the_coffin_card",
+    "Crush_the_coffin_overrun",
+    "cosmetic_FA7225E7",
+    "cosmetic_6CF2F73C",
+    "The_will_of_yokai",
+    "Acid_Etched_Abyss_emblem",
+    "Acid_Etched_Abyss_thief",
+    "cosmetic_233D2C9E",
+    "cosmetic_5730D156",
+    "white_rabbit_recon_bundle_Unrestrained",
+    "Luxury_palace_recon",
+    "cosmetic_CB45E1C9",
+    "exit_strategy"
   ],
   "items": [
     {
@@ -35,7 +62,6 @@
       "iconImage": "/cosmetics/C09ED102.webp",
       "detailImage": "/cosmetics/C09ED102.webp",
       "bodyFile": "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_ZR30.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/C09ED102.webp",
       "rarity": "豪华"
     },
@@ -46,7 +72,6 @@
       "iconImage": "/cosmetics/C09ED103.webp",
       "detailImage": "/cosmetics/C09ED103.webp",
       "bodyFile": "/store/content/docs/store/bundles/Crush_the_coffin_bundle/Crush_the_coffin_bundle_3000_bullets.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/C09ED103.webp",
       "rarity": "豪华"
     },
@@ -57,7 +82,6 @@
       "iconImage": "/cosmetics/C19ED2F3.webp",
       "detailImage": "/cosmetics/C19ED2F3.webp",
       "bodyFile": "/store/content/docs/store/bundles/fire_car_yokai_bundle/flower_of_he.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/C19ED2F3.webp",
       "rarity": "豪华"
     },
@@ -68,7 +92,6 @@
       "iconImage": "/cosmetics/C19ED2F4.webp",
       "detailImage": "/cosmetics/C19ED2F4.webp",
       "bodyFile": "/store/content/docs/store/bundles/white_rabbit_recon_bundle/Unrestrained.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/C19ED2F4.webp",
       "rarity": "豪华"
     },
@@ -79,7 +102,6 @@
       "iconImage": "/cosmetics/C19ED2F6.webp",
       "detailImage": "/cosmetics/C19ED2F6.webp",
       "bodyFile": "/store/content/docs/store/bundles/Retro_Remix_sentinal_bundle/gear_structure.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/C19ED2F6.webp",
       "rarity": "豪华"
     },
@@ -90,7 +112,6 @@
       "iconImage": "/cosmetics/C19ED2F2.webp",
       "detailImage": "/cosmetics/C19ED2F2.webp",
       "bodyFile": "/store/content/docs/store/bundles/yokai_of_Wrath_Appearance_bundle/Rage_Leaves_a_Mark.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/C19ED2F2.webp",
       "rarity": "豪华"
     },
@@ -101,7 +122,6 @@
       "iconImage": "/cosmetics/C19ED2F0.webp",
       "detailImage": "/cosmetics/C19ED2F0.webp",
       "bodyFile": "/store/content/docs/store/bundles/white_rabbit_vandal_bundle/lucky_step.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/C19ED2F0.webp",
       "rarity": "豪华"
     },
@@ -112,7 +132,6 @@
       "iconImage": "/cosmetics/C19ED2FD.webp",
       "detailImage": "/cosmetics/C19ED2FD.webp",
       "bodyFile": "/store/content/docs/store/bundles/Holy_talisman_Assassin_bundle/X.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/C19ED2FD.webp",
       "rarity": "豪华"
     },
@@ -123,7 +142,6 @@
       "iconImage": "/cosmetics/0E5680F6.webp",
       "detailImage": "/cosmetics/0E5680F6.webp",
       "bodyFile": "/store/content/docs/store/bundles/ENDOFLEX_Thief_bundle/X_ray_eye.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/0E5680F6.webp",
       "rarity": "豪华"
     },
@@ -134,14 +152,12 @@
       "iconImage": "/cosmetics/0E5680F7.webp",
       "detailImage": "/cosmetics/0E5680F7.webp",
       "bodyFile": "/store/content/docs/store/bundles/Fuchen_D01_Destroyer_bundle/Fuchen_flight.md",
-      "acquisition": "bundle-only",
       "coverImage": "/cosmetics/0E5680F7.webp",
       "rarity": "豪华"
     },
     {
       "id": "Alatavectus_Triage",
       "title": "阿拉塔 · 维克图斯",
-      "price": "1,100",
       "category": "救援疾行者外壳",
       "coverImage": "/item-models/2591B14E.webp",
       "iconImage": "/item-models/2591B14E-small.webp",
@@ -153,7 +169,6 @@
     {
       "id": "Alatavectus_Double_Tap",
       "title": "阿拉塔 · 维克图斯",
-      "price": "400",
       "category": "双击重型战斗步枪武器风格",
       "coverImage": "/item-models/C29CB7E9.webp",
       "iconImage": "/item-models/C29CB7E9-small.webp",
@@ -165,7 +180,6 @@
     {
       "id": "Ebony_shroud",
       "title": "乌木裹尸布",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/7DA642E1-wide.webp",
       "iconImage": "/cosmetics/7DA642E1-small.webp",
@@ -177,7 +191,6 @@
     {
       "id": "Alatavectus_Repeater",
       "title": "阿拉塔 · 维克图斯",
-      "price": "400",
       "category": "连击者重型精密步枪武器风格",
       "coverImage": "/item-models/7204C7C7.webp",
       "iconImage": "/item-models/7204C7C7-small.webp",
@@ -189,7 +202,6 @@
     {
       "id": "Blade_of_Fusion",
       "title": "合体之刃",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/E0B039B1.webp",
       "iconImage": "/cosmetics/E0B039B1.webp",
@@ -200,7 +212,6 @@
     {
       "id": "ENDOFLEX_Thief",
       "title": "ENDOFLEX",
-      "price": "1,100",
       "category": "盗贼疾行者外壳",
       "coverImage": "/item-models/84054E5C.webp",
       "iconImage": "/item-models/84054E5C-small.webp",
@@ -212,7 +223,6 @@
     {
       "id": "ENDOWEAVE_V66",
       "title": "endoWEAVE[瞭望]",
-      "price": "400",
       "category": "V66瞭望武器风格",
       "coverImage": "/item-models/5C318472.webp",
       "iconImage": "/item-models/5C318472-small.webp",
@@ -224,7 +234,6 @@
     {
       "id": "ENDOWEAVE_pendant",
       "title": "ENDOWEAVE",
-      "price": "400",
       "category": "武器挂件",
       "coverImage": "/item-models/922E6A06.webp",
       "iconImage": "/item-models/922E6A06-small.webp",
@@ -235,7 +244,6 @@
     {
       "id": "Fuchen_D01_Destroyer",
       "title": "富克伦-D01",
-      "price": "1,100",
       "category": "毁灭者疾行者外壳",
       "coverImage": "/item-models/6A63D8A1.webp",
       "iconImage": "/item-models/6A63D8A1-small.webp",
@@ -247,7 +255,6 @@
     {
       "id": "Advanced_Combat_Artillery",
       "title": "高级战斗炮兵",
-      "price": "600",
       "category": "ARES电磁炮武器风格",
       "coverImage": "/item-models/0105F192.webp",
       "iconImage": "/item-models/0105F192-small.webp",
@@ -259,7 +266,6 @@
     {
       "id": "Security_label",
       "title": "安全标签",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/922E6A00.webp",
       "iconImage": "/item-models/922E6A00-small.webp",
@@ -270,7 +276,6 @@
     {
       "id": "white_rabbit_vandal",
       "title": "白兔",
-      "price": "1,500",
       "category": "暴徒疾行者外壳",
       "coverImage": "/item-models/863AEB90.webp",
       "iconImage": "/item-models/863AEB90-small.webp",
@@ -282,7 +287,6 @@
     {
       "id": "Playful_Bunny_WSTR",
       "title": "嬉游兔兔",
-      "price": "600",
       "category": "WSTR战斗霰弹枪武器风格",
       "coverImage": "/item-models/C6F56FCF.webp",
       "iconImage": "/item-models/C6F56FCF-small.webp",
@@ -294,7 +298,6 @@
     {
       "id": "evil_thought",
       "title": "恶念",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/98736588.webp",
       "iconImage": "/item-models/98736588-small.webp",
@@ -305,7 +308,6 @@
     {
       "id": "Nameless_Rabbit",
       "title": "无名兔",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169ED-wide.webp",
       "iconImage": "/cosmetics/FBF169ED-small.webp",
@@ -317,7 +319,6 @@
     {
       "id": "Playful_Bunny_emblem",
       "title": "嬉游兔兔",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F21.webp",
       "iconImage": "/cosmetics/75977F21.webp",
@@ -328,7 +329,6 @@
     {
       "id": "yokai_of_Wrath_Appearance",
       "title": "怒之相妖怪",
-      "price": "1,500",
       "category": "毁灭者疾行者外壳",
       "coverImage": "/item-models/B9E85B32.webp",
       "iconImage": "/item-models/B9E85B32-small.webp",
@@ -340,7 +340,6 @@
     {
       "id": "The_posion_of_yokai",
       "title": "妖怪之毒",
-      "price": "600",
       "category": "铜斑蛇速射武器风格",
       "coverImage": "/item-models/CFF73F95.webp",
       "iconImage": "/item-models/CFF73F95-small.webp",
@@ -352,7 +351,6 @@
     {
       "id": "The_Heart_in_Bondage",
       "title": "束缚之心",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/9873658A.webp",
       "iconImage": "/item-models/9873658A-small.webp",
@@ -363,7 +361,6 @@
     {
       "id": "Angry_faced_yokai_Clan",
       "title": "怒之相妖怪氏族",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169E3-wide.webp",
       "iconImage": "/cosmetics/FBF169E3-small.webp",
@@ -375,7 +372,6 @@
     {
       "id": "hell_fire_emblem",
       "title": "地狱业火",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F2F.webp",
       "iconImage": "/cosmetics/75977F2F.webp",
@@ -386,8 +382,7 @@
     {
       "id": "Crush_the_coffin_v75",
       "title": "碾压棺椁",
-      "price": "600",
-      "category": "v75 SCAR武器风格",
+      "category": "V75 SCAR武器风格",
       "coverImage": "/item-models/29574D31.webp",
       "iconImage": "/item-models/29574D31-small.webp",
       "showroom": true,
@@ -398,7 +393,6 @@
     {
       "id": "Crush_the_coffin_HBR",
       "title": "碾压棺椁",
-      "price": "600",
       "category": "冲击重型突击步枪武器风格",
       "coverImage": "/item-models/2B32346F.webp",
       "iconImage": "/item-models/2B32346F-small.webp",
@@ -410,7 +404,6 @@
     {
       "id": "Crush_the_coffin_M77",
       "title": "碾压棺椁",
-      "price": "600",
       "category": "M77突击步枪武器风格",
       "coverImage": "/item-models/227879B0.webp",
       "iconImage": "/item-models/227879B0-small.webp",
@@ -422,7 +415,6 @@
     {
       "id": "Crush_the_coffin_overrun",
       "title": "碾压棺椁",
-      "price": "600",
       "category": "奔袭突击步枪武器风格",
       "coverImage": "/item-models/C4E8969F.webp",
       "iconImage": "/item-models/C4E8969F-small.webp",
@@ -434,7 +426,6 @@
     {
       "id": "igniter",
       "title": "点火器",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/9773641A.webp",
       "iconImage": "/item-models/9773641A-small.webp",
@@ -445,7 +436,6 @@
     {
       "id": "New_Dark_Cave_Assassin",
       "title": "新暗窟",
-      "price": "1,100",
       "category": "刺客疾行者外壳",
       "coverImage": "/item-models/B0C9FBD9.webp",
       "iconImage": "/item-models/B0C9FBD9-small.webp",
@@ -457,7 +447,6 @@
     {
       "id": "New_brain_domain_Recon",
       "title": "新脑域",
-      "price": "1,100",
       "category": "侦察疾行者外壳",
       "coverImage": "/item-models/D34B20FB.webp",
       "iconImage": "/item-models/D34B20FB-small.webp",
@@ -469,7 +458,6 @@
     {
       "id": "black_brain_domain",
       "title": "黑色脑域",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169EE-wide.webp",
       "iconImage": "/cosmetics/FBF169EE-small.webp",
@@ -481,7 +469,6 @@
     {
       "id": "New_brain_domain",
       "title": "新脑域",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F22.webp",
       "iconImage": "/cosmetics/75977F22.webp",
@@ -492,7 +479,6 @@
     {
       "id": "Dreaming_Spider",
       "title": "梦眠之蛛",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/9773641B.webp",
       "iconImage": "/item-models/9773641B-small.webp",
@@ -503,7 +489,6 @@
     {
       "id": "Alatavectus_demolition_HMG",
       "title": "阿拉塔 · 维克图斯",
-      "price": "600",
       "category": "爆破重机枪武器风格",
       "coverImage": "/item-models/BFE2ABED.webp",
       "iconImage": "/item-models/BFE2ABED-small.webp",
@@ -515,7 +500,6 @@
     {
       "id": "Alatavectus_conquest_LMG",
       "title": "阿拉塔 · 维克图斯",
-      "price": "600",
       "category": "征服轻机枪武器风格",
       "coverImage": "/item-models/32F01B3E.webp",
       "iconImage": "/item-models/32F01B3E-small.webp",
@@ -527,7 +511,6 @@
     {
       "id": "Alatavectus_retaliator_LMG",
       "title": "阿拉塔 · 维克图斯",
-      "price": "600",
       "category": "复仇者轻机枪武器风格",
       "coverImage": "/item-models/1422320A.webp",
       "iconImage": "/item-models/1422320A-small.webp",
@@ -539,7 +522,6 @@
     {
       "id": "Alatavectus_bully_SMG",
       "title": "阿拉塔 · 维克图斯",
-      "price": "600",
       "category": "恶霸冲锋枪武器风格",
       "coverImage": "/item-models/3BF163E6.webp",
       "iconImage": "/item-models/3BF163E6-small.webp",
@@ -551,7 +533,6 @@
     {
       "id": "Secondary_Secret_knife",
       "title": "次级秘奥",
-      "price": "800",
       "category": "多功能匕首武器风格",
       "coverImage": "/item-models/5FA2276A.webp",
       "iconImage": "/item-models/5FA2276A-small.webp",
@@ -563,7 +544,6 @@
     {
       "id": "Secondary_Secret_magnum",
       "title": "次级秘奥",
-      "price": "600",
       "category": "马格南巨级武器风格",
       "coverImage": "/item-models/2B88B647.webp",
       "iconImage": "/item-models/2B88B647-small.webp",
@@ -575,7 +555,6 @@
     {
       "id": "starlight_crown",
       "title": "星光之冠",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/98736584.webp",
       "iconImage": "/item-models/98736584-small.webp",
@@ -586,7 +565,6 @@
     {
       "id": "highest_arcane_V99",
       "title": "至高奥术",
-      "price": "600",
       "category": "V99聚能步枪武器风格",
       "coverImage": "/item-models/4A11B579.webp",
       "iconImage": "/item-models/4A11B579-small.webp",
@@ -598,7 +576,6 @@
     {
       "id": "Secondary_Secret_bully_SMG",
       "title": "次级秘奥",
-      "price": "600",
       "category": "恶霸冲锋枪武器风格",
       "coverImage": "/item-models/3BF163E5.webp",
       "iconImage": "/item-models/3BF163E5-small.webp",
@@ -610,7 +587,6 @@
     {
       "id": "Secondary_Secret_BRRT",
       "title": "次级秘奥",
-      "price": "600",
       "category": "BRRT冲锋枪武器风格",
       "coverImage": "/item-models/790EC141.webp",
       "iconImage": "/item-models/790EC141-small.webp",
@@ -622,7 +598,6 @@
     {
       "id": "Holy_Seal_triage",
       "title": "圣印",
-      "price": "1,500",
       "category": "救援疾行者外壳",
       "coverImage": "/item-models/503858CD.webp",
       "iconImage": "/item-models/503858CD-small.webp",
@@ -634,7 +609,6 @@
     {
       "id": "11th_Moon_Descendants",
       "title": "第11明月之裔",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FAF16878-wide.webp",
       "iconImage": "/cosmetics/FAF16878-small.webp",
@@ -646,7 +620,6 @@
     {
       "id": "Interstellar_Revenge_M1T",
       "title": "星际复仇",
-      "price": "600",
       "category": "风行者M1T武器风格",
       "coverImage": "/item-models/7C0AE607.webp",
       "iconImage": "/item-models/7C0AE607-small.webp",
@@ -658,7 +631,6 @@
     {
       "id": "Healing_Brilliance",
       "title": "治愈光辉",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/74977DB4.webp",
       "iconImage": "/cosmetics/74977DB4.webp",
@@ -669,7 +641,6 @@
     {
       "id": "Alatavectus_Recon",
       "title": "阿拉塔 · 维克图斯",
-      "price": "1,100",
       "category": "侦察疾行者外壳",
       "coverImage": "/item-models/D34B20FA.webp",
       "iconImage": "/item-models/D34B20FA-small.webp",
@@ -681,7 +652,6 @@
     {
       "id": "Alatavectus_V66",
       "title": "阿拉塔 · 维克图斯",
-      "price": "600",
       "category": "V66瞭望武器风格",
       "coverImage": "/item-models/A09DBD26.webp",
       "iconImage": "/item-models/A09DBD26-small.webp",
@@ -693,7 +663,6 @@
     {
       "id": "Broken_blade",
       "title": "断绝锋刃",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/9873658F.webp",
       "iconImage": "/item-models/9873658F-small.webp",
@@ -704,7 +673,6 @@
     {
       "id": "precious_clothes",
       "title": "珍慕之裳",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169E9-wide.webp",
       "iconImage": "/cosmetics/FBF169E9-small.webp",
@@ -716,7 +684,6 @@
     {
       "id": "No_edge_no_blade",
       "title": "无边不刃",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F25.webp",
       "iconImage": "/cosmetics/75977F25.webp",
@@ -727,7 +694,6 @@
     {
       "id": "Holy_talisman_Assassin",
       "title": "圣符",
-      "price": "1,100",
       "category": "刺客疾行者外壳",
       "coverImage": "/item-models/B0C9FBDA.webp",
       "iconImage": "/item-models/B0C9FBDA-small.webp",
@@ -739,7 +705,6 @@
     {
       "id": "Holy_talisman_extension_ARES",
       "title": "圣符延伸",
-      "price": "600",
       "category": "ARES电磁炮武器风格",
       "coverImage": "/item-models/FD03ADF4.webp",
       "iconImage": "/item-models/FD03ADF4-small.webp",
@@ -751,7 +716,6 @@
     {
       "id": "Starlight_Jar",
       "title": "星光之瓮",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/98736585.webp",
       "iconImage": "/item-models/98736585-small.webp",
@@ -762,7 +726,6 @@
     {
       "id": "The_Offspring_of_the_Sixth_Red_Sun",
       "title": "第6红日之裔",
-      "price": "200",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169E2-wide.webp",
       "iconImage": "/cosmetics/FBF169E2-small.webp",
@@ -774,7 +737,6 @@
     {
       "id": "Radiant_brilliance",
       "title": "盛放光辉",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F2E.webp",
       "iconImage": "/cosmetics/75977F2E.webp",
@@ -785,7 +747,6 @@
     {
       "id": "Devouring_celestial_bodies_[356]",
       "title": "噬星体[356]",
-      "price": "1,100",
       "category": "救援疾行者外壳",
       "coverImage": "/item-models/503858CE.webp",
       "iconImage": "/item-models/503858CE-small.webp",
@@ -797,7 +758,6 @@
     {
       "id": "Five_point_star_chain",
       "title": "五点星链",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/98736589.webp",
       "iconImage": "/item-models/98736589-small.webp",
@@ -808,7 +768,6 @@
     {
       "id": "Star_Map",
       "title": "星图[937]",
-      "price": "600",
       "category": "马格南巨级武器风格",
       "coverImage": "/item-models/2B88B644.webp",
       "iconImage": "/item-models/2B88B644-small.webp",
@@ -820,7 +779,6 @@
     {
       "id": "Orbital_loop",
       "title": "轨道回环",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169EF-wide.webp",
       "iconImage": "/cosmetics/FBF169EF-small.webp",
@@ -832,7 +790,6 @@
     {
       "id": "Planetary_Center",
       "title": "行星中心",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F23.webp",
       "iconImage": "/cosmetics/75977F23.webp",
@@ -843,7 +800,6 @@
     {
       "id": "The_will_of_yokai",
       "title": "妖怪之意",
-      "price": "600",
       "category": "多功能匕首武器风格",
       "coverImage": "/item-models/5FA22769.webp",
       "iconImage": "/item-models/5FA22769-small.webp",
@@ -855,7 +811,6 @@
     {
       "id": "The_pain_of_yokai",
       "title": "妖怪之痛",
-      "price": "600",
       "category": "复仇者轻机枪武器风格",
       "coverImage": "/item-models/1422320B.webp",
       "iconImage": "/item-models/1422320B-small.webp",
@@ -867,7 +822,6 @@
     {
       "id": "The_teeth_of_yokai",
       "title": "妖怪之牙",
-      "price": "600",
       "category": "双击重型战斗步枪武器风格",
       "coverImage": "/item-models/DA7BAF95.webp",
       "iconImage": "/item-models/DA7BAF95-small.webp",
@@ -879,7 +833,6 @@
     {
       "id": "The_paw_of_yokai",
       "title": "妖怪之爪",
-      "price": "600",
       "category": "米斯利亚2442武器风格",
       "coverImage": "/item-models/DBE9DC58.webp",
       "iconImage": "/item-models/DBE9DC58-small.webp",
@@ -891,7 +844,6 @@
     {
       "id": "The_rage_of_yokai",
       "title": "妖怪之怒",
-      "price": "600",
       "category": "BRRT冲锋枪武器风格",
       "coverImage": "/item-models/790EC142.webp",
       "iconImage": "/item-models/790EC142-small.webp",
@@ -903,7 +855,6 @@
     {
       "id": "The_yokai_of_fire_and_car",
       "title": "火之车妖怪",
-      "price": "1,500",
       "category": "盗贼疾行者外壳",
       "coverImage": "/item-models/1A1FF138.webp",
       "iconImage": "/item-models/1A1FF138-small.webp",
@@ -915,7 +866,6 @@
     {
       "id": "hell_fire",
       "title": "地狱业火",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/9873658B.webp",
       "iconImage": "/item-models/9873658B-small.webp",
@@ -926,7 +876,6 @@
     {
       "id": "The_tart_of_yokai",
       "title": "妖怪之挞",
-      "price": "600",
       "category": "V00 ZEUS电磁炮武器风格",
       "coverImage": "/item-models/3BC26890.webp",
       "iconImage": "/item-models/3BC26890-small.webp",
@@ -938,7 +887,6 @@
     {
       "id": "Fire_car_yokai_clan",
       "title": "火之车妖怪氏族",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169EC-wide.webp",
       "iconImage": "/cosmetics/FBF169EC-small.webp",
@@ -950,7 +898,6 @@
     {
       "id": "Ghostly_smile",
       "title": "鬼面微笑",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F20.webp",
       "iconImage": "/cosmetics/75977F20.webp",
@@ -961,7 +908,6 @@
     {
       "id": "white_rabbit_recon",
       "title": "白兔",
-      "price": "1,100",
       "category": "侦察疾行者外壳",
       "coverImage": "/item-models/D34B20F9.webp",
       "iconImage": "/item-models/D34B20F9-small.webp",
@@ -973,7 +919,6 @@
     {
       "id": "Crazy_Rabbit",
       "title": "狂徒兔兔",
-      "price": "600",
       "category": "复仇者轻机枪武器风格",
       "coverImage": "/item-models/14223209.webp",
       "iconImage": "/item-models/14223209-small.webp",
@@ -985,7 +930,6 @@
     {
       "id": "Innocence",
       "title": "无邪",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/9873658C.webp",
       "iconImage": "/item-models/9873658C-small.webp",
@@ -996,7 +940,6 @@
     {
       "id": "Battlefield_Mastery",
       "title": "纵横战场",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169EA-wide.webp",
       "iconImage": "/cosmetics/FBF169EA-small.webp",
@@ -1008,7 +951,6 @@
     {
       "id": "winking_eye",
       "title": "眨眨眼",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F26.webp",
       "iconImage": "/cosmetics/75977F26.webp",
@@ -1019,7 +961,6 @@
     {
       "id": "Playful_Bunny_iron_scout_rifle",
       "title": "嬉游兔兔",
-      "price": "600",
       "category": "铁律精密步枪武器风格",
       "coverImage": "/item-models/93285F7C.webp",
       "iconImage": "/item-models/93285F7C-small.webp",
@@ -1031,7 +972,6 @@
     {
       "id": "Playful_Bunny_repeater",
       "title": "嬉游兔兔",
-      "price": "600",
       "category": "连击者重型精密步枪武器风格",
       "coverImage": "/item-models/EE3CB24B.webp",
       "iconImage": "/item-models/EE3CB24B-small.webp",
@@ -1043,7 +983,6 @@
     {
       "id": "Playful_Bunny_carry_V99",
       "title": "嬉游兔兔",
-      "price": "600",
       "category": "V99聚能步枪武器风格",
       "coverImage": "/item-models/4A11B57A.webp",
       "iconImage": "/item-models/4A11B57A-small.webp",
@@ -1055,7 +994,6 @@
     {
       "id": "Playful_Bunny_far_range",
       "title": "嬉游兔兔",
-      "price": "600",
       "category": "远征武器风格",
       "coverImage": "/item-models/4153DCE5.webp",
       "iconImage": "/item-models/4153DCE5-small.webp",
@@ -1067,7 +1005,6 @@
     {
       "id": "Playful_Bunny_boundary",
       "title": "嬉游兔兔",
-      "price": "600",
       "category": "边界武器风格",
       "coverImage": "/item-models/F51DA3AA.webp",
       "iconImage": "/item-models/F51DA3AA-small.webp",
@@ -1079,7 +1016,6 @@
     {
       "id": "Retro_Remix_sentinal",
       "title": "复古_混音",
-      "price": "1,100",
       "category": "哨兵疾行者外壳",
       "coverImage": "/item-models/20B0D696.webp",
       "iconImage": "/item-models/20B0D696-small.webp",
@@ -1091,7 +1027,6 @@
     {
       "id": "cube",
       "title": "立方体",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/9873658E.webp",
       "iconImage": "/item-models/9873658E-small.webp",
@@ -1102,7 +1037,6 @@
     {
       "id": "Retro_Remix_V22",
       "title": "复古_混音",
-      "price": "600",
       "category": "V22伏特放射器武器风格",
       "coverImage": "/item-models/B3319BBC.webp",
       "iconImage": "/item-models/B3319BBC-small.webp",
@@ -1114,7 +1048,6 @@
     {
       "id": "Style_Task",
       "title": "风格任务",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/FBF169E8-wide.webp",
       "iconImage": "/cosmetics/FBF169E8-small.webp",
@@ -1126,7 +1059,6 @@
     {
       "id": "Retro_Remix_emblem",
       "title": "复古_混音",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/75977F24.webp",
       "iconImage": "/cosmetics/75977F24.webp",
@@ -1137,7 +1069,6 @@
     {
       "id": "Retro_Remix_V00",
       "title": "复古_混音",
-      "price": "600",
       "category": "V00 ZEUS电磁炮武器风格",
       "coverImage": "/item-models/3BC26893.webp",
       "iconImage": "/item-models/3BC26893-small.webp",
@@ -1149,7 +1080,6 @@
     {
       "id": "Acid_Etched_Abyss_emblem",
       "title": "酸蚀深渊",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/ABF5ABDC.webp",
       "iconImage": "/cosmetics/ABF5ABDC.webp",
@@ -1160,7 +1090,6 @@
     {
       "id": "Retro_Remix_V85",
       "title": "复古_混音",
-      "price": "600",
       "category": "V85断路器武器风格",
       "coverImage": "/item-models/A4ED791B.webp",
       "iconImage": "/item-models/A4ED791B-small.webp",
@@ -1172,7 +1101,6 @@
     {
       "id": "Retro_Remix_WSTR",
       "title": "复古_混音",
-      "price": "600",
       "category": "WSTR战斗霰弹枪武器风格",
       "coverImage": "/item-models/C6F56FCC.webp",
       "iconImage": "/item-models/C6F56FCC-small.webp",
@@ -1184,7 +1112,6 @@
     {
       "id": "Retro_Remix_2442",
       "title": "复古_混音",
-      "price": "600",
       "category": "米斯利亚2442武器风格",
       "coverImage": "/item-models/DBE9DC5B.webp",
       "iconImage": "/item-models/DBE9DC5B-small.webp",
@@ -1196,7 +1123,6 @@
     {
       "id": "Retro_Remix_copperhead",
       "title": "复古_混音",
-      "price": "600",
       "category": "铜斑蛇速射武器风格",
       "coverImage": "/item-models/CFF73F96.webp",
       "iconImage": "/item-models/CFF73F96-small.webp",
@@ -1208,7 +1134,6 @@
     {
       "id": "Alatavectus_assassin",
       "title": "阿拉塔 · 维克图斯",
-      "price": "1,500",
       "category": "刺客疾行者外壳",
       "coverImage": "/item-models/8CAE6677.webp",
       "iconImage": "/item-models/8CAE6677-small.webp",
@@ -1220,7 +1145,6 @@
     {
       "id": "Vectus_Talisman",
       "title": "维克图斯护符",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/8868949D.webp",
       "iconImage": "/item-models/8868949D-small.webp",
@@ -1231,7 +1155,6 @@
     {
       "id": "arachne_flag",
       "title": "阿拉克尼旗帜",
-      "price": "200",
       "category": "档案背景",
       "coverImage": "/cosmetics/0A4B1F2B-wide.webp",
       "iconImage": "/cosmetics/0A4B1F2B-small.webp",
@@ -1243,7 +1166,6 @@
     {
       "id": "arachne_emblem",
       "title": "阿拉克尼印章",
-      "price": "100",
       "category": "档案徽标",
       "coverImage": "/cosmetics/ABF5ABDF.webp",
       "iconImage": "/cosmetics/ABF5ABDF.webp",
@@ -1254,7 +1176,6 @@
     {
       "id": "Acid_Etched_Abyss_thief",
       "title": "酸蚀深渊",
-      "price": "1,100",
       "category": "盗贼疾行者外壳",
       "coverImage": "/item-models/03365E92.webp",
       "iconImage": "/item-models/03365E92-small.webp",
@@ -1266,7 +1187,6 @@
     {
       "id": "Acid_Etched_Abyss_M1T",
       "title": "酸蚀深渊",
-      "price": "600",
       "category": "风行者M1T武器风格",
       "coverImage": "/item-models/CB7BD3A7.webp",
       "iconImage": "/item-models/CB7BD3A7-small.webp",
@@ -1279,7 +1199,6 @@
     {
       "id": "Sputtering_acid",
       "title": "溅射酸液",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/8868949E.webp",
       "iconImage": "/item-models/8868949E-small.webp",
@@ -1290,7 +1209,6 @@
     {
       "id": "Acid_Etched_Abyss_card",
       "title": "酸蚀深渊",
-      "price": "100",
       "category": "档案背景",
       "coverImage": "/cosmetics/0A4B1F28-wide.webp",
       "iconImage": "/cosmetics/0A4B1F28-small.webp",
@@ -1302,7 +1220,6 @@
     {
       "id": "Brutal_Deterrence_riot",
       "title": "残酷威慑",
-      "price": "500",
       "category": "暴徒疾行者外壳",
       "coverImage": "/item-models/AA3783FD.webp",
       "iconImage": "/item-models/AA3783FD-small.webp",
@@ -1314,7 +1231,6 @@
     {
       "id": "Brutal_Deterrence_br33",
       "title": "残酷威慑",
-      "price": "500",
       "category": "BR33连发步枪武器风格",
       "coverImage": "/item-models/AEA8DE76.webp",
       "iconImage": "/item-models/AEA8DE76-small.webp",
@@ -1326,7 +1242,6 @@
     {
       "id": "Vector_Block",
       "title": "矢量方块",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/07B39D35.webp",
       "iconImage": "/item-models/07B39D35-small.webp",
@@ -1337,7 +1252,6 @@
     {
       "id": "Brutal_Deterrence_overrun",
       "title": "残酷威慑",
-      "price": "500",
       "category": "奔袭突击步枪武器风格",
       "coverImage": "/item-models/6B498CDA.webp",
       "iconImage": "/item-models/6B498CDA-small.webp",
@@ -1349,7 +1263,6 @@
     {
       "id": "Dexterous_Harvester_thief",
       "title": "灵巧收割者",
-      "price": "500",
       "category": "盗贼疾行者外壳",
       "coverImage": "/item-models/A6B7EBC5.webp",
       "iconImage": "/item-models/A6B7EBC5-small.webp",
@@ -1361,7 +1274,6 @@
     {
       "id": "exit_strategy",
       "title": "退出策略",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/06B39B4B.webp",
       "iconImage": "/item-models/06B39B4B-small.webp",
@@ -1372,7 +1284,6 @@
     {
       "id": "Newly_Cast_Winter_demolition_HMG",
       "title": "新铸寒冬",
-      "price": "500",
       "category": "爆破重机枪武器风格",
       "coverImage": "/item-models/603F85EB.webp",
       "iconImage": "/item-models/603F85EB-small.webp",
@@ -1384,7 +1295,6 @@
     {
       "id": "Mist_Assassin_shell",
       "title": "迷雾杀机",
-      "price": "500",
       "category": "刺客疾行者外壳",
       "coverImage": "/item-models/B9ABFFAC.webp",
       "iconImage": "/item-models/B9ABFFAC-small.webp",
@@ -1396,7 +1306,6 @@
     {
       "id": "Dexterous_Harvester_conquest_LMG",
       "title": "灵巧收割者",
-      "price": "500",
       "category": "征服轻机枪武器风格",
       "coverImage": "/item-models/B9F46CF4.webp",
       "iconImage": "/item-models/B9F46CF4-small.webp",
@@ -1408,7 +1317,6 @@
     {
       "id": "dimensionality_reduction_strike",
       "title": "降维打击",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/06B39B4A.webp",
       "iconImage": "/item-models/06B39B4A-small.webp",
@@ -1419,7 +1327,6 @@
     {
       "id": "Mist_Assassin_impact",
       "title": "迷雾杀机",
-      "price": "500",
       "category": "冲击重型突击步枪武器风格",
       "coverImage": "/item-models/9FF03365.webp",
       "iconImage": "/item-models/9FF03365-small.webp",
@@ -1431,7 +1338,6 @@
     {
       "id": "Mist_Assassin_magnum",
       "title": "迷雾杀机",
-      "price": "500",
       "category": "马格南巨级武器风格",
       "coverImage": "/item-models/4C0B77BA.webp",
       "iconImage": "/item-models/4C0B77BA-small.webp",
@@ -1443,7 +1349,6 @@
     {
       "id": "solo_crusher_riot",
       "title": "独行粉碎者",
-      "price": "500",
       "category": "暴徒疾行者外壳",
       "coverImage": "/item-models/AA3783FF.webp",
       "iconImage": "/item-models/AA3783FF-small.webp",
@@ -1455,7 +1360,6 @@
     {
       "id": "solo_crusher_2442",
       "title": "独行粉碎者",
-      "price": "500",
       "category": "米斯利亚2442武器风格",
       "coverImage": "/item-models/8068D185.webp",
       "iconImage": "/item-models/8068D185-small.webp",
@@ -1467,7 +1371,6 @@
     {
       "id": "solo_crusher_knife",
       "title": "独行粉碎者",
-      "price": "800",
       "category": "多功能匕首武器风格",
       "coverImage": "/item-models/5730D151.webp",
       "iconImage": "/item-models/5730D151-small.webp",
@@ -1479,7 +1382,6 @@
     {
       "id": "face_centered_cubic",
       "title": "定心立方",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/07B39D30.webp",
       "iconImage": "/item-models/07B39D30-small.webp",
@@ -1490,7 +1392,6 @@
     {
       "id": "Invasion_Protocol_thief",
       "title": "入侵协议",
-      "price": "500",
       "category": "盗贼疾行者外壳",
       "coverImage": "/item-models/A6B7EBC6.webp",
       "iconImage": "/item-models/A6B7EBC6-small.webp",
@@ -1502,7 +1403,6 @@
     {
       "id": "Invasion_Protocol_knife",
       "title": "入侵协议",
-      "price": "800",
       "category": "多功能匕首武器风格",
       "coverImage": "/item-models/5730D152.webp",
       "iconImage": "/item-models/5730D152-small.webp",
@@ -1514,7 +1414,6 @@
     {
       "id": "Dont_slack_off",
       "title": "\"别松懈。\"",
-      "price": "600",
       "category": "BRRT冲锋枪武器风格",
       "coverImage": "/item-models/58F3CC8A.webp",
       "iconImage": "/item-models/58F3CC8A-small.webp",
@@ -1526,7 +1425,6 @@
     {
       "id": "Invasion_Protocol_Charm",
       "title": "入侵协议",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/06B39B43.webp",
       "iconImage": "/item-models/06B39B43-small.webp",
@@ -1537,7 +1435,6 @@
     {
       "id": "Azure_Sky_triage",
       "title": "青冥",
-      "price": "500",
       "category": "救援疾行者外壳",
       "coverImage": "/item-models/792F4913.webp",
       "iconImage": "/item-models/792F4913-small.webp",
@@ -1549,7 +1446,6 @@
     {
       "id": "Azure_Sky_ARES",
       "title": "青冥",
-      "price": "600",
       "category": "ARES电磁炮武器风格",
       "coverImage": "/item-models/21EE1222.webp",
       "iconImage": "/item-models/21EE1222-small.webp",
@@ -1561,7 +1457,6 @@
     {
       "id": "Azure_Sky_knife",
       "title": "青冥",
-      "price": "800",
       "category": "多功能匕首武器风格",
       "coverImage": "/item-models/5730D153.webp",
       "iconImage": "/item-models/5730D153-small.webp",
@@ -1573,7 +1468,6 @@
     {
       "id": "Multiple_Labels_4l",
       "title": "多重标记4I",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/07B39D34.webp",
       "iconImage": "/item-models/07B39D34-small.webp",
@@ -1584,7 +1478,6 @@
     {
       "id": "Carbon_Bloom_recon",
       "title": "碳素绽放",
-      "price": "500",
       "category": "侦察疾行者外壳",
       "coverImage": "/item-models/5C2DEDCC.webp",
       "iconImage": "/item-models/5C2DEDCC-small.webp",
@@ -1596,7 +1489,6 @@
     {
       "id": "Carbon_Bloom_knife",
       "title": "碳素绽放",
-      "price": "800",
       "category": "多功能匕首武器风格",
       "coverImage": "/item-models/5730D154.webp",
       "iconImage": "/item-models/5730D154-small.webp",
@@ -1608,7 +1500,6 @@
     {
       "id": "Carbon_Bloom_M77",
       "title": "碳素绽放",
-      "price": "600",
       "category": "M77突击步枪武器风格",
       "coverImage": "/item-models/EE39D6F6.webp",
       "iconImage": "/item-models/EE39D6F6-small.webp",
@@ -1620,7 +1511,6 @@
     {
       "id": "Signal_focusing",
       "title": "信号聚焦",
-      "price": "600",
       "category": "武器挂件",
       "coverImage": "/item-models/07B39D37.webp",
       "iconImage": "/item-models/07B39D37-small.webp",
@@ -1631,7 +1521,6 @@
     {
       "id": "Azazel_assassin",
       "title": "阿撒兹勒",
-      "price": "500",
       "category": "刺客疾行者外壳",
       "coverImage": "/item-models/B9ABFFAF.webp",
       "iconImage": "/item-models/B9ABFFAF-small.webp",
@@ -1643,7 +1532,6 @@
     {
       "id": "Azazel_boundary",
       "title": "阿撒兹勒",
-      "price": "600",
       "category": "边界武器风格",
       "coverImage": "/item-models/635D22A6.webp",
       "iconImage": "/item-models/635D22A6-small.webp",
@@ -1655,7 +1543,6 @@
     {
       "id": "Azazel_knife",
       "title": "阿撒兹勒",
-      "price": "800",
       "category": "多功能匕首武器风格",
       "coverImage": "/item-models/5730D155.webp",
       "iconImage": "/item-models/5730D155-small.webp",
@@ -1667,7 +1554,6 @@
     {
       "id": "recycle",
       "title": "回收",
-      "price": "200",
       "category": "武器挂件",
       "coverImage": "/item-models/07B39D31.webp",
       "iconImage": "/item-models/07B39D31-small.webp",
@@ -1678,7 +1564,6 @@
     {
       "id": "speeding_TSL_triage",
       "title": "超速-TSL",
-      "price": "1,120",
       "category": "救援疾行者外壳",
       "coverImage": "/item-models/792F4910.webp",
       "iconImage": "/item-models/792F4910-small.webp",
@@ -1690,7 +1575,6 @@
     {
       "id": "Type7_0",
       "title": "类型7.0",
-      "price": "210",
       "category": "武器挂件",
       "coverImage": "/item-models/06B39B47.webp",
       "iconImage": "/item-models/06B39B47-small.webp",
@@ -1701,7 +1585,6 @@
     {
       "id": "speeding_TSL_far_range",
       "title": "超速-TSL",
-      "price": "540",
       "category": "远征武器风格",
       "coverImage": "/item-models/D7FD9049.webp",
       "iconImage": "/item-models/D7FD9049-small.webp",
@@ -1713,7 +1596,6 @@
     {
       "id": "speeding_TSL_card",
       "title": "超速-TSL",
-      "price": "120",
       "category": "档案背景",
       "coverImage": "/cosmetics/06496067-wide.webp",
       "iconImage": "/cosmetics/06496067-small.webp",
@@ -1725,7 +1607,6 @@
     {
       "id": "Distortion_synchronization",
       "title": "畸变.同步",
-      "price": "110",
       "category": "档案徽标",
       "coverImage": "/cosmetics/C532ADAF.webp",
       "iconImage": "/cosmetics/C532ADAF.webp",
@@ -1736,7 +1617,6 @@
     {
       "id": "Luxury_palace_recon",
       "title": "豪华宫殿",
-      "price": "1,120",
       "category": "侦察疾行者外壳",
       "coverImage": "/item-models/5C2DEDCF.webp",
       "iconImage": "/item-models/5C2DEDCF-small.webp",
@@ -1748,7 +1628,6 @@
     {
       "id": "Luxury_palace_CE",
       "title": "豪华宫殿",
-      "price": "540",
       "category": "近战战术手枪武器风格",
       "coverImage": "/item-models/2027255D.webp",
       "iconImage": "/item-models/2027255D-small.webp",
@@ -1760,7 +1639,6 @@
     {
       "id": "black_bird",
       "title": "布莱克伯德",
-      "price": "210",
       "category": "武器挂件",
       "coverImage": "/item-models/06B39B44.webp",
       "iconImage": "/item-models/06B39B44-small.webp",
@@ -1771,7 +1649,6 @@
     {
       "id": "Luxury_palace_card",
       "title": "豪华宫殿",
-      "price": "120",
       "category": "档案背景",
       "coverImage": "/cosmetics/06496064-wide.webp",
       "iconImage": "/cosmetics/06496064-small.webp",
@@ -1783,7 +1660,6 @@
     {
       "id": "tatical_R8",
       "title": "R8战术",
-      "price": "110",
       "category": "档案徽标",
       "coverImage": "/cosmetics/C532ADAC.webp",
       "iconImage": "/cosmetics/C532ADAC.webp",
@@ -1794,7 +1670,6 @@
     {
       "id": "Cyber_Red_Blade_destroyer",
       "title": "赛博红刃",
-      "price": "1,120",
       "category": "毁灭者疾行者外壳",
       "coverImage": "/item-models/75C43BA4.webp",
       "iconImage": "/item-models/75C43BA4-small.webp",
@@ -1806,7 +1681,6 @@
     {
       "id": "Cyber_Red_Blade_retaliator_LMG",
       "title": "赛博红刃",
-      "price": "540",
       "category": "复仇者轻机枪武器风格",
       "coverImage": "/item-models/15E22ADB.webp",
       "iconImage": "/item-models/15E22ADB-small.webp",
@@ -1818,7 +1692,6 @@
     {
       "id": "blood_cube",
       "title": "血立方",
-      "price": "210",
       "category": "武器挂件",
       "coverImage": "/item-models/07B39D36.webp",
       "iconImage": "/item-models/07B39D36-small.webp",
@@ -1829,7 +1702,6 @@
     {
       "id": "Cyber_Red_Blade_card",
       "title": "赛博红刃",
-      "price": "120",
       "category": "档案背景",
       "coverImage": "/cosmetics/06496063-wide.webp",
       "iconImage": "/cosmetics/06496063-small.webp",
@@ -1841,7 +1713,6 @@
     {
       "id": "universal_constant",
       "title": "普适常数",
-      "price": "110",
       "category": "档案徽标",
       "coverImage": "/cosmetics/C532ADAB.webp",
       "iconImage": "/cosmetics/C532ADAB.webp",
@@ -1852,7 +1723,6 @@
     {
       "id": "white_rabbit_thief",
       "title": "白兔",
-      "price": "1,120",
       "category": "盗贼疾行者外壳",
       "coverImage": "/item-models/A6B7EBC7.webp",
       "iconImage": "/item-models/A6B7EBC7-small.webp",
@@ -1864,7 +1734,6 @@
     {
       "id": "pink_mist",
       "title": "粉色迷雾",
-      "price": "540",
       "category": "双击重型战斗步枪武器风格",
       "coverImage": "/item-models/605F3AE5.webp",
       "iconImage": "/item-models/605F3AE5-small.webp",
@@ -1876,7 +1745,6 @@
     {
       "id": "rabbits_foot_charm",
       "title": "幸运兔脚",
-      "price": "210",
       "category": "武器挂件",
       "coverImage": "/item-models/06B39B41.webp",
       "iconImage": "/item-models/06B39B41-small.webp",
@@ -1887,7 +1755,6 @@
     {
       "id": "white_rabbit_card",
       "title": "白兔",
-      "price": "120",
       "category": "档案背景",
       "coverImage": "/cosmetics/06496061-wide.webp",
       "iconImage": "/cosmetics/06496061-small.webp",
@@ -1899,7 +1766,6 @@
     {
       "id": "lucky_star",
       "title": "幸运星",
-      "price": "120",
       "category": "档案徽标",
       "coverImage": "/cosmetics/C532ADA9.webp",
       "iconImage": "/cosmetics/C532ADA9.webp",
@@ -1910,7 +1776,6 @@
     {
       "id": "Crush_the_coffin_riot",
       "title": "碾压棺椁",
-      "price": "1,120",
       "category": "暴徒疾行者外壳",
       "coverImage": "/item-models/AA3783FE.webp",
       "iconImage": "/item-models/AA3783FE-small.webp",
@@ -1922,7 +1787,6 @@
     {
       "id": "Synchronous_channel",
       "title": "同步通道",
-      "price": "210",
       "category": "武器挂件",
       "coverImage": "/item-models/06B39B46.webp",
       "iconImage": "/item-models/06B39B46-small.webp",
@@ -1933,7 +1797,6 @@
     {
       "id": "Crush_the_coffin_BRRT",
       "title": "碾压棺椁",
-      "price": "540",
       "category": "BRRT冲锋枪武器风格",
       "coverImage": "/item-models/58F3CC89.webp",
       "iconImage": "/item-models/58F3CC89-small.webp",
@@ -1945,7 +1808,6 @@
     {
       "id": "Crush_the_coffin_card",
       "title": "碾压棺椁",
-      "price": "120",
       "category": "档案背景",
       "coverImage": "/cosmetics/06496066-wide.webp",
       "iconImage": "/cosmetics/06496066-small.webp",
@@ -1957,7 +1819,6 @@
     {
       "id": "Coin_Synthesis",
       "title": "铸币钥匙",
-      "price": "110",
       "category": "档案徽标",
       "coverImage": "/cosmetics/C532ADAE.webp",
       "iconImage": "/cosmetics/C532ADAE.webp",
@@ -1968,7 +1829,6 @@
     {
       "id": "prototype_synthesis_assassin",
       "title": "原型合成",
-      "price": "1,120",
       "category": "刺客疾行者外壳",
       "coverImage": "/item-models/B9ABFFAE.webp",
       "iconImage": "/item-models/B9ABFFAE-small.webp",
@@ -1980,7 +1840,6 @@
     {
       "id": "prototype_synthesis_overrun",
       "title": "原型合成",
-      "price": "540",
       "category": "奔袭突击步枪武器风格",
       "coverImage": "/item-models/6B498CD9.webp",
       "iconImage": "/item-models/6B498CD9-small.webp",
@@ -1992,7 +1851,6 @@
     {
       "id": "Prototype_sequencer",
       "title": "原型测序仪",
-      "price": "210",
       "category": "武器挂件",
       "coverImage": "/item-models/06B39B40.webp",
       "iconImage": "/item-models/06B39B40-small.webp",
@@ -2003,7 +1861,6 @@
     {
       "id": "prototype_synthesis_card",
       "title": "原型合成",
-      "price": "120",
       "category": "档案背景",
       "coverImage": "/cosmetics/06496060-wide.webp",
       "iconImage": "/cosmetics/06496060-small.webp",
@@ -2015,7 +1872,6 @@
     {
       "id": "operational_metrics",
       "title": "运行指标",
-      "price": "110",
       "category": "档案徽标",
       "coverImage": "/cosmetics/C532ADA8.webp",
       "iconImage": "/cosmetics/C532ADA8.webp",
@@ -2026,7 +1882,6 @@
     {
       "id": "cosmetic_233D2C9E",
       "title": "妖怪之担",
-      "price": "",
       "category": "背包外观",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_233D2C9E.md",
@@ -2037,7 +1892,6 @@
     {
       "id": "cosmetic_06B39B45",
       "title": "危险代币",
-      "price": "",
       "category": "武器挂件",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_06B39B45.md",
@@ -2048,7 +1902,6 @@
     {
       "id": "cosmetic_FBAE4CD2",
       "title": "赛贝之冠",
-      "price": "",
       "category": "武器挂件",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD2.md",
@@ -2059,7 +1912,6 @@
     {
       "id": "cosmetic_FBAE4CD1",
       "title": "狐步日蚀",
-      "price": "",
       "category": "武器挂件",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD1.md",
@@ -2070,7 +1922,6 @@
     {
       "id": "cosmetic_FBAE4CD0",
       "title": "_陷阱颚.复合体",
-      "price": "",
       "category": "武器挂件",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD0.md",
@@ -2081,7 +1932,6 @@
     {
       "id": "cosmetic_FBAE4CD7",
       "title": "宇宙爆发",
-      "price": "",
       "category": "武器挂件",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD7.md",
@@ -2092,7 +1942,6 @@
     {
       "id": "cosmetic_FBAE4CD6",
       "title": "阿尔法狼军旗",
-      "price": "",
       "category": "武器挂件",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD6.md",
@@ -2103,7 +1952,6 @@
     {
       "id": "cosmetic_FBAE4CD5",
       "title": "备用瞄具",
-      "price": "",
       "category": "武器挂件",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD5.md",
@@ -2114,7 +1962,6 @@
     {
       "id": "cosmetic_FBAE4CD4",
       "title": "月神蛾",
-      "price": "",
       "category": "武器挂件",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_FBAE4CD4.md",
@@ -2125,7 +1972,6 @@
     {
       "id": "cosmetic_863AEB93",
       "title": "白兔V2",
-      "price": "",
       "category": "暴徒疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_863AEB93.md",
@@ -2137,7 +1983,6 @@
     {
       "id": "cosmetic_FA7225E7",
       "title": "腐蚀摇篮曲",
-      "price": "",
       "category": "暴徒疾行者外壳",
       "rarity": "尊享",
       "bodyFile": "/store/content/docs/store/items/cosmetic_FA7225E7.md",
@@ -2149,7 +1994,6 @@
     {
       "id": "cosmetic_ECEA087C",
       "title": "endoFLEX",
-      "price": "",
       "category": "救援疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_ECEA087C.md",
@@ -2161,7 +2005,6 @@
     {
       "id": "cosmetic_57CAD550",
       "title": "赛贝掠夺",
-      "price": "",
       "category": "毁灭者疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_57CAD550.md",
@@ -2173,7 +2016,6 @@
     {
       "id": "cosmetic_57CAD553",
       "title": "阿尔法狼",
-      "price": "",
       "category": "毁灭者疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_57CAD553.md",
@@ -2185,7 +2027,6 @@
     {
       "id": "cosmetic_60A4F0BE",
       "title": "猩红猎手",
-      "price": "",
       "category": "刺客疾行者外壳",
       "rarity": "尊享",
       "bodyFile": "/store/content/docs/store/items/cosmetic_60A4F0BE.md",
@@ -2197,7 +2038,6 @@
     {
       "id": "cosmetic_A2DB54FA",
       "title": "阿尔法狐步",
-      "price": "",
       "category": "盗贼疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_A2DB54FA.md",
@@ -2209,7 +2049,6 @@
     {
       "id": "cosmetic_3D0EE215",
       "title": "富克伦-R01",
-      "price": "",
       "category": "鲁克疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_3D0EE215.md",
@@ -2221,7 +2060,6 @@
     {
       "id": "cosmetic_2AC3F1D1",
       "title": "貘妖",
-      "price": "",
       "category": "哨兵疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_2AC3F1D1.md",
@@ -2233,7 +2071,6 @@
     {
       "id": "cosmetic_2AC3F1D2",
       "title": "阿拉塔·维克图斯",
-      "price": "",
       "category": "哨兵疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_2AC3F1D2.md",
@@ -2245,7 +2082,6 @@
     {
       "id": "cosmetic_04FD46FB",
       "title": "富克伦-B01",
-      "price": "",
       "category": "毕肖疾行者外壳",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_04FD46FB.md",
@@ -2257,7 +2093,6 @@
     {
       "id": "cosmetic_5730D156",
       "title": "赛博红刃",
-      "price": "",
       "category": "多功能匕首武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_5730D156.md",
@@ -2269,7 +2104,6 @@
     {
       "id": "cosmetic_6F114FD3",
       "title": "无需造势",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6F114FD3.md",
@@ -2280,7 +2114,6 @@
     {
       "id": "cosmetic_6F114FD0",
       "title": "软柿子",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6F114FD0.md",
@@ -2291,7 +2124,6 @@
     {
       "id": "cosmetic_6F114FD1",
       "title": "神经红线",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6F114FD1.md",
@@ -2302,7 +2134,6 @@
     {
       "id": "cosmetic_6F114FD6",
       "title": "危险逼近",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6F114FD6.md",
@@ -2313,7 +2144,6 @@
     {
       "id": "cosmetic_EA4C1F36",
       "title": "阿拉克尼印记",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_EA4C1F36.md",
@@ -2324,7 +2154,6 @@
     {
       "id": "cosmetic_C19ED2F7",
       "title": "第八臂",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_C19ED2F7.md",
@@ -2335,7 +2164,6 @@
     {
       "id": "cosmetic_C19ED2F1",
       "title": "轨道态势",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_C19ED2F1.md",
@@ -2346,7 +2174,6 @@
     {
       "id": "cosmetic_C19ED2FC",
       "title": "VII",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_C19ED2FC.md",
@@ -2357,7 +2184,6 @@
     {
       "id": "cosmetic_C09ED101",
       "title": "阿拉塔·维克图斯",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_C09ED101.md",
@@ -2368,7 +2194,6 @@
     {
       "id": "cosmetic_C09ED106",
       "title": "无限",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_C09ED106.md",
@@ -2379,7 +2204,6 @@
     {
       "id": "cosmetic_6CF2F73A",
       "title": "赛贝标记",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73A.md",
@@ -2390,7 +2214,6 @@
     {
       "id": "cosmetic_6CF2F739",
       "title": "赛贝掠夺",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F739.md",
@@ -2401,7 +2224,6 @@
     {
       "id": "cosmetic_6CF2F738",
       "title": "单位：K9",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F738.md",
@@ -2412,7 +2234,6 @@
     {
       "id": "cosmetic_6CF2F73F",
       "title": "妖怪面具",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73F.md",
@@ -2423,7 +2244,6 @@
     {
       "id": "cosmetic_6CF2F73E",
       "title": "狂野之庭",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73E.md",
@@ -2434,7 +2254,6 @@
     {
       "id": "cosmetic_6CF2F73D",
       "title": "X光头骨",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73D.md",
@@ -2445,7 +2264,6 @@
     {
       "id": "cosmetic_6CF2F73C",
       "title": "endoMORPHOSIS",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F73C.md",
@@ -2456,7 +2274,6 @@
     {
       "id": "cosmetic_6CF2F733",
       "title": "_幽灵.pfp",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F733.md",
@@ -2467,7 +2284,6 @@
     {
       "id": "cosmetic_6CF2F732",
       "title": "_镀金狞笑.sml",
-      "price": "",
       "category": "武器贴纸",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6CF2F732.md",
@@ -2478,7 +2294,6 @@
     {
       "id": "cosmetic_E914934C",
       "title": "赛贝旗帜",
-      "price": "",
       "category": "档案背景",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_E914934C.md",
@@ -2490,7 +2305,6 @@
     {
       "id": "cosmetic_E914934F",
       "title": "富克伦崛起",
-      "price": "",
       "category": "档案背景",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_E914934F.md",
@@ -2502,7 +2316,6 @@
     {
       "id": "cosmetic_217A9CF4",
       "title": "赛贝凝视",
-      "price": "",
       "category": "档案徽标",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_217A9CF4.md",
@@ -2513,7 +2326,6 @@
     {
       "id": "cosmetic_217A9CF7",
       "title": "富克伦获取",
-      "price": "",
       "category": "档案徽标",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_217A9CF7.md",
@@ -2524,7 +2336,6 @@
     {
       "id": "cosmetic_CBFBF70B",
       "title": "暮光狩猎",
-      "price": "",
       "category": "V75 SCAR武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_CBFBF70B.md",
@@ -2536,7 +2347,6 @@
     {
       "id": "cosmetic_CB45E1C9",
       "title": "endoWEAVE[冲击]",
-      "price": "",
       "category": "冲击重型突击步枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_CB45E1C9.md",
@@ -2548,7 +2358,6 @@
     {
       "id": "cosmetic_7E06B97D",
       "title": "_无情.exe",
-      "price": "",
       "category": "复仇者轻机枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_7E06B97D.md",
@@ -2560,7 +2369,6 @@
     {
       "id": "cosmetic_93CB99BA",
       "title": "_派对.strtr",
-      "price": "",
       "category": "征服轻机枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_93CB99BA.md",
@@ -2572,7 +2380,6 @@
     {
       "id": "cosmetic_93CB99B9",
       "title": "赛贝征服",
-      "price": "",
       "category": "征服轻机枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_93CB99B9.md",
@@ -2584,7 +2391,6 @@
     {
       "id": "cosmetic_DA5323BD",
       "title": "_强烈节拍.exe",
-      "price": "",
       "category": "爆破重机枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_DA5323BD.md",
@@ -2596,7 +2402,6 @@
     {
       "id": "cosmetic_3115AC52",
       "title": "阿拉塔·维克图斯",
-      "price": "",
       "category": "BR33连发步枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_3115AC52.md",
@@ -2608,7 +2413,6 @@
     {
       "id": "cosmetic_3115AC51",
       "title": "妖怪之军",
-      "price": "",
       "category": "BR33连发步枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_3115AC51.md",
@@ -2620,7 +2424,6 @@
     {
       "id": "cosmetic_C8CFDDE4",
       "title": "危害复合体",
-      "price": "",
       "category": "V11重拳武器风格",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_C8CFDDE4.md",
@@ -2632,7 +2435,6 @@
     {
       "id": "cosmetic_EF6F6DF1",
       "title": "暮光之嚎",
-      "price": "",
       "category": "V85断路器武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_EF6F6DF1.md",
@@ -2644,7 +2446,6 @@
     {
       "id": "cosmetic_37A1FF69",
       "title": "暮光突击",
-      "price": "",
       "category": "米斯利亚2442武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_37A1FF69.md",
@@ -2656,7 +2457,6 @@
     {
       "id": "cosmetic_572F7ABE",
       "title": "_派对开场",
-      "price": "",
       "category": "WSTR战斗霰弹枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_572F7ABE.md",
@@ -2668,7 +2468,6 @@
     {
       "id": "cosmetic_572F7ABC",
       "title": "暮光游行",
-      "price": "",
       "category": "WSTR战斗霰弹枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_572F7ABC.md",
@@ -2680,7 +2479,6 @@
     {
       "id": "cosmetic_6C0F3A79",
       "title": "endoWEAVE[远征]",
-      "price": "",
       "category": "远征武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6C0F3A79.md",
@@ -2692,7 +2490,6 @@
     {
       "id": "cosmetic_6C0F3A7A",
       "title": "高级战斗终结者",
-      "price": "",
       "category": "远征武器风格",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_6C0F3A7A.md",
@@ -2704,7 +2501,6 @@
     {
       "id": "cosmetic_2A4C895E",
       "title": "endoWEAVE[聚能]",
-      "price": "",
       "category": "V99聚能步枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_2A4C895E.md",
@@ -2716,7 +2512,6 @@
     {
       "id": "cosmetic_2A4C895D",
       "title": "高级战斗发射器",
-      "price": "",
       "category": "V99聚能步枪武器风格",
       "rarity": "豪华",
       "bodyFile": "/store/content/docs/store/items/cosmetic_2A4C895D.md",
@@ -2728,7 +2523,6 @@
     {
       "id": "cosmetic_88D3488E",
       "title": "endoWEAVE[边界]",
-      "price": "",
       "category": "边界武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_88D3488E.md",
@@ -2740,7 +2534,6 @@
     {
       "id": "cosmetic_B8CC878E",
       "title": "危害复合体",
-      "price": "",
       "category": "恶霸冲锋枪武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_B8CC878E.md",
@@ -2752,7 +2545,6 @@
     {
       "id": "cosmetic_85CB29CA",
       "title": "暮光饥饿",
-      "price": "",
       "category": "铜斑蛇速射武器风格",
       "rarity": "卓越",
       "bodyFile": "/store/content/docs/store/items/cosmetic_85CB29CA.md",
@@ -2760,128 +2552,6 @@
       "detailImage": "/item-models/85CB29CA.webp",
       "iconImage": "/item-models/85CB29CA-small.webp",
       "showroom": true
-    }
-  ],
-  "bundles": [
-    {
-      "id": "Crush_the_coffin_vandal",
-      "title": "碾压棺椁",
-      "category": "暴徒背包",
-      "price": "1,400",
-      "featured": true,
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/bundles/Crush_the_coffin_vandal_bundle/Crush_the_coffin_vandal.webp",
-      "bodyFile": "/store/content/docs/store/bundles/Crush_the_coffin_vandal_bundle/Crush_the_coffin_vandal.md",
-      "itemIds": [
-        "Crush_the_coffin_riot",
-        "Crush_the_coffin_BRRT",
-        "Synchronous_channel",
-        "Crush_the_coffin_card",
-        "Coin_Synthesis"
-      ]
-    },
-    {
-      "id": "Alatavectus_Triage_bundle",
-      "title": "阿拉塔 · 维克图斯[救援]",
-      "category": "救援背包",
-      "price": "1,500",
-      "featured": false,
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/bundles/Alatavectus_Triage_bundle/Alatavectus_Triage_bundle.webp",
-      "bodyFile": "/store/content/docs/store/bundles/Alatavectus_Triage_bundle/Alatavectus_Triage_bundle.md",
-      "itemIds": [
-        "Alatavectus_Triage",
-        "Alatavectus_Double_Tap",
-        "Alatavectus_Repeater",
-        "Ebony_shroud",
-        "Blade_of_Fusion"
-      ]
-    },
-    {
-      "id": "ENDOFLEX_Thief_bundle",
-      "title": "ENDOFLEX[盗贼]",
-      "category": "盗贼背包",
-      "price": "1,400",
-      "featured": false,
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/bundles/ENDOFLEX_Thief_bundle/ENDOFLEX_Thief_bundle_cover.webp",
-      "bodyFile": "/store/content/docs/store/bundles/ENDOFLEX_Thief_bundle/ENDOFLEX_Thief_bundle.md",
-      "itemIds": [
-        "ENDOFLEX_Thief",
-        "ENDOWEAVE_V66",
-        "ENDOWEAVE_pendant",
-        "X_ray_eye"
-      ]
-    },
-    {
-      "id": "Fuchen_D01_Destroyer_bundle",
-      "title": "富克伦-D01",
-      "category": "毁灭者背包",
-      "price": "1,500",
-      "featured": false,
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/bundles/Fuchen_D01_Destroyer_bundle/Fuchen_D01_Destroyer_bundle_cover.webp",
-      "bodyFile": "/store/content/docs/store/bundles/Fuchen_D01_Destroyer_bundle/Fuchen_D01_Destroyer_bundle.md",
-      "itemIds": [
-        "Fuchen_D01_Destroyer",
-        "Advanced_Combat_Artillery",
-        "Security_label",
-        "Fuchen_flight"
-      ]
-    },
-    {
-      "id": "white_rabbit_recon_bundle",
-      "title": "白兔[侦察]",
-      "category": "侦察背包",
-      "price": "1,600",
-      "featured": false,
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/bundles/white_rabbit_recon_bundle/white_rabbit_recon_bundle_cover.webp",
-      "bodyFile": "/store/content/docs/store/bundles/white_rabbit_recon_bundle/white_rabbit_recon_bundle.md",
-      "itemIds": [
-        "white_rabbit_recon",
-        "Crazy_Rabbit",
-        "Innocence",
-        "white_rabbit_recon_bundle_Unrestrained",
-        "Battlefield_Mastery",
-        "winking_eye"
-      ]
-    },
-    {
-      "id": "Retro_Remix_sentinal_bundle",
-      "title": "复古_混音",
-      "category": "哨兵背包",
-      "price": "1,600",
-      "featured": false,
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/bundles/Retro_Remix_sentinal_bundle/Retro_Remix_sentinal_bundle_cover.webp",
-      "bodyFile": "/store/content/docs/store/bundles/Retro_Remix_sentinal_bundle/Retro_Remix_sentinal_bundle.md",
-      "itemIds": [
-        "Retro_Remix_sentinal",
-        "Retro_Remix_V22",
-        "cube",
-        "Retro_Remix_sentinal_bundle_gear_structure",
-        "Style_Task",
-        "Retro_Remix_emblem"
-      ]
-    },
-    {
-      "id": "Holy_talisman_Assassin_bundle",
-      "title": "圣符",
-      "category": "刺客背包",
-      "price": "1,900",
-      "featured": false,
-      "imageFit": "contain",
-      "coverImage": "/store/content/docs/store/bundles/Holy_talisman_Assassin_bundle/Holy_talisman_Assassin_bundle_cover.webp",
-      "bodyFile": "/store/content/docs/store/bundles/Holy_talisman_Assassin_bundle/Holy_talisman_Assassin_bundle.md",
-      "itemIds": [
-        "Holy_talisman_Assassin",
-        "Holy_talisman_extension_ARES",
-        "Starlight_Jar",
-        "X",
-        "The_Offspring_of_the_Sixth_Red_Sun",
-        "Radiant_brilliance"
-      ]
     }
   ]
 }

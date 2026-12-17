@@ -27,8 +27,9 @@ const atlas = JSON.parse(await fs.readFile(path.join(sourceDir, 'map/atlas/zones
 const factionData = JSON.parse(await fs.readFile(path.join(sourceDir, 'factions/data.json'), 'utf8'));
 const factionArt = new Set([...Object.values(factionData.materials), ...Object.values(factionData.rewardImages)]);
 // Keep the original screenshots available in source, but only ship the artwork
-// referenced by live archive modules, including nested logs and bundle covers.
+// referenced by live archive modules, including nested logs.
 const archiveArt = new Set();
+const storeDocs = new Set();
 for (const model of Object.values(itemModels)) {
   archiveArt.add('/item-models/' + model + '.webp');
   archiveArt.add('/item-models/' + model + '-small.webp');
@@ -37,13 +38,15 @@ for (const section of ['marathon-lore', 'store']) {
   const dir = path.join(sourceDir, section, 'content/modules');
   for (const file of await fs.readdir(dir)) {
     if (!file.endsWith('.json')) continue;
-    JSON.parse(await fs.readFile(path.join(dir, file), 'utf8'), (_, value) => {
+    JSON.parse(await fs.readFile(path.join(dir, file), 'utf8'), (key, value) => {
+      if (section === 'store' && key === 'bodyFile') storeDocs.add(value);
       if (typeof value === 'string' && value.endsWith('.webp')) archiveArt.add(value);
       return value;
     });
   }
 }
 const SOURCE_ONLY_PATHS = new Set([
+  'images/laxury_coin.svg',
   'factions/factions', // 第二赛季手工配置
   // 经典终端使用独立的文本和插图，整页截图、原始包和维护文件留在源码中。
   'Classic-marathon/M3/M3.zip',
@@ -69,6 +72,7 @@ await fs.cp(sourceDir, publicDir, {
     const name = path.basename(file);
     const relative = path.relative(sourceDir, file).replaceAll(path.sep, '/');
     if (SOURCE_ONLY_PATHS.has(relative)) return false;
+    if (relative.startsWith('store/content/docs/') && name.endsWith('.md') && !storeDocs.has('/' + relative)) return false;
     // Retain the old 2D sources for comparison without shipping the old tiles or scripts.
     if (relative.startsWith('map/') && !/^map\/(?:index\.html$|atlas(?:\/|$))/.test(relative)) return false;
     // Only publish cost and reward thumbnails used by the current upgrade tree.

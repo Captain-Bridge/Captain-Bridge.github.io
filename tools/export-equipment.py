@@ -203,6 +203,27 @@ def mod_rank(config):
     return u16(config, pointer(config, 216) + 4)
 
 
+def perk_rows(config):
+    return [48 + u16(config, p) * 40 for p in arrays(config, 0x8080924C, 24)]
+
+
+def traits(dump, config, owner=None):
+    """只读本条配置直接引用的具名特性。不同品质的同名配件可能有不同说明。"""
+    result = []
+    for row in perk_rows(config):
+        name = dump.text(dump.perks, row + 8)
+        effect = dump.text(dump.perks, row + 16)
+        if not name and not effect:
+            continue
+        if not name or not effect:
+            raise ValueError(f'特性文本不完整 {row}')
+        trait = dict(name=name, effect=effect)
+        if owner:
+            trait['owner'] = owner
+        result.append(trait)
+    return result
+
+
 def unique_rank(code, mods):
     # 用物品哈希区分同名的独特/死斗版本。两个例外及交叉核对来源见 README。
     if code == 'BA191C63':  # 偏锋 LS
@@ -251,21 +272,23 @@ def release(dump, build):
 def built_in(dump, weapon, fixed, manifest):
     """只投影当前武器确认具有的专属效果，不创建单独的配件条目。"""
     expected = manifest['fixedEffects'].get(weapon, [])
-    effects = []
+    effects, extra = [], []
     for code, ui, config in fixed:
         if code not in expected:
             continue
         parts = [(dump.text(ui, 196), dump.text(ui, 224))]
         if u16(ui, 212) == 110:
-            perks = [48 + u16(config, p) * 40 for p in arrays(config, 0x8080924C, 24)]
+            perks = perk_rows(config)
             if len(perks) == 2:
                 parts.append((dump.text(dump.perks, perks[1] + 8), dump.text(dump.perks, perks[1] + 16)))
+        else:
+            extra.extend(traits(dump, config, owner=parts[0][0]))
         if not all(name and effect for name, effect in parts):
             raise ValueError(f'专属效果缺少文本 {weapon} / {code}')
         effects.append(parts)
     if len(effects) != len(expected):
         raise ValueError(f'预装引用有变动 {weapon}')
-    return effects
+    return effects, extra
 
 
 def mod_panels(entries, configs, pools, panel):
@@ -298,6 +321,7 @@ def export(dump, build, models=None):
     tiers = dict(zip((1015, 1014, 1010, 1016, 1013), (panel.ranks[i] for i in range(4, 9))))
     tiers.update({1011: '特殊', 1012: '基础型', 1018: '独特武器', 1017: '弹药受限'})
     entries, frames, pools = [], {}, {}
+    muzzle = set()
     selected = {}
     for i, (code, ui, config) in dump.items.items():
         field = pointer(ui, 136)
@@ -312,7 +336,9 @@ def export(dump, build, models=None):
         if code not in allowed:
             continue
         kind = KINDS[slot]
-        name, effect, about = [dump.text(ui, pos) for pos in (196, 224, 240)]
+        name = dump.text(ui, 196)
+        description = (ui, 224)
+        extra_traits = []
         attrs = attributes(config)
         tier, = [tiers[tag_id] for tag_id in tags if tag_id in tiers]
         currency, price = struct.unpack_from('<If', config, pointer(config, 160))
@@ -322,6 +348,7 @@ def export(dump, build, models=None):
                      tier=tier, credits=round(price))
         icon = u16(ui, 212)
         if kind == 'weapon':
+            extra_traits = traits(dump, config)
             category = next((dump.types[t] for t in tags if 499 <= t <= 509), '近战武器')
             if slot == 69:
                 entry['ammo'] = next(dump.types[t] for t in tags if 69 <= t <= 75)
@@ -352,7 +379,9 @@ def export(dump, build, models=None):
             if fixed:
                 if preset:
                     entry['preset'] = preset
-                if effects := built_in(dump, code, fixed, manifest):
+                effects, fixed_traits = built_in(dump, code, fixed, manifest)
+                extra_traits.extend(fixed_traits)
+                if effects:
                     entry['builtIn'] = effects
             else:
                 for j, members, extra, _ in sockets:
@@ -361,27 +390,31 @@ def export(dump, build, models=None):
                     eligible = [dump.items[n][0] for n in members + extra
                                 if n in selected and selected[n][0] == 68 and dump.items[n][0] in allowed]
                     if eligible:
+                        # 在槽位表中用同一插槽的本地化键确认枪口，不能只看配件图标。
+                        if dump.strings(7).get(u32(dump.slots, 48 + 72 * j + 68)) == '枪口':
+                            muzzle.update(eligible)
                         extras = [dump.items[n][0] for n in extra if n in selected and dump.items[n][0] in eligible]
                         key = '-'.join([str(j), *extras])
                         if pools.setdefault(key, eligible) != eligible:
                             raise ValueError(f'同一插槽存在不同的配件集合 {key}')
                         entry.setdefault('pools', []).append(key)
-            if about and effect in about:
-                effect = about
-            elif about and 1017 not in tags:
+            about = dump.text(ui, 240)
+            if about and dump.text(*description) in about:
+                description = (ui, 240)
+            elif about:
                 entry['lore'] = about
             if slot == 8:
                 entry['note'] = '游戏内只提供近战条目的说明，未列出独立属性点。'
         elif kind == 'mod':
             entry['tier'] = panel.ranks[mod_rank(config)]
             category = MOD_TYPES[icon]
+            extra_traits = traits(dump, config)
             entry['icon'] = dump.sprite(icon)
         elif kind == 'implant':
             category = PARTS[icon]
-            if not effect:
-                offsets = [48 + u16(config, p) * 40 for p in arrays(config, 0x8080924C, 24)]
-                perk, = [p for p in offsets if dump.text(dump.perks, p + 8) == name]
-                effect = dump.text(dump.perks, perk + 16)
+            if not dump.text(*description):
+                perk, = [p for p in perk_rows(config) if dump.text(dump.perks, p + 8) == name]
+                description = (dump.perks, perk + 16)
                 perk_icon = u16(dump.perks, perk + 24)
                 if perk_icon != 65535:
                     icon = perk_icon
@@ -397,7 +430,7 @@ def export(dump, build, models=None):
                     raise ValueError(f'分级属性重复 {code}')
                 else:
                     attrs.update(bonus)
-            if name == '幽灵护甲' and attrs.get(49) == 4 and '+3护盾栏' in effect:
+            if name == '幽灵护甲' and attrs.get(49) == 4 and '+3护盾栏' in dump.text(*description):
                 entry['note'] = '游戏内效果原文写明增加 3 个护盾栏。内部护盾等级与栏数不能直接换算。'
         else:
             pos, = arrays(config, 0x808092B4, 8)
@@ -410,13 +443,17 @@ def export(dump, build, models=None):
             required = '需要' + category + '外壳' if bound else '任意疾行者'
             if required not in dump.strings(u32(ui, 196)).values() or dump.adjustments(group, rank) != {}:
                 raise ValueError(f'请复核核心 {code} 的外壳或新增的分级点数')
-        entry.update(type=category, effect=effect)
+        # 简中和英文必须使用同一条引用，不能借用同名装备或相似效果的译文。
+        effect = dump.text(*description)
+        entry.update(type=category, effect=effect, effectEn=dump.text(*description, english=True))
+        if extra_traits:
+            entry['traits'] = extra_traits
         if kind in ('core', 'implant') and (count := effect_count(effect)):
             entry['count'] = count
         values = dump.values(attrs, kind == 'weapon')
         if values:
             entry['stats'] = values
-        if not all((name, entry['en'], effect, category)):
+        if not all((name, entry['en'], effect, entry['effectEn'], category)):
             raise ValueError(f'条目信息不完整 {code}')
         entries.append(entry)
 
@@ -427,6 +464,12 @@ def export(dump, build, models=None):
     mods = {item['id'] for item in entries if item['kind'] == 'mod'}
     if mods != {code for members in pools.values() for code in members} or not used <= mods:
         raise ValueError('模组池或预装项有无效引用')
+    # 伏特接口图标 111 也用于枪管。按已核对的装配槽区分，保留图鉴原有的筛选分组。
+    for item in entries:
+        if item['id'] in muzzle and item['type'] == '弹膛':
+            if not item['name'].endswith('枪管') or not item['en'].endswith(' Barrel'):
+                raise ValueError(f'需复核枪口配件类型 {item["id"]}')
+            item['type'] = '枪管'
     if not set(groups['standardPresets']) <= used:
         raise ValueError('配件与现行武器的预装关联不符')
     exclusive = {code for codes in manifest['fixedEffects'].values() for code in codes}
@@ -468,7 +511,7 @@ def main():
         image.save(previews / (key + '.webp'), quality=93, method=5)
         image.thumbnail((208, 120), Image.Resampling.LANCZOS)
         image.save(previews / (key + '-small.webp'), quality=91, method=5)
-    (args.out / 'equipment.json').write_text(text, encoding='utf8')
+    (args.out / 'equipment.json').write_text(text, encoding='utf8', newline='\n')
     parts = [len(group) for group in models.assemblies.values()]
     print(f'{len(entries)} 条装备，{len(client.images)} 张图标，{len(data["frames"])} 个系列模型，'
           f'其中 {sum(bool(n) for n in parts)} 个系列共合成 {sum(parts)} 个默认部件。')

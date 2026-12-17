@@ -65,12 +65,15 @@ class MaterialRenderer(Models):
         fmt = ushort(data, 4)
         if fmt in (98, 99):
             return super().pixels(key)
-        if fmt != 72:
+        # BC1 UNORM carries packed channels, BC1 sRGB carries color. BC4 masks
+        # are returned in the red component of the decoder's BGRA output.
+        if fmt not in (71, 72, 80):
             raise ValueError(f'未识别的材料贴图 {key} / {fmt}')
         width, height = ushort(data, 34), ushort(data, 36)
         large = tag(data, 60)
         payload = self.dump.read(self.dump.buffers[key] if large == 'FFFFFFFF' else large)
-        bgra = texture2ddecoder.decode_bc1(payload, width, height)
+        decoder = texture2ddecoder.decode_bc4 if fmt == 80 else texture2ddecoder.decode_bc1
+        bgra = decoder(payload, width, height)
         return np.frombuffer(bgra, np.uint8).reshape(height, width, 4)
 
     def inputs(self, material):
