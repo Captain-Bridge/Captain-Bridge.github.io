@@ -245,6 +245,8 @@
   "外壳": "Shell",
   "加成目录": "Boost catalog",
   "点击品质加入或切换": "Select a rarity to add or switch",
+  "悬停或点按虚线词条查看说明": "Hover over or tap an underlined term for details",
+  "悬停或点按虚线词条查看说明。部分物品可跳转至百科，弹药和属性可筛选相关装备。": "Hover over or tap an underlined term for details. Some items link to the archive. Ammo and stat links filter the gear list.",
   "配装预览": "Build preview",
   "叠加同款加成可升阶。此预览最多可加入": "Stack matching boosts to rank up. Add up to",
   "项。": " boosts.",

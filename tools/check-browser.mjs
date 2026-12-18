@@ -1221,6 +1221,12 @@ try {
             if (results().length !== 1 || el('.gear-price').textContent !== '125–12,000' || !fits()) return 'Implant price range failed';
             el('.gear-row').click();
             if (location.hash !== '#7ED391CE' || tierNames() !== '标准,强化,豪华,卓越,尊享') return 'Implant default tier failed';
+            const toxin = [...document.querySelectorAll('.gear-effect .term-trigger')].find(t => t.textContent === '毒素');
+            toxin?.click();
+            if (!toxin || el('#term-card').hidden || !el('#term-description').textContent.includes('护盾') ||
+                !el('.term-actions a')?.pathname.endsWith('/mechanical_package/') || location.hash !== '#7ED391CE') return 'Incorrect implant term card';
+            el('.term-head button').click();
+            if (!el('#term-card').hidden || document.activeElement !== toxin) return 'Closing a term lost focus';
             if (!el('.gear-photo').src.includes('/item-models/')) return 'Implant model missing';
             el('[data-zoom]').click();
             if (!el('#gear-viewer').open || el('#gear-viewer img').src !== el('.gear-photo').src ||
@@ -1283,6 +1289,24 @@ try {
             })()`);
             if (!readyImages) errors.push('Flash Boosts catalog thumbnails failed to load');
           }
+          await search('轻型子弹');
+          if (!await evaluate("document.querySelector('.boost-effect .term-trigger')?.textContent === '轻型弹药'")) {
+            errors.push('Light Rounds alias did not match the localized ammo name');
+          }
+          await search('急救能量针');
+          const termError = await evaluate(`(() => {
+            const el = selector => document.querySelector(selector);
+            const battery = el('.boost-effect .term-trigger');
+            if (battery?.textContent !== '护盾电池') return 'Shield Charge term missing';
+            battery.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse' }));
+            if (el('#term-card').hidden || !el('.term-actions a')?.pathname.endsWith('/shield_battery/')) return 'Incorrect Shield Charge destination';
+            battery.click();
+            if (el('#term-card').hidden || el('#boost-build-count').textContent !== '0 / 6') return 'Term click changed the build';
+            document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+            if (!el('#term-card').hidden) return 'Escape did not dismiss the definition';
+            return '';
+          })()`);
+          if (termError) errors.push(termError);
           await search('撕裂弹药');
           if (!await evaluate("document.querySelectorAll('.boost-card').length === 1 && document.querySelector('.boost-card h3').textContent === '裂片弹'")) {
             errors.push('Flash Boosts search omitted the original translation alias');

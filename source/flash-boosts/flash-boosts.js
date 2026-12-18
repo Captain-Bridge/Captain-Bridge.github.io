@@ -1,3 +1,9 @@
+import { createGlossary } from '/js/term-cards.mjs';
+import { gameTerms } from '/js/game-terms.mjs';
+
+const glossary = createGlossary(gameTerms);
+const closeTerm = glossary.bind(document.getElementById('boost-workspace'));
+
 const LANGS = {
   cn: {
     locale: 'zh-CN', title: '远征闪刷加成', intro: '查效果、看升阶数值，提前规划远征配装。',
@@ -7,7 +13,7 @@ const LANGS = {
     effects: '配装效果', viewEffects: '查看配装效果',
     empty: '从目录添加加成，开始规划你的配装。', noMatch: '没有符合条件的加成。试试其他关键词或重置筛选。',
     add: '加入配装', added: '查看已加入的加成', full: '配装预览已满，请先移除一项。', count: (found, total) => `${found} / ${total} 项`,
-    chooseTier: '点击品质加入或切换', shellTarget: (shell) => `${shell}外壳`,
+    chooseTier: '点击品质加入或切换', termHint: '悬停或点按虚线词条查看说明', shellTarget: (shell) => `${shell}外壳`,
     conflict: '配装包含不同外壳的专属加成。游戏中只有与你当前外壳相符的加成才会生效。',
     slot: '槽位', rankUp: '升一阶', rankDown: '降一阶', remove: '移除',
     share: '复制配装链接', copied: '链接已复制', manual: '请复制下方的配装链接。', clear: '清空',
@@ -30,7 +36,7 @@ const LANGS = {
     effects: '配裝效果', viewEffects: '查看配裝效果',
     empty: '從目錄加入加成，開始規劃你的配裝。', noMatch: '找不到符合條件的加成。請試試其他關鍵字或重設篩選。',
     add: '加入配裝', added: '查看已加入的加成', full: '配裝預覽已滿，請先移除一項。', count: (found, total) => `${found} / ${total} 項`,
-    chooseTier: '點選品質加入或切換', shellTarget: (shell) => `${shell}軀殼`,
+    chooseTier: '點選品質加入或切換', termHint: '將游標移到虛線詞條上或點按以查看說明', shellTarget: (shell) => `${shell}軀殼`,
     conflict: '配裝包含不同軀殼的專屬加成。遊戲中只有符合目前軀殼的加成才會生效。',
     slot: '欄位', rankUp: '升一階', rankDown: '降一階', remove: '移除',
     share: '複製配裝連結', copied: '連結已複製', manual: '請複製下方的配裝連結。', clear: '清空',
@@ -53,7 +59,7 @@ const LANGS = {
     effects: 'Build effects', viewEffects: 'View build effects',
     empty: 'Add a boost from the catalog to start your build.', noMatch: 'No boosts match. Try a different search or reset the filters.',
     add: 'Add to build', added: 'View in build', full: 'The build is full. Remove a boost first.', count: (found, total) => `${found} / ${total} boosts`,
-    chooseTier: 'Select a tier to add or switch', shellTarget: (shell) => `${shell} shell`,
+    chooseTier: 'Select a tier to add or switch', termHint: 'Hover over or tap an underlined term for details', shellTarget: (shell) => `${shell} shell`,
     conflict: 'This build includes boosts for different shells. Only boosts compatible with your current shell take effect in-game.',
     slot: 'Slot', rankUp: 'Increase tier', rankDown: 'Decrease tier', remove: 'Remove',
     share: 'Copy build link', copied: 'Link copied', manual: 'Copy the build link below.', clear: 'Clear',
@@ -231,7 +237,7 @@ function renderCard(boost, copy, lazy) {
         </div>
         ${boostImage(boost, lazy)}
       </div>
-      <p class="boost-effect">${escape(boost.effect[lang])}</p>
+      <p class="boost-effect">${glossary.annotate(boost.effect[lang], lang)}</p>
       ${requirements.length ? `<p class="boost-requirements">${requirements.map(escape).join(' · ')}</p>` : ''}
       <div class="boost-tier-picker" role="group" aria-label="${escape(`${copy.chooseTier} · ${name}`)}">
         ${boost.stats.length === 1 ? `<span class="boost-stat-label">${escape(boost.stats[0].label[lang])}</span>` : ''}
@@ -244,6 +250,7 @@ function renderCard(boost, copy, lazy) {
 }
 
 function renderCatalog() {
+  closeTerm();
   const copy = LANGS[state.lang];
   const words = normalize(state.query).trim().split(/\s+/).filter(Boolean);
   const matches = boosts.filter((boost) => {
@@ -266,7 +273,7 @@ function renderEffectSummary({ boost, copies, tier, name }, copy) {
   const stats = boost.stats.filter((stat) => stat.values[copies - 1] != null);
   return `<li class="boost-effect-summary" data-tier="${tier}">
       <div class="boost-effect-heading">${boostImage(boost)}<strong>${escape(name)}</strong><span class="boost-tier">${copy.tiers[tier]}</span></div>
-      <p>${escape(boost.effect[lang])}</p>
+      <p>${glossary.annotate(boost.effect[lang], lang)}</p>
       ${stats.length ? `<dl>${stats.map((stat) => `<div><dt>${escape(stat.label[lang])}</dt><dd>${escape(statValue(stat, copies - 1, lang))}</dd></div>`).join('')}</dl>` : ''}
       ${requirements.length ? `<small>${requirements.map(escape).join(' · ')}</small>` : ''}
     </li>`;
@@ -288,7 +295,7 @@ function renderBuildEffects(entries, copy) {
   }
   get('effect-list').innerHTML = [...groups.values()].map(({ title, entries: members }) => `
     <section class="boost-effect-group">
-      <h4>${escape(title)}</h4>
+      <h4>${glossary.annotate(title, state.lang)}</h4>
       <ul>${members.map((entry) => renderEffectSummary(entry, copy)).join('')}</ul>
     </section>`).join('');
 }
@@ -359,7 +366,7 @@ async function loadCatalog() {
       ]);
       return [boost.slug, normalize([
         ...Object.values(boost.name), ...Object.values(boost.effect), ...(boost.aliases || []),
-        boost.slug, boost.id, ...labels,
+        boost.slug, boost.id, ...labels, ...glossary.keywords(boost.effect.cn, 'cn'),
       ].join(' '))];
     }));
     readLocation();

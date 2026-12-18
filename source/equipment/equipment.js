@@ -1,6 +1,8 @@
 import { escapeHtml as esc } from '/js/archive-markdown.mjs';
 import { directoryRows, equipmentDirectory, implantKey, modKey, modLevel, modName, quality } from './archive-equipment.mjs';
 import { itemModels } from './item-models.mjs';
+import { createGlossary } from '/js/term-cards.mjs';
+import { equipmentTerms } from './gear-terms.mjs';
 
 const byId = id => document.getElementById(id);
 const app = byId('gear-app');
@@ -14,6 +16,9 @@ const facets = { weapon: '武器类型', implant: '植入部位', core: '适用�
 const grades = ['基础型', '独特武器', '弹药受限', '标准', '强化', '豪华', '卓越', '尊享', '秘藏', '特殊'];
 const icons = '/marathon-lore/assets/images/icons/';
 const previewVersion = new URL(import.meta.url).search;
+const language = document.documentElement.lang === 'en' ? 'en' : 'cn';
+let glossary, closeTerm;
+const explain = (text, lang = language) => glossary.annotate(text, lang);
 function modelImage(item, small = false) {
   const frame = catalog.frames[item.frame];
   const key = frame?.model || itemModels[item.id];
@@ -26,14 +31,20 @@ const unit = name => name === '精准伤害' ? '×' : catalog.units[name] || '';
 const normalize = value => value.normalize('NFKC').toLowerCase().replace(/[\s-]/g, '');
 const price = item => item.credits.toLocaleString('zh-CN');
 const label = item => item.kind === 'core' && item.shell ? item.type + '外壳' : item.type;
-const address = item => location.pathname + location.search + (item ? '#' + item.id : '');
+function address(item) {
+  const url = new URL(location.href);
+  for (const [key, field] of [['ammo', 'query'], ['type', 'type'], ['stat', 'query']]) {
+    if (kind !== linkedFilter?.kind || url.searchParams.get(key) !== controls[field].value) url.searchParams.delete(key);
+  }
+  return url.pathname + url.search + (item ? '#' + item.id : '');
+}
 const requested = () => index.get(location.hash.slice(1).toUpperCase());
 const index = new Map();
 const members = new Map();
 const duplicateLabels = new Set();
 const search = new Map();
 const numberedMods = new Map();
-let catalog, directory, kind, matches, current;
+let catalog, directory, kind, matches, current, linkedFilter;
 const rowKey = item => [item.kind, item.name, item.tier, subtitle(item)].join('/');
 function searchTerms(query) {
   // 完整名称优先精确匹配，避免搜索 I 时把 II 和 III 一起选中。
@@ -114,10 +125,11 @@ function row(variants, position, rows) {
 function renderList() {
   const { query, type, tier, model } = filters();
   const terms = searchTerms(query);
+  const exact = query && linkedFilter?.kind === kind && linkedFilter.query === query;
   matches = directory.categories.get(kind).filter(item =>
     (!type || label(item) === type) && (!tier || item.tier === tier || item.rarity === tier)
     && (!model || members.get(item.id)?.has(model))
-    && matchesTerms(item, terms));
+    && (exact ? linkedFilter.test(item) : matchesTerms(item, terms)));
   const rows = directoryRows(kind, matches);
   byId('gear-count').textContent = categories[kind] + ' / ' + rows.length + (kind === 'implant' || kind === 'mod' ? ' 款' : ' 条');
   list.innerHTML = rows.map(row).join('') || '<div class="gear-empty">没有匹配的装备。<button class="gear-text" data-clear>清除筛选</button></div>';
@@ -126,7 +138,7 @@ function renderList() {
 
 function statGrid(stats) {
   return `<dl class="gear-stats">${stats.map(([name, value]) =>
-    `<div><dt>${esc(name)}</dt><dd class="${value < 0 ? 'loss' : 'gain'}">${value > 0 ? '+' : ''}${value}</dd></div>`
+    `<div><dt>${explain(name)}</dt><dd class="${value < 0 ? 'loss' : 'gain'}">${value > 0 ? '+' : ''}${value}</dd></div>`
   ).join('')}</dl>`;
 }
 
@@ -134,7 +146,7 @@ function comparison(item, id) {
   const weapon = index.get(id);
   if (!weapon) return '';
   return `<dl class="gear-stats gear-panel gear-compare">${Object.entries(item.changes[id]).map(([name, value]) =>
-    `<div><dt>${esc(name)}</dt><dd><span>${esc(weapon.panel[name])} → </span>${esc(value)}<small>${esc(unit(name))}</small></dd></div>`
+    `<div><dt>${explain(name)}</dt><dd><span>${esc(weapon.panel[name])} → </span>${esc(value)}<small>${esc(unit(name))}</small></dd></div>`
   ).join('')}</dl>`;
 }
 
@@ -158,7 +170,7 @@ function statistics(item) {
   if (item.panel) {
     const rows = Object.entries(item.panel).map(([name, value]) => `
       <div>
-        <dt>${esc(name)}</dt><dd>${esc(value)}<small>${esc(unit(name))}</small></dd>
+        <dt>${explain(name)}</dt><dd>${esc(value)}<small>${esc(unit(name))}</small></dd>
       </div>`);
     return `<section class="gear-section">
       <h3>武器面板</h3>
@@ -220,7 +232,7 @@ function related(item) {
 
 function effectSection(title, parts) {
   const description = parts.map(([name, effect]) =>
-    `<p class="gear-effect gear-extra"><strong>${esc(name)}</strong><br>${esc(effect)}</p>`
+    `<p class="gear-effect gear-extra"><strong>${esc(name)}</strong><br>${explain(effect)}</p>`
   ).join('');
   return `<section class="gear-section"><h3>${title}</h3>${description}</section>`;
 }
@@ -236,6 +248,7 @@ function extraEffects(item) {
 }
 
 function renderDetail(item, compareId) {
+  closeTerm();
   const frame = catalog.frames[item.frame];
   const art = modelImage(item);
   const previewName = frame ? frame.name + '系列' : item.name;
@@ -252,7 +265,7 @@ function renderDetail(item, compareId) {
         <span class="gear-caption">模型预览${frame?.skin ? ' · ' + esc(frame.skin) : ''} ↗</span>` :
         `<img class="gear-emblem" src="${symbol(item)}" alt="">`}
       <div class="gear-title">
-        <p class="gear-eyebrow">${item.mode ? esc(item.mode) + ' / ' : ''}<span>${grade(item)}</span> / ${esc(label(item))}${item.ammo && item.ammo !== item.tier ? ' / ' + esc(item.ammo) : ''}</p>
+        <p class="gear-eyebrow">${item.mode ? esc(item.mode) + ' / ' : ''}<span>${explain(grade(item))}</span> / ${item.kind === 'weapon' ? explain(label(item)) : esc(label(item))}${item.ammo && item.ammo !== item.tier ? ' / ' + explain(item.ammo) : ''}</p>
         <h2>${esc(item.name)}</h2>
         ${item.en === item.name ? '' : `<p class="gear-en" lang="en">${esc(item.en)}</p>`}
         <p class="gear-value"><strong>${price(item)}</strong> 信用点 · 基础价值</p>
@@ -260,10 +273,10 @@ function renderDetail(item, compareId) {
     </div>
     <div class="gear-body">
       ${tierPicker(item)}
-      <p class="gear-effect">${esc(item.effect)}</p>
+      <p class="gear-effect">${explain(item.effect)}</p>
       ${item.count ? `<p class="gear-quantity">${esc(item.count[0])} <strong>${esc(item.count[1])}</strong></p>` : ''}
-      ${item.effectEn ? `<details class="gear-original"><summary>英文原文</summary><p class="gear-effect" lang="en">${esc(item.effectEn)}</p></details>` : ''}
-      ${item.lore ? `<details><summary>补充说明</summary><p class="gear-effect">${esc(item.lore)}</p></details>` : ''}
+      ${item.effectEn ? `<details class="gear-original"><summary>英文原文</summary><p class="gear-effect" lang="en">${explain(item.effectEn, 'en')}</p></details>` : ''}
+      ${item.lore ? `<details><summary>补充说明</summary><p class="gear-effect">${explain(item.lore)}</p></details>` : ''}
       ${item.note ? `<p class="gear-note">${esc(item.note)}</p>` : ''}
       ${extraEffects(item)}
       ${modPreview(item, compareId)}${statistics(item)}${related(item)}
@@ -275,7 +288,7 @@ function display(item, reveal = false, compareId) {
   list.querySelector('[aria-current]')?.removeAttribute('aria-current');
   app.classList.toggle('show-detail', Boolean(item && requested()));
   detail.hidden = !item;
-  if (!item) return;
+  if (!item) return closeTerm();
   const active = list.querySelector(`[data-id="${item.id}"], [data-variants~="${item.id}"]`);
   if (active?.hasAttribute('data-variants')) {
     active.dataset.id = item.id;
@@ -297,6 +310,7 @@ function display(item, reveal = false, compareId) {
 
 function refresh() {
   history.replaceState({ kind, ...filters() }, '', address());
+  linkedFilter = readLink();
   renderList();
   display(matches[0]);
 }
@@ -313,7 +327,7 @@ function visit(item, target) {
     if (switchingTier) {
       if (controls.tier.value) controls.tier.value = item.tier;
       const query = controls.query.value;
-      if (!matchesTerms(item, searchTerms(query))) {
+      if ((linkedFilter?.query === query && !linkedFilter.test(item)) || !matchesTerms(item, searchTerms(query))) {
         controls.query.value = modLevel(item) && numberedMods.has(normalize(query)) ? modName(item) : '';
       }
     } else {
@@ -334,10 +348,31 @@ function visit(item, target) {
   }
 }
 
+// Use actual ammo and stat fields for glossary jumps. A full-text search would
+// include e.g. ammo-restricted variants mentioning a different ammo type in lore.
+function readLink() {
+  const params = new URLSearchParams(location.search);
+  const ammo = params.get('ammo');
+  const type = params.get('type');
+  const stat = params.get('stat');
+  const weapons = directory.categories.get('weapon');
+  if (ammo && weapons.some(item => item.ammo === ammo)) {
+    return { kind: 'weapon', query: ammo, test: item => item.ammo === ammo };
+  }
+  if (type && weapons.some(item => item.type === type)) return { kind: 'weapon', type };
+  if (stat) {
+    const test = item => Object.hasOwn(item.stats || {}, stat);
+    for (const kind of ['implant', 'mod']) {
+      if (directory.categories.get(kind).some(test)) return { kind, query: stat, test };
+    }
+  }
+}
+
 function restore() {
+  linkedFilter = readLink();
   const item = requested();
   if (!item && location.hash) history.replaceState(null, '', address());
-  const saved = history.state || {};
+  const saved = history.state || linkedFilter || {};
   const category = item?.kind || (Object.hasOwn(categories, saved.kind) ? saved.kind : 'weapon');
   configure(category, category === saved.kind ? saved : {});
   renderList();
@@ -362,6 +397,9 @@ async function share(button) {
 function start(data) {
   catalog = data;
   directory = equipmentDirectory(data.items);
+  const baseWeapons = [...directory.weapons.values()].map(([base]) => ({ ...base, image: modelImage(base, true) }));
+  glossary = createGlossary(equipmentTerms(baseWeapons));
+  closeTerm = glossary.bind(detail);
   byId('build-number').textContent = data.build;
   byId('gear-checked').textContent = data.checked;
   for (const [name, color] of Object.entries(data.colors)) {
@@ -386,6 +424,7 @@ function start(data) {
       numberedMods.set(normalize(item.en), item.id);
     }
     search.set(item.id, normalize([item.name, item.alias, item.en, item.effect, item.effectEn, item.lore, item.ammo, grade(item), item.mode,
+      ...(item.ammo ? glossary.keywords(item.ammo, language) : []),
       ...(item.traits || []).flatMap(({ owner, name, effect }) => [owner, name, effect]),
       ...(item.builtIn || []).flatMap(parts => [parts.length === 2 ? '双芯片' : '专属效果', ...parts.flat()]),
       item.id, label(item), data.frames[item.frame]?.name, ...(item.count || []), ...Object.keys(metrics(item) || {}),
@@ -401,6 +440,7 @@ function start(data) {
   for (const [key, control] of Object.entries(controls)) control.addEventListener(key === 'query' ? 'input' : 'change', refresh);
   detail.addEventListener('change', event => {
     if (event.target.id === 'gear-preview-model') {
+      closeTerm();
       byId('gear-changes').innerHTML = comparison(current, event.target.value);
     }
   });
