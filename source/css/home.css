@@ -12,39 +12,77 @@
   display: flex; align-items: center; color: white; padding: var(--space);
   min-height: clamp(394px,32vw,680px);
 }
-.landing-plates { position: absolute; inset: 0 0 0 38%; }
+.landing-plates { position: absolute; inset: 0 0 0 38%; --controls-width: 222px; }
+/* Fade the composited covers, including their bottom shadows, into the same background. */
+.plate-reel {
+  --plate-fade: linear-gradient(90deg, transparent 1%, #0001 6%, #0005 14%, #000b 22%, #000e 29%, black 37%);
+  position: absolute; inset: 0;
+  -webkit-mask-image: var(--plate-fade);
+  mask-image: var(--plate-fade);
+}
 .plate { position: absolute; inset: 0; overflow: hidden; }
+.plate[inert] { z-index: -1; }
+.plate[inert] span { visibility: hidden; }
 .plate img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: cover; object-position: 48% 42%;
-  mask-image: linear-gradient(90deg, transparent, black 25%);
 }
+.plate .plate-contracts { object-position: 62% center; }
+.plate .plate-boosts { object-position: 76% center; }
 /* Keep the blue ink of the cover and let the coloured light through the paper. */
 .plate:first-child {
-  isolation: isolate; mask-image: linear-gradient(90deg,transparent 7%,black 31%);
+  isolation: isolate;
   background: radial-gradient(ellipse 20% 64% at 96% 46%,#ff67ed 3%,#fa39f7b0 37%,transparent 97%),
     radial-gradient(ellipse 46% 65% at 55% 44%,#f2ffff 4%,#84fcff 38%,#06ffeb 49%,transparent 79%),
     linear-gradient(151deg,#2227ee 15%,#4d22ff 29%,#a240ff 35%,#f97cff 44%,#962aff 62%,#2208df 79%,#070527 95%);
 }
 .plate:first-child img {
   width: 114%; max-width: none; object-position: 50% 41%;
-  mask-image: none; mix-blend-mode: multiply;
+  mix-blend-mode: multiply;
 }
 .plate::after {
   content: ""; position: absolute; inset: 0;
   background: linear-gradient(0deg,#05041eeb,transparent 37%), linear-gradient(-90deg,#1d024aa3,transparent 19%);
 }
 .plate span {
-  position: absolute; right: calc(var(--space) + 148px); bottom: var(--space); height: 42px; z-index: 1;
-  display: flex; align-items: center; gap: 14px; font-size: 15px; text-shadow: 1px 1px 2px #000; font-weight: 700;
+  position: absolute; right: calc(var(--space) + var(--controls-width) + 18px); bottom: var(--space); height: 44px; z-index: 1;
+  display: flex; align-items: center; gap: 12px; font-size: 16px; text-shadow: 0 1px 5px #04031a; font-weight: 700;
 }
 .plate b { font-size: 21px; color: var(--signal); }
-.plate:hover span { color: var(--signal); }
-.plate-switch { position: absolute; right: var(--space); bottom: var(--space); display: flex; border: 1px solid #e8e3ff; background: #0c0828e8; }
-.plate-switch button { width: 41px; height: 40px; color: white; font: 700 13px/1 var(--technical); border: 0; background: none; cursor: pointer; }
-.plate-switch button + button { border-left: 1px solid #e8e3ff; }
-.plate-switch button:hover { color: var(--signal); }
-.plate-switch button[aria-pressed="true"] { background: var(--signal); color: var(--print); }
+.plate-controls[hidden] + .plate-reel .plate span { right: var(--space); }
+.plate:is(:hover,:focus-visible) span { color: var(--signal); }
+.plate-controls {
+  position: absolute; z-index: 1; right: var(--space); bottom: var(--space);
+  width: var(--controls-width); display: grid; grid-template-columns: 1fr 2fr 1fr 1fr;
+  border: 1px solid #e8e3ff91; background: #0b0824de;
+}
+.plate-controls button, .plate-picker {
+  position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
+  height: 44px; border: 0; color: white; background: none; padding: 0; cursor: pointer;
+}
+.plate-controls > :is(button, label) + button, .plate-picker { border-left: 1px solid #e8e3ff4d; }
+.plate-controls :is(button,.plate-picker):is(:hover,:focus-within) { background: #302674; color: var(--signal); }
+.plate-controls button:focus-visible, .plate-picker:focus-within { outline: 2px solid var(--signal); outline-offset: -3px; }
+.plate-prev::before, .plate-next::before, .plate-picker::after {
+  content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 2px 2px 0 0;
+  transform: translateX(-2px) rotate(45deg);
+}
+.plate-prev::before { transform: translateX(2px) rotate(-135deg); }
+.plate-picker::after { width: 5px; height: 5px; transform: translateY(-2px) rotate(135deg); }
+.plate-picker select {
+  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  color-scheme: dark; font-size: 16px;
+}
+.plate-playback::after {
+  content: ""; width: 4px; height: 14px; border-inline: 4px solid var(--signal); box-sizing: content-box;
+}
+.plate-playback[data-paused]::after {
+  width: 0; height: 0; border: solid transparent; border-width: 8px 0 8px 12px; border-left-color: var(--signal);
+}
+.plate-counter { color: #a09abf; font: 700 13px/1 var(--technical); }
+.plate-counter b { color: var(--signal); font-size: 16px; }
+.plate-counter span { color: #f4f3ff; }
+.plate-meter { position: absolute; inset: auto -1px -1px; height: 3px; background: var(--signal); transform-origin: left; pointer-events: none; }
 .plate-register { position: absolute; inset: 10% 12% 24% 24%; pointer-events: none; }
 .plate-register i { position: absolute; width: 19px; height: 19px; border: 2px solid var(--signal); }
 .plate-register i:first-child { left: 0; top: 0; border-width: 2px 0 0 2px; }
@@ -145,33 +183,42 @@
   .node-copy strong { font-size: 20px; }
   .node-copy > span { font-size: 12px; }
   .landing { min-height: 350px; }
+  .landing-edge::before { height: 38px; }
 }
 @media(max-width:960px) {
   .node-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .node-copy > span { font-size: 14px; }
   .landing-line { letter-spacing: .1em; }
   .landing-links a { width: 135px; }
+  .landing-links:lang(en) a { padding-inline: 11px; font-size: 14px; }
+  .landing-plates { --controls-width: 174px; }
+  .plate-controls { grid-template-columns: 1fr 1.4fr 1fr 1fr; }
+  .plate-counter span { display: none; }
   .plate-register { right: 15%; }
+  .plate span { font-size: 14px; gap: 8px; }
 }
 @media(max-width:700px) {
   .landing { background: linear-gradient(170deg,#4712db,#130949 45%,#070616 80%); --space: 17px; padding-top: clamp(175px,44vw,340px); }
   .landing-plates { inset: 0 0 auto; height: clamp(250px,68vw,450px); }
-  .plate img { mask-image: linear-gradient(black 43%,transparent 99%); }
+  .plate-reel { --plate-fade: linear-gradient(black 39%, #000e 49%, #0006 69%, #0001 83%, transparent 93%); }
+  .plate .plate-gear { object-position: 68% center; }
+  .plate .plate-contracts { object-position: 89% center; }
+  .plate .plate-boosts { object-position: 96% center; }
   .plate:first-child {
-    mask-image: linear-gradient(black 46%,transparent 83%);
     background: radial-gradient(ellipse 42% 69% at 33% 39%,#ccfffb,#79faff 38%,#02e9fd 49%,transparent 79%),
       linear-gradient(150deg,#2914f3 5%,#5022fe 23%,#e461fd 45%,#4b16e9 56%,#100b33 92%);
   }
   .plate:first-child img {
+    --portrait-fade: linear-gradient(90deg,transparent,black 8%,black 75%,transparent 97%);
     width: 86%; left: -10.5%; height: 88%; object-position: center;
-    mask-image: linear-gradient(90deg,transparent,black 8%,black 75%,transparent 97%);
+    -webkit-mask-image: var(--portrait-fade);
+    mask-image: var(--portrait-fade);
   }
   .plate:first-child::after { background: linear-gradient(-100deg,#13032ced 6%,#180443b3 26%,transparent 41%); }
-  .plate-switch { bottom: auto; top: 14px; right: 12px; }
-  .plate-switch button { width: 38px; height: 38px; }
-  .plate span { right: 12px; top: 54px; font-size: 13px; }
-  .plate::after { background: linear-gradient(-125deg,#040805aa,transparent 55%); }
-  .plate-register { inset: 16px 42% 44% 7%; }
+  .plate-controls { bottom: auto; top: 14px; right: 12px; }
+  .plate span { right: 12px; top: 60px; font-size: 13px; }
+  .plate::after { background: linear-gradient(-125deg,#050323ed 5%,#09052899 27%,transparent 56%); }
+  .plate-register { inset: 16px max(42%, var(--controls-width) + 24px) 44% 7%; }
   .landing-edge { display: none; }
   .landing-copy { width: 100%; }
   .landing-tag { font-size: 15px; text-shadow: 0 1px 4px #000; }
@@ -196,6 +243,7 @@
   .home-original-quote > div { columns: 1; font-size: 14px; }
 }
 @media(max-width:380px) {
+  .landing-plates { --controls-width: 158px; }
   .node-link { padding-inline: 10px; }
   .node-id { font-size: 9px; }
   .node-head { gap: 5px; }

@@ -117,6 +117,7 @@ try {
         await client.send('Emulation.setDeviceMetricsOverride', { width, height: width === 1440 ? 1000 : width === 844 ? 390 : 844, deviceScaleFactor: 1, mobile: width < 1000 });
         await client.send('Emulation.setTouchEmulationEnabled', { enabled: width < 1000, maxTouchPoints: 5 });
         if (name === 'lore-static' || name === 'home-static') await client.send('Emulation.setScriptExecutionDisabled', { value: true });
+        if (name === 'home') await client.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'no-preference' }] });
         if (name === 'store-backpack' && width === 320) {
           // A cached pre-gallery catalog must still open the requested single item.
           await client.send('Page.addScriptToEvaluateOnNewDocument', { source: `{
@@ -157,18 +158,47 @@ try {
                 link.querySelector('.section-mark use')?.getBBox().width > 0);
           })()`)) errors.push('Home directory is incomplete, clipped or inconsistent with the header');
           if (requests.some(url => url.includes('/site-search.json'))) errors.push('Search loaded before opening');
+          if (name === 'home-static' && !await evaluate(`document.querySelector('.plate-controls').hidden &&
+            document.querySelectorAll('.plate:not([hidden])').length === 1 && document.querySelector('.plate img').naturalWidth > 0`)) {
+            errors.push('Home cover is unavailable without scripts');
+          }
         }
         if (name === 'home' && (width === 390 || width === 1440)) {
           if (await evaluate("document.querySelector('.landing-plates [hidden] img[src]') !== null")) errors.push('Inactive features loaded on startup');
-          const destinations = ['/marathon-lore/#marathon-lore/runner', '/map/perimeter/', '/news/articles/marathon-starter-tips/'];
-          for (const i of [1, 2, 0]) {
-            await evaluate(`document.querySelectorAll('.plate-switch button')[${i}].click()`);
+          const destinations = ['/marathon-lore/#marathon-lore/runner', '/map/perimeter/', '/news/articles/marathon-starter-tips/',
+            '/equipment/', '/contracts/', '/flash-boosts/', '/factions/'];
+          const clock = "document.querySelector('.plate-meter').getAnimations()[0]";
+          const toggle = "document.querySelector('.plate-playback')";
+          const picker = "document.querySelector('.plate-picker select')";
+          const active = "document.querySelector('.plate:not([hidden]):not([inert])')";
+          const checkSlide = async (i, state) => {
             if (!await waitFor(`(() => {
-              const plates = document.querySelectorAll('.plate:not([hidden])');
-              return plates.length === 1 && plates[0].getAttribute('href') === '${destinations[i]}' &&
-                plates[0].querySelector('img').naturalWidth > 0 &&
-                document.querySelectorAll('.plate-switch button')[${i}].getAttribute('aria-pressed') === 'true';
-            })()`)) errors.push(`Home feature ${i + 1} failed`);
+              const plate = ${active};
+              return document.querySelectorAll('.plate:not([hidden])').length === 1 &&
+                plate?.getAttribute('href') === '${destinations[i]}' && plate.querySelector('img').naturalWidth > 0 &&
+                Number(document.querySelector('.plate-counter b').textContent) === ${i + 1} &&
+                ${picker}.selectedIndex === ${i} && ${clock}.playState === '${state}';
+            })()`)) errors.push(`Home feature ${i + 1} failed (${state})`);
+          };
+          if (!await evaluate(`${clock}.playState === 'running' && ${clock}.currentTime > 0`)) errors.push('Home slideshow did not start');
+          await evaluate(`${toggle}.click()`);
+          if (!await evaluate(`${clock}.playState === 'paused' && ${toggle}.ariaLabel === '播放轮播'`)) errors.push('Cannot pause home slideshow');
+          await evaluate("document.querySelector('.plate-prev').click()");
+          await checkSlide(destinations.length - 1, 'paused');
+          await evaluate("document.querySelector('.plate-next').click()");
+          await checkSlide(0, 'paused');
+          await evaluate(`${picker}.selectedIndex = 4; ${picker}.dispatchEvent(new Event('change'))`);
+          await checkSlide(4, 'paused');
+          await evaluate(`${toggle}.click()`);
+          await evaluate("for (let i = 0; i < 3; i++) document.querySelector('.plate-next').click()");
+          await checkSlide(0, 'running');
+          await evaluate("document.querySelector('.plate').focus()");
+          if (!await evaluate(`${clock}.playState === 'paused'`)) errors.push('Focused feature kept rotating');
+          await evaluate("document.querySelector('.plate').blur()");
+          for (let step = 1; step <= destinations.length; step++) {
+            // Complete each dwell without waiting six seconds per cover.
+            await evaluate(`${clock}.finish()`);
+            await checkSlide(step % destinations.length, 'running');
           }
           await evaluate(`document.querySelector('.home-original-quote summary').click()`);
           if (!await evaluate("document.querySelector('.home-original-quote').open")) errors.push('Quotation did not expand');

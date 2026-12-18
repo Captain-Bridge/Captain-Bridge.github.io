@@ -12,25 +12,48 @@
   <body>
     <main class="shell home-shell">
       <section class="landing" aria-labelledby="home-title">
-        <div class="landing-plates">
-          <a class="plate" href="/marathon-lore/#marathon-lore/runner">
-            <img src="/news/assets/covers/46f55a165b4628.webp" width="1280" height="720" fetchpriority="high" alt="">
-            <span>疾行者档案 <b aria-hidden="true">↗</b></span>
-          </a>
-          <a class="plate" href="/map/perimeter/" hidden>
-            <img data-src="/news/assets/covers/6b4c131c2a35ad.webp" width="1280" height="720" alt="">
-            <span>外围区域地图 <b aria-hidden="true">↗</b></span>
-          </a>
-          <a class="plate" href="/news/articles/marathon-starter-tips/" hidden>
-            <img data-src="/news/assets/covers/3fd03bb86d4396.webp" width="1280" height="720" alt="">
-            <span>新手攻略 <b aria-hidden="true">↗</b></span>
-          </a>
-          <div class="plate-register" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-          <div class="plate-switch" role="group" aria-label="切换专题" hidden>
-            <button aria-label="疾行者档案" aria-pressed="true">01</button>
-            <button aria-label="外围区域地图" aria-pressed="false">02</button>
-            <button aria-label="新手攻略" aria-pressed="false">03</button>
+        <div class="landing-plates" role="group" aria-label="首页推荐">
+          <div class="plate-controls" hidden>
+            <button class="plate-prev" type="button" aria-label="上一张封面"></button>
+            <label class="plate-picker">
+              <span class="plate-counter" aria-hidden="true"><b></b><span></span></span>
+              <select aria-label="选择推荐封面"></select>
+            </label>
+            <button class="plate-next" type="button" aria-label="下一张封面"></button>
+            <button class="plate-playback" type="button" data-pause="暂停轮播" data-play="播放轮播"></button>
+            <span class="plate-meter" aria-hidden="true"></span>
           </div>
+          <div class="plate-reel">
+            <a class="plate" href="/marathon-lore/#marathon-lore/runner">
+              <img src="/news/assets/covers/46f55a165b4628.webp" width="1280" height="720" fetchpriority="high" alt="">
+              <span>疾行者档案 <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="plate" href="/map/perimeter/" hidden>
+              <img data-src="/news/assets/covers/6b4c131c2a35ad.webp" width="1280" height="720" alt="">
+              <span>外围区域地图 <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="plate" href="/news/articles/marathon-starter-tips/" hidden>
+              <img data-src="/news/assets/covers/3fd03bb86d4396.webp" width="1280" height="720" alt="">
+              <span>新手攻略 <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="plate" href="/equipment/" hidden>
+              <img class="plate-gear" data-src="/news/assets/covers/8e2e5475ddd396.webp" width="1280" height="393" alt="">
+              <span>装备图鉴 <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="plate" href="/contracts/" hidden>
+              <img class="plate-contracts" data-src="/news/assets/covers/462e844311e8a1.webp" width="1280" height="393" alt="">
+              <span>合约攻略 <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="plate" href="/flash-boosts/" hidden>
+              <img class="plate-boosts" data-src="/news/assets/covers/043e34db6c4256.webp" width="1280" height="393" alt="">
+              <span>闪刷配装 <b aria-hidden="true">↗</b></span>
+            </a>
+            <a class="plate" href="/factions/" hidden>
+              <img data-src="/news/assets/covers/4c6ae0232c7989.webp" width="1280" height="720" alt="">
+              <span>阵营升级 <b aria-hidden="true">↗</b></span>
+            </a>
+          </div>
+          <div class="plate-register" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
         </div>
         <div class="landing-copy">
           <div class="landing-tag">失落星船：马拉松 <span>中文资料站</span></div>
