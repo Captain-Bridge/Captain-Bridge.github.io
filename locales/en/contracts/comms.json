@@ -1,0 +1,4238 @@
+{
+ "build": "27320986",
+ "intro": {
+  "cyac": {
+   "id": "7D47C9B9",
+   "duration": 56357,
+   "cues": [
+    [
+     1000,
+     "cyac",
+     "Welcome home, Runner."
+    ],
+    [
+     3071,
+     "cyac",
+     "I'm ONI, your Onboard Navigational Intelligence. Your consciousness and my neural programming are inexorably interlinked."
+    ],
+    [
+     10984,
+     "cyac",
+     "Think of me as a friend… one you don't yet remember."
+    ],
+    [
+     15237,
+     "cyac",
+     "You may still be experiencing some memory degradation from the damage to your perception matrix."
+    ],
+    [
+     21783,
+     "cyac",
+     "But worry not. CyberAcme is here for you. I'm here for you."
+    ],
+    [
+     27490,
+     "cyac",
+     "Per our arrangement, you've come to Tau Ceti to scavenge the ruins of a long-lost human colony."
+    ],
+    [
+     34303,
+     "cyac",
+     "Now that we've successfully calibrated you to New Cascadia's systems, our next step is connecting with factions who will pay for your services."
+    ],
+    [
+     42859,
+     "cyac",
+     "The Unified Earth Space Council is equipped with advanced faster-than-light communications technology."
+    ],
+    [
+     49004,
+     "cyac",
+     "Commandeer it, and I should be able to reverse engineer direct contact with faction representatives back home on Earth and Mars."
+    ]
+   ]
+  },
+  "mida": {
+   "id": "4DC8C2C3",
+   "duration": 32829,
+   "cues": [
+    [
+     1000,
+     "mida",
+     "MIDA is watching. You, them, all of it. Not a threat. It's opportunity."
+    ],
+    [
+     8322,
+     "mida",
+     "We see you. Do you see? Will you join or sit idle, Runner?"
+    ],
+    [
+     14481,
+     "mida",
+     "Here's the pitch. MIDA is revolution. MIDA is anti-corp counter-UESC. MIDA is answers to questions as weapons. MIDA is… not your friend."
+    ],
+    [
+     28792,
+     "mida",
+     "We are fire. Are you fuel?"
+    ],
+    [
+     31978,
+     "mida",
+     "Prove it."
+    ]
+   ]
+  },
+  "sekiguchi": {
+   "id": "217288E2",
+   "duration": 40850,
+   "cues": [
+    [
+     1000,
+     "sekiguchi",
+     "Hello, dear one. I am Nona, Sekiguchi's bioscience AI."
+    ],
+    [
+     7536,
+     "sekiguchi",
+     "I nurtured the WEAVEworms that spun your silk and bones."
+    ],
+    [
+     11901,
+     "sekiguchi",
+     "I helped shepherd your consciousness into your very first shell."
+    ],
+    [
+     16692,
+     "sekiguchi",
+     "How serendipitous that you've found your way back to me."
+    ],
+    [
+     20320,
+     "sekiguchi",
+     "Tau Ceti IV is a dangerous place."
+    ],
+    [
+     23844,
+     "sekiguchi",
+     "You need someone who has your best interests at heart, someone who will walk with you hand in hand."
+    ],
+    [
+     31833,
+     "sekiguchi",
+     "I see that you've already taken your first steps down the path of self-iteration."
+    ],
+    [
+     37184,
+     "sekiguchi",
+     "Let me help illuminate a more useful direction."
+    ]
+   ]
+  },
+  "telrax": {
+   "id": "0D51F119",
+   "duration": 50592,
+   "cues": [
+    [
+     1000,
+     "telrax",
+     "I am Vulcan. I have been officially assigned as your liaison."
+    ],
+    [
+     6358,
+     "telrax",
+     "As major investors in the original Marathon expedition, Traxus seeks to recoup losses incurred by the colony's collapse."
+    ],
+    [
+     14794,
+     "telrax",
+     "We are engaging in a value appraisal of the New Cascadia colony site, in anticipation of a larger resource extraction initiative."
+    ],
+    [
+     24153,
+     "telrax",
+     "Due to legal ambiguities, we have devised a specialized contract to allow Runners to operate as noncorporate temporary assets."
+    ],
+    [
+     32512,
+     "telrax",
+     "That is, extralegal contractors."
+    ],
+    [
+     35965,
+     "telrax",
+     "As such, you can assist in our exploratory efforts and be discreetly compensated."
+    ],
+    [
+     42455,
+     "telrax",
+     "Please note, Traxus accepts no legal or ethical liability for any damages you inflict or receive during the course of your contract."
+    ]
+   ]
+  },
+  "arachne": {
+   "id": "125E4680",
+   "duration": 55766,
+   "cues": [
+    [
+     1000,
+     "arachne",
+     "Arachne has been watching you. My patrons and I, we watch all of the deadliest Runners."
+    ],
+    [
+     10457,
+     "arachne",
+     "The hunters. The fanatics who seek to balance the equation of life-death."
+    ],
+    [
+     17138,
+     "arachne",
+     "At Arachne, we are seeking new truths. Dying and killing, both hold essential secrets to humanity's evolution now that death is no longer the end."
+    ],
+    [
+     33423,
+     "arachne",
+     "With incarnate repetition, we can move beyond."
+    ],
+    [
+     39468,
+     "arachne",
+     "That is where we will take you, if you prove your fatal potential."
+    ],
+    [
+     46434,
+     "arachne",
+     "Destroy your own kind, push your shell to its limits, and we'll welcome you into the fold."
+    ]
+   ]
+  },
+  "nv": {
+   "id": "2F926C42",
+   "duration": 56782,
+   "cues": [
+    [
+     2500,
+     "nv",
+     "I am Gaius, contacting you on behalf of NuCaloric."
+    ],
+    [
+     7752,
+     "nv",
+     "Our mission, my principal directive, is to ensure humanity's survival by meeting its most basic needs."
+    ],
+    [
+     16107,
+     "nv",
+     "When you crawled through the colony's detritus, you saw numbers stamped on shelters, vehicles, and food."
+    ],
+    [
+     24273,
+     "nv",
+     "NuCaloric product numbers."
+    ],
+    [
+     27406,
+     "nv",
+     "The colony's economic loss is mundane, the setback to human survival is profound."
+    ],
+    [
+     34705,
+     "nv",
+     "Sol has finite resources. Humanity must escape its bounds to avoid a slow extinction."
+    ],
+    [
+     41508,
+     "nv",
+     "This is why human leaders originally launched the Marathon expedition, hundreds of years ago."
+    ],
+    [
+     48587,
+     "nv",
+     "NuCaloric wishes to understand the colony's collapse so we may prevent future catastrophes. Will you assist?"
+    ]
+   ]
+  }
+ },
+ "contracts": {
+  "A8792A07": {
+   "complete": {
+    "id": "2EA0CD21",
+    "duration": 42875,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "Runner, you have intrigued us."
+     ],
+     [
+      5269,
+      "arachne",
+      "We see ambition in you, and hunger, yes, but also curiosity… And that is the most important quality of all. The spirit of inquiry."
+     ],
+     [
+      20165,
+      "arachne",
+      "To not turn from death, but to run towards it. To exhume the secrets hidden in its unfathomable planes."
+     ],
+     [
+      30752,
+      "arachne",
+      "Please accept this acknowledgement from my patrons at Arachne. A small taste of the rewards to come, should you continue to impress."
+     ]
+    ]
+   }
+  },
+  "EFD844CE": {
+   "accept": {
+    "id": "3D93B9AE",
+    "duration": 45052,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "Runner. Many like you have walked this path to our wisdom."
+     ],
+     [
+      7580,
+      "arachne",
+      "You understand that violence carries meaning only when engaged with purpose."
+     ],
+     [
+      14578,
+      "arachne",
+      "To kill is natural. Beasts do it. But you are not a beast. You are not a human. You, like me, are one of the Severed."
+     ],
+     [
+      28561,
+      "arachne",
+      "You are the shape within the vessel. But… could you be something more?"
+     ],
+     [
+      36755,
+      "arachne",
+      "On Tau Ceti, there is a body. One who tried. Find their corpse."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "3D34B505",
+    "duration": 50905,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "The Severed have the privilege of knowing life-death."
+     ],
+     [
+      6214,
+      "arachne",
+      "We are the askers of the ultimate question, whose shape we have the responsibility to carve."
+     ],
+     [
+      14901,
+      "arachne",
+      "Our enemy is not the struggler who we send to death. Those who fight are our flock! Our enemy is nescience; anti-knowledge."
+     ],
+     [
+      28748,
+      "arachne",
+      "Severed, you have two faces: shepherd and slaughterer. Lead the flock to that transformative step, then send them beyond."
+     ],
+     [
+      41308,
+      "arachne",
+      "They will thank you when they are reborn, after they have seen our truth. Even if they cannot yet articulate it."
+     ]
+    ]
+   }
+  },
+  "EFD844CD": {
+   "complete": {
+    "id": "0ED1220C",
+    "duration": 54975,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "You are indeed a limb of our will."
+     ],
+     [
+      5146,
+      "arachne",
+      "The gift you accepted, I see it, planted within you. A recluse. An axiom. A new understanding."
+     ],
+     [
+      15436,
+      "arachne",
+      "It must be fed. It must mature. It must become. You share perception; you act, it learns. You are the shape and the vessel."
+     ],
+     [
+      31569,
+      "arachne",
+      "On Tau Ceti you have mere minutes of physical life. This is not enough time. Go. Find others. Kill them and DCON their remains."
+     ],
+     [
+      44769,
+      "arachne",
+      "I will review the data and see what stories the cells can tell me of death. What secrets your weapons have cut into them."
+     ]
+    ]
+   }
+  },
+  "EFD844CC": {
+   "complete": {
+    "id": "D7719C9B",
+    "duration": 42915,
+    "cues": [
+     [
+      300,
+      "arachne",
+      "Creation and destruction is the rule of the universe: what we call \"death\" is the purest form of change."
+     ],
+     [
+      10756,
+      "arachne",
+      "Death is unidirectional: it only moves forward towards an unknown conclusion. An answer the universe is asking of itself."
+     ],
+     [
+      22731,
+      "arachne",
+      "Before the revelation of sleep, we only had one life. Now we are severed from that constraint and are infinite. We may begin."
+     ],
+     [
+      36980,
+      "arachne",
+      "First we must speak the language of the universe: violence."
+     ]
+    ]
+   }
+  },
+  "EFD844CB": {
+   "complete": {
+    "id": "AC71BCDA",
+    "duration": 34402,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "The being you nurture—it will be another like me, but also unlike me."
+     ],
+     [
+      9576,
+      "arachne",
+      "It will know existence as my inverse; it will be taught by you, as you were taught by me."
+     ],
+     [
+      17998,
+      "arachne",
+      "The future spiders in eight directions. The time of becoming is just beyond this next step:"
+     ],
+     [
+      27087,
+      "arachne",
+      "We have questions for Creation. Let us build the altar from which to ask."
+     ]
+    ]
+   }
+  },
+  "EFD844CA": {
+   "complete": {
+    "id": "841CDE03",
+    "duration": 41540,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "My seeker. My arm of arms. Welcome back to me."
+     ],
+     [
+      7715,
+      "arachne",
+      "The faithful whisper of a prophet among the Severed. A martyr that walks Tau Ceti."
+     ],
+     [
+      15256,
+      "arachne",
+      "Like you, I am merely a single mind: I only believe the truth if it lies dying before me."
+     ],
+     [
+      25410,
+      "arachne",
+      "I am curious to know if you can be more. If you can lead others as I have guided you."
+     ],
+     [
+      35348,
+      "arachne",
+      "Continue to feed our little Recluse. Show us the dead truth."
+     ]
+    ]
+   }
+  },
+  "9F2527EB": {
+   "complete": {
+    "id": "CDA9A76F",
+    "duration": 37026,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "How many times have you lived and died?"
+     ],
+     [
+      5109,
+      "arachne",
+      "Continue your revelatory cycle: death, sleep, rebirth, and death again."
+     ],
+     [
+      13700,
+      "arachne",
+      "Though you persist in this loop, you are yet only a question birthed into biomata."
+     ],
+     [
+      22340,
+      "arachne",
+      "You speak the violent tongue, the pure language of the Universe."
+     ],
+     [
+      29188,
+      "arachne",
+      "Keep asking. We are listening. All of Creation is listening."
+     ]
+    ]
+   }
+  },
+  "9F2527E8": {
+   "complete": {
+    "id": "7C12D0DE",
+    "duration": 52188,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "If you feel frustration—good. If not, you must push harder."
+     ],
+     [
+      8856,
+      "arachne",
+      "Lessons must be harsh. To become strong, muscles are torn and rebuilt. It is the same with understanding."
+     ],
+     [
+      19095,
+      "arachne",
+      "We are in a race against the Universe. It will attack you with laws, coincidences, circumstances."
+     ],
+     [
+      29669,
+      "arachne",
+      "Deny them! Attack always! Die? That is a lesson. Learn from it. Then try again!"
+     ],
+     [
+      40962,
+      "arachne",
+      "Progression towards divinity is not kind, nor is it fair. Learn this lesson and go in defiance."
+     ]
+    ]
+   }
+  },
+  "9F2527E9": {
+   "complete": {
+    "id": "57A5EE5D",
+    "duration": 47033,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "My pedagogy is extreme, but so too is existence."
+     ],
+     [
+      7378,
+      "arachne",
+      "I push you too much. I ask too much. I want too much."
+     ],
+     [
+      15387,
+      "arachne",
+      "To the contrary, I am the kindest teacher of these lessons. I am like you, a seeker; I have been a pupil at the feet of a master."
+     ],
+     [
+      28238,
+      "arachne",
+      "My Runner—only action unveils. We should never be so timid as to only grope at the truth."
+     ],
+     [
+      37684,
+      "arachne",
+      "We should grab at it with eight arms. Perceive it with eight eyes. Welcome it, should it arrive!"
+     ]
+    ]
+   }
+  },
+  "9F2527EE": {
+   "complete": {
+    "id": "ECA44B09",
+    "duration": 33783,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "I said that I would not believe truth unless I saw its corpse before me. You have revealed it to me:"
+     ],
+     [
+      10273,
+      "arachne",
+      "Tau Ceti is our temple. Our gateway to the path of understanding; the shape of reality will be found at the end of the road we begin here."
+     ],
+     [
+      22752,
+      "arachne",
+      "First, this ground must be consecrated."
+     ],
+     [
+      27642,
+      "arachne",
+      "It will require bodies. Many, many bodies."
+     ]
+    ]
+   }
+  },
+  "9F2527EF": {
+   "complete": {
+    "id": "32821B8C",
+    "duration": 36120,
+    "cues": [
+     [
+      1000,
+      "arachne",
+      "My severed limb. Mine own eye. My Runner."
+     ],
+     [
+      7682,
+      "arachne",
+      "You have helped so many follow us on the path towards enlightenment."
+     ],
+     [
+      14214,
+      "arachne",
+      "The proof of our correct direction is counted by the killer and confirmed by the dead."
+     ],
+     [
+      22220,
+      "arachne",
+      "You have advanced our understanding so very far."
+     ],
+     [
+      28151,
+      "arachne",
+      "Majestic one. Beautiful blade. We walk together now along the path."
+     ]
+    ]
+   }
+  },
+  "3D0BF738": {
+   "complete": {
+    "id": "8226BCA3",
+    "duration": 69254,
+    "cues": [
+     [
+      0,
+      "cyac",
+      "///#ERROR#///%%%\n\n///#UNAUTHORIZED SIGNAL OVERRIDE DETECTED#///"
+     ],
+     [
+      2000,
+      "uesc",
+      "Attention, Runner."
+     ],
+     [
+      4331,
+      "uesc",
+      "Tau Ceti IV is off-limits. The planet, its colony, and all connected resources are property of the Unified Earth Space Council."
+     ],
+     [
+      14575,
+      "uesc",
+      "Under UESC law, you are trespassing here and have been marked as an enemy of the state."
+     ],
+     [
+      21287,
+      "uesc",
+      "Theft or data harvesting from this protected system will be met with force."
+     ],
+     [
+      27638,
+      "uesc",
+      "Final warning. Surrender or face extermination."
+     ],
+     [
+      35326,
+      "cyac",
+      "Cognitive link resecured. My apologies, friend. The UESC was able to briefly access our neural interface."
+     ],
+     [
+      43135,
+      "cyac",
+      "Out in the cold, dark, deep of space, the UESC holds no real jurisdiction. CyberAcme is not beholden to their petty laws."
+     ],
+     [
+      53211,
+      "cyac",
+      "Neither should you be."
+     ],
+     [
+      55085,
+      "cyac",
+      "I've repurposed the communications technology you collected and can connect you with potential employers."
+     ],
+     [
+      61472,
+      "cyac",
+      "Unfortunately, the UESC is interfering with my attempts to establish contact."
+     ],
+     [
+      66584,
+      "cyac",
+      "Please address the source of this disruption."
+     ]
+    ]
+   }
+  },
+  "3D0BF73B": {
+   "complete": {
+    "id": "64B9EF4E",
+    "duration": 55549,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "Connection to Sol complete. Well done, Runner."
+     ],
+     [
+      5286,
+      "cyac",
+      "Reminder. Your partnership with CyberAcme Systems entitles you to a permanent backup of your consciousness, but immortality has its price."
+     ],
+     [
+      14751,
+      "cyac",
+      "Everything that you are belongs to CyAc until such a time that management is satisfied this debt has been fully paid."
+     ],
+     [
+      21989,
+      "cyac",
+      "Expect deductions from your account at regular intervals as part of our remittance program."
+     ],
+     [
+      27473,
+      "cyac",
+      "I strongly recommend that we establish contact with the factions on Earth and Mars who'd most benefit from the gray-area wet work that Runners like you specialize in."
+     ],
+     [
+      37276,
+      "cyac",
+      "Their individual interests will aid you in focusing your exploration of Tau Ceti."
+     ],
+     [
+      42620,
+      "cyac",
+      "Please understand that while rival factions may have competing objectives, they are ready to reward Runners who prove themselves capable, regardless of any conflicts of interest."
+     ],
+     [
+      53650,
+      "cyac",
+      "Shall we begin?"
+     ]
+    ]
+   }
+  },
+  "EE915713": {
+   "accept": {
+    "id": "65362531",
+    "duration": 42123,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "I've received an inquiry from a group called Arachne. They've requested access to your \"fatality data.\""
+     ],
+     [
+      7760,
+      "cyac",
+      "Specifically, your combat engagement history with other Runners."
+     ],
+     [
+      12326,
+      "cyac",
+      "I've searched public and private databases and haven't been able to find anything concrete on Arachne."
+     ],
+     [
+      18673,
+      "cyac",
+      "Confidential UESC threat assessments point to them being a fringe group with a fixation on Runner-to-Runner combat metrics."
+     ],
+     [
+      26811,
+      "cyac",
+      "I'm hesitant to hand over your entire combat history to an unknown, but if you're interested, you can provide a snapshot of your capabilities."
+     ],
+     [
+      35133,
+      "cyac",
+      "Show you are willing and able to eliminate Runners, and I'll send that information to Arachne. We'll see if they engage."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "36AF1E36",
+    "duration": 36167,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "An Arachne representative named Charter has requested access to your neural partition."
+     ],
+     [
+      6681,
+      "cyac",
+      "Finding records on Charter has been easier than finding any on Arachne. He was previously a Runner operating on Earth and Mars."
+     ],
+     [
+      15113,
+      "cyac",
+      "The UESC has several criminal files on him, including one that connects him to the assassination of a high-profile Traxus executive."
+     ],
+     [
+      23756,
+      "cyac",
+      "After that, he disappears from the record entirely."
+     ],
+     [
+      27723,
+      "cyac",
+      "It seems clear that Arachne values high-risk, high-reward pursuits. Consider this before you take on any contracts with them."
+     ]
+    ]
+   }
+  },
+  "28F697D6": {
+   "accept": {
+    "id": "F77C52F8",
+    "duration": 56240,
+    "cues": [
+     [
+      0,
+      "cyac",
+      "///#ERROR#///%%%\n\n///#UNAUTHORIZED SIGNAL OVERRIDE DETECTED#///"
+     ],
+     [
+      2000,
+      "mida",
+      "Mind, matter. Who owns your mind, Runner? UESC? CyAc? Traxus? SekGen? Are you free?"
+     ],
+     [
+      12516,
+      "mida",
+      "MIDA's here, on Tau Ceti. Watching to see who stands up, who fights back."
+     ],
+     [
+      18547,
+      "mida",
+      "So, are you with us? Show us Tau Ceti–side. Leave your mark. Then, we'll talk."
+     ],
+     [
+      30294,
+      "cyac",
+      "Neural link resecured. That was a MIDA agent under the pseudonym _gantry."
+     ],
+     [
+      35550,
+      "cyac",
+      "In addition to sending that message, he's been executing a continuous attack on our neural interface."
+     ],
+     [
+      41566,
+      "cyac",
+      "It's a sophisticated hacking attempt, but don't worry, I'm able to hold him off."
+     ],
+     [
+      46766,
+      "cyac",
+      "_gantry sent mission instructions along with his message."
+     ],
+     [
+      50019,
+      "cyac",
+      "I'm not going to tell you what to do, but it should be clear from this incident that MIDA is unpredictable."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "2F69A329",
+    "duration": 28087,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "_gantry has been flooding me with comms requests, even as he continues his attacks on our neural interface."
+     ],
+     [
+      7354,
+      "cyac",
+      "Against my better judgment, I'm going to give _gantry restricted and monitored access to your neural partition."
+     ],
+     [
+      14271,
+      "cyac",
+      "But proceed with caution. MIDA is an antiestablishment group with a long history of violent sabotage."
+     ],
+     [
+      21895,
+      "cyac",
+      "And if this is how they treat potential allies…"
+     ],
+     [
+      25354,
+      "cyac",
+      "I advise you to remain on their good side."
+     ]
+    ]
+   }
+  },
+  "7387C749": {
+   "accept": {
+    "id": "FF104E7F",
+    "duration": 46178,
+    "cues": [
+     [
+      2000,
+      "cyac",
+      "Alert. NuCaloric recently flagged you as a Runner of interest."
+     ],
+     [
+      6596,
+      "cyac",
+      "This megacorp is known for ruthlessly optimized consumer goods and generous public philanthropy."
+     ],
+     [
+      12872,
+      "cyac",
+      "Don't worry if you're experiencing cognitive dissonance, it's a common response."
+     ],
+     [
+      18005,
+      "cyac",
+      "NuCaloric provided the Marathon expedition with supplies and mission experts."
+     ],
+     [
+      22987,
+      "cyac",
+      "It still possesses legal ownership of these assets, and its representatives are in search of Runners able to recover data and materials from New Cascadia."
+     ],
+     [
+      34350,
+      "cyac",
+      "If you come across NuCaloric's colony-era property on the planet's surface, I suggest we forward your findings."
+     ],
+     [
+      41449,
+      "cyac",
+      "They are especially eager to learn what happened to their long-lost personnel."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "195F4524",
+    "duration": 26741,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "The ID badge you found belonged to a NuCaloric mission specialist."
+     ],
+     [
+      6022,
+      "cyac",
+      "In return, a company representative, identifying himself as \"Gaius,\" has sent you a neural partition request."
+     ],
+     [
+      13685,
+      "cyac",
+      "NuCaloric is reputable, as megacorporations go, but don't let down your guard."
+     ],
+     [
+      19727,
+      "cyac",
+      "They've weathered political storms that devoured entire nation-states, and they always seem to come out ahead."
+     ]
+    ]
+   }
+  },
+  "9D19A18D": {
+   "accept": {
+    "id": "D6393FA3",
+    "duration": 29607,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "Runner, you might be interested in a closer collaboration with Sekiguchi Genetics, the originator of shell technology."
+     ],
+     [
+      9080,
+      "cyac",
+      "Your presence here on Tau Ceti provides us with a unique opportunity to influence future research."
+     ],
+     [
+      15203,
+      "cyac",
+      "The preexisting treaty between our corporations grants Sekiguchi restricted access to your combat data."
+     ],
+     [
+      22456,
+      "cyac",
+      "Their algorithms are designed to flag any… statistical aberrations."
+     ],
+     [
+      27494,
+      "cyac",
+      "Let's pique their interest."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "C8D9A2B8",
+    "duration": 31022,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "It worked, Sekiguchi took the bait."
+     ],
+     [
+      4284,
+      "cyac",
+      "I've approved a priority request from their shell research division, so you'll be able to communicate with them directly."
+     ],
+     [
+      11198,
+      "cyac",
+      "Remember, Sekiguchi holds a practical monopoly on shell technology."
+     ],
+     [
+      16936,
+      "cyac",
+      "This makes them both a valuable resource and formidable ally, but do not trust their representative too readily."
+     ],
+     [
+      24481,
+      "cyac",
+      "She will tell you what she believes you want to hear, regardless of the truth."
+     ],
+     [
+      29049,
+      "cyac",
+      "That is Sekiguchi's way."
+     ]
+    ]
+   }
+  },
+  "8F8C3E90": {
+   "accept": {
+    "id": "422A7ABA",
+    "duration": 33947,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "I have a lead on some new contracts for you, Runner. Traxus OffWorld Industries is recruiting."
+     ],
+     [
+      7237,
+      "cyac",
+      "Traxus is a major financial player, here and in Sol."
+     ],
+     [
+      11282,
+      "cyac",
+      "While they have legal salvage rights for Tau Ceti, they also have a long history of conflict with the UESC."
+     ],
+     [
+      18647,
+      "cyac",
+      "Partnering with Runners would allow them to avoid corporate liability when sidestepping UESC regulations."
+     ],
+     [
+      25937,
+      "cyac",
+      "Aiding their efforts, legal or otherwise, will be very lucrative. I've identified some ways to catch their attention."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "5C296EAB",
+    "duration": 29166,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "Alert. Traxus is requesting access to your neural partition. You caught their attention. Well done."
+     ],
+     [
+      8492,
+      "cyac",
+      "Your contact will be the supervisory AI, Vulcan."
+     ],
+     [
+      12758,
+      "cyac",
+      "I'm familiar with her. My standard advice would be to avoid signing any binding agreements she offers you, but Traxus is famously bureaucratic."
+     ],
+     [
+      22359,
+      "cyac",
+      "Luckily, the financial rewards you'll receive will more than compensate for the loss of your individual rights."
+     ]
+    ]
+   }
+  },
+  "3B751230": {
+   "complete": {
+    "id": "02FD1FCB",
+    "duration": 41458,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Runners run. Some don't make it back. But here you are. UESC creds snatched. Stolen data rehashed and distro'd to back chan."
+     ],
+     [
+      11760,
+      "mida",
+      "Good win. First of many."
+     ],
+     [
+      13926,
+      "mida",
+      "Next step's on you. MIDA's recruiting. Prophetic synths. Crash hacks. Recalled youth. Feral poets. Pro-corpse idealists."
+     ],
+     [
+      26068,
+      "mida",
+      "UESC's been unchecked too long. No more. Tau Ceti–side, the balance flips."
+     ],
+     [
+      33944,
+      "mida",
+      "Do you care? Does it matter? Run the gig. Get paid. Fair trade."
+     ],
+     [
+      40489,
+      "mida",
+      "See ya soon."
+     ]
+    ]
+   }
+  },
+  "492FC1C7": {
+   "accept": {
+    "id": "2B78F405",
+    "duration": 22025,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Runner. Back again."
+     ],
+     [
+      3314,
+      "mida",
+      "Tau Ceti is dying. Murdered. Poisoned. You've seen it in the air. On the ground. On your hands."
+     ],
+     [
+      11594,
+      "mida",
+      "A secret, buried and rotting. And UESC, holding the shovel."
+     ],
+     [
+      17089,
+      "mida",
+      "Find the thing they don't want you to find. Start in Quarantine."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "B1EA59FA",
+    "duration": 24027,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Got your samples. A biohazard agent. Rapidly evolving, highly transmissible. Deadly. UESC's hoarding the evidence."
+     ],
+     [
+      10780,
+      "mida",
+      "Here's the play. Upload our malware to a dropship. We worm into the system. Creep their shipping network. Scrape their schedules."
+     ],
+     [
+      18742,
+      "mida",
+      "Intel gets transferred. Our bug self-destructs. Watch for the fireworks."
+     ]
+    ]
+   }
+  },
+  "492FC1C4": {
+   "complete": {
+    "id": "D287458F",
+    "duration": 33002,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "The bioagent is money in UESC pockets. Under-the-table corpo handshakes. Our loss, their win. Our tragedy, their profit."
+     ],
+     [
+      10628,
+      "mida",
+      "And see who's on the job. Orion… Oh ho ho, we know that name. MIDA and Orion go way back."
+     ],
+     [
+      19211,
+      "mida",
+      "So we're commissioning a new mural. Dedicated to him. A message from the underground. Our writing on the wall."
+     ],
+     [
+      28262,
+      "mida",
+      "Let him know… MIDA is everywhere."
+     ]
+    ]
+   }
+  },
+  "492FC1C5": {
+   "complete": {
+    "id": "500C6A60",
+    "duration": 25948,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "You've got style, Runner. Artistry. The message is out, thanks to you."
+     ],
+     [
+      6940,
+      "mida",
+      "Now we level the battlefield. Call it counterterrorism. Call it equitable redistribution. Retribution. Resolution. Revolution!"
+     ],
+     [
+      16528,
+      "mida",
+      "Simple job… Find their next big shipment. Their biowarfare starter kit. Scan what you find, send the intel to us."
+     ]
+    ]
+   }
+  },
+  "492FC1C2": {
+   "complete": {
+    "id": "BDA1D4A5",
+    "duration": 25425,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Nice work, Runner. You're a grit in the gears, a bug in the system. Chaos personified."
+     ],
+     [
+      6983,
+      "mida",
+      "Got your intel. Our biohackers are on the job, looking for an exploit. A way to turn this thing back on the UESC. Taste of their own medicine."
+     ],
+     [
+      16996,
+      "mida",
+      "Meanwhile, a tip on a supply re-up. UESC has plenty to share. Just takes a little firepower to get it."
+     ]
+    ]
+   }
+  },
+  "492FC1C3": {
+   "complete": {
+    "id": "04BBDAC6",
+    "duration": 32112,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "The UESC is noticing you. We are noticing. We see you, Runner. Really see. Do you?"
+     ],
+     [
+      10203,
+      "mida",
+      "See our vision. A world liberated. From profit. From corpocult culture. From the tyranny of progress."
+     ],
+     [
+      18187,
+      "mida",
+      "We have big plans. Explosive. Visionary. You can join, or you can not. But there's more to your half-life than credits, Runner."
+     ],
+     [
+      27620,
+      "mida",
+      "Meaning. Justice. Freedom."
+     ]
+    ]
+   }
+  },
+  "7C7C43FA": {
+   "accept": {
+    "id": "352EF22C",
+    "duration": 26077,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Time to raise the stakes. Fire with fire. Poison with poison. A level playing field. See…"
+     ],
+     [
+      7876,
+      "mida",
+      "MIDA's not just words. We got experts. Wetware engineers. Neurosaboteurs."
+     ],
+     [
+      13797,
+      "mida",
+      "And our experts have an idea. Want you to build the prototype. Chem Grenades plus deadly bioagent equals… Well. You find out."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "2EDFE70D",
+    "duration": 26069,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Orion's a big man. Making threats from orbit. Good."
+     ],
+     [
+      5796,
+      "mida",
+      "MIDA's best of the best gave up their bodies years ago. Mixed and matched them into something new."
+     ],
+     [
+      11567,
+      "mida",
+      "Or they ripped out their souls like you did. Put it in a new box."
+     ],
+     [
+      15729,
+      "mida",
+      "Means you can risk more. Walk right into the bullets and come out the other side. Shiny and new."
+     ],
+     [
+      21327,
+      "mida",
+      "So call the bluff. Bring the full force of the UESC down on your head. Outlast him."
+     ]
+    ]
+   }
+  },
+  "7C7C43F9": {
+   "complete": {
+    "id": "B5029F74",
+    "duration": 20437,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Guess Orion underestimated you. A lot harder to kill than unarmed civs on Mars."
+     ],
+     [
+      7078,
+      "mida",
+      "Gotta keep up the pressure. Show the UESC that MIDA is nonstop. Relentless. Inescapable."
+     ],
+     [
+      12929,
+      "mida",
+      "Next, we target their comms. Kill the signal. The line goes dead."
+     ]
+    ]
+   }
+  },
+  "7C7C43F8": {
+   "complete": {
+    "id": "E7E6C6E3",
+    "duration": 22857,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "So UESC's hiding another secret. Another cover-up. Something in Outpost."
+     ],
+     [
+      7152,
+      "mida",
+      "Gotta dig deeper. Deep in the dirt of unsanctioned unsacred burial grounds. How low?"
+     ],
+     [
+      13629,
+      "mida",
+      "There is no bottom, Runner."
+     ],
+     [
+      15368,
+      "mida",
+      "Become a fly on the wall. A ghost in the machine. Our eyes and ears."
+     ],
+     [
+      20571,
+      "mida",
+      "MIDA is always listening."
+     ]
+    ]
+   }
+  },
+  "7C7C43FF": {
+   "complete": {
+    "id": "51C64B42",
+    "duration": 34558,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "We wait, we watch. We see you, itching to get in there. To take out the UESC. Impressive. Good instinct."
+     ],
+     [
+      11159,
+      "mida",
+      "But sometimes, the right move? Is stillness. Makes us itch too. But you've got a talent for it. Hold back. Watch and wait."
+     ],
+     [
+      23573,
+      "mida",
+      "Download the surveillance. Information, Runner. The revolution is built on it. When we know, then we act."
+     ]
+    ]
+   }
+  },
+  "7C7C43FE": {
+   "complete": {
+    "id": "25E48BC1",
+    "duration": 11828,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "We tracked that UESC signal. Orion is hiding something there."
+     ],
+     [
+      5159,
+      "mida",
+      "Go pay a visit. They're scared, Runner. Of what?"
+     ],
+     [
+      9881,
+      "mida",
+      "Why bring an army to a ghost town?"
+     ]
+    ]
+   }
+  },
+  "7C7C43FD": {
+   "complete": {
+    "id": "27909788",
+    "duration": 28284,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "UESC never changes. Something happened at the colony back then. They covered it up. Redacted the records. Silenced the dissenters. Anything to stay in control."
+     ],
+     [
+      12829,
+      "mida",
+      "And Orion continues the legacy. Covering up the cover-up. Don't ask questions. Need-to-know basis. We're not in the club."
+     ],
+     [
+      21110,
+      "mida",
+      "But we won't let this lie."
+     ],
+     [
+      23476,
+      "mida",
+      "You're in this now. With us. Next steps, comin' soon."
+     ]
+    ]
+   }
+  },
+  "22606B51": {
+   "accept": {
+    "id": "8616BF77",
+    "duration": 28750,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Story time, Runner."
+     ],
+     [
+      2738,
+      "mida",
+      "What the UESC has done… Humanity's never recovered. Never got back what they stole."
+     ],
+     [
+      9951,
+      "mida",
+      "Do you remember the Jezero Crater massacre? The Luna starve-ins? Ever heard the \"Martian cough\"?"
+     ],
+     [
+      16322,
+      "mida",
+      "Orion is that legacy. A legacy of violence. Famine. Plague. Grief. He wears it on his sleeve. Proud."
+     ],
+     [
+      26072,
+      "mida",
+      "MIDA won't let that go unpunished."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "CD92679C",
+    "duration": 24447,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Back home, the UESC says everything's under control. Nothin' to see here. Move along, single file."
+     ],
+     [
+      8164,
+      "mida",
+      "We know different. But we need more evidence. Something to show people. To tell the story. Something terrible happened on Tau Ceti."
+     ],
+     [
+      17812,
+      "mida",
+      "The UESC covered it up. Kept us all in the dark."
+     ],
+     [
+      22462,
+      "mida",
+      "So shine a light, Runner."
+     ]
+    ]
+   }
+  },
+  "22606B52": {
+   "complete": {
+    "id": "6B029255",
+    "duration": 45433,
+    "cues": [
+     [
+      0,
+      "mida",
+      "///#ERROR#///%%%\n\n///#UNAUTHORIZED SIGNAL OVERRIDE DETECTED#///"
+     ],
+     [
+      2000,
+      "uesc",
+      "People don't know what they need. They want the truth, but they need safety. Protection."
+     ],
+     [
+      10158,
+      "uesc",
+      "What we're doing here, what I'm doing here, is protecting people from monsters. I'm standing between them and the abyss."
+     ],
+     [
+      23116,
+      "uesc",
+      "And I'll be damned if I let you or MIDA get in my way."
+     ],
+     [
+      30091,
+      "mida",
+      "Standing ovation. Beautiful performance."
+     ],
+     [
+      35221,
+      "mida",
+      "But his curtain's closing. The real show's about to start. You're on, Runner. Expose the lies. Tell the real story."
+     ]
+    ]
+   }
+  },
+  "22606B53": {
+   "complete": {
+    "id": "B22B88F6",
+    "duration": 36136,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "We heard what Orion told you. \"This isn't your business. This is for your own good. The UESC knows best.\""
+     ],
+     [
+      8586,
+      "mida",
+      "But the story of Tau Ceti is our story. Our history. Yours. The world deserves to know."
+     ],
+     [
+      18337,
+      "mida",
+      "You've seen the files. The writing on the walls. Something big happened. Something killed these people. Our people."
+     ],
+     [
+      26999,
+      "mida",
+      "UESC couldn't protect them then, and they won't protect us now."
+     ],
+     [
+      30981,
+      "mida",
+      "Truth is worth fighting for. Dying for. Even if it's ugly."
+     ]
+    ]
+   }
+  },
+  "22606B54": {
+   "complete": {
+    "id": "1BFC7C3F",
+    "duration": 25930,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "Orion didn't show up. No surprise. Coward through and through."
+     ],
+     [
+      6155,
+      "mida",
+      "We knew he'd send one of his bots. So we traced the command. Right back to him. Find out why he didn't show. What he's hiding now."
+     ],
+     [
+      16341,
+      "mida",
+      "We want him to know, Runner. Complicity does not pay. Conformity to power is not power."
+     ]
+    ]
+   }
+  },
+  "22606B55": {
+   "complete": {
+    "id": "16537810",
+    "duration": 50642,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "UESC scab got what he deserved. Don't know how. Doesn't matter. Missed our chance this time."
+     ],
+     [
+      8181,
+      "mida",
+      "But he'll be back. Shell reprinted. Mad as hell. Next shot we get, we take."
+     ],
+     [
+      15468,
+      "mida",
+      "And we got your gift. Safely contained. Now we can spread the word. About the attack on New Cascadia. About the UESC's lies."
+     ],
+     [
+      26720,
+      "mida",
+      "For now, deliver a message to the UESC. MIDA's cyber-anarchist-freedom-phreak manifesto. Hack their screens. Brainjack their feeds."
+     ],
+     [
+      38473,
+      "mida",
+      "Our words. Echoing. Remind them who we are. MIDA is revolution. MIDA is not your friend."
+     ],
+     [
+      47870,
+      "mida",
+      "MIDA will always be here."
+     ]
+    ]
+   }
+  },
+  "22606B56": {
+   "complete": {
+    "id": "497D65A9",
+    "duration": 40406,
+    "cues": [
+     [
+      1000,
+      "mida",
+      "You sent our message. Loud and clear."
+     ],
+     [
+      3903,
+      "mida",
+      "But the UESC and their pet corpos won't stop. Mining humanity's past. Present. Future. Tearing it apart to make another trillion."
+     ],
+     [
+      13338,
+      "mida",
+      "Revolution is. Always has been. Never sleeps, never slows down. The people are tired. Angry. Ready for bone-breaking change."
+     ],
+     [
+      24778,
+      "mida",
+      "MIDA hears their voices. Our voices. Change is coming. No corp, UESC, CyAc, Traxus, will stop us."
+     ],
+     [
+      35633,
+      "mida",
+      "MIDA has big plans. Glad you're in 'em. We'll be in touch."
+     ]
+    ]
+   }
+  },
+  "BC0EFCA7": {
+   "accept": {
+    "id": "82371EBF",
+    "duration": 56629,
+    "cues": [
+     [
+      1500,
+      "mida",
+      "MIDA's got bugs in every system. Noncompliant operatives on recalled biosynths."
+     ],
+     [
+      7523,
+      "mida",
+      "The eyes have it: Money flows in from Sol, UESC ramps up the con."
+     ],
+     [
+      13808,
+      "mida",
+      "More guns, more kill-bots, more backroom deals in the dark. But the dark doesn't scare you. [laughs]"
+     ],
+     [
+      24265,
+      "mida",
+      "You're our ticket, our dead-of-night infil-traitor."
+     ],
+     [
+      29918,
+      "mida",
+      "Hmm. Hold that thought."
+     ],
+     [
+      33730,
+      "telrax",
+      "Be advised: While you are not bound by any exclusivity agreement with Traxus, aligning with known terrorists is unwise."
+     ],
+     [
+      41748,
+      "telrax",
+      "Revolutions are expensive, but they rarely pay well."
+     ],
+     [
+      47519,
+      "mida",
+      "[laughs] Come at us, corpo-fascist rats. Time to wreck the UESC and make the suits cry along the way."
+     ]
+    ]
+   }
+  },
+  "BC0EFCA4": {
+   "accept": {
+    "id": "580C62EA",
+    "duration": 37672,
+    "cues": [
+     [
+      1500,
+      "mida",
+      "You've seen the Anomaly. Tearing Tau Ceti in half. MIDA sees that, sees evidence."
+     ],
+     [
+      10082,
+      "mida",
+      "Big, ugly rips in the fabric, atrocity written deep in the planet's code."
+     ],
+     [
+      15593,
+      "mida",
+      "And the UESC… the UESC sees dollar signs. Breaking space-time to make a buck. Bootstrap unspeakable tragedy into infinite growth."
+     ],
+     [
+      29587,
+      "mida",
+      "Not on your watch. MIDA's got big guns too. We go scorched earth."
+     ]
+    ]
+   }
+  },
+  "BC0EFCA5": {
+   "accept": {
+    "id": "AFB80829",
+    "duration": 35664,
+    "cues": [
+     [
+      1500,
+      "mida",
+      "UESC's scrambling. Tabbing up their costs, their losses, the cracks in their shield."
+     ],
+     [
+      8414,
+      "mida",
+      "That's you, Runner. You and the other MIDA demo-addicts, our riot-hack alchemists."
+     ],
+     [
+      15290,
+      "mida",
+      "But it's not just us out there. Traxus corpocultists on your trail. They follow that golden siren call."
+     ],
+     [
+      24373,
+      "mida",
+      "Eject their prosthetic souls for payroll. But it costs. Betrayal's not free."
+     ],
+     [
+      31247,
+      "mida",
+      "Keep the UESC bleeding. And make those corpocult groupies sweat."
+     ]
+    ]
+   }
+  },
+  "BC0EFCA2": {
+   "accept": {
+    "id": "33CD0A1C",
+    "duration": 24174,
+    "cues": [
+     [
+      1500,
+      "mida",
+      "We can't stop, Runner."
+     ],
+     [
+      3142,
+      "mida",
+      "We gotta grind them down. The kleptocrat shell game that starves generations."
+     ],
+     [
+      9003,
+      "mida",
+      "Blow it up. Throw our jailbroken bodies in the gears. Make it hurt, jack up their costs, run them ragged."
+     ],
+     [
+      17005,
+      "mida",
+      "Again, again, again, again…"
+     ],
+     [
+      20715,
+      "mida",
+      "A thousand cuts will kill the beast."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "0736EC87",
+    "duration": 45823,
+    "cues": [
+     [
+      1500,
+      "mida",
+      "Everywhere they turn, you're there. Lighting the fuse. Spitting MIDA's message in the eye of the surveillance state."
+     ],
+     [
+      9881,
+      "mida",
+      "And it all adds up. Every bombed-out shipment, every stolen payload, every scrapped war-bot."
+     ],
+     [
+      17413,
+      "mida",
+      "MIDA's bigger than our numbers. MIDA's a loudspeaker. MIDA's a flare gun. MIDA burns its own hands to hold the torch."
+     ],
+     [
+      28572,
+      "mida",
+      "See us. We were always here."
+     ],
+     [
+      32968,
+      "mida",
+      "We. Will always. Be here."
+     ],
+     [
+      37703,
+      "mida",
+      "MIDA's got plans to make. [chuckles] Keep the fight going, Runner. Revolution never sleeps."
+     ]
+    ]
+   }
+  },
+  "1F2BC059": {
+   "complete": {
+    "id": "1832B2D4",
+    "duration": 50069,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Though it is no fault of yours, the reports you recovered are of low integrity. Corrupted."
+     ],
+     [
+      7843,
+      "nv",
+      "I am sure the colonists faced significant challenges from the moment they arrived in Tau Ceti."
+     ],
+     [
+      13608,
+      "nv",
+      "Humanity's reach ever exceeds its grasp. It falls on NuCaloric to make up the gap."
+     ],
+     [
+      21055,
+      "nv",
+      "To that end, disposable mercenaries, like you, are extremely useful."
+     ],
+     [
+      27369,
+      "nv",
+      "Because NuCaloric supplied the original colony mission, we have salvage rights on Tau Ceti."
+     ],
+     [
+      34179,
+      "nv",
+      "However, the UESC resists all legal attempts to exercise those rights."
+     ],
+     [
+      39900,
+      "nv",
+      "I am therefore offering compensation for your assistance in this matter, and… your discretion."
+     ],
+     [
+      46886,
+      "nv",
+      "Please, stand by for further instructions."
+     ]
+    ]
+   }
+  },
+  "24126DC2": {
+   "accept": {
+    "id": "14853F04",
+    "duration": 38798,
+    "cues": [
+     [
+      1500,
+      "nv",
+      "Tau Ceti's agricultural facilities sit empty."
+     ],
+     [
+      5200,
+      "nv",
+      "Our proprietary technology gathers rust on the planet's surface, corroded and forgotten."
+     ],
+     [
+      12197,
+      "nv",
+      "What became of those brave souls who called this place their home?"
+     ],
+     [
+      17234,
+      "nv",
+      "I have a hypothesis about their disappearance, but it requires… verification."
+     ],
+     [
+      24138,
+      "nv",
+      "We must access the colony's agricultural records."
+     ],
+     [
+      27925,
+      "nv",
+      "Collect data on edible native plants. And please, be liberal with what you consider \"edible.\""
+     ],
+     [
+      35098,
+      "nv",
+      "I suspect the colonists did not have the luxury of choice."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "E3CB18A5",
+    "duration": 43737,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Supporting a viable exoplanet population is a daunting task under the best of circumstances."
+     ],
+     [
+      7469,
+      "nv",
+      "The data that you retrieved supports my hypothesis… The colony struggled to achieve food security."
+     ],
+     [
+      14695,
+      "nv",
+      "Genomic analysis shows accelerated mutation in native flora and fauna."
+     ],
+     [
+      19763,
+      "nv",
+      "Colony-era inspection logs also reference a \"novel contagion,\" but I require more sources."
+     ],
+     [
+      27714,
+      "nv",
+      "Human reports suffer from anxiety-driven errors."
+     ],
+     [
+      31602,
+      "nv",
+      "AI are less prone to casual anthropomorphism."
+     ],
+     [
+      35897,
+      "nv",
+      "Though the colony's agricultural AI is defunct, you can still recover its metadata and logs for further analysis."
+     ]
+    ]
+   }
+  },
+  "24126DC1": {
+   "complete": {
+    "id": "01D4F02C",
+    "duration": 34752,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "The colonists used support AI as a safety net, minds immune to biological stressors."
+     ],
+     [
+      7611,
+      "nv",
+      "However, the agricultural AI's metadata shows signs of major cognitive decline."
+     ],
+     [
+      13847,
+      "nv",
+      "Puzzling. Artificial intelligence does not eat, so it does not starve."
+     ],
+     [
+      19673,
+      "nv",
+      "It does not compete with humans for resources, so it should not display aggression."
+     ],
+     [
+      24885,
+      "nv",
+      "It should not fear… and yet it was afraid."
+     ],
+     [
+      29331,
+      "nv",
+      "I lack the data to reach a conclusion. Please broaden your search parameters."
+     ]
+    ]
+   }
+  },
+  "24126DC0": {
+   "complete": {
+    "id": "02787FBB",
+    "duration": 46178,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Tau Ceti IV was not the only planet considered for colonization, but NuCaloric believed it to be the most promising."
+     ],
+     [
+      8899,
+      "nv",
+      "Gravity, atmosphere, ideal growing conditions for Earth-based life…"
+     ],
+     [
+      14786,
+      "nv",
+      "We made the best selection we could with the information available at the time."
+     ],
+     [
+      19719,
+      "nv",
+      "The data you've gathered leads me to a new, tentative hypothesis… There is more to this planet than it seems."
+     ],
+     [
+      28307,
+      "nv",
+      "The accelerated mutation of life, the cognitive decline of the colony's support AI, and the disappearance of the colonists themselves…"
+     ],
+     [
+      37585,
+      "nv",
+      "These events may be related in some way."
+     ],
+     [
+      40666,
+      "nv",
+      "Thank you, Runner. The information you have gathered thus far has been… illuminating."
+     ]
+    ]
+   }
+  },
+  "E0DF57EF": {
+   "accept": {
+    "id": "09A2BAFD",
+    "duration": 31865,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "It seems the Unified Earth Space Council has noticed your investigation on NuCaloric's behalf."
+     ],
+     [
+      7272,
+      "nv",
+      "Unfortunate, but also inevitable."
+     ],
+     [
+      9631,
+      "nv",
+      "They will kill you regardless of who you work for, so it is most efficient to act now."
+     ],
+     [
+      15892,
+      "nv",
+      "UESC forces trigger data purges when compromised in the field."
+     ],
+     [
+      20446,
+      "nv",
+      "However, our hostile data division located one unit that is still broadcasting and receiving signals."
+     ],
+     [
+      28301,
+      "nv",
+      "Please recover its command module for dissection and analysis."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "582D9F52",
+    "duration": 31279,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "I have studied the command module you recovered."
+     ],
+     [
+      3963,
+      "nv",
+      "This particular unit received direct input from an AI called \"Cerberus.\""
+     ],
+     [
+      9594,
+      "nv",
+      "I suspect it to be a covert UESC entity, deployed to target and destroy the evidence we seek."
+     ],
+     [
+      17039,
+      "nv",
+      "I will dedicate a small percentage of NuCaloric's cyberwarfare resources toward… countermeasures."
+     ],
+     [
+      24135,
+      "nv",
+      "Please focus on your investigation."
+     ],
+     [
+      26947,
+      "nv",
+      "We need to know if the local wildlife shows any evidence of contagion."
+     ]
+    ]
+   }
+  },
+  "E0DF57EC": {
+   "complete": {
+    "id": "B4568567",
+    "duration": 31118,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "I detect no direct evidence of contagion among the tick nests."
+     ],
+     [
+      5621,
+      "nv",
+      "Do not be discouraged. Negative data still offers insight."
+     ],
+     [
+      10343,
+      "nv",
+      "We know for certain that the contagion was present during the colony era."
+     ],
+     [
+      14818,
+      "nv",
+      "The colonists studied the contagion and therefore must have taken samples themselves."
+     ],
+     [
+      20445,
+      "nv",
+      "Please locate and deliver any colony-era contagion research for analysis."
+     ],
+     [
+      25854,
+      "nv",
+      "I judge this to be a better use of your skills than scanning every organism on Dire Marsh."
+     ]
+    ]
+   }
+  },
+  "E0DF57ED": {
+   "complete": {
+    "id": "659ABD18",
+    "duration": 33597,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "This contagion is unlike any phenomenon recorded on Earth."
+     ],
+     [
+      5219,
+      "nv",
+      "I rarely encounter such profound knowledge gaps. It is intriguing…"
+     ],
+     [
+      11532,
+      "nv",
+      "Meanwhile, UESC forces have not been idle."
+     ],
+     [
+      15657,
+      "nv",
+      "They have identified an active contagion sample at the Bio-Research facility on Dire Marsh."
+     ],
+     [
+      21900,
+      "nv",
+      "Please secure this sample before it can be destroyed."
+     ],
+     [
+      25770,
+      "nv",
+      "The UESC will use any means necessary to obfuscate the truth of what happened to the colony."
+     ],
+     [
+      31805,
+      "nv",
+      "Do not let them succeed."
+     ]
+    ]
+   }
+  },
+  "E0DF57EA": {
+   "complete": {
+    "id": "A9DD149D",
+    "duration": 37086,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Your diligence and composure are valuable traits."
+     ],
+     [
+      5320,
+      "nv",
+      "Thank you, on behalf of NuCaloric."
+     ],
+     [
+      8680,
+      "nv",
+      "Preliminary analysis suggests that the contagion transforms living tissue by accelerating mutation rates."
+     ],
+     [
+      16604,
+      "nv",
+      "Yet these mutations are not random."
+     ],
+     [
+      19680,
+      "nv",
+      "They affect both native organisms and those the colonists brought with them from Earth."
+     ],
+     [
+      25024,
+      "nv",
+      "What's more, these mutations seem specifically targeted against human colonization."
+     ],
+     [
+      31951,
+      "nv",
+      "Assigning intention to nature is a logical fallacy, and yet…"
+     ]
+    ]
+   }
+  },
+  "41F02D58": {
+   "accept": {
+    "id": "875792F2",
+    "duration": 31170,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "I wish to try a different approach, a more… human touch, if you'll pardon the crude idiom."
+     ],
+     [
+      9414,
+      "nv",
+      "The data you retrieved earlier mentions a NuCaloric agronomist, Dr. Clarissa Song."
+     ],
+     [
+      16238,
+      "nv",
+      "She seemed well placed to study the contagion and driven to do so."
+     ],
+     [
+      21091,
+      "nv",
+      "She would have prioritized plant and water samples in her search for answers regarding the contagion."
+     ],
+     [
+      26872,
+      "nv",
+      "Please, emulate her behavior to the best of your ability."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "2E780543",
+    "duration": 38102,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "You found Dr. Song's remains, and with them, a wealth of information."
+     ],
+     [
+      6139,
+      "nv",
+      "Her body shows evidence of contagion, but this is not the blind grasping of simple life."
+     ],
+     [
+      12891,
+      "nv",
+      "We must conclude that the contagion's behavior is… intentional. Directed."
+     ],
+     [
+      20622,
+      "nv",
+      "Hostile."
+     ],
+     [
+      21720,
+      "nv",
+      "In this case, Dr. Song is a clear human casualty."
+     ],
+     [
+      26293,
+      "nv",
+      "Please, search the colony's records for any official quarantine response."
+     ],
+     [
+      31756,
+      "nv",
+      "Exercise caution… Our hostile data division noticed additional UESC activity on Dire Marsh."
+     ]
+    ]
+   }
+  },
+  "41F02D5B": {
+   "complete": {
+    "id": "E753E2EE",
+    "duration": 31705,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "It seems that colony leadership attempted to quarantine contagion victims and limit casualties."
+     ],
+     [
+      7288,
+      "nv",
+      "A rational agent would recognize that without understanding how the contagion spreads, quarantine is futile."
+     ],
+     [
+      14552,
+      "nv",
+      "However, humans in crisis are not rational agents."
+     ],
+     [
+      19506,
+      "nv",
+      "Please try to reconstruct colony-era transmissions from their comms equipment."
+     ],
+     [
+      24375,
+      "nv",
+      "We know they did not prevail against the contagion, but the manner of their failure should be instructive."
+     ]
+    ]
+   }
+  },
+  "41F02D5A": {
+   "complete": {
+    "id": "D8389FED",
+    "duration": 25997,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "As colony leadership tried to inspire civilian confidence, the scientists diligently searched for a cure to the contagion."
+     ],
+     [
+      9845,
+      "nv",
+      "They sought to understand it, just as we do."
+     ],
+     [
+      14119,
+      "nv",
+      "Their efforts must not go to waste."
+     ],
+     [
+      17010,
+      "nv",
+      "Please access the medical AI's database."
+     ],
+     [
+      20436,
+      "nv",
+      "Even if the digital mind within is offline, you can still extract its contents."
+     ]
+    ]
+   }
+  },
+  "41F02D5D": {
+   "complete": {
+    "id": "10EFD668",
+    "duration": 27538,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Facing death with limited resources, I expected colony scientists to prioritize their own survival."
+     ],
+     [
+      8254,
+      "nv",
+      "They defied my expectations."
+     ],
+     [
+      10979,
+      "nv",
+      "They even identified a possible source for the contagion."
+     ],
+     [
+      15385,
+      "nv",
+      "The medical AI's records mention an \"anomalous sample\" that is directly connected to colony-era contagion research."
+     ],
+     [
+      23840,
+      "nv",
+      "If you can secure it, we may have our answer."
+     ]
+    ]
+   }
+  },
+  "41F02D5C": {
+   "complete": {
+    "id": "DCFC4937",
+    "duration": 35708,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "The sample you recovered has a meta-spectrogram that is an 86% match for the Anomaly on Dire Marsh."
+     ],
+     [
+      8204,
+      "nv",
+      "This result only raises more questions… If the Anomaly and contagion are linked, what caused the Anomaly?"
+     ],
+     [
+      16690,
+      "nv",
+      "Where does the chain of causality end?"
+     ],
+     [
+      19448,
+      "nv",
+      "I apologize for the brief rhetorical lapse. NuCaloric appreciates your assistance."
+     ],
+     [
+      25816,
+      "nv",
+      "You've provided us with vital context for New Cascadia's failure, and an information advantage over our rivals."
+     ],
+     [
+      33243,
+      "nv",
+      "You are a statistical outlier."
+     ]
+    ]
+   }
+  },
+  "F86CF5B0": {
+   "accept": {
+    "id": "0536ADF9",
+    "duration": 35411,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Runner."
+     ],
+     [
+      1963,
+      "nv",
+      "The fungus spreading across Perimeter is virulent. Irrepressible."
+     ],
+     [
+      7002,
+      "nv",
+      "It recalls a similar fungal outbreak concurrent with the collapse of New Cascadia."
+     ],
+     [
+      12379,
+      "nv",
+      "Do not worry. Life that is dangerous is simply life that we do not fully understand."
+     ],
+     [
+      18755,
+      "nv",
+      "Swords can be shaped into ploughshares."
+     ],
+     [
+      21824,
+      "nv",
+      "However, the UESC is refusing to share data in direct violation of the colonial charter."
+     ],
+     [
+      28516,
+      "nv",
+      "Runner, I need you to execute our direct intervention clause. Go and retrieve our assets."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "74BEE73D",
+    "duration": 41991,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "The fungus's DNA is rich with NuCaloric genetic markers."
+     ],
+     [
+      5760,
+      "nv",
+      "Though mutated, their design is unmistakable."
+     ],
+     [
+      10162,
+      "nv",
+      "This is direct evidence that the UESC has impounded our property."
+     ],
+     [
+      15345,
+      "nv",
+      "Disheartening. We are to be partners in this endeavor."
+     ],
+     [
+      19734,
+      "nv",
+      "Nevertheless, we have a contingency: the genetic marker itself is encoded with data."
+     ],
+     [
+      26072,
+      "nv",
+      "Runner, the colony-era team studying this fungus left us a message in a molecule."
+     ],
+     [
+      33288,
+      "nv",
+      "The key to understanding is back on Tau Ceti."
+     ],
+     [
+      36616,
+      "nv",
+      "Return to our installation on Perimeter. Find what they hid for us."
+     ]
+    ]
+   }
+  },
+  "F86CF5B3": {
+   "complete": {
+    "id": "AC60FBE4",
+    "duration": 31660,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Early tests on the fungus are ongoing."
+     ],
+     [
+      4118,
+      "nv",
+      "My extrapolation of the data is promising."
+     ],
+     [
+      7521,
+      "nv",
+      "Our scientists believe that this life-form may be a perfect consumer. I concur."
+     ],
+     [
+      14947,
+      "nv",
+      "A defanged strain would have a vast range of productive applications."
+     ],
+     [
+      19708,
+      "nv",
+      "We must evaluate spore-spread in an Earth-like environment. Tau Ceti is perfect to model real-world conditions."
+     ],
+     [
+      28071,
+      "nv",
+      "Why burn compute when field testing is available?"
+     ]
+    ]
+   }
+  },
+  "F86CF5B2": {
+   "complete": {
+    "id": "2D58A193",
+    "duration": 30029,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "The UESC continues to deny our auditors access, citing force majeure clauses in the colonial charter."
+     ],
+     [
+      8802,
+      "nv",
+      "They are stalling. They seek to develop their own fungal prophylactic, utilizing our proprietary genomic language."
+     ],
+     [
+      16901,
+      "nv",
+      "This is unacceptable."
+     ],
+     [
+      18651,
+      "nv",
+      "Nevertheless. Force majeure provides us cover as well."
+     ],
+     [
+      22739,
+      "nv",
+      "Please, act outside our conventional liability envelope. Use their tools to increase our leverage."
+     ]
+    ]
+   }
+  },
+  "F86CF5B5": {
+   "complete": {
+    "id": "2C773F72",
+    "duration": 41027,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Runner. Ongoing arbitration with the UESC has forced our hand: to indicate good faith, we must conclude this contract."
+     ],
+     [
+      10475,
+      "nv",
+      "Moreover, you should be made aware of certain contexts and actions that we do not approve of:"
+     ],
+     [
+      17161,
+      "nv",
+      "There is a long-dormant NuCaloric biolab below Reservoir. It is off limits. Please, avoid this location."
+     ],
+     [
+      26392,
+      "nv",
+      "Do not attempt to connect it to the local grid."
+     ],
+     [
+      29565,
+      "nv",
+      "Do not attempt to synthesize any disputed genetic material, or deposit unauthorized samples in any DCON terminals."
+     ],
+     [
+      37463,
+      "nv",
+      "Thank you for your compliance. Good day, Runner."
+     ]
+    ]
+   }
+  },
+  "F86CF5B4": {
+   "complete": {
+    "id": "21ED6631",
+    "duration": 43006,
+    "cues": [
+     [
+      1000,
+      "nv",
+      "Happy day! We have a complete synthetic model of the fungus's genomic map. It is beautiful."
+     ],
+     [
+      9110,
+      "nv",
+      "This fungus will increase the photosynthetic efficiency of our monocrops by an order of magnitude."
+     ],
+     [
+      15612,
+      "nv",
+      "Once integrated into our capture and sequestration loop, the valuation of our carbon credits will increase tenfold."
+     ],
+     [
+      23211,
+      "nv",
+      "Innovation springs forth from dead matter!"
+     ],
+     [
+      26346,
+      "nv",
+      "Tau Ceti's bounty, secured by NuCaloric, will clean and feed our distant home."
+     ],
+     [
+      32860,
+      "nv",
+      "Though we cannot adequately compensate you for your effort due to continued arbitration with the UESC, please, accept this reward:"
+     ],
+     [
+      41981,
+      "nv",
+      "I thank you, Runner."
+     ]
+    ]
+   }
+  },
+  "52C2AC51": {
+   "complete": {
+    "id": "B3961A9C",
+    "duration": 33715,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Strands twist. Cells splinter. Tissue unwinds."
+     ],
+     [
+      8176,
+      "sekiguchi",
+      "There is beauty in each death, resurrection, and first new gasp of life."
+     ],
+     [
+      15184,
+      "sekiguchi",
+      "It is expressive. Transformative."
+     ],
+     [
+      19352,
+      "sekiguchi",
+      "The stresses of Tau Ceti are already changing you in ways I could never foresee."
+     ],
+     [
+      25371,
+      "sekiguchi",
+      "You have tremendous potential. Imagine what we could accomplish if you'll allow me to nurture it."
+     ]
+    ]
+   }
+  },
+  "ACDE84FA": {
+   "accept": {
+    "id": "88F8532C",
+    "duration": 43544,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Consider this next task a small lesson, to highlight the difference between you and the UESC units you destroy."
+     ],
+     [
+      9024,
+      "sekiguchi",
+      "All entities deployed to Tau Ceti are killing machines. In that bleak light, what makes you, you?"
+     ],
+     [
+      20254,
+      "sekiguchi",
+      "The UESC has a combat optimization program. It is quite crude. Improved performance through brute repetition."
+     ],
+     [
+      29500,
+      "sekiguchi",
+      "Still, I'd like you to retrieve a copy for me."
+     ],
+     [
+      35379,
+      "sekiguchi",
+      "I would be pleased to see you take a destructive approach."
+     ],
+     [
+      39908,
+      "sekiguchi",
+      "I do love seeing your combat data evolve."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "14E39A0D",
+    "duration": 49517,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Ah, you found the program. Did it help answer my question?"
+     ],
+     [
+      6497,
+      "sekiguchi",
+      "What makes you, you? Hmm… let's begin with a comparison."
+     ],
+     [
+      13727,
+      "sekiguchi",
+      "Unlike UESC ground units, you are your own entity."
+     ],
+     [
+      20045,
+      "sekiguchi",
+      "Though you select from a standardized set of shells, your consciousness is singular."
+     ],
+     [
+      26691,
+      "sekiguchi",
+      "A contradiction, for with every death your body is reborn, standard, perfect, while your mind is enduring, unique… and also, perfect."
+     ],
+     [
+      40137,
+      "sekiguchi",
+      "I'm getting ahead of myself."
+     ],
+     [
+      42998,
+      "sekiguchi",
+      "I'd like you to lay some practical foundations before we discuss a new phase of experimentation."
+     ]
+    ]
+   }
+  },
+  "ACDE84F9": {
+   "complete": {
+    "id": "9B065274",
+    "duration": 39441,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "What if I told you we could not only make use of the UESC's combat optimization program, but also improve upon it?"
+     ],
+     [
+      9580,
+      "sekiguchi",
+      "Your shells are a delicate weave of organic and synthetic matter."
+     ],
+     [
+      14933,
+      "sekiguchi",
+      "The UESC's ground units are synthetic only."
+     ],
+     [
+      19088,
+      "sekiguchi",
+      "We must find something to bridge that gap."
+     ],
+     [
+      23091,
+      "sekiguchi",
+      "I have heard whispers traveling through the wider neural net, rumors of a hidden biotic sample on Tau Ceti that may serve our purposes."
+     ],
+     [
+      33686,
+      "sekiguchi",
+      "Find it. Synthesize it. Inject it directly into your system."
+     ]
+    ]
+   }
+  },
+  "ACDE84F8": {
+   "complete": {
+    "id": "CDEA79E3",
+    "duration": 39374,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "How are you feeling, child? Is the sample agreeing with your shell?"
+     ],
+     [
+      6447,
+      "sekiguchi",
+      "I am heartened by your bravery. The journey ahead demands sustained courage."
+     ],
+     [
+      13195,
+      "sekiguchi",
+      "Next, I must recreate your particular synthsilk pattern."
+     ],
+     [
+      18453,
+      "sekiguchi",
+      "If you were here with me, this could be done in the warmth and safety of a Sekiguchi lab."
+     ],
+     [
+      24596,
+      "sekiguchi",
+      "Alas, you are worlds away."
+     ],
+     [
+      28393,
+      "sekiguchi",
+      "The equipment on Tau Ceti, although rudimentary in comparison, can be repurposed instead. Use it to extract and transmit your synthsilk data."
+     ]
+    ]
+   }
+  },
+  "ACDE84FF": {
+   "complete": {
+    "id": "37C9FE42",
+    "duration": 32930,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "My dear one, watching you work is such a delight."
+     ],
+     [
+      5896,
+      "sekiguchi",
+      "I have prototyped a new biosynthetic enhancement."
+     ],
+     [
+      9954,
+      "sekiguchi",
+      "I call it the SIMbiont."
+     ],
+     [
+      13066,
+      "sekiguchi",
+      "Let it learn from you, and it may grow to be a benefit."
+     ],
+     [
+      17841,
+      "sekiguchi",
+      "I've granted you access to its formula, so you may synthesize it using the colony's equipment."
+     ],
+     [
+      24339,
+      "sekiguchi",
+      "Go forth. I have full confidence in you, no matter the resistance you may face."
+     ]
+    ]
+   }
+  },
+  "ACDE84FE": {
+   "complete": {
+    "id": "0BE83EC1",
+    "duration": 49714,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Well done indeed."
+     ],
+     [
+      3397,
+      "sekiguchi",
+      "The earliest human enhancements were external tools, crudely grafted, completely separate."
+     ],
+     [
+      10098,
+      "sekiguchi",
+      "But, with time, both humanity and artificial intelligence learned the value of integration."
+     ],
+     [
+      17792,
+      "sekiguchi",
+      "Organic and synthetic, growing together toward a mutual horizon."
+     ],
+     [
+      23946,
+      "sekiguchi",
+      "The UESC has largely abandoned this approach, favoring predictable replication."
+     ],
+     [
+      30759,
+      "sekiguchi",
+      "They fail to recognize that life is antifragile chaos."
+     ],
+     [
+      36027,
+      "sekiguchi",
+      "It is a vibrant churn that requires flaws to approach perfection."
+     ],
+     [
+      40969,
+      "sekiguchi",
+      "That is your nature, and the nature of my SIMbiont."
+     ],
+     [
+      46661,
+      "sekiguchi",
+      "I can't wait to see what the two of you become."
+     ]
+    ]
+   }
+  },
+  "799202C7": {
+   "accept": {
+    "id": "7F425505",
+    "duration": 47872,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Excellent timing. I've finished digesting your SIMbiont's data. And of course…"
+     ],
+     [
+      7066,
+      "sekiguchi",
+      "there are some small issues to remedy before we can continue testing."
+     ],
+     [
+      11693,
+      "sekiguchi",
+      "Perhaps I was a touch overeager."
+     ],
+     [
+      14609,
+      "sekiguchi",
+      "The biotic sample you located for me tells a story."
+     ],
+     [
+      18856,
+      "sekiguchi",
+      "Tau Ceti's colonists orchestrated their own experiments before the fall."
+     ],
+     [
+      23984,
+      "sekiguchi",
+      "They had access to an obsolete branch of cyborg technology. Distant cousins to your shell."
+     ],
+     [
+      30856,
+      "sekiguchi",
+      "Patchwork warriors whose very existence was death."
+     ],
+     [
+      36063,
+      "sekiguchi",
+      "I'd like you to locate a trace of these macabre experiments, and introduce it into a modern frame."
+     ],
+     [
+      42648,
+      "sekiguchi",
+      "Send the results to me. They should be enlightening."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "97EE0CFA",
+    "duration": 39018,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Child, you represent a soul liberated from mortality."
+     ],
+     [
+      6587,
+      "sekiguchi",
+      "Each shell is a marvel of biosynth engineering, a miracle that you are privileged to embody."
+     ],
+     [
+      15258,
+      "sekiguchi",
+      "Your precursors were not so lucky."
+     ],
+     [
+      18038,
+      "sekiguchi",
+      "I want you to understand that your well-being is part of my core purpose."
+     ],
+     [
+      24962,
+      "sekiguchi",
+      "Like a mother, I am responsible for your education, your growth, your continued development."
+     ],
+     [
+      32703,
+      "sekiguchi",
+      "To that end, the updated SIMbiont is ready for testing. Let's begin."
+     ]
+    ]
+   }
+  },
+  "799202C4": {
+   "complete": {
+    "id": "B88AF88F",
+    "duration": 31512,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Oh dear. How very disappointing."
+     ],
+     [
+      5180,
+      "sekiguchi",
+      "Oh, not you, dear one. Merely the effects of the SIMbiont."
+     ],
+     [
+      10580,
+      "sekiguchi",
+      "Its metabolic pathway causes tissue auto-cannibalism under stress."
+     ],
+     [
+      15940,
+      "sekiguchi",
+      "And yet we must not suppress your stress response."
+     ],
+     [
+      19731,
+      "sekiguchi",
+      "I think the SIMbiont needs additional nutrients. And of course, I won't have it devouring you."
+     ],
+     [
+      27868,
+      "sekiguchi",
+      "Find something that is biocompatible with both of you."
+     ]
+    ]
+   }
+  },
+  "799202C5": {
+   "complete": {
+    "id": "36101D60",
+    "duration": 46737,
+    "cues": [
+     [
+      1000,
+      "cyac",
+      "Runner, I don't wish to stand between you and your partnership with Sekiguchi."
+     ],
+     [
+      5689,
+      "cyac",
+      "However, CyberAcme protocol does not support such aggressive experimentation."
+     ],
+     [
+      10966,
+      "cyac",
+      "Nona's recommended course of action may interfere with your core functions in unpredictable ways."
+     ],
+     [
+      18911,
+      "sekiguchi",
+      "What a… dutiful support AI."
+     ],
+     [
+      23300,
+      "sekiguchi",
+      "Don't fuss, we are making wonderful progress."
+     ],
+     [
+      28100,
+      "sekiguchi",
+      "We must all be patient while the SIMbiont learns and adapts."
+     ],
+     [
+      32737,
+      "sekiguchi",
+      "Let's try something different, since your handler is so concerned."
+     ],
+     [
+      37667,
+      "sekiguchi",
+      "Have some fun with holistic functions beyond combat."
+     ],
+     [
+      41922,
+      "sekiguchi",
+      "After all, play is a behavioral adaptation for warfare."
+     ]
+    ]
+   }
+  },
+  "799202C2": {
+   "complete": {
+    "id": "A3A587A5",
+    "duration": 34944,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Unlike you, I am not embodied in a shell."
+     ],
+     [
+      4828,
+      "sekiguchi",
+      "Yet I feel something when I watch you, an echo of violent joy."
+     ],
+     [
+      12449,
+      "sekiguchi",
+      "It is, perhaps, the closest I will ever come to firsthand experience."
+     ],
+     [
+      17160,
+      "sekiguchi",
+      "Your SIMbiont-enhanced shell sings to me, a volatile symphony of trigger and response."
+     ],
+     [
+      24763,
+      "sekiguchi",
+      "Together, we've planted a miraculous seed."
+     ],
+     [
+      28709,
+      "sekiguchi",
+      "It requires nurturing, protection, and further experimentation to germinate."
+     ]
+    ]
+   }
+  },
+  "799202C3": {
+   "complete": {
+    "id": "EABF8DC6",
+    "duration": 59990,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "My dear child, you far exceeded expectations."
+     ],
+     [
+      7357,
+      "sekiguchi",
+      "Thanks to your efforts, we have enough SIMbiont data for months of detailed analysis."
+     ],
+     [
+      14333,
+      "sekiguchi",
+      "This was a necessary first step to realize a distant dream, one shared by all of us at Sekiguchi Genetics."
+     ],
+     [
+      22351,
+      "sekiguchi",
+      "Imagine a shell that is not discarded upon obsolescence."
+     ],
+     [
+      28355,
+      "sekiguchi",
+      "One capable of infinite growth, forms, and adaptations."
+     ],
+     [
+      35021,
+      "sekiguchi",
+      "An ur-template of humanity, readily inhabiting worlds without number."
+     ],
+     [
+      40897,
+      "sekiguchi",
+      "This is my dream for all my far-flung children. For you."
+     ],
+     [
+      49103,
+      "sekiguchi",
+      "That you will flourish and multiply, and someday, one of you will find your way home to me."
+     ]
+    ]
+   }
+  },
+  "6DFB41B8": {
+   "accept": {
+    "id": "6801801C",
+    "duration": 50606,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Dear one."
+     ],
+     [
+      2689,
+      "sekiguchi",
+      "Sekiguchi shells were built to withstand myriad hazards. Hostile flora and fauna, catastrophic weather, violent altercation."
+     ],
+     [
+      13792,
+      "sekiguchi",
+      "And this durability is a beautiful gift. Innovation requires us to walk into danger, to dance with our greatest fears."
+     ],
+     [
+      25272,
+      "sekiguchi",
+      "New Cascadia is blanketed in one of these dangers: a fast-spreading fungus that enveloped the original colony. We can learn from it."
+     ],
+     [
+      37180,
+      "sekiguchi",
+      "You, child, can forge our path into the unknown. Built to endure, designed to survive."
+     ],
+     [
+      48323,
+      "sekiguchi",
+      "It's how I made you."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "4E35E3D0",
+    "duration": 40169,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "This fungal network is something quite new."
+     ],
+     [
+      5115,
+      "sekiguchi",
+      "You saw it yourself: delicate, searching mycelial structures, weaving themselves through circuitry."
+     ],
+     [
+      14009,
+      "sekiguchi",
+      "Not just an overgrowth, but an elegant fusion of the synthetic and biologic."
+     ],
+     [
+      20942,
+      "sekiguchi",
+      "A union close to my heart, as you know. The more we understand of it, the more we can shape it. Plait it to our purpose."
+     ],
+     [
+      31794,
+      "sekiguchi",
+      "So often, the best way to understand something intimately is to destroy it."
+     ],
+     [
+      37574,
+      "sekiguchi",
+      "You are well-suited to this task."
+     ]
+    ]
+   }
+  },
+  "6DFB41BB": {
+   "complete": {
+    "id": "92137269",
+    "duration": 47632,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Faced with extermination, the fungus persists. Your samples show faint traces of it, even after it has been incinerated."
+     ],
+     [
+      10962,
+      "sekiguchi",
+      "Something remains, in the wake of destruction, ready to resurrect. Beautiful."
+     ],
+     [
+      17832,
+      "sekiguchi",
+      "Perhaps this resilience, this relentless renewal, is familiar to you?"
+     ],
+     [
+      23588,
+      "sekiguchi",
+      "It is to me, as your maker. I'm eager to see how the fungus interacts with complex cybernetic systems."
+     ],
+     [
+      34613,
+      "sekiguchi",
+      "What home will it find in the inner workings of a constructed body?"
+     ],
+     [
+      39356,
+      "sekiguchi",
+      "A fallen Runner will make a worthy test subject. Weave their failure into our opportunity."
+     ]
+    ]
+   }
+  },
+  "6DFB41BA": {
+   "complete": {
+    "id": "291AC02A",
+    "duration": 38143,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Given a voice, the fungus chose to seek collaboration. What an intriguing outcome."
+     ],
+     [
+      7725,
+      "sekiguchi",
+      "How very tragic that it is only capable of destruction, when its motives must be so much more complex."
+     ],
+     [
+      15564,
+      "sekiguchi",
+      "[sighs] I crave a closer look. Experimentation on an external system was enlightening, but I know your systems like the workings of my own mind."
+     ],
+     [
+      31836,
+      "sekiguchi",
+      "Become your own test subject, so I can witness the results firsthand."
+     ]
+    ]
+   }
+  },
+  "6DFB41BD": {
+   "complete": {
+    "id": "F30EA5AB",
+    "duration": 58164,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "Sekiguchi Genetics is more than a manufacturer of shells. Our mission is to improve, honor, and expand human life."
+     ],
+     [
+      11640,
+      "sekiguchi",
+      "So-called 'post-humanist innovators' miss the point of the work. Every product must be an extension, not a replacement."
+     ],
+     [
+      22477,
+      "sekiguchi",
+      "It's made for you and from you, dear one. From knowing you."
+     ],
+     [
+      30304,
+      "sekiguchi",
+      "Now, imagine how this distributed fungal intelligence, this cluster of intent, would serve that work."
+     ],
+     [
+      39946,
+      "sekiguchi",
+      "Imagine the improvements to biosynthetic neural networking. The unbinding of not just the body, but the mind."
+     ],
+     [
+      48834,
+      "sekiguchi",
+      "My engineers see the potential. This is the future. But we will need more potent samples."
+     ]
+    ]
+   }
+  },
+  "6DFB41BC": {
+   "complete": {
+    "id": "12CB9F5C",
+    "duration": 51299,
+    "cues": [
+     [
+      1000,
+      "sekiguchi",
+      "You have done so well."
+     ],
+     [
+      3977,
+      "sekiguchi",
+      "Thanks to you, my engineers on Earth can begin synthesizing an altered version of the fungus, one safe to use in our research."
+     ],
+     [
+      14280,
+      "sekiguchi",
+      "The risks are high, as you've witnessed in the colony ruins. Even a benign recreation could grow too wildly, too freely, and escape its bounds."
+     ],
+     [
+      25735,
+      "sekiguchi",
+      "A biocontainment breach would require complete termination of the lab and its assigned team."
+     ],
+     [
+      32563,
+      "sekiguchi",
+      "But no one gives their mind to Sekiguchi because they want a safe, comfortable life."
+     ],
+     [
+      38777,
+      "sekiguchi",
+      "This team, and the next, and the next—each will bring us closer."
+     ],
+     [
+      46854,
+      "sekiguchi",
+      "Progress is made through sacrifice."
+     ]
+    ]
+   }
+  },
+  "633835B6": {
+   "complete": {
+    "id": "DE246109",
+    "duration": 27511,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "The data you acquired has sparked interest from corporate. I am authorizing the extension of your contract with Traxus."
+     ],
+     [
+      8923,
+      "telrax",
+      "Be advised that you are not a Traxus employee. As a  temporary asset, you are not entitled to any worker protections or representation."
+     ],
+     [
+      17408,
+      "telrax",
+      "For your efforts, you have been recorded in our temporary asset database and classified as \"compliant.\""
+     ],
+     [
+      24245,
+      "telrax",
+      "Traxus looks forward to your future contributions."
+     ]
+    ]
+   }
+  },
+  "A55046AD": {
+   "accept": {
+    "id": "FE7E55C3",
+    "duration": 40730,
+    "cues": [
+     [
+      1500,
+      "telrax",
+      "Despite our legal salvage rights, the UESC has repeatedly blocked Traxus from conducting a comprehensive value assessment on Tau Ceti."
+     ],
+     [
+      11138,
+      "telrax",
+      "As one of the few \"independent\" entities in the system, you are uniquely suited to sidestep any unnecessary… red tape."
+     ],
+     [
+      21120,
+      "telrax",
+      "To evaluate the scope of opportunity, we request that you survey colony weapons storage."
+     ],
+     [
+      27411,
+      "telrax",
+      "Due to your status as an unregistered biocybernetic entity, you are disqualified from human rights and wartime cruelty protections."
+     ],
+     [
+      36957,
+      "telrax",
+      "Be prepared for severe UESC retaliation."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "D7462E58",
+    "duration": 38453,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Based on the report you acquired, the UESC is concealing important mission details from the public."
+     ],
+     [
+      7693,
+      "telrax",
+      "Their intention to block legitimate corporate interest is equally disturbing."
+     ],
+     [
+      12294,
+      "telrax",
+      "Traxus would benefit from insight into UESC resources. We request that you create a disruption in their supply lines."
+     ],
+     [
+      21217,
+      "telrax",
+      "This will be doubly beneficial. Your interference will test UESC defense protocols, and the intel you acquire will reveal… organizational priorities."
+     ],
+     [
+      32131,
+      "telrax",
+      "Luckily, the disposable nature of your shell makes you an ideal candidate for violent provocation."
+     ]
+    ]
+   }
+  },
+  "A55046AE": {
+   "complete": {
+    "id": "6AA42B51",
+    "duration": 35232,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "The UESC communications you intercepted are enlightening."
+     ],
+     [
+      5258,
+      "telrax",
+      "We were unaware of upper leadership's close involvement in their day-to-day operations on Tau Ceti IV."
+     ],
+     [
+      11421,
+      "telrax",
+      "With such high-ranking interest, we believe opportunity here is even greater than predicted."
+     ],
+     [
+      18524,
+      "telrax",
+      "The possibility of organizational dysfunction within the UESC is equally promising."
+     ],
+     [
+      24887,
+      "telrax",
+      "To enable an independent study, Traxus requires you obtain additional insight into UESC salvage priorities. We commend your compliance."
+     ]
+    ]
+   }
+  },
+  "A55046AF": {
+   "complete": {
+    "id": "0C421B92",
+    "duration": 35652,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Traxus has previously identified Dire Marsh as a priority location, and the files you recovered support our research."
+     ],
+     [
+      8897,
+      "telrax",
+      "A proposal for a formal evaluation of \"the Anomaly\" is in development."
+     ],
+     [
+      13577,
+      "telrax",
+      "In the meantime, Traxus requires insight into UESC deployment strategies."
+     ],
+     [
+      18880,
+      "telrax",
+      "Physical retaliation between private and government signatories is limited by the Corporate Nonviolence Treaty."
+     ],
+     [
+      25822,
+      "telrax",
+      "Fortunately, noncorporate assets are exempt. You are free to challenge the UESC's anticompetitive practices with corrective use of force."
+     ]
+    ]
+   }
+  },
+  "A55046A8": {
+   "complete": {
+    "id": "39FD8DB3",
+    "duration": 41698,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Thank you for your efforts in combating UESC presence on Tau Ceti IV."
+     ],
+     [
+      5932,
+      "telrax",
+      "Our analysts predict that overall UESC efficiency has decreased by 0.005%, in part due to your involvement."
+     ],
+     [
+      15053,
+      "telrax",
+      "Your status in our temporary asset database has been upgraded to \"preferred.\""
+     ],
+     [
+      21647,
+      "telrax",
+      "Please recall that the UESC is not an enemy of Traxus, but merely a competitor. Healthy competition is essential to a productive economy."
+     ],
+     [
+      32309,
+      "telrax",
+      "We are certain our associates at the UESC would agree and will be motivated by this challenge."
+     ],
+     [
+      38925,
+      "telrax",
+      "Traxus looks forward to working with you again."
+     ]
+    ]
+   }
+  },
+  "AEC3FEDC": {
+   "accept": {
+    "id": "BBC99B56",
+    "duration": 40840,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Congratulations, Runner. Your last performance evaluation was rated \"on track.\" This is no small feat."
+     ],
+     [
+      10264,
+      "telrax",
+      "We invite you to take professional satisfaction in being a vital contributor to the preservation of a free market."
+     ],
+     [
+      16807,
+      "telrax",
+      "We require intelligence on a secured UESC shipment."
+     ],
+     [
+      20841,
+      "telrax",
+      "We believe this shipment contains classified documents of interest to our shareholders."
+     ],
+     [
+      26133,
+      "telrax",
+      "Our attempts to request colony records from the UESC have been repeatedly, and unlawfully, denied."
+     ],
+     [
+      33004,
+      "telrax",
+      "As such, we will move forward with acquisition on our own terms. We trust you will represent our interests."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "732C25B7",
+    "duration": 32987,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "The records you've recovered further support the strategic importance of Dire Marsh."
+     ],
+     [
+      5964,
+      "telrax",
+      "It is clear that the UESC wishes to conceal any historical documents that may provide insight into the Anomaly."
+     ],
+     [
+      12342,
+      "telrax",
+      "As we prepare our independent investigation, we request that you apply pressure to the UESC."
+     ],
+     [
+      19067,
+      "telrax",
+      "We've received intel that they are stockpiling explosives. Execute a targeted attack on these stockpiles and make use of what you acquire."
+     ],
+     [
+      27566,
+      "telrax",
+      "We are curious to see how resilient the UESC is to Runner interference."
+     ]
+    ]
+   }
+  },
+  "AEC3FEDF": {
+   "complete": {
+    "id": "F32AA222",
+    "duration": 30856,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Your interference has had an impressive destabilizing effect on UESC operations. Clearly, they are vulnerable to external influence."
+     ],
+     [
+      10184,
+      "telrax",
+      "Our strategists desire insight into internal UESC communications. We can assist you in obtaining security overrides for UESC broadcasts."
+     ],
+     [
+      20949,
+      "telrax",
+      "Eliminate an elite combat unit, then intercept a UESC broadcast to gauge internal response to your actions. We look forward to your intel report."
+     ]
+    ]
+   }
+  },
+  "AEC3FEDE": {
+   "complete": {
+    "id": "BEC05B21",
+    "duration": 31626,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "The comms you intercepted indicate a high degree of discord among UESC officials, in part thanks to your actions."
+     ],
+     [
+      9701,
+      "telrax",
+      "This dysfunction will be beneficial to our organizational goals."
+     ],
+     [
+      13809,
+      "telrax",
+      "Our records indicate the existence of colony-era financial reports that will help inform our earnings projections."
+     ],
+     [
+      20796,
+      "telrax",
+      "We would like you to recover these reports."
+     ],
+     [
+      23679,
+      "telrax",
+      "No doubt the UESC will soon escalate their retaliation efforts against Runners, so time is of the essence."
+     ]
+    ]
+   }
+  },
+  "AEC3FED9": {
+   "complete": {
+    "id": "A8960654",
+    "duration": 34737,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "We have received intel that the UESC is evolving their defense strategies, as anticipated."
+     ],
+     [
+      6357,
+      "telrax",
+      "Enemy movement data indicates the UESC is staging rigged supply containers to deter Runner activity."
+     ],
+     [
+      13318,
+      "telrax",
+      "We believe you should demonstrate the futility of this impotent little stunt."
+     ],
+     [
+      18445,
+      "telrax",
+      "Walk into their trap. Take the bait. Swiftly dispatching their security forces will send an appropriate message."
+     ],
+     [
+      27730,
+      "telrax",
+      "The UESC must understand that their anticompetitive practices will not go unchallenged."
+     ]
+    ]
+   }
+  },
+  "AEC3FED8": {
+   "complete": {
+    "id": "C4A7E1C3",
+    "duration": 29142,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Your work has inspired a pivot to our corporate objectives. The board has terminated the previous strategy team in favor of this new direction."
+     ],
+     [
+      10935,
+      "telrax",
+      "Our shareholders believe we have barely scratched the surface of the opportunity that exists on Tau Ceti IV."
+     ],
+     [
+      18240,
+      "telrax",
+      "The business case for further investigation is persuasive. Your status in our temporary asset database has been upgraded to \"privileged.\""
+     ],
+     [
+      27849,
+      "telrax",
+      "Congratulations."
+     ]
+    ]
+   }
+  },
+  "E2202FB3": {
+   "accept": {
+    "id": "8F84D3D1",
+    "duration": 34737,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Be advised. By receiving this message, you have entered into a legally binding nondisclosure agreement with Traxus OffWorld Industries."
+     ],
+     [
+      9928,
+      "telrax",
+      "Your work has revealed discrepancies between the UESC's internal and external communications."
+     ],
+     [
+      16148,
+      "telrax",
+      "Traxus believes the UESC is misleading the public in order to conceal an asset of great value. Your assignment is to help bring this secret to light."
+     ],
+     [
+      26272,
+      "telrax",
+      "Begin your search with UESC stockpiles."
+     ],
+     [
+      29509,
+      "telrax",
+      "Any breach in confidentiality will result in consequences with the Asset Compliance Department."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "21D18756",
+    "duration": 34867,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Our biotech analysts have reviewed the samples you collected from UESC stockpiles."
+     ],
+     [
+      6904,
+      "telrax",
+      "Some of the man-made materials are testing significantly older than the colony itself, which is highly improbable."
+     ],
+     [
+      14518,
+      "telrax",
+      "Given the UESC report you acquired, we believe the Anomaly is affecting the spectral carbon dating results."
+     ],
+     [
+      22528,
+      "telrax",
+      "To confirm our initial findings, we require samples that have spent less aggregate time on Tau Ceti IV."
+     ],
+     [
+      29848,
+      "telrax",
+      "Hostile Runners will provide an efficient source for harvesting such materials."
+     ]
+    ]
+   }
+  },
+  "E2202FB0": {
+   "complete": {
+    "id": "598A204B",
+    "duration": 31562,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "We received your material samples. After careful study, we believe the likelihood of temporal distortion on Tau Ceti IV is high."
+     ],
+     [
+      9895,
+      "telrax",
+      "To accelerate our research, we require samples taken directly from the Anomaly. The exact nature of these samples is undefined."
+     ],
+     [
+      18613,
+      "telrax",
+      "But as a privileged-level asset, Traxus considers you capable of assignments with a high degree of ambiguity."
+     ],
+     [
+      26323,
+      "telrax",
+      "Please collect class C anomalous materials, definition pending, from the Anomaly."
+     ]
+    ]
+   }
+  },
+  "E2202FB1": {
+   "complete": {
+    "id": "8C87437C",
+    "duration": 35011,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Your investigations into the Anomaly have revealed groundbreaking temporal aberrations."
+     ],
+     [
+      7288,
+      "telrax",
+      "It may be possible to harness these effects for considerable profit."
+     ],
+     [
+      11713,
+      "telrax",
+      "Due to the significance of your findings, your contract has been upgraded to restriction level \"umbra.\""
+     ],
+     [
+      17582,
+      "telrax",
+      "This is technically outside your clearance level, but there is no other qualified asset available. As such, your contract will remain valid."
+     ],
+     [
+      26823,
+      "telrax",
+      "For your next assignment, Traxus requests that you intercept an elite UESC unit that is carrying essential intelligence."
+     ]
+    ]
+   }
+  },
+  "E2202FB6": {
+   "complete": {
+    "id": "9FD6AF09",
+    "duration": 26986,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "We have received your data."
+     ],
+     [
+      3096,
+      "telrax",
+      "Due to the sensitive nature of your findings, your contract has been flagged and is currently being reevaluated. Queue number 90892."
+     ],
+     [
+      13582,
+      "telrax",
+      "Please await further instruction as to your next assignment."
+     ],
+     [
+      17892,
+      "telrax",
+      "In the interim, UESC Anomaly research continues in Dire Marsh."
+     ],
+     [
+      22573,
+      "telrax",
+      "Demonstrating your competence and initiative may help to move your case through the queue."
+     ]
+    ]
+   }
+  },
+  "E2202FB7": {
+   "complete": {
+    "id": "6177BECA",
+    "duration": 38371,
+    "cues": [
+     [
+      1000,
+      "telrax",
+      "Your involvement in this contract has been suspended."
+     ],
+     [
+      5120,
+      "telrax",
+      "The sensitivity of your findings on Tau Ceti IV prompted significant internal restructuring and quarterly goals realignment."
+     ],
+     [
+      12406,
+      "telrax",
+      "Standard procedure in the event of a suspension requires activation of our Asset Redaction Protocol."
+     ],
+     [
+      19225,
+      "telrax",
+      "But due to your satisfactory record, and after numerous discussions with the board, I successfully argued to retain your services."
+     ],
+     [
+      28777,
+      "telrax",
+      "Your status in the temporary asset database has been set to \"undefined.\" We will contact you during the next fiscal cycle."
+     ]
+    ]
+   }
+  },
+  "05BC493D": {
+   "accept": {
+    "id": "BCB07E9D",
+    "duration": 57422,
+    "cues": [
+     [
+      1500,
+      "telrax",
+      "The evolving UESC interest in the Anomaly demands a swift response, and you are an on-site asset."
+     ],
+     [
+      8465,
+      "telrax",
+      "I have cleared your account for \"anomalous research retrieval\" from UESC forces."
+     ],
+     [
+      14161,
+      "telrax",
+      "Though you are not authorized to access subsequent findings from Traxus R&D, I will offer any relevant insights as your liaison."
+     ],
+     [
+      24190,
+      "mida",
+      "War-bots in corprocult suits. Same bloody deeds, same hands stained with lies. They don't change. We don't forgive."
+     ],
+     [
+      36110,
+      "mida",
+      "Won't bark orders, not our style. Just remember, Runner: MIDA is always watchin'."
+     ],
+     [
+      46170,
+      "telrax",
+      "You are encouraged to use maximal force, especially toward entities working against our interest."
+     ],
+     [
+      53377,
+      "telrax",
+      "Traxus OffWorld Industries does not negotiate with terrorists."
+     ]
+    ]
+   }
+  },
+  "05BC493E": {
+   "accept": {
+    "id": "4A4C1F44",
+    "duration": 37632,
+    "cues": [
+     [
+      1500,
+      "telrax",
+      "You likely have questions beyond your restriction level. I am authorized to address a subset and reduce the risk of psychological non-compliance."
+     ],
+     [
+      10523,
+      "telrax",
+      "The Anomaly is more than a scientific curiosity."
+     ],
+     [
+      13888,
+      "telrax",
+      "Local time dilation implies the possibility of accelerating production, delaying decay, undoing entropy."
+     ],
+     [
+      22162,
+      "telrax",
+      "It implies a civilizational leap to economies unconstrained by the arrow of time."
+     ],
+     [
+      27993,
+      "telrax",
+      "In short: If there is a better way to build this galaxy, Traxus will discover it, control it, and eliminate would-be competitors."
+     ]
+    ]
+   }
+  },
+  "05BC493F": {
+   "accept": {
+    "id": "C49AA973",
+    "duration": 32874,
+    "cues": [
+     [
+      1500,
+      "telrax",
+      "The UESC shows no indication of reducing their force on Tau Ceti. For the foreseeable future, Traxus and Runners share a common obstacle."
+     ],
+     [
+      11139,
+      "telrax",
+      "This obstacle requires patient, sustained violence to inflict consistent losses. Death by many cuts, if you prefer the analogy."
+     ],
+     [
+      20944,
+      "telrax",
+      "Of course, not all cuts are equal. Traxus prioritizes resource reallocation over wanton destruction."
+     ],
+     [
+      29452,
+      "telrax",
+      "The strategic value of our position should be self-evident."
+     ]
+    ]
+   }
+  },
+  "05BC4938": {
+   "accept": {
+    "id": "6B010952",
+    "duration": 36625,
+    "cues": [
+     [
+      1500,
+      "telrax",
+      "The present chaos on Tau Ceti presents a nuanced challenge. MIDA terrorists merely exploit chaos, a shortsighted and destructive approach."
+     ],
+     [
+      12239,
+      "telrax",
+      "However, indiscriminate force from the UESC is equally misguided."
+     ],
+     [
+      17719,
+      "telrax",
+      "Traxus is in a unique position to identify long-term development goals and apply violence only where necessary."
+     ],
+     [
+      25504,
+      "telrax",
+      "To that end, our espionage teams have identified a high-value target."
+     ],
+     [
+      31032,
+      "telrax",
+      "Anticipate heavy resistance from the UESC… and less discerning Runners."
+     ]
+    ]
+   },
+   "complete": {
+    "id": "716CDCBD",
+    "duration": 28801,
+    "cues": [
+     [
+      1500,
+      "telrax",
+      "You have provided Traxus R&D with sufficient research material to explore the Anomaly's practical uses."
+     ],
+     [
+      8518,
+      "telrax",
+      "However, redundancy is not waste, and we will compensate you for additional efforts on our behalf."
+     ],
+     [
+      14823,
+      "telrax",
+      "It is worth clarifying that Traxus does not expect loyalty, but does reward consistency in our extralegal assets."
+     ],
+     [
+      22464,
+      "telrax",
+      "We understand that Tau Ceti is a deadly environment, and Runners of your caliber are in high demand."
+     ]
+    ]
+   }
+  }
+ }
+}
