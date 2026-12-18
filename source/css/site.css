@@ -2,9 +2,9 @@
 @font-face { font-family: "Archive Display"; src: url('/fonts/Maratype.otf') format('opentype'); font-display: swap; }
 
 :root {
-  --scrollbar-track: #131c15;
-  --scrollbar-thumb: #778b48;
-  --scrollbar-active: #c1fe00;
+  --scrollbar-track: var(--print);
+  --scrollbar-thumb: #8176ce;
+  --scrollbar-active: var(--lime);
 }
 .classic-marathon-page .terminal-body,
 .site-lore .detail-copy.terminal {
@@ -30,13 +30,15 @@
 }
 
 .site-design:not(.classic-marathon-page) {
-  --paper: #0a0b0d; --ink: #f0f3ed; --muted-ink: #b6b8c0; --acid: #c1fe00;
-  --bg: #0a0b0d; --text: #edf2ec; --fg: #edf2ec; --soft: #b6b8c0; --dim: #979ba6;
-  --line: #35373e; --green: #c1fe00; --blue: #71a6ff; --shadow: none;
-  --community-bg: #0a0b0d; --community-panel: #15161a; --community-line: #35373e;
-  --community-text: #edf2ec; --community-soft: #b6b8c0; --community-dim: #979ba6; --community-acid: #c1fe00;
+  --paper: var(--print); --ink: var(--stock); --muted-ink: var(--steel); --acid: var(--lime);
+  --bg: var(--print); --text: var(--stock); --fg: var(--stock); --soft: var(--steel); --dim: #aaa6c0;
+  --line: var(--rule); --green: var(--lime); --blue: #85baff; --shadow: none;
+  --community-bg: var(--print); --community-panel: var(--panel-dark); --community-line: var(--rule);
+  --community-text: var(--stock); --community-soft: var(--steel); --community-dim: var(--dim); --community-acid: var(--lime);
   height: auto; min-height: 100vh; margin: 0; overflow-x: clip; overflow-y: auto;
-  background: #0c0d10; color: #f0f3ed; font: 15px/1.65 "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+  background: radial-gradient(ellipse 78vw 480px at 24% 0,#3113a360,transparent 95%),
+    radial-gradient(ellipse 52vw 520px at 94% 0,#661d842e,transparent 95%),var(--print);
+  color: #f5f4ff; font: 15px/1.65 "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 .site-design:not(.classic-marathon-page)::before, .site-design:not(.classic-marathon-page)::after { content: none; }
@@ -93,20 +95,20 @@
 .section-card[data-section-id="bishop"] { --art: url("/marathon-lore/content/docs/runner/bishop/bishop_shell.webp"); }
 .site-design.marathon-lore-page .top-card {
   position: relative; isolation: isolate; overflow: hidden; border: 0; border-radius: 0; padding: 0;
-  color: var(--stock); background: #1d2023; display: grid; grid-template-rows: auto 1fr;
+  color: var(--stock); background: #1d1b39; display: grid; grid-template-rows: auto 1fr;
   grid-template-columns: minmax(0,1fr) auto; align-items: start; min-height: 0; box-shadow: none;
 }
 .site-design.marathon-lore-page .top-card::before {
   content: ""; grid-column: 1/-1; width: 100%; aspect-ratio: 1.95;
-  background: var(--art) center/cover; filter: saturate(.8);
+  background: var(--art) center/cover;
 }
 .site-design.marathon-lore-page .top-card .card-head { display: block; padding: 18px 0 20px 18px; }
 .site-design.marathon-lore-page .top-card .card-icon {
-  position: absolute; right: 0; top: 0; background: #111316ea; width: 45px; height: 45px; padding: 9px;
+  position: absolute; right: 0; top: 0; background: var(--cobalt); width: 45px; height: 45px; padding: 9px;
 }
 .site-design.marathon-lore-page .top-card .card-icon img { width: 100%; height: 100%; object-fit: contain; filter: brightness(3); }
 .site-design.marathon-lore-page .top-card h2 { color: inherit; margin: 0 0 6px; font-size: clamp(22px,1.8vw,32px); line-height: 1.2; }
-.site-design.marathon-lore-page .top-card p { margin: 0; font-size: 13px; color: #c3c7c9; }
+.site-design.marathon-lore-page .top-card p { margin: 0; font-size: 13px; color: #cfcced; }
 .site-design.marathon-lore-page .card-count, .site-design.marathon-lore-page .entry-count {
   width: fit-content; align-self: flex-start; padding: 4px 8px; min-height: 22px; background: transparent;
   border: 1px solid #676c72; color: var(--stock); font: bold 12px/1.45 var(--technical); white-space: nowrap;
@@ -120,19 +122,19 @@
 .site-design.marathon-lore-page .section-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; overflow: visible; }
 .site-design.marathon-lore-page .section-card {
   position: relative; isolation: isolate; min-height: 156px; padding: 24px; box-shadow: none;
-  border: 1px solid var(--rule); background: #181b1f; display: flex; justify-content: space-between; gap: 12px;
+  border: 1px solid var(--rule); background: var(--panel-dark); display: flex; justify-content: space-between; gap: 12px;
 }
 .site-design.marathon-lore-page .section-card::before {
   content: ""; position: absolute; z-index: -1; inset: 0 0 0 32%; pointer-events: none;
   background: var(--art, none) right 31% / auto 145% no-repeat;
   mask-image: linear-gradient(95deg,transparent,#000e); filter: hue-rotate(24deg) brightness(1.55);
 }
-.site-design.marathon-lore-page .section-card:is(:hover,:focus-visible) { border-color: var(--signal); background-color: #24282d; }
+.site-design.marathon-lore-page .section-card:is(:hover,:focus-visible) { border-color: var(--signal); background-color: #302272; }
 .site-design.marathon-lore-page .section-card .card-head { display: flex; gap: 16px; align-items: center; }
 .site-design.marathon-lore-page .section-card h3 { font-size: 23px; color: white; line-height: 1.2; }
 .site-design.marathon-lore-page .section-card .card-icon { width: 52px; height: 52px; }
 .site-design.marathon-lore-page .section-card .card-icon img { object-fit: contain; filter: brightness(2); }
-.site-design.marathon-lore-page .section-card .archive-card-index { inset: auto 0 0 auto; color: var(--signal); background: #111316d9; }
+.site-design.marathon-lore-page .section-card .archive-card-index { inset: auto 0 0 auto; color: var(--signal); background: #0c0829ed; }
 .site-design.marathon-lore-page .section-tabs { display: flex; flex-wrap: nowrap; max-width: 100%; min-width: 0; overflow-x: auto; padding: 0 0 15px; gap: 6px; }
 .site-design.marathon-lore-page .tab-btn { flex: 0 0 auto; min-height: 42px; padding: 10px 18px; background: transparent; border: 1px solid #383a42; color: #b6b8c0; font-size: 13px; white-space: nowrap; }
 .site-design.marathon-lore-page .tab-btn.is-active, .site-design.marathon-lore-page .tab-btn:hover { background: #1c1e23; color: #f0f3ed; border-color: #667d6c; box-shadow: none; }
@@ -364,7 +366,7 @@ html:has(.site-header--news-article) {
 .site-design.site-factions .force-level-pill { background: #16171b; border-color: #383a42; color: #b6b8c0; }.site-design.site-factions .force-level-pill.is-active { background: #1c1e23; color: #f0f3ed; }
 
 /* Classic archive. The original reader handles its own fonts, colours and paging. */
-.site-design.classic-marathon-page { overflow-y: auto; background: #101113; --signal: #ffd348; }
+.site-design.classic-marathon-page { overflow-y: auto; background: radial-gradient(ellipse 92% 440px at 85% 0,#301b81,transparent), var(--print); }
 .site-design.classic-marathon-page .page-intro {
   max-width: 1470px; padding-inline: var(--edge-space); padding-block: 30px 24px;
 }
@@ -373,7 +375,7 @@ html:has(.site-header--news-article) {
 }
 .site-design.classic-marathon-page .topline {
   display: flex; justify-content: space-between; align-items: center; gap: 20px;
-  background: #d1d0c3; color: var(--print); padding: 12px 15px;
+  background: linear-gradient(105deg,#acfffd,#c9b8ff 55%,#ff9ddb); color: var(--print); padding: 12px 15px;
   font: bold 13px/1.4 var(--technical); border-bottom: 3px solid var(--print);
 }
 .site-design.classic-marathon-page .topline::after {
@@ -382,33 +384,33 @@ html:has(.site-header--news-article) {
 }
 .site-design.classic-marathon-page .series-switch { gap: 5px; margin: 0; order: 2; }
 .site-design.classic-marathon-page .series-switch button {
-  padding: 9px 16px; color: var(--stock); background: #25262a; min-height: 40px;
+  padding: 9px 16px; color: var(--stock); background: #181335; min-height: 40px;
   font: bold 13px/1.4 var(--technical); border: 1px solid #101113; border-bottom: 4px solid #101113;
 }
 .site-design.classic-marathon-page .series-switch button:is([aria-pressed=true],:hover) { color: var(--print); background: var(--signal); }
 .site-design.classic-marathon-page .workspace {
   display: grid; grid-template-columns: clamp(240px,22vw,330px) minmax(0,1fr); gap: 0;
-  background: #000; border: 1px solid #9e9d93;
+  background: #000; border: 1px solid #9992c8;
 }
 .site-design.classic-marathon-page .workspace > section:last-child { grid-column: 2; grid-row: 1; padding-block: 24px; }
 .site-design.classic-marathon-page .menu-grid {
   position: static; display: flex; flex-direction: column; width: auto; min-width: 0; max-height: none; height: 100%; gap: 12px;
-  padding: 12px; color: var(--print); background: #c4c3b8;
-  --scrollbar-track: #acac9f; --scrollbar-thumb: #3b3c3c; --scrollbar-active: black;
+  padding: 12px; color: var(--print); background: #c8c5ee;
+  --scrollbar-track: #bcb6df; --scrollbar-thumb: #3b3c3c; --scrollbar-active: black;
 }
 .site-design.classic-marathon-page .menu-grid .rail {
   max-width: 100%; width: 100%; min-width: 0; gap: 6px; grid-template-columns: minmax(0,1fr);
 }
 .site-design.classic-marathon-page .rail-label { color: var(--print); font: bold 12px/1.4 var(--technical); letter-spacing: .08em; }
 .site-design.classic-marathon-page .rail-list {
-  grid-template-columns: minmax(0,1fr); max-height: 260px; padding: 0; gap: 1px; background: #a2a196; scrollbar-color: #3b3c3c #acac9f;
+  grid-template-columns: minmax(0,1fr); max-height: 260px; padding: 0; gap: 1px; background: #938eb9; scrollbar-color: #3b3c3c #bcb6df;
 }
 .site-design.classic-marathon-page .menu-grid:has(.rail[hidden]) #chapter-list { max-height: 444px; }
 .site-design.classic-marathon-page .rail-item {
-  width: 100%; margin: 0; padding: 8px 10px; min-height: 38px; background: #e5e5dc; color: var(--print);
+  width: 100%; margin: 0; padding: 8px 10px; min-height: 38px; background: #efefff; color: var(--print);
   font: 13px/1.4 var(--technical); white-space: normal; overflow-wrap: anywhere;
 }
-.site-design.classic-marathon-page .rail-group { background: #292b2d; padding: 0; margin: 0; gap: 0; }
+.site-design.classic-marathon-page .rail-group { background: #272050; padding: 0; margin: 0; gap: 0; }
 .site-design.classic-marathon-page .rail-group .rail-group-title,
 .site-design.classic-marathon-page .rail-group-toggle { min-height: 36px; color: white; font: bold 12px/1.4 var(--technical); }
 .site-design.classic-marathon-page .rail-group-toggle { color: var(--signal); }
@@ -503,15 +505,15 @@ html:has(.site-header--news-article) {
 .marathon-lore-page.site-design .lore-shell .section-tabs { gap: 2px; }
 .marathon-lore-page.site-design .lore-shell .tab-btn { font-weight: 700; }
 .marathon-lore-page.site-design .lore-shell .deep-view-tabs-primary .tab-btn:is(.is-active,:hover) { color: var(--print); background: var(--signal); }
-.marathon-lore-page.site-design .lore-shell :is(.entry-header,.detail-stage-head) { background: #222629; border-top: 3px solid var(--signal); }
+.marathon-lore-page.site-design .lore-shell :is(.entry-header,.detail-stage-head) { background: linear-gradient(104deg,#301f88,#15132e); border-top: 3px solid var(--signal); }
 .marathon-lore-page.site-design .lore-shell .entry-header-copy :is(h2,h3) { font-size: clamp(23px,2.35vw,38px); line-height: 1.3; }
 .marathon-lore-page.site-design .lore-shell :is(.entry-card,.tag-result) {
-  background: #181b1f; border: 1px solid #3e4548; border-radius: 0; position: relative;
+  background: var(--panel-dark); border: 1px solid var(--rule); border-radius: 0; position: relative;
 }
-.marathon-lore-page.site-design .lore-shell :is(.entry-card,.tag-result):is(:hover,:focus-visible) { background: #22272b; border-color: var(--signal); }
+.marathon-lore-page.site-design .lore-shell :is(.entry-card,.tag-result):is(:hover,:focus-visible) { background: #23215a; border-color: var(--signal); }
 .marathon-lore-page.site-design .lore-shell :is(.tag-result,.entry-card) .card-head h3 { font-size: 21px; }
 .marathon-lore-page.site-design .lore-shell .tag-item.is-active { color: var(--print); background: var(--signal); }
-.marathon-lore-page.site-design .lore-shell .entry-rail, .marathon-lore-page.site-design .lore-shell .detail-rail { background: #101215; border-color: var(--rule); }
+.marathon-lore-page.site-design .lore-shell .entry-rail, .marathon-lore-page.site-design .lore-shell .detail-rail { background: #121028; border-color: var(--rule); }
 .site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link) { width: fit-content; max-width: 100%; align-self: flex-start; padding: 0 12px; background: var(--signal); color: var(--print); text-decoration: none; font-weight: 700; font-size: 14px; }
 .site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link)::after { content: "↗"; margin-left: 12px; }
 .site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link):hover { background: white; }

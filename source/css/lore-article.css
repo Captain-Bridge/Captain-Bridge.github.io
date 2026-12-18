@@ -1,10 +1,10 @@
 * { box-sizing: border-box; }
 body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; line-height: 1.8; }
 .lore-article { max-width: 940px; margin: auto; padding: 30px clamp(18px, 3vw, 44px); overflow-wrap: anywhere; font-size: 17px; line-height: 1.9; }
-.lore-article a { color: #c1fe00; text-underline-offset: 4px; }
+.lore-article a { color: var(--lime); text-underline-offset: 4px; }
 .lore-article h1 { font-size: clamp(34px, 4.25vw, 62px); font-weight: 900; line-height: 1.18; margin-block: .42em; }
 .lore-article nav { font-size: 14px; margin-bottom: 20px; }
-.lore-article header { border-top: 3px solid var(--stock); padding-block: 26px; }
+.lore-article header { border-top: 3px solid var(--cyan); padding-block: 26px; }
 .lore-article .article-interactive-link { background: var(--signal); color: var(--print); font-weight: 750; padding: 4px 18px; text-decoration: none; }
 .article-interactive-link::after { content: '↗'; margin-left: 26px; }
 .lore-log, .lore-article footer { border-top: 1px solid var(--community-line); padding-block: 18px; }
@@ -13,6 +13,7 @@ body { margin: 0; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; line-h
 .lore-article:has(.directory-jumps) { max-width: 1480px; }
 .directory-jumps { display: flex; flex-wrap: wrap; gap: 4px; }
 .directory-jumps a { background: var(--signal); color: var(--print); padding: 10px 16px; font-weight: 750; text-decoration: none; }
+.directory-jumps a:is(:hover,:focus-visible) { background: var(--cyan); }
 .directory-jumps small { margin-left: 9px; font: 12px var(--technical); }
 .lore-article section[id] { border-top: 2px solid var(--stock); margin-top: 40px; }
 .lore-article section[id] h2 { display: flex; align-items: center; justify-content: space-between; font-size: 30px; margin: 16px 0; }

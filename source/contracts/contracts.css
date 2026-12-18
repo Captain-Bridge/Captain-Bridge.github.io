@@ -1,8 +1,8 @@
 .ct {
-  --panel: #16171b;
-  --bright: #edf3ef;
-  --faint: #b6b8c0;
-  --edge: #35373e;
+  --panel: var(--panel-dark);
+  --bright: var(--stock);
+  --faint: #c6c3dc;
+  --edge: var(--rule);
   --mono: var(--technical);
   max-width: 1660px;
   margin: auto;
@@ -31,21 +31,21 @@
 .ct-about { font-size: 13px; color: var(--faint); text-align: right }
 .ct-about[open] {
   position: absolute; top: 0; right: 0; width: min(440px, 100%);
-  background: #19231c; padding: 15px 20px; border: 1px solid var(--edge); box-shadow: 0 10px 50px #000a;
+  background: #1b153d; padding: 15px 20px; border: 1px solid var(--edge); box-shadow: 0 10px 50px #000a;
 }
 .ct-about p { text-align: left; margin-top: 10px; color: var(--bright) }
 .ct-about summary { min-height: 26px }
 .ct-top::after {
-  content: ""; height: 16px; flex: 1; background: repeating-linear-gradient(-60deg,#42454c 0 2px,transparent 2px 6px);
+  content: ""; height: 16px; flex: 1; background: repeating-linear-gradient(-60deg,#8e7ade 0 2px,transparent 2px 6px);
 }
 .ct-about { order: 1 }
 .ct-factions { gap: 1px; margin-bottom: 18px }
 .ct-factions button {
   display: flex; align-items: center; justify-content: center; gap: 15px; flex: 1; min-height: 58px;
-  font-size: 16px; font-weight: 800; background: #21242a; color: #dde0de;
+  font-size: 16px; font-weight: 800; background: #221e43; color: #dde0de;
 }
 .ct-crest { display: block; width: 40px; height: 32px; mask: var(--logo) center/contain no-repeat; background: currentColor }
-.ct-factions button:hover { color: var(--tab); background: #30343a }
+.ct-factions button:hover { color: var(--tab); background: #342e64 }
 .ct-grid { display: grid; grid-template-columns: clamp(294px, 23vw, 348px) minmax(0, 1fr); gap: clamp(16px, 1.8vw, 34px) }
 .ct-library { position: sticky; top: 12px; align-self: start; min-width: 0 }
 .ct-search { gap: 8px; margin-bottom: 10px }
@@ -56,11 +56,11 @@
 .ct-search label:focus-within { border-color: var(--faction) }
 #ct-toggle { display: none }
 .ct-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 8px }
-.ct-types button { font-size: 13px; font-weight: 700; min-height: 40px; background: #27292f }
+.ct-types button { font-size: 13px; font-weight: 700; min-height: 40px; background: #292745 }
 .ct-types small { margin-left: 6px; font: 12px var(--mono) }
 .ct-types [data-type="vip"] {
   grid-column: 1 / -1; display: flex; align-items: center; padding: 0 14px; color: var(--faction);
-  background: color-mix(in srgb, var(--faction) 8%, #121319);
+  background: color-mix(in srgb, var(--faction) 8%, #12102c);
 }
 .ct-types [data-type="vip"]::before {
   content: ""; width: 16px; height: 16px; margin-right: 9px; background: currentColor;
@@ -77,12 +77,12 @@
 }
 .ct-rows i { min-width: 19px; color: #90a099; font: 13px var(--mono) }
 .ct-rows small { margin-left: auto; font-size: 11px; white-space: nowrap; color: #adbbb2 }
-.ct-rows a:hover { background: #23262e }
-.ct-rows a[aria-current] { background: color-mix(in srgb, var(--faction) 12%, #121319); box-shadow: inset 3px 0 var(--faction); font-weight: 700 }
+.ct-rows a:hover { background: #24214b }
+.ct-rows a[aria-current] { background: color-mix(in srgb, var(--faction) 12%, #12102c); box-shadow: inset 3px 0 var(--faction); font-weight: 700 }
 .ct-rows a[aria-current], .ct-rows a[aria-current] i { color: var(--faction) }
 #ct-header {
   position: relative; isolation: isolate; padding: 18px clamp(18px, 2.2vw, 34px);
-  background: #1b1e24;
+  background: linear-gradient(118deg,#1d1a3c 30%,#301b78 76%);
   border-left: 5px solid var(--faction); overflow: hidden; scroll-margin: 14px;
 }
 #ct-header .ct-crest { position: absolute; z-index: -1; top: 20%; right: 3%; width: 23%; height: 68%; opacity: .12; background: var(--faction) }
@@ -113,7 +113,7 @@
 .ct-replays { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
 .ct-replays button {
   display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 8px 13px;
-  color: var(--bright); background: #101115; border: 1px solid color-mix(in srgb, var(--faction) 32%, #30333b);
+  color: var(--bright); background: #0c0923; border: 1px solid color-mix(in srgb, var(--faction) 32%, #30333b);
   font-size: 14px; font-weight: 700;
 }
 .ct-replays svg { width: 13px; fill: var(--faction) }
@@ -236,7 +236,7 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
 #ct-guide { border-top: 2px solid var(--stock); grid-area: guide; background: var(--panel); padding: 16px clamp(14px, 1.5vw, 26px) 20px; scroll-margin: 12px }
 #ct-guide h3 { min-height: 34px }
 #ct-guide h3 span { margin-left: auto; color: var(--faction); font: 14px var(--mono); margin-right: 6px }
-#ct-guide h3 button, .ct-pager button { width: 34px; height: 32px; background: #31353e; font: 19px/1 var(--mono) }
+#ct-guide h3 button, .ct-pager button { width: 34px; height: 32px; background: #38315f; font: 19px/1 var(--mono) }
 #ct-guide h4 { font-size: 17px; line-height: 1.5; margin: 14px 0 4px; overflow-wrap: anywhere }
 .ct-zone-label { display: block; color: var(--faction); font-size: 13px }
 .ct-how, .ct-hints, .ct-options { margin-top: 10px; color: #dae3dc; font-size: 14px }

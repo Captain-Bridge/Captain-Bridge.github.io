@@ -189,15 +189,18 @@ try {
               classic: '#terminal-body',
             }[${JSON.stringify(name)}] || 'main');
             const terminal = inner.matches('.detail-copy.terminal, #terminal-body');
-            const thumb = terminal ? '73, 139, 85' : '119, 139, 72';
-            const track = terminal ? '12, 23, 15' : '19, 28, 21';
+            const pageThumb = 'rgb(129, 118, 206)';
+            const pageTrack = 'rgb(9, 8, 25)';
+            const thumb = terminal ? 'rgb(73, 139, 85)' : pageThumb;
+            const track = terminal ? 'rgb(12, 23, 15)' : pageTrack;
             if (matchMedia('(hover: hover) and (pointer: fine) and (forced-colors: none)').matches) {
-              return getComputedStyle(root, '::-webkit-scrollbar-thumb').backgroundColor === 'rgb(119, 139, 72)' &&
-                getComputedStyle(inner, '::-webkit-scrollbar-thumb').backgroundColor === 'rgb(' + thumb + ')' &&
-                getComputedStyle(inner, '::-webkit-scrollbar-track').backgroundColor === 'rgb(' + track + ')';
+              return getComputedStyle(root, '::-webkit-scrollbar-thumb').backgroundColor === pageThumb &&
+                getComputedStyle(root, '::-webkit-scrollbar-track').backgroundColor === pageTrack &&
+                getComputedStyle(inner, '::-webkit-scrollbar-thumb').backgroundColor === thumb &&
+                getComputedStyle(inner, '::-webkit-scrollbar-track').backgroundColor === track;
             }
-            return getComputedStyle(root).scrollbarColor === 'rgb(119, 139, 72) rgb(19, 28, 21)' &&
-              getComputedStyle(inner).scrollbarColor === 'rgb(' + thumb + ') rgb(' + track + ')';
+            return getComputedStyle(root).scrollbarColor === pageThumb + ' ' + pageTrack &&
+              getComputedStyle(inner).scrollbarColor === thumb + ' ' + track;
           })()`);
           if (!themedScrollbars) errors.push('Page or inner scrollbar did not use the shared theme');
         }

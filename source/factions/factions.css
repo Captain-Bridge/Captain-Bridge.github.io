@@ -1,11 +1,11 @@
 .fac {
   --accent: #bcf200;
   --white: #ececef;
-  --muted: #afb0bb;
-  --edge: #40414a;
-  --plate: #34363e;
-  --dull: #1c1c22;
-  --shade: #0c0c0e;
+  --muted: #c6c4e3;
+  --edge: #464566;
+  --plate: #333455;
+  --dull: #211e3b;
+  --shade: var(--print);
   --mono: "Cascadia Mono", Consolas, monospace;
   --hex: polygon(23% 3%,25% .7%,28% 0,72% 0,75% .7%,77% 3%,99% 46%,100% 50%,99% 54%,77% 97%,75% 99.3%,72% 100%,28% 100%,25% 99.3%,23% 97%,1% 54%,0 50%,1% 46%);
   position: relative;
@@ -14,7 +14,7 @@
   padding: clamp(20px,3.4vh,56px) 2.3vw 30px 4.3vw;
   color: var(--white);
   color-scheme: dark;
-  background: var(--shade);
+  background: radial-gradient(ellipse 50% 85% at 48% 15%, #28166385, transparent), var(--shade);
   font-size: clamp(14px,1vw,23px);
   line-height: 1.4;
   font-variant-numeric: tabular-nums;
@@ -64,7 +64,7 @@
 .fac-pass {
   position: relative; overflow: hidden;
   padding: .88em .92em;
-  color: #101015; background: var(--stock);
+  color: var(--print); background: linear-gradient(118deg,#ffa1ec,#dcd2ff 44%,#87fff3);
 }
 .fac-pass:has(:is(:hover,:focus-visible)) { background: var(--accent); }
 .fac h1 { font-size: 1.29em; font-weight: 750; line-height: 1.15; }
@@ -93,7 +93,7 @@
 .fac-tabs [aria-pressed="true"] .fac-keys { display: grid; }
 .fac-shortcuts {
   margin-top: 1.35em; padding: .8em .7em 1.3em;
-  border-block: 1px solid var(--edge); background: #141519; position: relative;
+  border-block: 1px solid var(--edge); background: #121127; position: relative;
 }
 .fac-shortcuts::before, .fac-shortcuts::after {
   content: ""; position: absolute; inset: -1px; height: 24%; pointer-events: none; border-inline: 1px solid var(--edge); border-radius: inherit;
@@ -125,7 +125,7 @@
 .fac-board { container-type: inline-size; }
 .fac-columns { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw; }
 .fac-columns h2, .fac-section, .fac-detail-head {
-  border-top: 2px solid var(--accent); background: #202126;
+  border-top: 2px solid var(--accent); background: #211d41;
   display: flex; align-items: flex-end; justify-content: space-between;
 }
 .fac-columns h2, .fac-section {
@@ -326,7 +326,7 @@
 .fac-levels button {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: .22em;
   min-height: max(32px,1.91em); font-size: 1.06em; font-weight: 700;
-  background: #222329; color: #c4c6cc;
+  background: #272344; color: #c4c6cc;
 }
 .fac-levels button:hover { background: #383842; color: var(--white); }
 .fac-levels [aria-pressed="true"] { color: #101015; background: var(--accent); }

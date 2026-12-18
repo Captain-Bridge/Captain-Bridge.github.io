@@ -1,9 +1,9 @@
 .gear {
   --acid: var(--signal);
-  --panel: #141a20;
-  --line: #374656;
+  --panel: #11152a;
+  --line: #3b426d;
   --soft: #b6c2ca;
-  --raised: #222d36;
+  --raised: #232b50;
   --mono: Consolas, "Microsoft YaHei", monospace;
   --pad: clamp(18px, 2.2vw, 34px);
   max-width: 1600px;
@@ -32,11 +32,11 @@
 .gear-head .section-mark { position: absolute; font-size: clamp(54px,5vw,76px); inset: 1px auto auto 0; }
 .gear-head::after {
   content: ""; flex: 1; height: 18px; margin: 0 2%; opacity: .76;
-  background: repeating-linear-gradient(90deg,#8a99a5 0 1px,transparent 1px 5px) bottom/100% 6px no-repeat,
-    repeating-linear-gradient(90deg,#8a99a5 0 1px,transparent 1px 40px),linear-gradient(#8a99a5 0 0) bottom/100% 1px no-repeat;
+  background: repeating-linear-gradient(90deg,#87b6e9 0 1px,transparent 1px 5px) bottom/100% 6px no-repeat,
+    repeating-linear-gradient(90deg,#87b6e9 0 1px,transparent 1px 40px),linear-gradient(#87b6e9 0 0) bottom/100% 1px no-repeat;
 }
 .gear .gear-head .gear-text { order: 1; border: 1px solid var(--line); padding: 0 14px; }
-.gear .gear-count { background: #25313c; color: #deeaf1; }
+.gear .gear-count { background: #24336b; color: #deeaf1; }
 .gear .gear-panel dd { font-family: var(--mono); font-weight: 700; }
 .gear-number { font: bold 12px/1.5 var(--mono); letter-spacing: .12em; color: var(--acid); }
 .gear-head h1 { margin-top: 8px; font-size: clamp(36px, 3.5vw, 56px); line-height: 1.12; }
@@ -48,13 +48,13 @@
   padding: 12px 22px; font-size: 17px; font-weight: 700; min-height: 58px; background: var(--panel);
 }
 .gear-tabs button span { color: var(--soft); font: 14px var(--mono); }
-.gear-tabs button:hover { background: #203745; }
+.gear-tabs button:hover { background: #153b55; }
 .gear-tabs button[aria-pressed="true"] { color: var(--paper); background: var(--acid); }
 .gear-tabs button[aria-pressed="true"] span { color: inherit; }
 .gear-tabs button[aria-pressed="true"]:focus-visible { outline-color: var(--paper) !important; }
 .gear-filters { display: flex; gap: 10px; padding-block: 16px 20px; }
 .gear-search, .gear-filters select {
-  border: 1px solid var(--line); background: #0e1510; padding: 0 12px;
+  border: 1px solid var(--line); background: #0a0c1f; padding: 0 12px;
   flex: 1 1 0; min-width: 0; height: 46px; font-size: 14px; border-radius: 0;
 }
 .gear-search { display: flex; align-items: center; gap: 10px; flex: 2.35 1 0; color: var(--soft); }
@@ -76,7 +76,7 @@
 .gear-row:last-child { border: none; }
 .gear-row.gear-series-start { border-top: 4px solid #0c0d11; }
 .gear-row:hover { background: var(--raised); }
-.gear-row[aria-current] { background: #203745; box-shadow: inset 3px 0 var(--acid); }
+.gear-row[aria-current] { background: #153b55; box-shadow: inset 3px 0 var(--acid); }
 .gear-row[aria-current] strong { color: var(--acid); }
 .gear-icon {
   display: grid; place-items: center; flex: none; width: 52px; height: 52px; background: #2d3944;
@@ -108,11 +108,11 @@
 .gear-stage {
   position: relative; isolation: isolate; display: flex; align-items: center; overflow: hidden;
   min-height: clamp(218px, 18vw, 290px); padding: var(--pad); border-bottom: 1px solid var(--line);
-  background: #192530;
+  background: linear-gradient(112deg,#123166,#171653 52%,#3420ab);
 }
 .gear-stage::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
-  background: linear-gradient(90deg,#16202a 10%,transparent 85%),
+  background: linear-gradient(90deg,#151239 10%,transparent 85%),
     repeating-linear-gradient(0deg, transparent 0 35px, #bddcf61a 35px 36px),
     repeating-linear-gradient(90deg, transparent 0 35px, #bddcf61a 35px 36px);
 }
@@ -123,7 +123,7 @@
     repeating-linear-gradient(90deg,#23313f99 0 1px,transparent 1px 9px) left bottom/100% 9px no-repeat,
     linear-gradient(#334f602e 1px, transparent 1px) center/32px 32px,
     linear-gradient(90deg,#334f602e 1px, transparent 1px) center/32px 32px,
-    linear-gradient(120deg,#b4c8d4,#e4eaed);
+    linear-gradient(128deg,#76edff,#d3eeff 43%,#b498ff);
 }
 .gear-stage.has-photo::after {
   content: ''; position: absolute; top: 10px; right: 10px; width: 20px; height: 20px;
