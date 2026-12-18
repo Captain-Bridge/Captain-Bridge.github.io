@@ -5,6 +5,7 @@ import { navigationLevels, band, walkingSurface, passageHeading } from './floors
 import { landmarkRegion } from './regions.js';
 import { Camera, project, unproject } from './camera.js';
 import { renderer, fetchMesh, loadSurface } from './terrain.js';
+import { createDelivery } from '/js/asset-delivery.js';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, text, cls) => {
@@ -48,9 +49,11 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const degrees = Math.PI / 180;
 const signed = (n) => (n > 0 ? '+' + n : String(n));
 const version = new URL(import.meta.url).search;
-let assetVersions;
+const delivery = createDelivery();
+let assetVersions, assetFiles;
 const assetQuery = name => assetVersions?.[name] ? '?v=' + assetVersions[name] : version;
-const assetUrl = name => '/map/atlas/' + name + assetQuery(name);
+const assetSource = (name, signal) =>
+  delivery.source('/map/atlas/' + name + assetQuery(name), assetFiles?.[name], signal);
 const tone = (node, kind) => node.style.setProperty('--tone', types[kind][1]);
 let engine,
   zone,
@@ -1145,12 +1148,15 @@ async function openZone() {
   const { slug, scene } = zone;
   const files = [slug + '.nav', scene + '.blocks'];
   if (ground.has(scene)) files.push(scene + '.base');
-  // Start the worker and material fetches alongside the lightweight guide.
+  // Start with the small base (or blocks) so the first visit never races
+  // the multi-megabyte scene. Keep the renderer's nav / blocks / base order.
+  const guide = [];
+  for (let i = files.length - 1; i >= 0; i--) {
+    guide[i] = assetSource(files[i] + '.bin', signal).then(source => fetchMesh(source, signal));
+  }
   // Store failures until the fallback meshes are ready, including rapid map changes.
   preload = simple ? readDetail(zone, signal).catch((error) => ({ error })) : null;
-  const loaded = await Promise.all(
-    files.map((name) => fetchMesh(assetUrl(name + '.bin'), signal))
-  );
+  const loaded = await Promise.all(guide);
   if (signal.aborted) return;
   for (const mesh of loaded.slice(1)) mesh.context = true;
   if (ground.has(scene)) loaded.at(-1).land = true;
@@ -1170,9 +1176,10 @@ async function openZone() {
   plane.dataset.renderer = engine.gpu ? 'webgl' : 'canvas';
   if (!solo && !simple) switchLayer(false);
 }
-function sceneMeshes(files, signal) {
-  const urls = files.map((name) => assetUrl(name + '.bin'));
-  const fallback = () => Promise.all(urls.map((url) => fetchMesh(url, signal)));
+async function sceneMeshes(files, signal) {
+  const sources = await Promise.all(files.map(name => assetSource(name + '.bin', signal)));
+  signal.throwIfAborted();
+  const fallback = () => Promise.all(sources.map(source => fetchMesh(source, signal)));
   if (!window.Worker) return fallback();
   return new Promise((resolve, reject) => {
     let worker;
@@ -1202,7 +1209,7 @@ function sceneMeshes(files, signal) {
       if (signal.aborted) reject(signal.reason);
       else resolve(fallback());
     };
-    worker.postMessage(urls);
+    worker.postMessage(sources);
   });
 }
 async function readDetail({ scene, slug }, signal) {
@@ -1213,8 +1220,8 @@ async function readDetail({ scene, slug }, signal) {
   const manifest = surfaces[scene];
   const [loaded, strip, soil] = await Promise.all([
     sceneMeshes(files, signal),
-    loadSurface(assetUrl(scene + '.paint.webp'), signal),
-    land ? loadSurface(assetUrl(scene + '.land.webp'), signal) : null,
+    assetSource(scene + '.paint.webp', signal).then(source => loadSurface(source, signal)),
+    land ? assetSource(scene + '.land.webp', signal).then(source => loadSurface(source, signal)) : null,
   ]);
   if (signal.aborted) return;
   if (strip.height !== strip.width * manifest.tiles.length) throw new Error('地图材质版本不匹配');
@@ -1707,6 +1714,7 @@ async function init() {
   );
   surfaces = materials;
   assetVersions = data.assets;
+  assetFiles = data.files;
   zones = data.zones;
   $('.atlas-source span').textContent = data.build;
   $('.map-scale').replaceChildren(document.createTextNode(''), el('span', undefined, 'scale-line'));

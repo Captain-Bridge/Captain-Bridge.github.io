@@ -2,7 +2,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkContent } from '../tools/check-content.mjs';
-import { buildAssets, writeAtlasIndex } from './build-assets.mjs';
+import { buildAssets, writeAtlasIndex, writeCommsIndex } from './build-assets.mjs';
 import { buildNewsIndex } from './build-news-index.mjs';
 import { buildLore } from './build-lore.mjs';
 import { buildSearch } from './build-search.mjs';
@@ -84,6 +84,7 @@ await fs.cp(sourceDir, publicDir, {
   },
 });
 await writeAtlasIndex(publicDir, atlas);
+await writeCommsIndex(publicDir);
 await buildNewsIndex(root);
 await buildLore(root);
 await buildSearch(publicDir);

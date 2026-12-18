@@ -15,17 +15,30 @@ const initialData = {
   '/map/atlas/atlas.js': ['/map/atlas/zones.json', '/map/atlas/surfaces.json'],
 };
 
-// A pin or UI update must not evict megabytes of unchanged 3D data. Ship
-// the file hashes in the existing zone index, without another HTTP request.
+// Keep the short cache keys, but verify downloads against the full digest
+// from the same-origin index. No extra manifest request on either page.
+async function fingerprints(folder, pattern) {
+  const files = {};
+  for (const name of (await fs.readdir(folder)).sort()) {
+    if (!pattern.test(name)) continue;
+    const bytes = await fs.readFile(path.join(folder, name));
+    files[name] = { size: bytes.length, sha256: createHash('sha256').update(bytes).digest('hex') };
+  }
+  return files;
+}
+
 export async function writeAtlasIndex(dir, atlas) {
   const folder = path.join(dir, 'map/atlas');
-  const assets = {};
-  for (const name of (await fs.readdir(folder)).sort()) {
-    if (!/\.(?:bin|gz|webp)$/.test(name)) continue;
-    const bytes = await fs.readFile(path.join(folder, name));
-    assets[name] = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
-  }
-  await fs.writeFile(path.join(folder, 'zones.json'), JSON.stringify({ ...atlas, assets }));
+  const files = await fingerprints(folder, /\.(?:bin|gz|webp)$/);
+  const assets = Object.fromEntries(Object.entries(files).map(([name, file]) => [name, file.sha256.slice(0, 12)]));
+  await fs.writeFile(path.join(folder, 'zones.json'), JSON.stringify({ ...atlas, assets, files }));
+}
+
+export async function writeCommsIndex(dir) {
+  const index = path.join(dir, 'contracts/comms.json');
+  const comms = JSON.parse(await fs.readFile(index, 'utf8'));
+  comms.files = await fingerprints(path.join(dir, 'contracts/comms'), /\.(?:m4a|mp4)$/);
+  await fs.writeFile(index, JSON.stringify(comms));
 }
 
 export async function buildAssets(dir, files) {

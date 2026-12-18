@@ -1,3 +1,6 @@
+import { createDelivery } from '/js/asset-delivery.js';
+
+const delivery = createDelivery();
 const $ = selector => document.querySelector(selector);
 const labels = { intro: '首次联络', accept: '接取通讯', complete: '完成通讯' };
 const dialog = $('.ct-player'), film = $('.ct-film'), screen = $('.ct-screen');
@@ -5,7 +8,12 @@ const audio = $('.ct-film audio'), video = $('.ct-film video'), caption = $('.ct
 const play = $('#ct-play'), mute = $('#ct-mute'), seek = $('#ct-seek'), expand = $('#ct-expand');
 const transcript = $('.ct-script'), status = $('.ct-stream-status');
 const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
-let manifest, speakers, active, speaker, cueIndex, request;
+let manifest, speakers, active, speaker, cueIndex, request, loop, stallTimer;
+
+function mediaPath(name) {
+  const version = manifest.files?.[name]?.sha256.slice(0, 12) || manifest.build;
+  return `/contracts/comms/${name}?v=${version}`;
+}
 
 export async function loadComms(version) {
   try {
@@ -43,7 +51,8 @@ function release(media) {
 
 function cleanup() {
   if (document.fullscreenElement === film) document.exitFullscreen().catch(() => {});
-  active = speaker = null;
+  active = speaker = loop = null;
+  clearTimeout(stallTimer);
   request.abort();
   URL.revokeObjectURL(audio.src);
   release(audio);
@@ -75,10 +84,14 @@ function startAudio() {
 // static hosts that answer Range requests with the entire file (HTTP 200).
 async function loadVoice(scene, signal) {
   try {
-    const url = `/contracts/comms/${scene.id}.m4a?v=${manifest.build}`;
-    const response = await fetch(url, { signal });
-    if (!response.ok) throw new Error('Unavailable recording');
-    const blob = await response.blob();
+    const name = scene.id + '.m4a';
+    const source = await delivery.source(mediaPath(name), manifest.files?.[name], signal);
+    let blob = source;
+    if (!(source instanceof Blob)) {
+      const response = await fetch(source, { signal });
+      if (!response.ok) throw new Error('Unavailable recording');
+      blob = await response.blob();
+    }
     if (signal.aborted) return;
     audio.src = URL.createObjectURL(blob);
     play.disabled = false;
@@ -89,9 +102,62 @@ async function loadVoice(scene, signal) {
   }
 }
 
+// Keep native streaming and seeking. A successful connection can still hang
+// mid-loop, so watch the actual playback clock while the voice is playing.
+function watchVideo() {
+  clearTimeout(stallTimer);
+  if (!loop?.alternate || audio.paused || audio.ended) return;
+  const target = loop;
+  let last = performance.now(), time = video.currentTime;
+  function check() {
+    if (target !== loop || audio.paused || audio.ended) return;
+    const now = performance.now();
+    if (document.hidden || video.currentTime !== time) {
+      time = video.currentTime;
+      last = now;
+    } else if (now - last >= 3500) {
+      retryVideo();
+      return;
+    }
+    stallTimer = setTimeout(check, 500);
+  }
+  stallTimer = setTimeout(check, 500);
+}
+
+function attachVideo(path, src) {
+  clearTimeout(stallTimer);
+  loop = { path, alternate: src !== path };
+  video.crossOrigin = 'anonymous';
+  video.src = src;
+  video.load();
+  if (!audio.paused) startVideo();
+}
+
+function retryVideo() {
+  if (!loop?.alternate) return false;
+  delivery.failed();
+  // The metadata callback resynchronizes this character's loop to the voice.
+  // Leave voice, subtitles, transcript, mute and pause state untouched.
+  attachVideo(loop.path, loop.path);
+  return true;
+}
+
+async function changeSpeaker(id, signal) {
+  clearTimeout(stallTimer);
+  loop = null;
+  const name = id + '.mp4', path = mediaPath(name);
+  const src = await delivery.video(path, manifest.files?.[name]);
+  if (!signal.aborted && speaker === id) attachVideo(path, src);
+}
+
 function startVideo() {
+  if (!loop) return;
+  const target = loop;
+  watchVideo();
   video.play().catch(error => {
-    if (active && error.name !== 'AbortError') message('画面暂时无法播放，可继续听取配音和查看字幕。');
+    if (target !== loop || error.name === 'AbortError') return;
+    clearTimeout(stallTimer);
+    if (error.name === 'NotAllowedError' || !retryVideo()) message('画面暂时无法播放，可继续听取配音和查看字幕。');
   });
 }
 
@@ -111,11 +177,9 @@ function sync(seeking = false) {
   if (id !== speaker) {
     speaker = id;
     $('.ct-speaker').textContent = speakers[id];
-    video.src = `/contracts/comms/${id}.mp4?v=${manifest.build}`;
-    video.load();
-    if (!audio.paused) startVideo();
+    changeSpeaker(id, request.signal);
   }
-  if (seeking && video.duration && video.seekable.length && video.seekable.end(0) > 0) {
+  if (seeking && loop && video.duration && video.seekable.length && video.seekable.end(0) > 0) {
     let first = Math.max(0, i);
     while (first > 0 && active.cues[first - 1][1] === id) first--;
     const start = first ? active.cues[first][0] / 1000 : 0;
@@ -151,8 +215,9 @@ export function openComms(scene, phase, title) {
   dialog.showModal();
   dialog.scrollTop = 0;
   video.muted = true;
-  sync();
+  // Start the voice request first so the video joins the same route decision.
   loadVoice(scene, request.signal);
+  sync();
 }
 
 function toggle() {
@@ -174,8 +239,12 @@ audio.onplaying = () => {
   setPlaying(true);
   startVideo();
 };
-audio.onwaiting = () => video.pause();
+audio.onwaiting = () => {
+  clearTimeout(stallTimer);
+  video.pause();
+};
 audio.onpause = () => {
+  clearTimeout(stallTimer);
   setPlaying(false);
   video.pause();
 };
@@ -183,7 +252,9 @@ audio.ontimeupdate = () => sync();
 audio.onseeked = () => sync(true);
 video.onloadedmetadata = () => sync(true);
 audio.onerror = () => { if (active) message('配音载入失败，可展开通讯全文。'); };
-video.onerror = () => { if (active) message('画面载入失败，可继续听取配音和查看字幕。'); };
+video.onerror = () => {
+  if (active && loop && !retryVideo()) message('画面载入失败，可继续听取配音和查看字幕。');
+};
 seek.oninput = () => {
   audio.currentTime = Number(seek.value);
   sync(true);

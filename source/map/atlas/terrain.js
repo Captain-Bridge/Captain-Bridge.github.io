@@ -1,6 +1,6 @@
 // Indexed, two-sided meshes. Coordinates are in the native Z-up game frame.
-export async function fetchMesh(url, signal) {
-  const response = await fetch(url, { signal });
+export async function fetchMesh(source, signal) {
+  const response = source instanceof Blob ? new Response(source) : await fetch(source, { signal });
   if (!response.ok) throw new Error('无法读取场景文件');
   const stream = response.body.pipeThrough(new DecompressionStream('gzip'));
   const buffer = await new Response(stream).arrayBuffer();
@@ -270,8 +270,8 @@ export function regionIndices({ vertices, indices, ranges, extents, land }, regi
   return cells.subarray(0, count);
 }
 
-export async function loadSurface(url, signal) {
-  const res = await fetch(url, { signal });
+export async function loadSurface(source, signal) {
+  const res = source instanceof Blob ? new Response(source) : await fetch(source, { signal });
   if (!res.ok) throw new Error('地图贴图无法读取');
   const bmp = await createImageBitmap(await res.blob(), {
     premultiplyAlpha: 'none',
