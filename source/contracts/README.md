@@ -17,6 +17,7 @@
 | 总计 | | 76 | 252 | 88 | 62 | 30 |
 
 - `80A8414D` 与 `80A841E4` 对照合约池，`80A8414E` 与 `80A841E5` 按哈希核对显示数据、逻辑和标签。按 111、112、109 区分优先、标准、目标。5 份 103 类型的阵营介绍归在赛博艾克米优先栏，并保留“阵营介绍”标志。
+- 合约显示表 `80A8414E` 的行内偏移 8、16、24 分别对应标题、任务描述和「显示剧情和奖励」面板的剧情。网站将 `brief` 作为「合约剧情」直接显示，保留游戏换行，合约目录可搜索原文。例见[宇宙语言第二篇](/contracts/#EFD844CD)，剧情在文本组 1203 中的键为 `3BC87941`。本版 420 份合约都有剧情，部分等级和不同合约共用原文。
 - [VIP 合约](/contracts/#010FBCDF) 同时带有 101 和 111 标签。剔除 6 条无名占位后，30 份每周重置的合约单列在 VIP 栏，从优先栏扣除。切换阵营时保留 VIP 分类。共 71 个目标，其中 53 个有地图参考。游戏每周重置，网页的手动勾选记录保留到自行取消为止。
 - 仅标准合约按同阵营同系列合并。纽卡洛里的“纳米指标 / 纳米指数”和“产物思维 / 古怪产物”有跨档异名，切档保留原名。两组死斗区分每日首次与常规奖励，抽选条件来自各自的目标池。低温档案室同名目标合约保留两个版本，其中一版有神经节撤离要求。
 - `80A8415B`、`80A841F7` 与 `80A8415C`、`80A841F8` 建立进度行、目标、提示和事件之间的关系。优先采用合约行指定的目标进度。带有 ++ 条件的进度不可直接当成击杀或物品数量。
@@ -97,7 +98,7 @@
 3. 用 `python -B tools/export-contract-comms.py artifacts/contracts --list-clips` 列出所需的 662 个类型 26 简中音源标签。从离线副本提取到 `voice/files` 后运行下面的通讯导出命令。需要 FFmpeg 和 vgmstream-cli，后者可用 `--decoder` 传入路径。仅更新文字和地图时可以跳过通讯导出。
 
 ```powershell
-python -B tools/export-contracts.py artifacts/contracts
+python -B tools/export-contracts.py artifacts/contracts --english-variants locales/en/contract-variants.json
 python -B tools/export-contract-comms.py artifacts/contracts
 npm.cmd run build
 npm.cmd test

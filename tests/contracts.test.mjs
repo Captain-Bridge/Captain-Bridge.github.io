@@ -109,6 +109,23 @@ test('weekly VIP contracts have their own category, stable IDs and complete guid
   assert.deepEqual(contract('B16F946E').objectives.map(o => o.track), [962, 963, 964]);
 });
 
+test('contract stories match the in-game story panel, including rank-specific English copy', async () => {
+  const localized = await read('public/en/contracts/data.json');
+  const english = new Map(localized.factions.flatMap(f => kinds.flatMap(k => f[k].flat().map(c => [c.id, c]))));
+  for (const c of contracts) {
+    assert.ok(c.brief.trim() && english.get(c.id)?.brief.trim(), c.id);
+    assert.notEqual(c.brief, c.description, c.id);
+  }
+  const sample = contract('EFD844CD');
+  assert.equal(sample.name, '宇宙语言[2/5]');
+  assert.equal(sample.brief, '断绝并非仅仅意味着超越死亡，而是成为伟大循环不可或缺的一部分。带着目的去杀戮；延续这个循环。');
+  assert.equal(contract('CD7C6E9D').brief, contract('FE9983A3').brief);
+  assert.match(english.get('CD7C6E9D').brief, /Including Tau Ceti IV\.$/);
+  assert.match(english.get('FE9983A3').brief, /Including on Tau Ceti IV\.$/);
+  assert.match(english.get('C6A81DEC').description, /^Skilled Runners can defeat hostiles/);
+  assert.match(english.get('14DA7793').description, /^Skilled Runners can eliminate hostiles/);
+});
+
 test('descriptions, game reward overrides, known reputation and XP availability are preserved', async () => {
   for (const c of contracts) {
     assert.match(c.id, /^[0-9A-F]{8}$/);

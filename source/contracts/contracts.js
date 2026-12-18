@@ -102,7 +102,10 @@ function drawHeader(group) {
       ${group.variants.length > 1 ? `<div class="ct-levels" role="group" aria-label="切换合约等级">${buttons}</div>` : ''}
     </div>
     <p>${escape(c.description)}</p>
-    <details><summary>阵营简报</summary><p>${escape(c.brief)}</p></details>
+    <section class="ct-story" aria-labelledby="ct-story-title">
+      <h3 id="ct-story-title">合约剧情</h3>
+      <p>${escape(c.brief)}</p>
+    </section>
     <div class="ct-archive"><a href="${faction.contact}">阵营代理 · ${escape(faction.agent)} ↗</a>
       ${c.log ? `<a href="${c.log}">合约日志 ↗</a>` : ''}</div>
     ${commsButtons(commsFor(data, faction, c))}`;

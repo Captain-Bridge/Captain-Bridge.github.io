@@ -243,15 +243,36 @@ class Contracts:
         self.add_archive(by_faction)
         return dict(build=BUILD, factions=list(by_faction.values()), items=self.things)
 
+    def english_variants(self):
+        # Different ranks can share Chinese copy while referencing distinct English strings.
+        catalog = json.loads((SOURCE.parent / "locales/en/catalog.json").read_text("utf8"))
+        variants = {}
+        for card in self.cards:
+            code = tag(self.ui, card)
+            if code in self.excluded:
+                continue
+            for field, offset in (("description", 16), ("brief", 24)):
+                zh = self.text(self.ui, card + offset)
+                en = self.text(self.ui, card + offset, True)
+                check(zh in catalog and en, f"缺少合约中英文本 {code} {field}")
+                if catalog[zh] != en:
+                    variants.setdefault(code, {})[field] = en
+        return variants
+
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--output", type=Path, default=SOURCE / "contracts")
     parser.add_argument("--catalog-only", action="store_true")
+    parser.add_argument("--english-variants", type=Path, help="导出按合约编号区分的英文剧情与任务描述")
     args = parser.parse_args()
     reader = Contracts(args.snapshot)
     dataset = reader.export()
+    if args.english_variants:
+        variants = reader.english_variants()
+        args.english_variants.write_text(json.dumps(variants, ensure_ascii=False, indent=2, sort_keys=True) + "\n",
+                                         encoding="utf8", newline="\n")
     print("排除", collections.Counter(reader.excluded.values()))
     print("各阵营的目录行数和合约记录数", CATEGORIES)
     for faction in dataset["factions"]:

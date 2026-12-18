@@ -891,6 +891,13 @@ try {
             if (el('.ct-heading h2').textContent !== '纳米指数III' ||
                 !el('#ct-rewards').textContent.includes('随机豪华护盾植入物') ||
                 !el('.ct-links a').href.includes('/map/outpost/')) return 'Wrong standard contract tier';
+            q.value = '伟大循环不可或缺';
+            q.dispatchEvent(new Event('input'));
+            click('.ct-rows a');
+            const story = el('#ct-header .ct-story p');
+            if (location.hash !== '#EFD844CD' || !story?.offsetHeight || !story.innerText.includes('带着目的去杀戮') ||
+                !el('#ct-header').innerText.includes('合约剧情') || !el('#ct-header').innerText.includes('使用终结技'))
+              return 'Contract story search, visibility or description failed';
             q.value = '火焰测试';
             q.dispatchEvent(new Event('input'));
             click('.ct-rows a');

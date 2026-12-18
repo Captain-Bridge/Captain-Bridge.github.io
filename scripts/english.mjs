@@ -118,9 +118,16 @@ export async function buildEnglish(root) {
       }
     }
     if (file === 'contracts/data.json') {
+      const variants = await locale('contract-variants');
       for (const faction of data.factions) {
         for (const type of ['priority', 'standard', 'target', 'vip']) {
-          for (const contract of faction[type].flat()) contract.name = contract.en || contract.name;
+          for (const contract of faction[type].flat()) {
+            contract.name = contract.en || contract.name;
+            // Some ranks have the same Chinese text but different in-game English.
+            const variant = variants[contract.id];
+            if (variant?.brief) contract.brief = variant.brief;
+            if (variant?.description) contract.description = variant.description;
+          }
         }
       }
     }
