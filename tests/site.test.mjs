@@ -17,6 +17,11 @@ test('homepage and header share every destination, with original quotations and 
   const nav = home.match(/<nav id="site-navigation"[^>]*>(.*?)<\/nav>/s)[1];
   const cards = [...home.matchAll(/<a class="node-link"[^>]*href="([^"]+)"[^>]*>.*?<\/a>/gs)];
   const destinations = baseline.cards.map(card => card.href);
+  const marks = await fs.readFile(path.join(root, 'public/images/sections.svg'), 'utf8');
+  const symbols = [...marks.matchAll(/<symbol id="([^"]+)"/g)].map(match => match[1]);
+  const glyphs = cards.map(card => card[0].match(/<use href="\/images\/sections.svg#([^"]+)"/)?.[1]);
+  assert.equal(new Set(glyphs).size, destinations.length);
+  for (const glyph of glyphs) assert.ok(symbols.includes(glyph), glyph);
   assert.deepEqual(cards.map(card => card[1]), destinations);
   assert.deepEqual([...nav.matchAll(/href="([^"]+)"/g)].map(match => match[1]), ['/', ...destinations]);
   const normalize = text => text.replace(/[\s，。]/g, '');
@@ -33,6 +38,16 @@ test('homepage and header share every destination, with original quotations and 
     }
   }
   for (const text of baseline.quote) assert.ok(home.includes(text), text);
+});
+
+test('every encyclopedia directory jump reaches a section with the advertised entry count', async () => {
+  const index = await fs.readFile(path.join(root, 'public/marathon-lore/entries/index.html'), 'utf8');
+  const jumps = [...index.matchAll(/<a href="#(list-[^"]+)">[^<]+<small>(\d+)<\/small>/g)];
+  const sections = [...index.matchAll(/<section id="(list-[^"]+)">(.*?)<\/section>/gs)];
+  assert.ok(jumps.length > 1);
+  assert.equal(new Set(jumps.map(j => j[1])).size, jumps.length);
+  assert.deepEqual(jumps.map(j => [j[1], Number(j[2])]), sections.map(section =>
+    [section[1], (section[2].match(/<li><a href="\/marathon-lore\/entry\//g) || []).length]));
 });
 
 test('lazy title search has unique internal destinations and a small index', async () => {

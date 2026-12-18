@@ -147,11 +147,22 @@ try {
                 link.querySelector('.node-copy').getBoundingClientRect().bottom <= link.getBoundingClientRect().bottom &&
                 link.querySelector('.node-copy').scrollWidth <= link.clientWidth &&
                 link.querySelector('.node-copy > span').innerText.trim() &&
-                link.querySelector('img').naturalWidth > 0);
+                link.querySelector('.section-mark use')?.getBBox().width > 0);
           })()`)) errors.push('Home directory is incomplete, clipped or inconsistent with the header');
           if (requests.some(url => url.includes('/site-search.json'))) errors.push('Search loaded before opening');
         }
         if (name === 'home' && (width === 390 || width === 1440)) {
+          if (await evaluate("document.querySelector('.landing-plates [hidden] img[src]') !== null")) errors.push('Inactive features loaded on startup');
+          const destinations = ['/marathon-lore/#marathon-lore/runner', '/map/perimeter/', '/news/articles/marathon-starter-tips/'];
+          for (const i of [1, 2, 0]) {
+            await evaluate(`document.querySelectorAll('.plate-switch button')[${i}].click()`);
+            if (!await waitFor(`(() => {
+              const plates = document.querySelectorAll('.plate:not([hidden])');
+              return plates.length === 1 && plates[0].getAttribute('href') === '${destinations[i]}' &&
+                plates[0].querySelector('img').naturalWidth > 0 &&
+                document.querySelectorAll('.plate-switch button')[${i}].getAttribute('aria-pressed') === 'true';
+            })()`)) errors.push(`Home feature ${i + 1} failed`);
+          }
           await evaluate(`document.querySelector('.home-original-quote summary').click()`);
           if (!await evaluate("document.querySelector('.home-original-quote').open")) errors.push('Quotation did not expand');
           await evaluate(`document.querySelector('.home-original-quote summary').click()`);

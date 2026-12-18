@@ -3,7 +3,7 @@
   --bright: #edf3ef;
   --faint: #b6b8c0;
   --edge: #35373e;
-  --mono: Consolas, "Courier New", monospace;
+  --mono: var(--technical);
   max-width: 1660px;
   margin: auto;
   padding: 22px clamp(18px, 3.3vw, 56px) 0;
@@ -23,7 +23,11 @@
 .ct-top, .ct-factions, .ct-search, .ct-heading, .ct-line, .ct h3, .ct-rep, .ct-xp,
 .ct-items li, .ct-layers, .ct-mapbar, .ct-zoom, .ct-point, .ct-links { display: flex; align-items: center }
 .ct-top { justify-content: space-between; gap: 12px; margin-bottom: 18px; position: relative; z-index: 6 }
-.ct-top h1 { font-weight: 900; font-size: clamp(25px, 2.25vw, 38px); line-height: 1.3; white-space: nowrap }
+.ct-top > div { display: flex; align-items: center; gap: 18px }
+.ct-top .site-label { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; margin: 0; font-size: 11px }
+.ct-top .site-label .section-mark { grid-row: 1/3; font-size: 32px }
+.ct-top .site-label > span { border: none; font-size: 17px }
+.ct-top h1 { border-left: 1px solid var(--rule); padding-left: 18px; font-weight: 900; font-size: clamp(25px, 2.6vw, 42px); line-height: 1.3; white-space: nowrap }
 .ct-about { font-size: 13px; color: var(--faint); text-align: right }
 .ct-about[open] {
   position: absolute; top: 0; right: 0; width: min(440px, 100%);
@@ -31,28 +35,32 @@
 }
 .ct-about p { text-align: left; margin-top: 10px; color: var(--bright) }
 .ct-about summary { min-height: 26px }
-.ct-factions { gap: 6px; margin-bottom: 18px }
+.ct-top::after {
+  content: ""; height: 16px; flex: 1; background: repeating-linear-gradient(-60deg,#42454c 0 2px,transparent 2px 6px);
+}
+.ct-about { order: 1 }
+.ct-factions { gap: 1px; margin-bottom: 18px }
 .ct-factions button {
   display: flex; align-items: center; justify-content: center; gap: 15px; flex: 1; min-height: 58px;
-  font-size: 16px; font-weight: 800; background: #1a211e; color: #c2cdc5;
+  font-size: 16px; font-weight: 800; background: #21242a; color: #dde0de;
 }
 .ct-crest { display: block; width: 40px; height: 32px; mask: var(--logo) center/contain no-repeat; background: currentColor }
-.ct-factions button:hover { color: var(--tab); background: #242d29 }
+.ct-factions button:hover { color: var(--tab); background: #30343a }
 .ct-grid { display: grid; grid-template-columns: clamp(294px, 23vw, 348px) minmax(0, 1fr); gap: clamp(16px, 1.8vw, 34px) }
 .ct-library { position: sticky; top: 12px; align-self: start; min-width: 0 }
 .ct-search { gap: 8px; margin-bottom: 10px }
-.ct-search label { flex: 1; display: flex; min-width: 0; align-items: center; color: #c2cdc5; border: 1px solid #47564d; gap: 12px; padding: 0 14px }
+.ct-search label { flex: 1; display: flex; min-width: 0; align-items: center; color: #dde0de; border: 1px solid #4b4e56; gap: 12px; padding: 0 14px }
 .ct-search svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2 }
 .ct-search input { cursor: text; height: 44px; flex: 1; font-size: 14px; color-scheme: dark }
 .ct-search input::placeholder { color: #a1ada4 }
 .ct-search label:focus-within { border-color: var(--faction) }
 #ct-toggle { display: none }
 .ct-types { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; margin-bottom: 8px }
-.ct-types button { font-size: 13px; font-weight: 700; min-height: 40px; background: #202923 }
+.ct-types button { font-size: 13px; font-weight: 700; min-height: 40px; background: #27292f }
 .ct-types small { margin-left: 6px; font: 12px var(--mono) }
 .ct-types [data-type="vip"] {
   grid-column: 1 / -1; display: flex; align-items: center; padding: 0 14px; color: var(--faction);
-  background: color-mix(in srgb, var(--faction) 8%, #111814);
+  background: color-mix(in srgb, var(--faction) 8%, #121319);
 }
 .ct-types [data-type="vip"]::before {
   content: ""; width: 16px; height: 16px; margin-right: 9px; background: currentColor;
@@ -69,34 +77,49 @@
 }
 .ct-rows i { min-width: 19px; color: #90a099; font: 13px var(--mono) }
 .ct-rows small { margin-left: auto; font-size: 11px; white-space: nowrap; color: #adbbb2 }
-.ct-rows a:hover { background: #131d16 }
-.ct-rows a[aria-current] { background: color-mix(in srgb, var(--faction) 12%, #111814); box-shadow: inset 3px 0 var(--faction); font-weight: 700 }
+.ct-rows a:hover { background: #23262e }
+.ct-rows a[aria-current] { background: color-mix(in srgb, var(--faction) 12%, #121319); box-shadow: inset 3px 0 var(--faction); font-weight: 700 }
 .ct-rows a[aria-current], .ct-rows a[aria-current] i { color: var(--faction) }
 #ct-header {
   position: relative; isolation: isolate; padding: 18px clamp(18px, 2.2vw, 34px);
-  background: linear-gradient(100deg, #1a231e 24%, color-mix(in srgb, var(--faction) 12%, #101812));
-  border-top: 3px solid var(--faction); overflow: hidden; scroll-margin: 14px;
+  background: #1b1e24;
+  border-left: 5px solid var(--faction); overflow: hidden; scroll-margin: 14px;
 }
-#ct-header .ct-crest { position: absolute; z-index: -1; top: 15%; right: 4%; width: 26%; height: 83%; opacity: .085; background: var(--faction) }
+#ct-header .ct-crest { position: absolute; z-index: -1; top: 20%; right: 3%; width: 23%; height: 68%; opacity: .12; background: var(--faction) }
+@media(min-width:1180px) {
+  #ct-header { padding-right: 30% }
+  #ct-header::before {
+    content: ""; position: absolute; z-index: -2; inset: 0 0 0 73%; background-color: var(--faction);
+    background-image: radial-gradient(#10111770 .7px,transparent 1px); background-size: 5px 5px;
+  }
+  #ct-header::after {
+    content: ""; position: absolute; bottom: 14px; right: 15px; width: 7%; height: 13px;
+    background: repeating-linear-gradient(90deg,#0e1014 0 2px,transparent 2px 4px,#0e1014 4px 5px,transparent 5px 8px);
+  }
+  #ct-header .ct-crest { background: var(--print); opacity: 1; width: 18%; right: 4.5%; top: 21%; height: 58% }
+}
 .ct-line { font-size: 13px; gap: 12px; color: var(--faction); flex-wrap: wrap }
 .ct-line span { border: 1px solid currentColor; padding: 0 5px; font-size: 12px }
-.ct-line a { margin-left: auto; color: #cfdacf }
+.ct-line a { margin-left: auto; color: var(--stock) }
 .ct-heading { gap: 16px; flex-wrap: wrap; margin: 12px 0 9px }
 .ct-heading h2 { font-size: clamp(26px, 2.6vw, 42px); font-weight: 900; line-height: 1.24; overflow-wrap: anywhere }
 .ct-levels { display: flex; gap: 3px }
-.ct-levels button { min-width: 44px; padding: 6px 12px; background: #0e1511; font-size: 14px; font-weight: 800 }
+.ct-levels button { min-width: 44px; padding: 6px 12px; background: #0e0f13; font-size: 14px; font-weight: 800 }
 #ct-header p, .ct-how, .ct-hints p { white-space: pre-line; overflow-wrap: anywhere; line-height: 1.75 }
-#ct-header p { max-width: 80ch; width: 87%; color: #ebf0ec }
+#ct-header p { max-width: 80ch; width: 100%; color: #ebf0ec }
 #ct-header details { color: #aebfb3; font-size: 13px; margin-top: 10px }
 #ct-header details p { margin-top: 7px; color: #c0cec4 }
 .ct-archive { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 5px; font-size: 13px; color: var(--faint) }
 .ct-replays { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
 .ct-replays button {
   display: inline-flex; align-items: center; gap: 9px; min-height: 40px; padding: 8px 13px;
-  color: var(--bright); background: #0d1411cc; border: 1px solid color-mix(in srgb, var(--faction) 32%, #28352f);
+  color: var(--bright); background: #101115; border: 1px solid color-mix(in srgb, var(--faction) 32%, #30333b);
   font-size: 14px; font-weight: 700;
 }
 .ct-replays svg { width: 13px; fill: var(--faction) }
+.ct-replays button:hover { background: #262a30 }
+.ct-archive a { color: var(--stock); text-decoration: underline; text-decoration-color: #757882; padding-block: 4px }
+.ct-archive a:hover { color: var(--faction) }
 .ct-replays time { font: 12px var(--mono); color: var(--faint) }
 .ct-replays button:hover { border-color: var(--faction) }
 body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
@@ -180,8 +203,10 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
   font-weight: 800; border-bottom: 1px solid var(--edge); padding-bottom: 9px;
 }
 .ct-content h3 small { margin-left: auto; color: var(--faint); font-weight: 400; font-size: 13px }
-#ct-tasks { grid-area: tasks }
-.ct-task { position: relative; margin: 5px 0; display: flex; background: var(--panel); align-items: stretch }
+#ct-tasks { grid-area: tasks; counter-reset: task }
+.ct-task .ct-step small::before { content: counter(task, decimal-leading-zero) " / "; font: 700 13px var(--mono); color: var(--stock) }
+.ct-content h3::before { content: ""; width: 6px; align-self: stretch; background: var(--signal); margin-right: 3px }
+.ct-task { counter-increment: task; position: relative; margin: 5px 0; display: flex; background: var(--panel); align-items: stretch }
 .ct-task label { padding: 0 12px 0 15px; display: grid; place-items: center; cursor: pointer }
 .ct-task input { accent-color: var(--faction); width: 17px; height: 17px; margin: 0; color-scheme: dark }
 .ct-task:has(:checked) .ct-step span { color: var(--faint); text-decoration: line-through }
@@ -189,7 +214,7 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
 .ct-step span { display: block; font-weight: 650; overflow-wrap: anywhere }
 .ct-step small { display: block; margin-top: 6px; color: var(--faint); font-size: 12px }
 .ct-step i { position: absolute; top: 50%; right: 13px; transform: translateY(-50%); font: 24px var(--mono) }
-.ct-task:has([aria-pressed=true]) { box-shadow: inset 3px 0 var(--faction); background: color-mix(in srgb, var(--faction) 9%, #131a16); color: var(--faction) }
+.ct-task:has([aria-pressed=true]) { box-shadow: inset 3px 0 var(--faction); background: color-mix(in srgb, var(--faction) 9%, #15161b); color: var(--faction) }
 #ct-rewards { grid-area: rewards }
 #ct-rewards p { color: var(--faint); font-size: 14px }
 .ct-rep, .ct-xp { justify-content: space-between; gap: 12px; margin: 14px 0 }
@@ -198,7 +223,7 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
 .ct-xp span { color: #becfc1; font-size: 13px }
 .ct-items { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 3px }
 .ct-items li { gap: 12px; background: var(--panel); padding: 5px 12px 5px 5px; font-size: 14px }
-.ct-items img, .ct-items i { width: 44px; height: 40px; object-fit: contain; background: #232b26; flex-shrink: 0 }
+.ct-items img, .ct-items i { width: 44px; height: 40px; object-fit: contain; background: #2b2f35; flex-shrink: 0 }
 .ct-items i { display: grid; place-items: center; color: var(--faint); font-size: 20px }
 .ct-items i::before { content: '◇' }
 .ct-items b { margin-left: auto; white-space: nowrap; font: 700 15px var(--mono) }
@@ -208,10 +233,10 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
 .ct-items [data-tier="卓越"] { color: #cf93ff }
 .ct-items [data-tier="尊享"] { color: #f6df29 }
 .ct-items img[src^="/equipment/models/"] { width: 76px }
-#ct-guide { grid-area: guide; background: var(--panel); padding: 16px clamp(14px, 1.5vw, 26px) 20px; scroll-margin: 12px }
+#ct-guide { border-top: 2px solid var(--stock); grid-area: guide; background: var(--panel); padding: 16px clamp(14px, 1.5vw, 26px) 20px; scroll-margin: 12px }
 #ct-guide h3 { min-height: 34px }
 #ct-guide h3 span { margin-left: auto; color: var(--faction); font: 14px var(--mono); margin-right: 6px }
-#ct-guide h3 button, .ct-pager button { width: 34px; height: 32px; background: #27332c; font: 19px/1 var(--mono) }
+#ct-guide h3 button, .ct-pager button { width: 34px; height: 32px; background: #31353e; font: 19px/1 var(--mono) }
 #ct-guide h4 { font-size: 17px; line-height: 1.5; margin: 14px 0 4px; overflow-wrap: anywhere }
 .ct-zone-label { display: block; color: var(--faction); font-size: 13px }
 .ct-how, .ct-hints, .ct-options { margin-top: 10px; color: #dae3dc; font-size: 14px }
@@ -318,6 +343,11 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
 @media (max-width: 760px) {
   .ct { padding: 16px 13px 0 }
   .ct-top { margin-bottom: 14px }
+  .ct-top::after { display: none }
+  .ct-top > div { display: block }
+  .ct-top .site-label { display: flex; margin-bottom: 6px }
+  .ct-top .site-label .section-mark, .ct-top .site-label > span { font-size: 14px }
+  .ct-top h1 { border: none; padding: 0 }
   .ct-about { font-size: 12px }
   .ct-factions { gap: 4px }
   .ct-factions button { gap: 6px; font-size: 14px }

@@ -1,12 +1,11 @@
 import { nodes } from './site-nodes.mjs';
 
-const links = [{ href: '/', title: '首页' }, ...nodes];
-const nodeList = nodes.map(({ href, number, title, hint, image, quote }) =>
+const links = [{ href: '/', number: '00', title: '首页' }, ...nodes];
+const mark = code => `<svg class="section-mark" aria-hidden="true" width="32" height="32"><use href="/images/sections.svg#${code.toLowerCase().replaceAll(' ', '-')}" /></svg>`;
+const nodeList = nodes.map(({ href, number, title, hint, code, quote }) =>
   `<a class="node-link" data-node="${href.split('/')[1]}" href="${href}" title="${hint}">
-    <img class="node-image" src="${image}" alt="" decoding="async">
-    <span class="node-id" aria-hidden="true">${number}</span>
+    <span class="node-head" aria-hidden="true">${mark(code)}<span class="node-id">${number} / ${code}</span><span class="node-arrow">↗</span></span>
     <span class="node-copy"><strong>${title}</strong><span>${quote}</span></span>
-    <span class="node-arrow" aria-hidden="true">↗</span>
   </a>`).join('\n');
 const searchControl = `<button type="button" class="site-find" aria-haspopup="dialog" aria-label="站内搜索" aria-keyshortcuts="/" hidden>
   <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
@@ -23,7 +22,7 @@ export function applySiteShell(html, route) {
   const isArticle = isNewsArticle || route.startsWith('/marathon-lore/entry/');
   const active = href => href === '/' ? route === '/' : route.startsWith(href);
   const current = nodes.find(node => active(node.href));
-  const label = current ? `<span class="site-label" aria-hidden="true">${current.number} / ${current.code}</span>` : '';
+  const label = current ? `<span class="site-label" aria-hidden="true">${mark(current.code)}<span>${current.number}</span> ${current.code}</span>` : '';
   html = html.replace('<!-- node-label -->', label);
   if (section === 'home') {
     html = html.replace('<!-- node-list -->', nodeList).replace('<!-- node-count -->', String(nodes.length));
@@ -34,11 +33,16 @@ export function applySiteShell(html, route) {
   const header = `<a class="skip-link" href="#site-main">跳至主要内容</a>
 <header class="site-header${isNewsArticle ? ' site-header--news-article' : ''}">
   ${headerLink}
-  <button class="site-menu-toggle" type="button" aria-expanded="false" aria-controls="site-navigation"><span>导航</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
-  <nav id="site-navigation" class="site-navigation" aria-label="站点导航">${links.map(({ href, nav, title }) => `<a href="${href}"${nav ? ` title="${title}"` : ''}${active(href) ? ` class="is-current" aria-current="${isNewsArticle ? 'location' : 'page'}"` : ''}>${nav || title}</a>`).join('')}</nav>
+  <button class="site-menu-toggle" type="button" aria-label="导航" aria-expanded="false" aria-controls="site-navigation"><span>导航</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
+  <nav id="site-navigation" class="site-navigation" aria-label="站点导航">${links.map(({ href, nav, title, number }) => `<a href="${href}"${nav ? ` title="${title}"` : ''}${active(href) ? ` class="is-current" aria-current="${isNewsArticle ? 'location' : 'page'}"` : ''} data-number="${number}">${nav || title}</a>`).join('')}</nav>
   ${searchControl}
 </header>`;
-  const footer = `<footer class="archive-footer"><a class="footer-wordmark" href="/">MARATHON</a><p>天际的某处，他们在等待。</p><a class="footer-contact" href="/about/">社区内容 <span aria-hidden="true">↗</span></a></footer>`;
+  const footer = `<footer class="archive-footer">
+    <a class="footer-wordmark" href="/" aria-label="返回首页">MARATHON</a>
+    <div><p>天际的某处，他们在等待。</p><small>失落星船：马拉松　/　非官方中文资料站</small></div>
+    <span class="barcode" aria-hidden="true"></span>
+    <a class="footer-contact" href="/about/">社区内容 <span aria-hidden="true">↗</span></a>
+  </footer>`;
   let intro = '';
   if (['lore', 'news', 'classic'].includes(section) && !isArticle && route !== '/marathon-lore/entries/') {
     intro = `<section class="page-intro${section === 'classic' ? ' page-intro-compact' : ''}" aria-labelledby="page-title">

@@ -102,7 +102,7 @@ export async function buildLore(root) {
 </head><body class="lore-article-page">
 <nav class="community-nav" aria-label="站点导航"><a href="/">首页</a><a href="/news/">最近消息</a><a href="/store/">商店</a><a class="active" href="/marathon-lore/">百科</a><a href="/Classic-marathon/">经典终端</a></nav>
 <main class="lore-article"><nav aria-label="面包屑"><a href="/marathon-lore/">百科</a> / <a href="${esc('/marathon-lore/#marathon-lore/' + encodeURIComponent(category.id))}">${esc(category.title)}</a> / ${esc(section.title)}</nav>
-<article><header><h1>${esc(entry.title)}</h1>${entry.summary ? `<p>${esc(entry.summary)}</p>` : ''}<a class="article-interactive-link" href="${esc(interactive)}">在百科中浏览</a></header>
+<article><header><!-- node-label --><h1>${esc(entry.title)}</h1>${entry.summary ? `<p>${esc(entry.summary)}</p>` : ''}<a class="article-interactive-link" href="${esc(interactive)}">在百科中浏览</a></header>
 ${image(entry)}${await body(entry.bodyFile)}${entry.note ? `<p>${esc(entry.note)}</p>` : ''}${logs.join('\n')}
 </article><footer><a href="/marathon-lore/entries/">全部百科条目</a></footer></main></body></html>`;
     // URL segments are encoded for links, decoded for filesystem paths served by Pages.
@@ -111,7 +111,13 @@ ${image(entry)}${await body(entry.bodyFile)}${entry.note ? `<p>${esc(entry.note)
     await fs.writeFile(path.join(dir, 'index.html'), html);
   }
   // A visible directory exposes real entry links to users and crawlers.
-  const catalog = modules.map(({ category, entries }) => `<section><h2>${esc(category.title)}</h2><ul>${entries.map(record => `<li><a href="${esc(record.url)}">${esc(record.entry.title)}</a></li>`).join('')}</ul></section>`).join('');
+  const jumpLinks = modules.map(({ category, entries }) =>
+    `<a href="#list-${esc(category.id)}">${esc(category.title)} <small>${entries.length}</small></a>`).join('');
+  const catalog = `<nav class="directory-jumps" aria-label="跳至百科分类">${jumpLinks}</nav>` +
+    modules.map(({ category, entries }) => `<section id="list-${esc(category.id)}">
+      <h2>${esc(category.title)} <a href="#site-main">回到目录 ↑</a></h2>
+      <ol>${entries.map(({ url, entry }) => `<li><a href="${esc(url)}">${esc(entry.title)}</a></li>`).join('')}</ol>
+    </section>`).join('');
   const dir = path.join(output, 'marathon-lore/entries');
   await fs.mkdir(dir, { recursive: true });
   await fs.writeFile(path.join(dir, 'index.html'), `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>百科条目目录 - 马拉松中文站</title><meta name="description" content="浏览全部马拉松中文百科条目及日志正文。"><link rel="stylesheet" href="/css/community-theme.css"><link rel="stylesheet" href="/css/lore-article.css"></head><body class="lore-article-page"><main class="lore-article"><a href="/marathon-lore/">返回互动百科</a><h1>百科条目目录</h1>${catalog}</main></body></html>`);

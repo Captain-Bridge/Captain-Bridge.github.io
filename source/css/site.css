@@ -71,36 +71,68 @@
 .site-design.marathon-lore-page .section-header-copy { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 20px; }
 .site-design.marathon-lore-page .section-header-copy h2 { margin: 0; font-size: 20px; color: #f0f3ed; text-shadow: none; }
 .site-design .lore-directory-link, .site-design .entry-permalink { min-height: 36px; color: #b6b8c0; font-size: 12px; }
-.site-design.marathon-lore-page .top-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 0; overflow: visible; }
-.site-design.marathon-lore-page .top-card { position: relative; isolation: isolate; overflow: hidden; min-height: 216px; padding: 24px; border: 1px solid #35373e; border-radius: 5px; background: #16171b; color: #f0f3ed; box-shadow: none; }
-.site-design.marathon-lore-page .top-card:hover { transform: translateY(-3px); }
-.top-card[data-category-id="season"] { --art: url("/marathon-lore/content/docs/world/activity/anomaly_extract.webp"); --tint: 52deg; }
-.top-card[data-category-id="career"] { --art: url("/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service_log.webp"); --tint: 120deg; }
-.top-card[data-category-id="loot"] { --art: url("/marathon-lore/content/docs/world/activity/locker.webp"); --tint: 175deg; }
-.top-card[data-category-id="world"] { --art: url("/marathon-lore/content/docs/world/perimeter/explore/central_Burrow.webp"); --tint: 24deg; }
-.top-card[data-category-id="force"] { --art: url("/marathon-lore/content/docs/forces/nv/nv_log.webp"); --tint: -118deg; }
-.top-card[data-category-id="runner"] { --art: url("/marathon-lore/content/docs/runner/thief/thief_shell.webp"); --tint: 70deg; }
-.top-card[data-category-id="activities"] { --art: url("/marathon-lore/content/docs/world/activity/frost_warden.webp"); --tint: -28deg; }
-.top-card[data-kind="tags"] { --art: url("/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide_log.webp"); --tint: 3deg; }
-.site-design.marathon-lore-page .top-card::before {
-  content: ""; position: absolute; z-index: -1; inset: 0 0 0 26%; pointer-events: none;
-  background: var(--art) 90% center / auto 112% no-repeat;
-  mask-image: linear-gradient(100deg, transparent 14%, #0007 54%, black);
-  filter: hue-rotate(var(--tint)) brightness(1.8);
-  opacity: .72; transition: opacity .2s, transform .25s;
+.site-design.marathon-lore-page .top-grid {
+  display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0; gap: 2px; overflow: visible;
 }
-.site-design.marathon-lore-page .top-card:is(:hover,:focus-visible)::before { opacity: 1; transform: scale(1.05); }
-.site-design.marathon-lore-page .top-card .card-head { display: flex; flex-direction: column; align-items: flex-start; gap: 26px; }
-.site-design.marathon-lore-page .top-card .card-icon { width: 40px; height: 40px; background: transparent; }
-.site-design.marathon-lore-page .card-icon img { object-fit: contain; }
-.site-design.marathon-lore-page .top-card .card-icon img, .site-design.marathon-lore-page .section-card .card-icon img { filter: brightness(0) opacity(.8); }
-.site-design.marathon-lore-page .top-card h2 { margin: 0 0 8px; font-size: 26px; color: #f0f3ed; }
-.site-design.marathon-lore-page .top-card p { margin: 0; color: #b6b8c0; font-size: 13px; }
-.site-design.marathon-lore-page .card-count, .site-design.marathon-lore-page .entry-count { align-self: flex-start; min-height: 28px; margin-top: 20px; padding: 4px 10px; border: 1px solid #383a42; background: transparent; color: #b6b8c0; font: 11px/1.5 Consolas, "Microsoft YaHei", monospace; }
-.archive-card-index { position: absolute; top: 28px; right: 26px; color: #b6b8c0; font: 13px/1.5 Consolas, monospace; }
-.site-design.marathon-lore-page .section-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; overflow: visible; padding: 0; }
-.site-design.marathon-lore-page .section-card { min-height: 185px; padding: 24px; background: #16171b; border: 1px solid #383a42; box-shadow: none; color: #f0f3ed; }
-.site-design.marathon-lore-page .section-card h3 { color: #f0f3ed; font-size: 21px; }
+.top-card[data-category-id="season"] { --art: url("/news/assets/covers/b870e69208566d.webp"); }
+.top-card[data-category-id="career"] { --art: url("/news/assets/covers/0eb3c287ed36ff.webp"); }
+.top-card[data-category-id="loot"] { --art: url("/news/assets/covers/8e2e5475ddd396.webp"); }
+.top-card[data-category-id="world"] { --art: url("/news/assets/covers/6b4c131c2a35ad.webp"); }
+.top-card[data-category-id="force"] { --art: url("/news/assets/covers/4dd4bc03142f2b.webp"); }
+.top-card[data-category-id="runner"] { --art: url("/news/assets/covers/3fd03bb86d4396.webp"); }
+.top-card[data-category-id="activities"] { --art: url("/news/assets/covers/fcb9144d93bcda.webp"); }
+.top-card[data-kind="tags"] { --art: url("/news/assets/covers/5be1b907d019db.webp"); }
+.section-card[data-section-id="sentinel"] { --art: url("/marathon-lore/content/docs/runner/sentinel/sentinel_shell.webp"); }
+.section-card[data-section-id="rook"] { --art: url("/marathon-lore/content/docs/runner/rook/rook_shell.webp"); }
+.section-card[data-section-id="recon"] { --art: url("/marathon-lore/content/docs/runner/recon/recon_shell.webp"); }
+.section-card[data-section-id="destroyer"] { --art: url("/marathon-lore/content/docs/runner/destroyer/destroyer_shell.webp"); }
+.section-card[data-section-id="assassin"] { --art: url("/marathon-lore/content/docs/runner/assassin/assassin_shell.webp"); }
+.section-card[data-section-id="triage"] { --art: url("/marathon-lore/content/docs/runner/triage/triage_shell.webp"); }
+.section-card[data-section-id="thief"] { --art: url("/marathon-lore/content/docs/runner/thief/thief_shell.webp"); }
+.section-card[data-section-id="vandal"] { --art: url("/marathon-lore/content/docs/runner/vandal/vandal_shell.webp"); }
+.section-card[data-section-id="bishop"] { --art: url("/marathon-lore/content/docs/runner/bishop/bishop_shell.webp"); }
+.site-design.marathon-lore-page .top-card {
+  position: relative; isolation: isolate; overflow: hidden; border: 0; border-radius: 0; padding: 0;
+  color: var(--stock); background: #1d2023; display: grid; grid-template-rows: auto 1fr;
+  grid-template-columns: minmax(0,1fr) auto; align-items: start; min-height: 0; box-shadow: none;
+}
+.site-design.marathon-lore-page .top-card::before {
+  content: ""; grid-column: 1/-1; width: 100%; aspect-ratio: 1.95;
+  background: var(--art) center/cover; filter: saturate(.8);
+}
+.site-design.marathon-lore-page .top-card .card-head { display: block; padding: 18px 0 20px 18px; }
+.site-design.marathon-lore-page .top-card .card-icon {
+  position: absolute; right: 0; top: 0; background: #111316ea; width: 45px; height: 45px; padding: 9px;
+}
+.site-design.marathon-lore-page .top-card .card-icon img { width: 100%; height: 100%; object-fit: contain; filter: brightness(3); }
+.site-design.marathon-lore-page .top-card h2 { color: inherit; margin: 0 0 6px; font-size: clamp(22px,1.8vw,32px); line-height: 1.2; }
+.site-design.marathon-lore-page .top-card p { margin: 0; font-size: 13px; color: #c3c7c9; }
+.site-design.marathon-lore-page .card-count, .site-design.marathon-lore-page .entry-count {
+  width: fit-content; align-self: flex-start; padding: 4px 8px; min-height: 22px; background: transparent;
+  border: 1px solid #676c72; color: var(--stock); font: bold 12px/1.45 var(--technical); white-space: nowrap;
+}
+.site-design.marathon-lore-page .top-card .card-count { margin: 18px 14px 0 8px; padding: 2px 0; border: 0; color: inherit; }
+.archive-card-index {
+  position: absolute; inset: 0 auto auto 0; background: var(--signal); padding: 6px 10px; color: var(--print); font: 700 14px/1.1 var(--technical);
+}
+.site-design.marathon-lore-page .top-card:is(:hover,:focus-visible) { background: var(--signal); color: var(--print); transform: none; }
+.site-design.marathon-lore-page .top-card:is(:hover,:focus-visible) p { color: var(--print); }
+.site-design.marathon-lore-page .section-grid { grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; overflow: visible; }
+.site-design.marathon-lore-page .section-card {
+  position: relative; isolation: isolate; min-height: 156px; padding: 24px; box-shadow: none;
+  border: 1px solid var(--rule); background: #181b1f; display: flex; justify-content: space-between; gap: 12px;
+}
+.site-design.marathon-lore-page .section-card::before {
+  content: ""; position: absolute; z-index: -1; inset: 0 0 0 32%; pointer-events: none;
+  background: var(--art, none) right 31% / auto 145% no-repeat;
+  mask-image: linear-gradient(95deg,transparent,#000e); filter: hue-rotate(24deg) brightness(1.55);
+}
+.site-design.marathon-lore-page .section-card:is(:hover,:focus-visible) { border-color: var(--signal); background-color: #24282d; }
+.site-design.marathon-lore-page .section-card .card-head { display: flex; gap: 16px; align-items: center; }
+.site-design.marathon-lore-page .section-card h3 { font-size: 23px; color: white; line-height: 1.2; }
+.site-design.marathon-lore-page .section-card .card-icon { width: 52px; height: 52px; }
+.site-design.marathon-lore-page .section-card .card-icon img { object-fit: contain; filter: brightness(2); }
+.site-design.marathon-lore-page .section-card .archive-card-index { inset: auto 0 0 auto; color: var(--signal); background: #111316d9; }
 .site-design.marathon-lore-page .section-tabs { display: flex; flex-wrap: nowrap; max-width: 100%; min-width: 0; overflow-x: auto; padding: 0 0 15px; gap: 6px; }
 .site-design.marathon-lore-page .tab-btn { flex: 0 0 auto; min-height: 42px; padding: 10px 18px; background: transparent; border: 1px solid #383a42; color: #b6b8c0; font-size: 13px; white-space: nowrap; }
 .site-design.marathon-lore-page .tab-btn.is-active, .site-design.marathon-lore-page .tab-btn:hover { background: #1c1e23; color: #f0f3ed; border-color: #667d6c; box-shadow: none; }
@@ -266,54 +298,6 @@
 .site-design.marathon-lore-page .load-error { padding: 32px; background: #16171b; border: 1px solid #383a42; color: #f0f3ed; }
 .site-design.marathon-lore-page .load-error a { color: #b6b8c0; }
 
-/* News: image-led index and a quiet, readable article layout. */
-.site-design.site-news .news-shell { display: block; max-width: 1600px; margin: 0 auto; padding: 0 48px; }
-.site-design.site-news:not(.site-article) .news-sidebar, .site-design.site-news:not(.site-article) .news-main > .topbar, .site-design.site-news:not(.site-article) .hero-panel { display: none; }
-.site-design.site-news .news-main { display: block; padding: 0; min-width: 0; background: none; border: 0; box-shadow: none; }
-.site-design.site-news .feature-panel { display: block; padding: 0; margin-bottom: 42px; border: 0; background: none; }
-.site-design.site-news .section-head { margin-bottom: 20px; padding: 18px 0; border-top: 1px solid #383a42; }
-.site-design.site-news .section-head h2 { margin: 0; font-size: 20px; color: #f0f3ed; }
-.site-design.site-news .feature-strip {
-  display: grid;
-  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-  gap: 0;
-  border: 1px solid #383a42;
-  background: #16171b;
-}
-.site-design.site-news .feature-media {
-  position: relative;
-  align-self: stretch;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  border: 0;
-  background: #1c1e23;
-}
-.site-design.site-news .feature-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.site-design.site-news .feature-copy { padding: 34px; gap: 16px; overflow-wrap: anywhere; }
-.site-design.site-news .feature-copy h2 { color: #f0f3ed; font-size: clamp(25px, 2.4vw, 36px); line-height: 1.5; }
-.site-design.site-news .feature-copy p { color: #b6b8c0; font-size: 14px; }
-.site-design.site-news .article-kicker { align-self: flex-start; color: #b6b8c0; font: 10px/1.5 Consolas, monospace; letter-spacing: .1em; text-transform: uppercase; border: 0; border-left: 2px solid #383a42; padding: 0 10px; background: transparent; min-height: 0; }
-.site-design.site-news .article-meta { color: #b6b8c0; font-size: 11px; gap: 12px; }
-.site-design.site-news .action-link { display: inline-flex; min-height: 40px; align-items: center; padding: 9px 16px; color: #f0f3ed; border: 1px solid #667d6c; background: #1c1e23; font-size: 12px; text-decoration: none; }
-.site-design.site-news .action-link.secondary { background: transparent; color: #b6b8c0; border-color: #383a42; }
-.site-design.site-news .news-grid {
-  --news-grid-columns: 3;
-  display: grid;
-  grid-template-columns: repeat(var(--news-grid-columns), minmax(0, 1fr));
-  gap: 26px;
-}
-.site-design.site-news .article-card { display: flex; flex-direction: column; border: 0; border-bottom: 1px solid #383a42; background: transparent; box-shadow: none; }
-.site-design.site-news .article-card:hover { background: transparent; border-color: #383a42; transform: translateY(-3px); }
-.site-design.site-news .article-thumb { display: block; aspect-ratio: 16/9; background: #16171b; }
-.site-design.site-news .article-thumb img { width: 100%; height: 100%; object-fit: cover; }
-.site-design.site-news .article-body { display: flex; flex-direction: column; flex: 1; gap: 12px; padding: 20px 0 24px; }
-.site-design.site-news .article-title { margin: 0; font-size: 22px; line-height: 1.5; color: #f0f3ed; }
-.site-design.site-news .article-title a { color: inherit; text-decoration: none; }
-.site-design.site-news .article-summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: #b6b8c0; font-size: 13px; line-height: 1.8; }
-.site-design.site-news .article-footer { display: none; }.site-design.site-news .article-actions { margin-top: auto; padding-top: 8px; }
-.site-design.site-news .pagination { padding-top: 28px; border-top: 1px solid #383a42; color: #b6b8c0; }
-.site-design.site-news .pagination-nav, .site-design.site-news .page-button { border-color: #383a42; background: transparent; color: #b6b8c0; min-height: 44px; }
-.site-design.site-news .page-button.is-current { background: #1c1e23; color: #f0f3ed; border-color: #667d6c; }
 html:has(.site-header--news-article) {
   --news-reading-header-height: 52px;
   scroll-padding-top: calc(var(--news-reading-header-height) + 12px);
@@ -335,27 +319,6 @@ html:has(.site-header--news-article) {
   white-space: nowrap;
 }
 .site-news-back:hover { text-decoration: underline; }
-.site-design.site-news.site-article .news-shell { display: block; max-width: 1160px; padding-top: 28px; }
-.site-design.site-news.site-article .news-sidebar { display: none; }
-.site-design.site-news.site-article .topbar { display: flex; justify-content: flex-end; gap: 20px; padding-bottom: 24px; border-bottom: 1px solid #383a42; }
-.site-design.site-news.site-article .topbar-group:has(> .chip[href="/news/"]:only-child) { display: none; }
-.site-design.site-news.site-article .chip, .site-design.site-news.site-article .language-button { border: 1px solid #383a42; background: transparent; color: #b6b8c0; min-height: 38px; font-size: 12px; }
-.site-design.site-news.site-article .language-button[aria-pressed="true"] { background: #1c1e23; color: #f0f3ed; }
-.site-design.site-news .story-header { padding: 36px 0; border: 0; background: none; }
-.site-design.site-news .story-title { font-family: "Segoe UI", "Microsoft YaHei", sans-serif; font-size: clamp(30px, 4.5vw, 54px); line-height: 1.4; color: #f0f3ed; letter-spacing: -.04em; max-width: 950px; }
-.site-design.site-news .hero-kicker { background: transparent; border: 0; padding: 0; color: #b6b8c0; font: 11px/1.5 Consolas, monospace; }
-.site-design.site-news .story-subtitle { color: #b6b8c0; font-size: 19px; }.site-design.site-news .story-meta, .site-design.site-news .story-tags { color: #b6b8c0; }
-.site-design.site-news .story-meta span, .site-design.site-news .story-tags span { border-color: #383a42; background: transparent; }
-.site-design.site-news .story-grid { display: grid; grid-template-columns: minmax(0,1fr) 220px; gap: 36px; }
-.site-design.site-news .story-figure { margin: 0 0 28px; background: #16171b; border: 0; }
-.site-design.site-news .story-content { padding: 0; background: none; border: 0; color: #f0f3ed; font-size: 17px; line-height: 1.95; }
-.site-design.site-news .story-content h2 { margin-top: 2em; color: #f0f3ed; font-size: 27px; border-color: #383a42; }.site-design.site-news .story-content h3 { color: #f0f3ed; }
-.site-design.site-news .story-content a { color: #b6b8c0; }.site-design.site-news .story-content blockquote { background: #16171b; border-color: #383a42; color: #b6b8c0; }
-.site-design.site-news .story-panel, .site-design.site-news .story-disclaimer { padding: 20px 0; border: 0; border-top: 1px solid #383a42; background: none; color: #b6b8c0; font-size: 12px; }
-.site-design.site-news .story-panel h3, .site-design.site-news .story-disclaimer strong { color: #f0f3ed; }.site-design.site-news .story-panel ul { padding-left: 18px; }
-.site-design.site-news .story-nav { margin-top: 40px; padding: 24px 0; border: 0; border-top: 1px solid #383a42; background: none; color: #b6b8c0; }
-.site-design.site-news .story-nav a { color: #b6b8c0; }
-
 /* Exploration tools keep a dark image canvas within the lighter archive. */
 .site-design.site-map .map-page { height: auto; min-height: 0; max-width: 1600px; margin: 0 auto; padding: 0 48px; gap: 18px; }
 .site-design.site-map .map-top-bar { padding: 14px 0; background: none; border: 0; border-block: 1px solid #35473c; gap: 20px; grid-template-columns: minmax(0,1fr) auto; }
@@ -400,66 +363,84 @@ html:has(.site-header--news-article) {
 .site-design.site-factions .force-detail-block h3, .site-design.site-factions .force-detail-block span, .site-design.site-factions .force-detail-block strong { color: #b6b8c0; }
 .site-design.site-factions .force-level-pill { background: #16171b; border-color: #383a42; color: #b6b8c0; }.site-design.site-factions .force-level-pill.is-active { background: #1c1e23; color: #f0f3ed; }
 
-/* Community preserves its real links and credits, with a new editorial layout. */
-.site-design.site-about .site-shell { width: 100%; max-width: 1600px; padding: 0 48px; margin: 0 auto; background: none; }
-.site-design.site-about .topbar, .site-design.site-about .hero-status { display: none; }
-.site-design.site-about .hero {
-  display: block; min-height: 0; padding: 62px 0; border: 0;
-  background: linear-gradient(90deg, #0c0d10 2%, #0c0d10f5 24%, #0c0d1070 65%, transparent),
-    url("/news/assets/covers/f44fe4d9f5e472.webp") center / cover;
+/* Classic archive. The original reader handles its own fonts, colours and paging. */
+.site-design.classic-marathon-page { overflow-y: auto; background: #101113; --signal: #ffd348; }
+.site-design.classic-marathon-page .page-intro {
+  max-width: 1470px; padding-inline: var(--edge-space); padding-block: 30px 24px;
 }
-.site-design.site-about .hero-copy { max-width: 900px; }
-.site-design.site-about .hero h1 { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; margin: 24px 0; color: #f0f3ed; }
-.site-design.site-about .hero-title-prefix { font-size: 26px; color: #b6b8c0; }.site-design.site-about .hero-title-prefix::after { display: none; }
-.site-design.site-about .hero-title-main { font-size: clamp(72px, 10vw, 138px); line-height: 1.1; color: #f0f3ed; }
-.site-design.site-about .hero-subtitle { max-width: 660px; color: #b6b8c0; font-size: 17px; line-height: 1.9; }
-.site-design.site-about .hero-quote { margin-top: 28px; color: #b6b8c0; border-left: 2px solid #383a42; padding-left: 20px; font-size: 14px; }
-.site-design.site-about .content-band { display: grid; grid-template-columns: minmax(0,1fr) 320px; padding: 40px 0; gap: 44px; border-block: 1px solid #383a42; background: transparent; }
-.site-design.site-about .section-heading small { color: #b6b8c0; font-family: Consolas, monospace; }.site-design.site-about .section-heading h2 { color: #f0f3ed; font-size: 30px; }.site-design.site-about .section-heading p { color: #b6b8c0; }
-.site-design.site-about .access-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
-.site-design.site-about .access-link { min-height: 100px; padding: 20px; background: #16171b; border: 1px solid #383a42; color: #b6b8c0; }.site-design.site-about .access-copy small { color: #b6b8c0; }
-.site-design.site-about .access-icon { background: #16171b; }.site-design.site-about .access-icon img { filter: brightness(.3); }
-.site-design.site-about .contact-panel { background: #16171b; border: 1px solid #383a42; padding: 24px; }.site-design.site-about .contact-panel h3 { color: #f0f3ed; }
-.site-design.site-about .contact-link { color: #b6b8c0; border-color: #383a42; }.site-design.site-about .contact-link small { color: #b6b8c0; }
-.site-design.site-about .contact-link strong, .site-design.site-about .contact-link b { color: #b6b8c0; }
-.site-design.site-about .friends-band { padding: 52px 0 0; border: 0; }.site-design.site-about .friends-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 20px; }
-.site-design.site-about .friend-card { display: flex; flex-direction: column; background: #16171b; border: 1px solid #383a42; color: #f0f3ed; }
-.site-design.site-about .friend-card-media { aspect-ratio: 16/9; min-height: 0; border: 0; }.site-design.site-about .friend-card-media img { width: 100%; height: 100%; object-fit: cover; }
-.site-design.site-about .friend-card-source { background: #1c1e23; color: #f0f3ed; font-size: 10px; }.site-design.site-about .friend-card-body { padding: 24px; gap: 12px; }
-.site-design.site-about .friend-card-body strong { color: #f0f3ed; font-size: 23px; }.site-design.site-about .friend-card-body > span { color: #b6b8c0; font-size: 13px; line-height: 1.9; }
-.site-design.site-about .friend-card-arrow { writing-mode: horizontal-tb; padding: 0 24px 24px; margin-top: auto; color: #b6b8c0; }.site-design.site-about .site-footer { background: none; color: #b6b8c0; padding: 36px 0 0; border-color: #383a42; }
-
-/* Standalone lore articles inherit the same reading palette. */
-.site-design.lore-article-page .lore-article { max-width: 960px; margin: 40px auto 0; padding: 36px; background: #16171b; border-color: #383a42; color: #f0f3ed; }
-.site-design.lore-article-page .lore-article a { color: #b6b8c0; }.site-design.lore-article-page .lore-article h1 { color: #f0f3ed; font-size: clamp(28px, 4vw, 42px); }
-.site-design.lore-article-page .lore-article h2 { color: #f0f3ed; }.site-design.lore-article-page .lore-article header, .site-design.lore-article-page .lore-log, .site-design.lore-article-page .lore-article footer { border-color: #383a42; }
-
-/* Classic archive: only outer navigation and directory controls are redesigned.
-   Do not add selectors for .terminal-*, .doc-*, .pager or .viewport here. */
-.site-design.classic-marathon-page { overflow-y: auto; }
-.site-design.classic-marathon-page .page-intro { max-width: none; background: #0b100d; padding-inline: 48px; }
-.site-design.classic-marathon-page .app { min-height: 0; padding: 24px 40px 40px; gap: 24px; }
-.site-design.classic-marathon-page .topline { display: flex; justify-content: space-between; gap: 20px; color: #f0f3ed; font: 12px/1.5 Consolas, monospace; border-bottom: 1px solid #667d6c; padding: 0 0 20px; }
-.site-design.classic-marathon-page .series-switch { margin-left: auto; gap: 8px; }
-.site-design.classic-marathon-page .series-switch button { padding: 10px 16px; background: #121b15; border: 1px solid #667d6c; color: #aeb9b0; font: 12px/1.5 Consolas, monospace; min-height: 44px; }
-.site-design.classic-marathon-page .series-switch button[aria-pressed="true"] { background: #c1fe00; color: #f0f3ed; border-color: #c1fe00; }
-.site-design.classic-marathon-page .workspace { display: grid; grid-template-columns: 245px minmax(0,1fr); gap: 30px; }
-.site-design.classic-marathon-page .workspace > section:last-child { grid-column: 2; grid-row: 1; }
-.site-design.classic-marathon-page .menu-grid { position: relative; display: flex; flex-direction: column; width: auto; gap: 24px; left: auto; top: auto; }
-.site-design.classic-marathon-page .menu-grid .rail:first-child, .site-design.classic-marathon-page .menu-grid .rail:last-child { max-width: 100%; width: 100%; min-width: 0; }
-.site-design.classic-marathon-page .rail-label { color: #aeb9b0; font: 10px/1.5 Consolas, monospace; letter-spacing: .14em; }
-.site-design.classic-marathon-page .rail-list { max-height: 400px; }
-.site-design.classic-marathon-page .rail-item { width: 100%; padding: 10px 12px; min-height: 40px; background: #121b15; border-bottom: 1px solid #667d6c; color: #aeb9b0; font: 11px/1.6 Consolas, monospace; }
-.site-design.classic-marathon-page .rail-item.active { color: #f0f3ed; background: #121b15; }
-.site-design.classic-marathon-page .rail-group-title { min-height: 40px; padding-block: 10px; color: #aeb9b0; font: 10px/1.5 Consolas, monospace; }
-.site-design.classic-marathon-page .source-thanks { position: static; margin-top: 20px; color: #aeb9b0; font: 11px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; }
+.site-design.classic-marathon-page .app {
+  min-height: 0; margin: auto; max-width: 1470px; padding: 0 var(--edge-space); gap: 0;
+}
+.site-design.classic-marathon-page .topline {
+  display: flex; justify-content: space-between; align-items: center; gap: 20px;
+  background: #d1d0c3; color: var(--print); padding: 12px 15px;
+  font: bold 13px/1.4 var(--technical); border-bottom: 3px solid var(--print);
+}
+.site-design.classic-marathon-page .topline::after {
+  content: ""; order: 1; height: 20px; flex: 1; max-width: 380px;
+  background: repeating-linear-gradient(90deg,#16171b 0 2px,transparent 2px 6px);
+}
+.site-design.classic-marathon-page .series-switch { gap: 5px; margin: 0; order: 2; }
+.site-design.classic-marathon-page .series-switch button {
+  padding: 9px 16px; color: var(--stock); background: #25262a; min-height: 40px;
+  font: bold 13px/1.4 var(--technical); border: 1px solid #101113; border-bottom: 4px solid #101113;
+}
+.site-design.classic-marathon-page .series-switch button:is([aria-pressed=true],:hover) { color: var(--print); background: var(--signal); }
+.site-design.classic-marathon-page .workspace {
+  display: grid; grid-template-columns: clamp(240px,22vw,330px) minmax(0,1fr); gap: 0;
+  background: #000; border: 1px solid #9e9d93;
+}
+.site-design.classic-marathon-page .workspace > section:last-child { grid-column: 2; grid-row: 1; padding-block: 24px; }
+.site-design.classic-marathon-page .menu-grid {
+  position: static; display: flex; flex-direction: column; width: auto; min-width: 0; max-height: none; height: 100%; gap: 12px;
+  padding: 12px; color: var(--print); background: #c4c3b8;
+  --scrollbar-track: #acac9f; --scrollbar-thumb: #3b3c3c; --scrollbar-active: black;
+}
+.site-design.classic-marathon-page .menu-grid .rail {
+  max-width: 100%; width: 100%; min-width: 0; gap: 6px; grid-template-columns: minmax(0,1fr);
+}
+.site-design.classic-marathon-page .rail-label { color: var(--print); font: bold 12px/1.4 var(--technical); letter-spacing: .08em; }
+.site-design.classic-marathon-page .rail-list {
+  grid-template-columns: minmax(0,1fr); max-height: 260px; padding: 0; gap: 1px; background: #a2a196; scrollbar-color: #3b3c3c #acac9f;
+}
+.site-design.classic-marathon-page .menu-grid:has(.rail[hidden]) #chapter-list { max-height: 444px; }
+.site-design.classic-marathon-page .rail-item {
+  width: 100%; margin: 0; padding: 8px 10px; min-height: 38px; background: #e5e5dc; color: var(--print);
+  font: 13px/1.4 var(--technical); white-space: normal; overflow-wrap: anywhere;
+}
+.site-design.classic-marathon-page .rail-group { background: #292b2d; padding: 0; margin: 0; gap: 0; }
+.site-design.classic-marathon-page .rail-group .rail-group-title,
+.site-design.classic-marathon-page .rail-group-toggle { min-height: 36px; color: white; font: bold 12px/1.4 var(--technical); }
+.site-design.classic-marathon-page .rail-group-toggle { color: var(--signal); }
+.site-design.classic-marathon-page .rail-item:is([aria-selected=true],:hover) { background: var(--signal); }
+.site-design.classic-marathon-page .app :is(.rail,.series-switch) button:focus-visible { outline: 2px solid #427bff; outline-offset: -2px; }
+.site-design.classic-marathon-page .source-thanks { position: static; margin-top: 20px; color: #c8c9ca; font: 13px/1.7 var(--ui); }
+@media (max-width: 950px) {
+  .site-design.classic-marathon-page .workspace { display: block; }
+  .site-design.classic-marathon-page .menu-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); height: auto; }
+  .site-design.classic-marathon-page .menu-grid:has(.rail[hidden]) { grid-template-columns: minmax(0,1fr); }
+  .site-design.classic-marathon-page .menu-grid #chapter-list,
+  .site-design.classic-marathon-page .menu-grid:has(.rail[hidden]) #chapter-list,
+  .site-design.classic-marathon-page .rail-list { max-height: 156px; }
+  .site-design.classic-marathon-page .topline::after { display: none; }
+}
+@media (max-width: 700px) {
+  .site-design.classic-marathon-page .page-intro { padding: 22px 14px; }
+  .site-design.classic-marathon-page .app { padding-inline: 10px; }
+  .site-design.classic-marathon-page .topline { padding: 9px; gap: 8px; }
+  .site-design.classic-marathon-page .topline > span { display: none; }
+  .site-design.classic-marathon-page .series-switch { width: 100%; }
+  .site-design.classic-marathon-page .series-switch button { flex: 1; padding-inline: 0; font-size: 12px; }
+  .site-design.classic-marathon-page .menu-grid { gap: 6px; padding: 8px; }
+  .site-design.classic-marathon-page .rail-item { font-size: 12px; padding: 6px; }
+  .site-design.classic-marathon-page .workspace > section:last-child { padding-block: 12px; }
+}
 .site-design.site-factions .factions-esc-back { position: relative; left: auto; bottom: auto; min-height: 44px; margin: 20px 48px 0; color: #b6b8c0; }
 .site-design.site-factions .factions-esc-back::before { color: #b6b8c0; }
 
 @media (max-width: 1200px) {
-  .site-design.marathon-lore-page .lore-shell, .site-design.site-news .news-shell, .site-design.site-map .map-page, .site-design.site-about .site-shell { padding-inline: 28px; }
+  .site-design.marathon-lore-page .lore-shell, .site-design.site-map .map-page { padding-inline: 28px; }
   .site-design.site-factions .force-screen { grid-template-columns: 140px minmax(0,1fr); gap: 16px; }.site-design.site-factions .force-shell { grid-template-columns: minmax(0,1fr) 270px; }
-  .site-design.site-news .feature-copy { padding: 24px; }
 }
 @media (max-width: 1000px) {
   .site-design.marathon-lore-page .top-grid, .site-design.marathon-lore-page .section-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
@@ -467,23 +448,16 @@ html:has(.site-header--news-article) {
   .site-design.marathon-lore-page .entry-grid { grid-template-columns: minmax(0,1fr); }.site-design.marathon-lore-page .detail-stage-body { grid-template-columns: minmax(0,1fr); }
   .site-design.marathon-lore-page .tag-layout { grid-template-columns: 190px minmax(0,1fr); }.site-design.marathon-lore-page .tag-grid { grid-template-columns: minmax(0,1fr); }
   .site-design.marathon-lore-page .tag-search-input { font-size: 16px; }
-  .site-design.marathon-lore-page .action-key, .site-design.site-news .action-link, .site-design.site-news.site-article .language-button { min-height: 44px; }
-  .site-design.site-news .news-grid { --news-grid-columns: 2; }
-  .site-design.site-news .feature-strip { grid-template-columns: minmax(0, 1fr); }
-  .site-design.site-news .feature-media { aspect-ratio: 21 / 9; }
-  .site-design.site-news .story-grid { grid-template-columns: minmax(0,1fr); }.site-design.site-news .story-secondary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 20px; }
+  .site-design.marathon-lore-page .action-key { min-height: 44px; }
   .site-design.site-map .map-layout { grid-template-columns: minmax(0,1fr); }.site-design.site-map .map-sidebar { max-height: none; }.site-design.site-map .map-panel { padding: 10px; }
   .site-design.site-map .map-filter-bar { display: flex; flex-direction: row; overflow-x: auto; }.site-design.site-map .map-filter-utility-row { display: flex; flex: 0 0 auto; }.site-design.site-map .map-filter-button { flex: 0 0 auto; width: auto; min-width: 0; }
   .site-design.site-map .map-viewport-shell { height: max(420px, 60svh); }.site-design.site-map .map-top-bar { gap: 10px; }
   .site-design.site-factions #faction-app, .site-design.site-factions #app { padding-inline: 28px; }.site-design.site-factions .force-screen { grid-template-columns: minmax(0,1fr); }
   .site-design.site-factions .force-sidebar { display: none; }.site-design.site-factions .force-shell { grid-template-columns: minmax(0,1fr) 270px; }.site-design.site-factions .force-map-panel { min-height: 480px; }
-  .site-design.site-about .content-band { grid-template-columns: 1fr; }.site-design.site-about .contact-panel { max-width: none; }.site-design.site-about .hero { padding-top: 44px; }
-  .site-design.classic-marathon-page .app { padding: 22px; }.site-design.classic-marathon-page .workspace { grid-template-columns: 190px minmax(0,1fr); gap: 20px; }
 }
 @media (max-width: 700px) {
-  .site-design.marathon-lore-page .lore-shell, .site-design.site-news .news-shell, .site-design.site-map .map-page, .site-design.site-about .site-shell { padding-inline: 18px; }
+  .site-design.marathon-lore-page .lore-shell, .site-design.site-map .map-page { padding-inline: 18px; }
   .site-design.marathon-lore-page .top-grid, .site-design.marathon-lore-page .section-grid { grid-template-columns: minmax(0,1fr); gap: 12px; }
-  .site-design.marathon-lore-page .top-card { min-height: 200px; padding: 24px; }.site-design.marathon-lore-page .top-card .card-head { gap: 22px; }.site-design.marathon-lore-page .top-card h2 { font-size: 24px; }
   .site-design.marathon-lore-page .section-header-copy h2 { font-size: 18px; }.site-design .lore-directory-link { font-size: 11px; }.site-design.marathon-lore-page .hud-bottom { margin-bottom: 12px; }
   .site-design.marathon-lore-page .entry-layout, .site-design.marathon-lore-page .detail-layout-a { display: flex; flex-direction: column; gap: 16px; }.site-design.marathon-lore-page .entry-hero { display: none; }
   .site-design.marathon-lore-page .entry-rail-list, .site-design.marathon-lore-page .detail-rail-list { display: flex; max-width: 100%; flex-wrap: nowrap; overflow-x: auto; padding: 0; gap: 0; }
@@ -494,24 +468,12 @@ html:has(.site-header--news-article) {
   .site-design.marathon-lore-page .frame-view-meta:not([hidden]) { padding: 0; }.site-design.marathon-lore-page .frame-view-meta-row { flex-wrap: wrap; gap: 6px; }.site-design.marathon-lore-page .frame-view-meta-summary { font-size: 11px; }
   .site-design.marathon-lore-page .tag-layout { display: flex; flex-direction: column; gap: 16px; }.site-design.marathon-lore-page .view.view-tags .tag-rail { display: flex; flex-direction: row; max-height: none; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
   .site-design.marathon-lore-page .tag-item { flex: 0 0 auto; width: auto; padding: 12px 16px; border: 1px solid #383a42; }.site-design.marathon-lore-page .tag-grid { grid-template-columns: minmax(0,1fr); }
-  .site-design.site-news .news-grid { --news-grid-columns: 1; gap: 28px; }.site-design.site-news .feature-media { aspect-ratio: 16/10; }.site-design.site-news .feature-copy { padding: 22px; }.site-design.site-news .feature-copy h2 { font-size: 25px; }
-  .site-design.site-news .feature-copy .feature-preview { display: none; }.site-design.site-news .article-title { font-size: 23px; }.site-design.site-news .article-summary { font-size: 13px; }.site-design.site-news .pagination { gap: 18px; }
-  .site-design.site-news.site-article .news-shell { padding-top: 20px; }.site-design.site-news .story-title { font-size: 29px; }.site-design.site-news .story-subtitle { font-size: 16px; }.site-design.site-news .story-content { font-size: 16px; }
-  .site-design.site-news .story-secondary { display: block; }.site-design.site-news.site-article .topbar { flex-wrap: wrap; gap: 12px; }.site-design.site-news .story-header { padding-block: 28px; }.site-design.site-news .story-nav { padding-inline: 0; }
   .site-design.site-map .map-page { gap: 12px; }.site-design.site-map .map-top-bar { grid-template-columns: minmax(0,1fr) auto; padding: 12px 0; gap: 8px; }.site-design.site-map .map-tabs { min-width: 0; order: 0; }
   .site-design.site-map .map-tab, .site-design.site-map .map-reset-button { padding: 10px 12px; font-size: 11px; }.site-design.site-map .map-reset-button { order: 0; }
   .site-design.site-map .map-layout { gap: 12px; }.site-design.site-map .map-filter-button { min-height: 48px; padding: 8px; }.site-design.site-map .map-filter-copy { gap: 0; }.site-design.site-map .map-viewport-shell { height: max(340px, 55svh); }
   .site-design.site-factions #faction-app, .site-design.site-factions #app { padding-inline: 18px; }.site-design.site-factions .force-head { padding: 14px; }.site-design.site-factions .force-head-copy strong { font-size: 19px; }
   .site-design.site-factions .force-head-copy span { font-size: 12px; }.site-design.site-factions .force-shell { grid-template-columns: minmax(0,1fr); }.site-design.site-factions .force-map-panel { min-height: 380px; }
   .site-design.site-factions .force-detail-panel { min-height: 0; padding: 22px; }.site-design.site-factions .force-detail-copy h2 { font-size: 25px; }
-  .site-design.site-about .hero { padding: 36px 0; }.site-design.site-about .hero-title-prefix { font-size: 23px; }.site-design.site-about .hero-title-main { font-size: 78px; }.site-design.site-about .hero-subtitle { font-size: 15px; }
-  .site-design.site-about .content-band { padding: 30px 0; gap: 28px; }.site-design.site-about .access-grid { grid-template-columns: minmax(0,1fr); }.site-design.site-about .friends-grid { grid-template-columns: minmax(0,1fr); }
-  .site-design.site-about .section-heading h2 { font-size: 27px; }.site-design.site-about .friend-card-body { padding: 22px; }.site-design.site-about .site-footer { display: block; font-size: 11px; }
-  .site-design.lore-article-page .lore-article { margin: 20px 18px 0; padding: 22px; }
-  .site-design.classic-marathon-page .page-intro { padding-inline: 20px; }.site-design.classic-marathon-page .app { padding: 20px 16px; }
-  .site-design.classic-marathon-page .topline { flex-wrap: wrap; gap: 12px; }.site-design.classic-marathon-page .series-switch { margin-left: 0; width: 100%; }.site-design.classic-marathon-page .series-switch button { flex: 1; padding-inline: 8px; }
-  .site-design.classic-marathon-page .workspace { display: block; }.site-design.classic-marathon-page .menu-grid { display: grid; grid-template-columns: 1fr 1fr; max-height: 220px; margin-bottom: 24px; gap: 12px; }
-  .site-design.classic-marathon-page .rail-list { max-height: 170px; }.site-design.classic-marathon-page .rail-item { font-size: 10px; padding-inline: 8px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .site-design *, .site-design *::before, .site-design *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
@@ -522,36 +484,50 @@ html:has(.site-header--news-article) {
 .button-outline { border: 1px solid #c1fe00; background: #0a0b0d80; color: #c1fe00; }
 .text-link { color: #c1fe00; }
 .expedition-tool-link { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 8px; }
-.site-design.marathon-lore-page .top-card { background-image: linear-gradient(90deg, #c1fe0005 1px, transparent 1px), linear-gradient(#c1fe0005 1px, transparent 1px); background-size: 28px 28px; }
-.site-design.marathon-lore-page .top-card:hover { border-color: #c1fe00; box-shadow: inset 4px 0 #c1fe00; }
-.site-design.marathon-lore-page .top-card .card-icon img, .site-design.marathon-lore-page .section-card .card-icon img { filter: none; }
-.archive-card-index { color: #c1fe00; }
 .site-design.marathon-lore-page .view:has(> .top-grid) > .section-header .section-header-copy h2 { display: none; }
 .site-design.marathon-lore-page .lore-shell:has(.top-grid) .hud-bottom { align-self: flex-start; margin-bottom: -36px; z-index: 1; }
 .site-design.marathon-lore-page .view:has(> .top-grid) > .section-header { border-top: 0; padding-top: 0; }
 .site-design.marathon-lore-page .view:has(> .top-grid) > .section-header .section-header-copy { justify-content: flex-end; }
 .site-design .lore-directory-link, .site-design .entry-permalink { color: #c1fe00; }
 .site-design.marathon-lore-page .tab-btn.is-active, .site-design.marathon-lore-page .tab-btn:hover,
-.site-design.site-news .page-button.is-current,
-.site-design.site-news.site-article .language-button[aria-pressed="true"],
 .site-design.site-map .map-tab.is-active { background: #c1fe00; color: #080b09; border-color: #c1fe00; }
-.site-design.site-news .action-link { background: #c1fe00; color: #0a0b0d; border-color: #c1fe00; }
-.site-design.site-news .action-link.secondary { background: transparent; color: #c1fe00; border-color: #6b813f; }
-.site-design.site-news .article-kicker, .site-design.site-news .hero-kicker { color: #c1fe00; border-color: #c1fe00; }
-.site-design.site-news .feature-strip { background: #16171b; }
-.site-design.site-news .story-content a, .site-design.site-news .story-nav a { color: #c1fe00; }
-.site-design.site-about .access-icon { background: #dae4d4; }
-.site-design.site-about .access-icon img { filter: none; }
-@media (max-width: 960px) {
-  .site-design.site-about .hero {
-    background-image: linear-gradient(0deg, #0c0d10f2, #0c0d10c9 53%, #0c0d1022),
-      url("/news/assets/covers/f44fe4d9f5e472.webp");
-  }
-}
 .site-design.site-map .map-filter-button.is-active { background: #1c2c14; border-color: #6b813f; }
 .site-design.site-map .map-filter-icon { filter: none; }
 .site-design.site-map .map-filter-title { color: #e8eee5; }
 .site-design.site-factions .force-faction-button.active, .site-design.site-factions .force-level-pill.is-active { background: #c1fe00; color: #0a0b0d; border-color: #c1fe00; }
-.site-design.lore-article-page .lore-article a { color: #c1fe00; }
-.site-design.classic-marathon-page .series-switch button[aria-pressed="true"] { background: #c1fe00; color: #080b09; }
 .site-design:not(.classic-marathon-page) :focus-visible { outline-color: #c1fe00; }
+
+/* File tabs, section bars and object shelves */
+.marathon-lore-page.site-design .lore-shell .section-header { border-top-color: #64696c; }
+.marathon-lore-page.site-design .lore-shell .section-header h2 { font-size: clamp(23px,2.3vw,34px); }
+.marathon-lore-page.site-design .lore-shell .section-tabs { gap: 2px; }
+.marathon-lore-page.site-design .lore-shell .tab-btn { font-weight: 700; }
+.marathon-lore-page.site-design .lore-shell .deep-view-tabs-primary .tab-btn:is(.is-active,:hover) { color: var(--print); background: var(--signal); }
+.marathon-lore-page.site-design .lore-shell :is(.entry-header,.detail-stage-head) { background: #222629; border-top: 3px solid var(--signal); }
+.marathon-lore-page.site-design .lore-shell .entry-header-copy :is(h2,h3) { font-size: clamp(23px,2.35vw,38px); line-height: 1.3; }
+.marathon-lore-page.site-design .lore-shell :is(.entry-card,.tag-result) {
+  background: #181b1f; border: 1px solid #3e4548; border-radius: 0; position: relative;
+}
+.marathon-lore-page.site-design .lore-shell :is(.entry-card,.tag-result):is(:hover,:focus-visible) { background: #22272b; border-color: var(--signal); }
+.marathon-lore-page.site-design .lore-shell :is(.tag-result,.entry-card) .card-head h3 { font-size: 21px; }
+.marathon-lore-page.site-design .lore-shell .tag-item.is-active { color: var(--print); background: var(--signal); }
+.marathon-lore-page.site-design .lore-shell .entry-rail, .marathon-lore-page.site-design .lore-shell .detail-rail { background: #101215; border-color: var(--rule); }
+.site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link) { width: fit-content; max-width: 100%; align-self: flex-start; padding: 0 12px; background: var(--signal); color: var(--print); text-decoration: none; font-weight: 700; font-size: 14px; }
+.site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link)::after { content: "↗"; margin-left: 12px; }
+.site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link):hover { background: white; }
+@media(max-width:1100px) {
+  .site-design.marathon-lore-page .top-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:700px) {
+  .site-design.marathon-lore-page .top-grid { gap: 6px; }
+  .site-design.marathon-lore-page .top-card { display: flex; flex-direction: column; justify-content: flex-start; }
+  .site-design.marathon-lore-page .top-card::before { aspect-ratio: 1.4; }
+  .site-design.marathon-lore-page .top-card .card-head { padding: 12px; }
+  .site-design.marathon-lore-page .top-card h2 { font-size: 20px; }
+  .site-design.marathon-lore-page .top-card p { font-size: 12px; line-height: 1.6; }
+  .site-design.marathon-lore-page .top-card .card-count { margin: auto 12px 10px; color: var(--signal); }
+  .site-design.marathon-lore-page .top-card:hover .card-count { color: inherit; }
+  .site-design.marathon-lore-page .top-card .card-icon { width: 33px; height: 33px; padding: 6px; }
+  .site-design.marathon-lore-page .archive-card-index { font-size: 11px; padding: 5px 7px; }
+  .site-design.marathon-lore-page .section-card { min-height: 136px; padding: 16px; }
+}

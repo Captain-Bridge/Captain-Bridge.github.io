@@ -65,6 +65,7 @@ function tile(node) {
 function drawBoard(faction) {
   $('.fac').dataset.faction = faction.id;
   $('.fac-emblem').src = faction.icon;
+  $('.fac-panel').style.setProperty('--crest', `url("${faction.icon}")`);
   for (const tab of tabs.children) tab.setAttribute('aria-pressed', tab.dataset.faction === faction.id);
   const nodes = faction.nodes.filter(n => n.kind !== 'capstone')
     .sort((a, b) => a.row - b.row || a.col - b.col);

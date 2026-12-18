@@ -2,8 +2,8 @@
   --accent: #bcf200;
   --white: #ececef;
   --muted: #afb0bb;
-  --edge: #34343c;
-  --plate: #303038;
+  --edge: #40414a;
+  --plate: #34363e;
   --dull: #1c1c22;
   --shade: #0c0c0e;
   --mono: "Cascadia Mono", Consolas, monospace;
@@ -34,7 +34,7 @@
   content: ""; position: absolute; inset: 0; z-index: 5; pointer-events: none;
   background: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='white' filter='url(%23n)' d='M0 0H160V160H0Z'/%3E%3C/svg%3E"),
     repeating-linear-gradient(0deg,#0007 0 1px,transparent 1px 3px);
-  opacity: .096;
+  opacity: .048;
 }
 .fac-layout {
   display: grid; align-items: start;
@@ -52,23 +52,31 @@
 .fac-symbol { display: block; aspect-ratio: 1; background: currentColor; mask: var(--symbol) center/contain no-repeat; }
 
 /* The pass opens bookmarks local to this browser. It never displays an inferred player rank. */
-.fac-sidebar { padding-block-start: 26%; }
+.fac-pass .site-label { color: inherit; font-size: .78em; margin-bottom: 1.2em; }
+.fac-pass .section-mark { font-size: 1.6em; }
+@media (min-width: 1040px) {
+  .fac-pass { min-height: 7.2em; }
+  .fac-pass h1 { font-size: clamp(22px,1.65vw,39px); margin-bottom: .18em; }
+  .fac-pass::before { content: ""; position: absolute; bottom: 0; right: 0; width: 18%; height: 38%; background: repeating-linear-gradient(-55deg,currentColor 0 3px,transparent 3px 6px); }
+  .fac-tabs button { border-left: 3px solid #4c4d54; }
+  .fac-tabs button[aria-pressed=true] { border-color: white; }
+}
 .fac-pass {
   position: relative; overflow: hidden;
-  border-radius: .48em .48em 0 0; padding: .58em .87em;
-  color: #101015; background: linear-gradient(117deg,#d9c4e3,#c8e6eb 36%,#bbaed3 63%,#94bec1);
+  padding: .88em .92em;
+  color: #101015; background: var(--stock);
 }
-.fac-pass::before { content: ""; position: absolute; inset: 0 0 0 61%; background: #151b2957; }
+.fac-pass:has(:is(:hover,:focus-visible)) { background: var(--accent); }
 .fac h1 { font-size: 1.29em; font-weight: 750; line-height: 1.15; }
 #fac-tracked { display: flex; align-items: center; gap: .48em; font-weight: 700; font-size: .9em; }
 #fac-tracked::after { content: ""; position: absolute; inset: 0; }
 #fac-tracked b { font: 800 1.15em/1 var(--mono); }
 #fac-tracked .fac-star { position: absolute; top: .5em; right: .5em; font-size: 1.35em; }
-.fac-pass:has(:is(:hover,:focus-visible)) .fac-star { color: #fff; }
+.fac-pass:has(:is(:hover,:focus-visible)) #fac-tracked { text-decoration: underline; }
 .fac-tabs { display: grid; gap: clamp(5px,.48vw,12px); margin-top: .46em; }
 .fac-tabs button {
   display: flex; align-items: center; position: relative; gap: 5%;
-  border-radius: 0 .5em .5em 0; background: var(--dull); color: var(--muted);
+  background: var(--dull); color: var(--muted);
   min-height: clamp(40px,2.67vw,65px); padding-left: 5%;
   white-space: nowrap; font-size: clamp(15px,1.04vw,26px); font-weight: 700;
   transition: background-color .15s, color .15s;
@@ -85,8 +93,7 @@
 .fac-tabs [aria-pressed="true"] .fac-keys { display: grid; }
 .fac-shortcuts {
   margin-top: 1.35em; padding: .8em .7em 1.3em;
-  border: 1px solid var(--edge); border-radius: .48em;
-  border-left-color: transparent; border-right-color: transparent; position: relative;
+  border-block: 1px solid var(--edge); background: #141519; position: relative;
 }
 .fac-shortcuts::before, .fac-shortcuts::after {
   content: ""; position: absolute; inset: -1px; height: 24%; pointer-events: none; border-inline: 1px solid var(--edge); border-radius: inherit;
@@ -118,17 +125,19 @@
 .fac-board { container-type: inline-size; }
 .fac-columns { display: grid; grid-template-columns: 1fr 1fr; gap: .8cqw; }
 .fac-columns h2, .fac-section, .fac-detail-head {
-  border: 1px solid var(--edge); border-bottom: 0; border-radius: .46em .46em 0 0;
+  border-top: 2px solid var(--accent); background: #202126;
   display: flex; align-items: flex-end; justify-content: space-between;
 }
 .fac-columns h2, .fac-section {
   font-size: clamp(14px,1.72cqw,22px); height: max(28px,4.25cqw);
-  padding-inline: 1cqw; line-height: 1.25;
+  padding-inline: 1.5cqw; line-height: 1.25; align-items: center;
 }
 .fac-grid {
   display: grid; width: 100%; aspect-ratio: 6/4; position: relative; isolation: isolate;
   grid-template: repeat(4,minmax(0,1fr)) / repeat(6,minmax(0,1fr));
   margin-top: .55cqw;
+  background: radial-gradient(circle,#898d9938 1px,transparent 1.2px) center / max(7px,1.042cqw) max(7px,1.042cqw),
+    linear-gradient(90deg,transparent calc(50% - .5px),var(--edge) 50%,transparent calc(50% + .5px)) 0 0 / 100% 75% no-repeat;
 }
 .fac-grid::after {
   content: ""; position: absolute; bottom: 27%; right: 0; width: 49.6%; height: 6%;
@@ -236,7 +245,7 @@
 /* The six round capstones use their real unlock thresholds. */
 .fac-section { margin-top: 2.3cqw; }
 .fac-section h2 { font-size: inherit; }
-.fac-section > span { color: #9495a4; font-weight: 600; }
+.fac-section > span { color: #c2c5d0; font-weight: 600; }
 .fac-rail { position: relative; padding-block: 1.5cqw .7cqw; }
 .fac-rail::before, .fac-rail::after {
   content: ""; position: absolute; top: 10%; width: 12%; left: 5.5%; height: 80%; opacity: .09;
@@ -288,11 +297,15 @@
 .show-names .fac-cap-name { align-self: start; grid-row: 3; }
 
 /* Detail column */
-.fac-panel { align-self: stretch; display: flex; min-width: 0; }
+.fac-panel { align-self: stretch; display: flex; min-width: 0; position: relative; isolation: isolate; }
+.fac-panel::before {
+  content: ""; position: absolute; z-index: -1; right: 0; top: 2.6em; width: 52%; aspect-ratio: 1;
+  background: var(--accent); mask: var(--crest) center/contain no-repeat; opacity: .09; pointer-events: none;
+}
 .fac-content { display: flex; flex-direction: column; width: 100%; padding-bottom: 7%; }
 .fac-detail-head {
   align-items: center; min-height: max(34px,2.21vw); font-size: clamp(11px,.76em,16px);
-  padding-left: .85em; color: #898a98;
+  padding-left: .85em; color: var(--stock);
 }
 .fac-detail-head p { font-family: var(--mono); }
 #fac-share { padding: .55em .84em; color: var(--muted); }
@@ -313,10 +326,10 @@
 .fac-levels button {
   flex: 1; display: flex; align-items: center; justify-content: center; gap: .22em;
   min-height: max(32px,1.91em); font-size: 1.06em; font-weight: 700;
-  border-radius: 100vw; background: var(--dull); color: #9696a5;
+  background: #222329; color: #c4c6cc;
 }
 .fac-levels button:hover { background: #383842; color: var(--white); }
-.fac-levels [aria-pressed="true"] { color: #101015; background: var(--white); }
+.fac-levels [aria-pressed="true"] { color: #101015; background: var(--accent); }
 .fac-levels button.tracked::after {
   content: ""; display: block; width: .45em; aspect-ratio: 1; background: var(--acid); transform: rotate(45deg);
   box-shadow: 0 0 0 1px #111;
@@ -377,13 +390,13 @@
 .fac-gates {
   margin-top: .58em; padding: .68em .8em; min-height: 3.45em; display: flex;
   align-items: center; justify-content: space-between; gap: .35em .78em; flex-wrap: wrap;
-  background: #8b8b93; color: #101015; border-radius: .44em; font-weight: 750;
+  background: var(--stock); color: #101015; border-left: 6px solid var(--accent); font-weight: 750;
 }
 .fac-gates button { font-weight: 600; font-size: .875em; text-align: left; padding: .32em .48em; background: #24242b; border-radius: .23em; color: var(--white); }
 .fac .fac-discount { margin-top: .8em; font-size: .88em; color: var(--muted); }
 .fac-discount strong { color: var(--acid); }
 .fac-dialog form { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-.fac-dialog { border-radius: 10px; line-height: 1.6; color: var(--ink); background: #151519; border: 1px solid #44454d; width: min(560px,94vw); max-height: 88dvh; padding: 16px 24px 22px; }
+.fac-dialog { border-radius: 0; box-shadow: 6px 6px var(--accent); line-height: 1.6; color: var(--ink); background: #151519; border: 1px solid #44454d; width: min(560px,94vw); max-height: 88dvh; padding: 16px 24px 22px; }
 .fac-dialog::backdrop { background: #030704d9; }
 .fac-dialog h2 { font-size: 22px; }
 .fac-dialog h3 { color: var(--acid); font-size: 15px; margin-top: 16px; }
@@ -427,12 +440,12 @@
   .fac-sidebar {
     grid-column: 1/-1; padding: 0; display: grid; grid-template-columns: 1fr auto; gap: .75em;
   }
-  .fac-pass { padding: .42em .72em; display: flex; align-items: center; gap: 1.4em; width: max-content; border-radius: 5px; }
-  .fac-pass::before { inset: 0 0 0 46%; background: #151b292b; }
+  .fac-pass { padding: .42em .72em; display: flex; align-items: center; gap: 1.4em; width: max-content; }
+  .fac-pass .site-label { display: none; }
   #fac-tracked .fac-star { font-size: 1em; position: static; }
   .fac-tools { grid-area: 1/2; margin: 0; gap: 1.75em; }
   .fac-tabs { grid-column: 1/-1; margin: 0; grid-template-columns: repeat(6, 1fr); }
-  .fac-tabs button { justify-content: center; font-size: 14px; min-height: 42px; border-radius: 4px; padding: 0; gap: .45em; }
+  .fac-tabs button { justify-content: center; font-size: 14px; min-height: 42px; padding: 0; gap: .45em; }
   .fac-tabs img { width: 22px; }
   .fac-tabs [aria-pressed="true"] .fac-keys, .fac-shortcuts { display: none; }
   .fac-panel { align-self: start; }

@@ -1,6 +1,8 @@
 .boost-page {
-  --boost-surface: #16171b;
-  --boost-raised: #212329;
+  --acid: var(--signal);
+  --line: #37484a;
+  --boost-surface: #121b1c;
+  --boost-raised: #213232;
   --boost-mono: Consolas, "Microsoft YaHei", monospace;
   --boost-gutter: clamp(16px, 3.3vw, 48px);
   max-width: 1600px;
@@ -28,24 +30,22 @@
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 20px;
-  min-height: 226px;
+  min-height: 208px;
+  padding: clamp(20px,2.6vw,42px);
   overflow: hidden;
-  padding: clamp(20px, 3.4vw, 44px);
-  border: 1px solid var(--line);
-  background: var(--boost-surface);
+  color: var(--print);
+  background: var(--signal);
 }
-
 .boost-hero-art {
   position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    linear-gradient(90deg, #16171b 14%, #16171b 32%, #16171bd6 54%, #16171b20 100%),
-    url("/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp") right 12% center / clamp(460px, 61%, 790px) auto no-repeat;
+  inset: 0 0 0 48%; z-index: -1;
+  background: url("/news/assets/covers/5be1b907d019db.webp") center 46%/cover;
+  clip-path: polygon(10% 0,100% 0,100% 100%,0 100%);
 }
-
-.boost-hero h1 { margin: 10px 0 12px; font-size: clamp(34px, 4.6vw, 66px); line-height: 1.06; }
-.boost-hero-copy > p:last-child { color: #c9d4cb; }
+.boost-hero .site-label { color: var(--print); }
+.boost-hero-copy { max-width: 47%; }
+.boost-hero-copy h1 { margin: 10px 0; font-size: clamp(34px,4vw,64px); line-height: 1.12; }
+.boost-hero-copy::after { content: ""; display: block; margin-top: 16px; width: 128px; height: 8px; background: repeating-linear-gradient(90deg,#121515 0 2px,transparent 2px 5px); }
 .boost-languages { display: flex; background: #0c0d10; border: 1px solid var(--line); }
 .boost-languages button {
   min-width: 46px;
@@ -102,9 +102,19 @@
   border-top: 2px solid var(--tier-color);
   background: var(--boost-surface);
 }
-.boost-card.is-installed { border-inline-color: #708242; background: #151e14; }
+.boost-card.is-installed { border-color: var(--signal); background: #14312a; }
 .boost-art { display: block; flex: none; object-fit: contain; height: auto; aspect-ratio: 1; }
 .boost-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.boost-card .boost-card-head {
+  background: linear-gradient(90deg,#1c2829 40%,transparent),
+    radial-gradient(#dae8e936 .8px,transparent 1px) center/6px 6px, #263537;
+  border-bottom: 1px solid var(--line); padding: 12px 17px; margin: -17px -17px 4px;
+}
+.boost-card.is-installed .boost-card-head { border-bottom-color: var(--signal); }
+.boost-card .boost-card-meta { color: var(--stock); }
+.boost-builder .boost-build-head { color: var(--print); background: var(--signal); border-bottom: 0; }
+.boost-builder .boost-build-head > * { color: inherit; }
+.boost-card .boost-button { background: transparent; border-color: #587775; }
 .boost-card-head > div { min-width: 0; overflow-wrap: anywhere; }
 .boost-card-head .boost-art {
   width: clamp(64px, 27%, 106px);
@@ -252,12 +262,13 @@
 }
 
 @media (max-width: 600px) {
-  .boost-hero { align-items: start; min-height: 0; }
-  .boost-hero-art {
-    background:
-      linear-gradient(90deg, #16171b 0%, #16171bd9 40%, #16171b66 100%),
-      url("/marathon-lore/content/docs/career/symbisis/intelligence/expedition/expedition.webp") right center / 100% auto no-repeat;
-  }
+  .boost-hero { align-items: start; min-height: 0; flex-direction: column; gap: 15px; padding: 18px; }
+  .boost-hero-copy { max-width: 100%; }
+  .boost-hero-copy h1 { font-size: clamp(26px,7vw,38px); }
+  .boost-hero-copy > p:last-child { font-size: 13px; }
+  .boost-hero-copy::after { display: none; }
+  .boost-card .boost-card-head { margin: -14px -14px 0; }
+  .boost-hero-art { inset: auto 0 0 59%; height: 66px; background-position: center 34%; }
   .boost-filters { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 10px; }
   .boost-search { grid-column: 1 / -1; }
   .boost-filters select { font-size: 12px; padding-inline: 5px; }

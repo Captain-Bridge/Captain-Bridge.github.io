@@ -1521,7 +1521,7 @@ function sectionsView() {
         </div>
       </div>
       <div class="section-grid scrollbar">
-        ${category.sections.map(section => `
+        ${category.sections.map((section, index) => `
           <button
             class="card section-card"
             type="button"
@@ -1529,6 +1529,7 @@ function sectionsView() {
             data-category-id="${category.id}"
             data-section-id="${section.id}"
 	          >
+            <span class="archive-card-index">${String(index + 1).padStart(2, '0')} ↗</span>
 	            <div class="card-head">
 	              <span class="card-icon">${iconVisual(section)}</span>
 	              <div>

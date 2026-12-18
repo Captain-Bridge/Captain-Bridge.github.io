@@ -63,8 +63,8 @@ export function heroMarkup(row, index, length) {
   const { item, group } = row;
   return `<button class="shop-feature" ${target(row)} data-group="${group}">
     <span class="feature-graphic" aria-hidden="true">
-      <span class="feature-orbit"></span>
-      <span class="feature-type">MARATHON</span>
+      <span class="feature-orbit">08　/　${group === 'weapon' ? 'WEAPON' : 'SHELL'}</span>
+      <span class="feature-type">${num(index + 1)}</span>
     </span>
     ${image(item.detailImage, '', 'fetchpriority="high"')}
     <span class="feature-copy">
@@ -109,7 +109,7 @@ export function shopMarkup(rows) {
   </section>
   <div class="shop-tools">
     <div class="shop-heading">
-      <h1>商店</h1>
+      <h1><svg class="section-mark" aria-hidden="true"><use href="/images/sections.svg#store"/></svg>商店</h1>
       <span class="shop-result" role="status"></span>
       <label class="shop-search">
         ${icon('search')}<input type="search" aria-label="搜索商店" autocomplete="off" placeholder="搜索名称或型号">

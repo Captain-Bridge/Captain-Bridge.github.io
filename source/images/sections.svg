@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- All marks share a 32-unit grid. Colour comes from the surface using them. -->
+  <symbol id="codex" viewBox="0 0 32 32">
+    <path d="M1 4h7v18h6v7H1zm30 0h-7v18h-6v7h13zM11 1h10v18H11z"/>
+  </symbol>
+  <symbol id="news" viewBox="0 0 32 32">
+    <path d="M0 11h4v10H0zm7-6h4v22H7zm6-4h6v30h-6zm8 4h4v22h-4zm7 6h4v10h-4z"/>
+  </symbol>
+  <symbol id="maps" viewBox="0 0 32 32">
+    <path d="m16 0 16 8-16 8L0 8zm-16 12 16 8 16-8v6l-16 8-16-8zm0 10 16 8 16-8v3l-16 7-16-7z"/>
+  </symbol>
+  <symbol id="equipment" viewBox="0 0 32 32">
+    <path d="M1 1h12v6H7v6H1zm18 0h12v12h-6V7h-6zM1 19h6v6h6v6H1zm24 0h6v12H19v-6h6zM11 11h10v10H11z"/>
+  </symbol>
+  <symbol id="factions" viewBox="0 0 32 32">
+    <path d="M16 0 8 14h16zm-9 16L0 29h15zm18 0-8 13h15zM10 17h12l-6 10z"/>
+  </symbol>
+  <symbol id="contracts" viewBox="0 0 32 32">
+    <path fill-rule="evenodd" d="M3 1h16v10h10v20H3zm19 0 7 7h-7zM8 15v3h16v-3zm0 6v3h11v-3z"/>
+  </symbol>
+  <symbol id="flash-boosts" viewBox="0 0 32 32">
+    <path d="M0 3h10l9 13-9 13H0l9-13zm14 0h9l9 13-9 13h-9l9-13z"/>
+  </symbol>
+  <symbol id="store" viewBox="0 0 32 32">
+    <path d="M1 8 16 1l15 7-15 7zm0 3 13 6v14L1 24zm30 0-13 6v14l13-7z"/>
+  </symbol>
+  <symbol id="terminals" viewBox="0 0 32 32">
+    <path d="M1 3h8v4h4v4h4v5h-4v4H9v4H1v-6h5v-3h4v-3H6V9H1zm15 20h15v6H16z"/>
+  </symbol>
+  <symbol id="community" viewBox="0 0 32 32">
+    <circle cx="7.5" cy="10" r="6"/><circle cx="24.5" cy="10" r="6"/>
+    <path d="M0 19h15v4l-5 6H0zm32 0H17v4l5 6h10z"/>
+  </symbol>
+</svg>

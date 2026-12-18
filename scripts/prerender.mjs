@@ -231,7 +231,7 @@ function buildArticleMeta(item) {
 const LANDING_SEO = {
   '/': {
     title: '《失落星船：马拉松》中文站 - Escape Will Make Me God',
-    description: '《失落星船：马拉松》中文资料站，收录新闻、百科、商店与经典 Marathon 终端。',
+    description: '《失落星船：马拉松》中文资料站。查阅百科、互动地图、装备图鉴、阵营升级与合约、闪刷配装、商店外观、新闻、经典终端及社区内容。',
     type: 'WebSite',
   },
   '/news/': { title: '最新消息 - 《失落星船：马拉松》中文站', description: '按时间整理 Bungie Marathon 官方新闻、赛季更新、补丁说明与开发者消息。', type: 'CollectionPage' },

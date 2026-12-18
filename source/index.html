@@ -7,36 +7,53 @@
   <link rel="icon" href="/marathon-lore/assets/images/icons/marathon-icon.jpg">
   <link rel="preload" href="/fonts/Maratype.otf" as="font" type="font/otf" crossorigin>
   <link rel="stylesheet" href="/css/home.css">
+  <script src="/js/home.js" defer></script>
   </head>
   <body>
     <main class="shell home-shell">
       <section class="landing" aria-labelledby="home-title">
-        <img class="landing-art" src="/news/assets/covers/46f55a165b4628.webp" width="1280" height="720" fetchpriority="high" alt="">
-        <div class="landing-frame">
-          <div class="landing-copy">
-            <div class="landing-tag"><span>失落星船<span class="landing-separator">：</span>马拉松</span><span>中文资料站</span></div>
-            <h1 id="home-title" lang="en">MARATHON</h1>
-            <p class="landing-line" lang="en">Escape will make me god</p>
-            <div class="landing-links">
-              <a href="/marathon-lore/">进入百科 <span aria-hidden="true">↗</span></a>
-              <a href="/news/">最近消息 <span aria-hidden="true">↗</span></a>
-            </div>
+        <div class="landing-plates">
+          <a class="plate" href="/marathon-lore/#marathon-lore/runner">
+            <img src="/news/assets/covers/3c1c38df314ff4.webp" width="1280" height="720" fetchpriority="high" alt="">
+            <span>疾行者档案 <b aria-hidden="true">↗</b></span>
+          </a>
+          <a class="plate" href="/map/perimeter/" hidden>
+            <img data-src="/news/assets/covers/6b4c131c2a35ad.webp" width="1280" height="720" alt="">
+            <span>外围区域地图 <b aria-hidden="true">↗</b></span>
+          </a>
+          <a class="plate" href="/news/articles/marathon-starter-tips/" hidden>
+            <img data-src="/news/assets/covers/3fd03bb86d4396.webp" width="1280" height="720" alt="">
+            <span>新手攻略 <b aria-hidden="true">↗</b></span>
+          </a>
+          <div class="plate-register" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <div class="plate-switch" role="group" aria-label="切换专题" hidden>
+            <button aria-label="疾行者档案" aria-pressed="true">01</button>
+            <button aria-label="外围区域地图" aria-pressed="false">02</button>
+            <button aria-label="新手攻略" aria-pressed="false">03</button>
           </div>
-          <div class="landing-scale" aria-hidden="true"><i></i><span>TAU CETI IV</span><i></i></div>
-          <div class="landing-id" aria-hidden="true"><i></i>UESC &nbsp; / &nbsp; MARATHON</div>
         </div>
+        <div class="landing-copy">
+          <div class="landing-tag">失落星船：马拉松 <span>中文资料站</span></div>
+          <h1 id="home-title" lang="en">MARATHON</h1>
+          <p class="landing-line" lang="en">Escape will make me god <span class="barcode" aria-hidden="true"></span></p>
+          <div class="landing-links">
+            <a href="/marathon-lore/">进入百科 <span aria-hidden="true">↗</span></a>
+            <a href="/news/">最近消息 <span aria-hidden="true">↗</span></a>
+          </div>
+        </div>
+        <span class="landing-edge" aria-hidden="true">UESC &nbsp; / &nbsp; TAU CETI IV</span>
       </section>
       <div class="landing-body">
         <section class="node-index" aria-labelledby="node-title">
           <div class="home-heading">
-            <h2 id="node-title">站点导航</h2>
-            <span lang="en" aria-hidden="true">INDEX &nbsp; / &nbsp; <!-- node-count --></span>
+            <h2 id="node-title">站点导航 <small lang="en">INDEX</small></h2>
+            <span aria-hidden="true">01 — <!-- node-count --></span>
           </div>
           <div class="node-grid"><!-- node-list --></div>
         </section>
         <section class="home-news" aria-labelledby="home-news-title">
           <div class="home-heading">
-            <h2 id="home-news-title">最新信号</h2>
+            <h2 id="home-news-title">最新信号 <small lang="en">TRANSMISSIONS</small></h2>
             <a href="/news/">全部消息 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="home-news-grid"><!-- home-news:start --><!-- home-news:end --></div>

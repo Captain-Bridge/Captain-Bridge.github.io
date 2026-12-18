@@ -64,8 +64,9 @@ npm run check:browser
 
 ## 前端设计结构
 
-- `scripts/site-nodes.mjs` 维护栏目顺序、名称、配图与引文。`scripts/site-shell.mjs` 在构建时从同一份清单生成首页入口、导航和栏目标题。无 JavaScript 时也可直接访问各栏目和最新新闻。引文对照见 `tests/fixtures/home-copy.json`。
-- `source/css/site.css` 定义全站基础样式，`navigation.css` 管理公共导航、搜索和页脚，`home.css` 管理首页海报与栏目卡片。首页复用现有游戏素材，不加载背景视频。
+- `scripts/site-nodes.mjs` 维护栏目顺序、名称、代号与引文。`scripts/site-shell.mjs` 从同一份清单生成首页入口、导航和栏目标题。栏目代号转成小写并将空格换为短横线后，对应 `source/images/sections.svg` 的图标 ID。引文对照见 `tests/fixtures/home-copy.json`。
+- `source/css/site.css` 定义全站基础样式，`navigation.css` 管理共用颜色、公共导航、搜索和页脚，`home.css` 管理首页海报与栏目卡片。首页专题使用本站已有的游戏图片，`source/js/home.js` 在切换时加载相应配图。关闭 JavaScript 仍可访问首个专题、全部栏目和最新新闻。
+- `scripts/build-lore.mjs` 生成百科文章及分类目录，分类链接和条目数取自同一组数据。`source/css/about.css` 管理社区入口与资料卡片。
 - `scripts/build-search.mjs` 从发布内容生成条目名称索引 `site-search.json`。点击导航搜索或按 `/` 时，`source/js/site-ui.js` 才加载索引。可用上下键选择、回车打开、Esc 关闭。索引无法加载时仍可搜索栏目。
 - 经典终端的原始 HTML、脚本、终端屏幕字体、配色和内容排版保留。设计层只调整它的品牌导航、目录、作品切换和外部布局。
 - 新闻封面可通过 `node tools/cache-news-covers.mjs` 下载并生成 WebP（需要 Python / Pillow）。缓存映射维护在 `source/news/assets/cover-index.json`；构建过程只读取本地缓存，不联网。源新闻 JSON 仍保留官方图片 URL。
