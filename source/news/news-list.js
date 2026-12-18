@@ -1,5 +1,5 @@
 (() => {
-  const DATA_URL = "/news/data/news-index.json";
+  const DATA_URL = "/news/data/news-index.json" + new URL(document.currentScript.src).search;
   const FALLBACK_ICON = "/marathon-lore/assets/images/icons/marathon-brand-mark.webp";
 
   const state = {

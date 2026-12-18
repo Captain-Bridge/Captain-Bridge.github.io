@@ -48,6 +48,18 @@ npm run check:browser
 
 默认检查 320、360、390、768、844、1100 和 1440 像素宽度（844 为手机横屏），覆盖主要入口、新闻详情、百科深链接、标签、商店单品和经典终端，并验证分页返回、加载失败重试、标签搜索，以及禁用 JavaScript 后的独立条目阅读。截图及报告保存在 `artifacts/browser-check/`。可通过 `PREVIEW_URL` 指定服务地址，通过 `CHROME_PATH` 指定浏览器程序。浏览器模拟不能替代 iOS Safari / Android 真机验收。
 
+## CDN 与访问速度
+
+`marathon.uesc.top` 由 Cloudflare 代理至 GitHub Pages。缓存规则 `Marathon - public Pages HTML and data (origin TTL)` 仅匹配这个主机的 GET 和 HEAD 请求，排除 `/cdn-cgi/`。匹配范围包括以 `/` 结尾的页面，以及 `html`、`json`、`mjs`、`md`、`opus`、`m4a` 和 `txt` 文件。边缘与浏览器均遵循源站缓存时间，源站未给出缓存头时跳过该规则的边缘缓存。当前页面的 `max-age=600` 对应 10 分钟。将来若引入登录态或动态接口，应先排除相关路径。
+
+发布后可连续运行两次以下命令，检查 `CF-Cache-Status`、`Age`、`Cache-Control` 和 `CF-Ray`。同一节点首次访问可能返回 `MISS`，再次访问应出现 `HIT`。切换网络后可能会进入其他节点。测国内线路时注意本机代理，缓存命中率与跨境连接耗时需分别观察。
+
+```sh
+curl --noproxy "*" --compressed -sS -D - -o /dev/null -w "TTFB %{time_starttransfer}s\n" https://marathon.uesc.top/
+```
+
+Windows 下使用 `curl.exe`，将 `/dev/null` 换成 `NUL`。请保留缓存键中的查询参数，以便资源更新后请求新版本。
+
 ## 内容与性能约定
 
 - 新闻源仍维护在 `source/news/data/marathon-news.json`；构建生成列表专用的 `news-index.json`，浏览列表时不下载完整正文。
@@ -56,7 +68,8 @@ npm run check:browser
 - 百科的分类和分区在构建时统计其下可打开的详情条目，文件夹统计直属子项。只有最底层条目的 `count` 需要在有状态或进度文案时手动填写。
 - 百科树最底层条目的 `meta` 由构建根据目录名称和正文末尾的「标签：」行生成。日志的 `meta` 不参与构建，由 `scripts/sync-log-meta-from-bodyfile.js` 写回源码 JSON：`npm run preview` 会在构建前自动运行它（`npm run sync:log-meta`），单独刷新时手动执行该命令。注意该脚本会直接修改 `source/marathon-lore/content/modules/*.json`，且找不到「标签：」行时会回落为「疾行者指南」。`npm run build`（CI 部署走的就是这条）不会自动同步。
 - `source/css/mobile.css` 在页面样式之后加载，负责手机导航、内容滚动和触控尺寸。背景视频通过 `data-src` 延迟加载，手机、触控设备、减少动态效果或节流模式下不下载。
-- JS/CSS 版本号由构建内容自动生成，替代手工日期版本号。sitemap 不再将构建时间当作页面修改日期。
+- `scripts/build-assets.mjs` 按文件生成 JS 和 CSS 版本。入口脚本的版本包含静态依赖和对应数据的内容指纹。首屏 JSON 在 `initialData` 中登记，运行时请求应带上入口脚本的查询参数，以复用预加载结果。搜索和百科分类等按需请求只参与版本计算。地图模型、路线和贴图的独立版本记录在发布目录的 `map/atlas/zones.json`。
+- 同一个 `css/shared.css` 按顺序合并移动端样式、全站样式与导航。页面加载完成后再请求统计脚本。sitemap 不使用构建时间作为页面修改日期。
 - 经典终端图片优先使用无损 WebP。BMP 原件保留在源码中；存在 WebP 副本时，构建不再复制 BMP。重新生成终端目录后，可安装 Pillow 并运行 `python tools/convert-classic-bmp.py` 更新图片和引用。
 - 缺失正文的「生物毒素分离注射器」目前展示条目摘要；相邻的 `biotoxic_disinjector_icon.md` 内容属于其他条目，未用作替代。补齐正确正文后再设置 `bodyFile`。
 
@@ -69,4 +82,4 @@ npm run check:browser
 - `scripts/build-lore.mjs` 生成百科文章及分类目录，分类链接和条目数取自同一组数据。`source/css/about.css` 管理社区入口与资料卡片。
 - `scripts/build-search.mjs` 从发布内容生成条目名称索引 `site-search.json`。点击导航搜索或按 `/` 时，`source/js/site-ui.js` 才加载索引。可用上下键选择、回车打开、Esc 关闭。索引无法加载时仍可搜索栏目。
 - 经典终端的原始 HTML、脚本、终端屏幕字体、配色和内容排版保留。设计层只调整它的品牌导航、目录、作品切换和外部布局。
-- 新闻封面可通过 `node tools/cache-news-covers.mjs` 下载并生成 WebP（需要 Python / Pillow）。缓存映射维护在 `source/news/assets/cover-index.json`；构建过程只读取本地缓存，不联网。源新闻 JSON 仍保留官方图片 URL。
+- 更新新闻后可运行 `node tools/cache-news-covers.mjs` 补齐缺少的 WebP 封面（需要 Python 和 Pillow）。已缓存的封面会保留，原始新闻 JSON 继续保存官方图片 URL。构建过程只读取本地缓存和 `source/news/assets/cover-index.json`，无需联网。

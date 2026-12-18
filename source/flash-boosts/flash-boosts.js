@@ -346,7 +346,7 @@ async function loadCatalog() {
   get('retry').hidden = true;
   get('loading').textContent = LANGS[state.lang].loading;
   try {
-    const response = await fetch('/flash-boosts/boosts.json', { cache: 'no-cache' });
+    const response = await fetch('/flash-boosts/boosts.json' + new URL(import.meta.url).search);
     if (!response.ok) throw new Error(`Flash Boosts request failed: ${response.status}`);
     boosts = await response.json();
     bySlug = new Map(boosts.map((boost) => [boost.slug, boost]));

@@ -48,6 +48,9 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const degrees = Math.PI / 180;
 const signed = (n) => (n > 0 ? '+' + n : String(n));
 const version = new URL(import.meta.url).search;
+let assetVersions;
+const assetQuery = name => assetVersions?.[name] ? '?v=' + assetVersions[name] : version;
+const assetUrl = name => '/map/atlas/' + name + assetQuery(name);
 const tone = (node, kind) => node.style.setProperty('--tone', types[kind][1]);
 let engine,
   zone,
@@ -250,7 +253,7 @@ function enterRoutes() {
   show(null, false, false);
   reset();
   routeFramed = false;
-  planner.open(zone, version, origin);
+  planner.open(zone, assetQuery(zone.slug + '.routes.gz'), origin);
 }
 function exitRoutes() {
   planner.close();
@@ -1146,7 +1149,7 @@ async function openZone() {
   // Store failures until the fallback meshes are ready, including rapid map changes.
   preload = simple ? readDetail(zone, signal).catch((error) => ({ error })) : null;
   const loaded = await Promise.all(
-    files.map((name) => fetchMesh('/map/atlas/' + name + '.bin' + version, signal))
+    files.map((name) => fetchMesh(assetUrl(name + '.bin'), signal))
   );
   if (signal.aborted) return;
   for (const mesh of loaded.slice(1)) mesh.context = true;
@@ -1168,7 +1171,7 @@ async function openZone() {
   if (!solo && !simple) switchLayer(false);
 }
 function sceneMeshes(files, signal) {
-  const urls = files.map((name) => '/map/atlas/' + name + '.bin' + version);
+  const urls = files.map((name) => assetUrl(name + '.bin'));
   const fallback = () => Promise.all(urls.map((url) => fetchMesh(url, signal)));
   if (!window.Worker) return fallback();
   return new Promise((resolve, reject) => {
@@ -1207,12 +1210,11 @@ async function readDetail({ scene, slug }, signal) {
   if (scene === 'dire-marsh') files.push(slug + '.detail');
   const land = ground.has(scene);
   if (land) files.push(scene + '.land');
-  const url = '/map/atlas/' + scene;
   const manifest = surfaces[scene];
   const [loaded, strip, soil] = await Promise.all([
     sceneMeshes(files, signal),
-    loadSurface(url + '.paint.webp' + version, signal),
-    land ? loadSurface(url + '.land.webp' + version, signal) : null,
+    loadSurface(assetUrl(scene + '.paint.webp'), signal),
+    land ? loadSurface(assetUrl(scene + '.land.webp'), signal) : null,
   ]);
   if (signal.aborted) return;
   if (strip.height !== strip.width * manifest.tiles.length) throw new Error('地图材质版本不匹配');
@@ -1704,6 +1706,7 @@ async function init() {
     ['zones', 'surfaces'].map(async (name) => (await fetch('/map/atlas/' + name + '.json' + version)).json())
   );
   surfaces = materials;
+  assetVersions = data.assets;
   zones = data.zones;
   $('.atlas-source span').textContent = data.build;
   $('.map-scale').replaceChildren(document.createTextNode(''), el('span', undefined, 'scale-line'));

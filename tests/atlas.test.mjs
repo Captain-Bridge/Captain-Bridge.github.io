@@ -1,11 +1,12 @@
 import { test } from 'node:test';
 import { gunzipSync } from 'node:zlib';
+import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 
 const read = (path) => readFile(new URL('../' + path, import.meta.url));
 const atlas = 'public/map/atlas/';
-const { build, zones } = JSON.parse(await read(atlas + 'zones.json'));
+const { build, zones, assets } = JSON.parse(await read(atlas + 'zones.json'));
 const surfaces = JSON.parse(await read(atlas + 'surfaces.json'));
 const loadModule = async (name) =>
   import('data:text/javascript;base64,' + (await read(atlas + name)).toString('base64'));
@@ -15,6 +16,15 @@ const { navigationLevels, walkingSurface, passageHeading } = await loadModule('f
 const { fetchMesh, regionIndices, visibleRuns } = await loadModule('terrain.js');
 const { classify, layerKey, matches, packPins, withinSlice, symbol, nearbyPoints } =
   await loadModule('pins.js');
+
+test('individual map files keep their own cache key across unrelated changes', async () => {
+  const files = (await readdir(new URL('../' + atlas, import.meta.url))).filter(name => /\.(?:bin|gz|webp)$/.test(name));
+  assert.deepEqual(Object.keys(assets).sort(), files.sort());
+  for (const name of files) {
+    const hash = createHash('sha256').update(await read(atlas + name)).digest('hex');
+    assert.equal(assets[name], hash.slice(0, 12), name);
+  }
+});
 
 test('all game POI entries and the six map views are reachable', async () => {
   assert.equal(build, '27320986');

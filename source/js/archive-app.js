@@ -1,5 +1,6 @@
 import { getEntryDisplayIconImage, normalizeTagList, getTagKey, getSectionItems, getNodeChildren, isDetailNode, hasVariantAData, hasVariantBData, normalizeEntryRecord, getLogs, getPreviewBodyFile, loreEntryUrl, unpackTagIndex } from './archive-data.mjs';
 import { escapeHtml, stripHtmlTags, markdownToHtml, markdownToParagraphs, getPreviewAccent } from './archive-markdown.mjs';
+const archiveVersion = new URL(import.meta.url).search;
 let categoryData = [];
 const categoryModuleCache = new Map();
 
@@ -276,7 +277,7 @@ async function ensureCategoryLoaded(categoryId) {
     return categoryModuleCache.get(categoryId);
   }
 
-  const request = fetch(category.module)
+  const request = fetch(category.module + archiveVersion)
     .then(response => {
       if (!response.ok) {
         throw new Error(`Failed to load category module ${category.module}: ${response.status}`);
@@ -2034,7 +2035,7 @@ window.addEventListener('orientationchange', () => {
 });
 
 async function bootstrap() {
-  const response = await fetch('/marathon-lore/content/index.json');
+  const response = await fetch('/marathon-lore/content/index.json' + archiveVersion);
   if (!response.ok) {
     throw new Error('Failed to load lore index.json');
   }
@@ -2051,7 +2052,7 @@ bootstrap().catch(error => showLoadError(error, bootstrap));
 
 async function ensureTagIndex() {
   if (!tagIndexRequest) {
-    tagIndexRequest = fetch('/marathon-lore/content/tag-index.json')
+    tagIndexRequest = fetch('/marathon-lore/content/tag-index.json' + archiveVersion)
       .then(response => {
         if (!response.ok) throw new Error('标签索引暂时无法加载');
         return response.json();

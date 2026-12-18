@@ -77,7 +77,7 @@
       pending = true;
       render();
       try {
-        const response = await fetch('/site-search.json' + version, { cache: 'no-cache' });
+        const response = await fetch('/site-search.json' + version);
         if (response.ok) {
           const rows = await response.json();
           if (Array.isArray(rows)) index = rows.filter(row => Array.isArray(row) &&

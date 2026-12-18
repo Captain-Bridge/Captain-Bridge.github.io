@@ -262,7 +262,7 @@ async function load() {
   root.innerHTML = '<p class="shop-loading" role="status">正在打开商店…</p>';
   try {
     const version = new URL(import.meta.url).search;
-    const response = await fetch('/store/content/modules/store.json' + version, { cache: 'no-cache' });
+    const response = await fetch('/store/content/modules/store.json' + version);
     if (!response.ok) throw new Error(response.status);
     mount(await response.json());
   } catch (error) {

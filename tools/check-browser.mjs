@@ -136,6 +136,13 @@ try {
         await delay(350);
         const layout = await evaluate(`({width:innerWidth,scroll:document.documentElement.scrollWidth,client:document.documentElement.clientWidth,body:document.body.scrollWidth,video:performance.getEntriesByType('resource').filter(r=>/\\.mp4(?:$|[?])/.test(r.name)).length,text:document.body.innerText.slice(0,180)})`);
         if (!ready) errors.push(`Did not render ${selector}`);
+        if (ready && !name.endsWith('-static')) {
+          const hints = await evaluate(`Array.from(document.querySelectorAll('link[as="fetch"],link[rel="modulepreload"]'), link => link.href)`);
+          for (const url of hints) {
+            const hits = requests.filter(request => request === url).length;
+            if (hits !== 1) errors.push(`Expected one request for ${url}, got ${hits}`);
+          }
+        }
         if (name === 'home' || name === 'home-static') {
           if (!await evaluate(`(() => {
             const links = [...document.querySelectorAll('.node-link')];

@@ -66,6 +66,6 @@ export function applySiteShell(html, route) {
     html = html.replace('</main>', '<aside class="expedition-tool-link"><a class="text-link" href="/flash-boosts/">查询闪刷加成与预览配装 <span aria-hidden="true">↗</span></a></aside>\n</main>');
   }
   html = html.replace('</body>', `${footer}\n</body>`);
-  html = html.replace('</head>', '<link rel="stylesheet" href="/css/site.css">\n<link rel="stylesheet" href="/css/navigation.css">\n<script src="/js/site-ui.js" defer></script>\n</head>');
+  html = html.replace('</head>', '<link rel="stylesheet" href="/css/shared.css">\n<script src="/js/site-ui.js" defer></script>\n</head>');
   return html;
 }

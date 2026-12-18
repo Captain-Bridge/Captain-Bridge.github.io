@@ -1,8 +1,8 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { checkContent } from '../tools/check-content.mjs';
+import { buildAssets, writeAtlasIndex } from './build-assets.mjs';
 import { buildNewsIndex } from './build-news-index.mjs';
 import { buildLore } from './build-lore.mjs';
 import { buildSearch } from './build-search.mjs';
@@ -83,6 +83,7 @@ await fs.cp(sourceDir, publicDir, {
     return !(/^README(?:\.|$)/i.test(name) || name.endsWith('.sync-report.json') || name === '_data' || name === 'templete.json');
   },
 });
+await writeAtlasIndex(publicDir, atlas);
 await buildNewsIndex(root);
 await buildLore(root);
 await buildSearch(publicDir);
@@ -105,20 +106,21 @@ async function listFiles(dir, result = []) {
 }
 const files = await listFiles(publicDir);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
-// A content-derived version replaces manually maintained date query strings.
-const hash = createHash('sha256');
-for (const file of files.filter(file => /\.(?:m?js|css)$/.test(file)).sort()) {
-  hash.update(path.relative(publicDir, file));
-  hash.update(await fs.readFile(file));
-}
-const version = hash.digest('hex').slice(0, 12);
-for (const file of files.filter(file => /\.(?:m?js)$/.test(file))) {
-  const text = await fs.readFile(file, 'utf8');
-  const updated = text.replace(/(from\s+['"]\.\/(?:(?:archive-[\w-]+|item-models)\.mjs|(?:terrain|camera|regions|floors|routes|structure|pins|positions)\.js))(['"])/g, `$1?v=${version}$2`);
-  if (text !== updated) await fs.writeFile(file, updated);
-}
-const analytics = `<script async src="https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaMeasurementId}');</script>`;
+const preparePage = await buildAssets(publicDir, files);
+// Queue the original page view immediately. Fetch the third-party library
+// only after the page has loaded, even if the analytics host is unreachable.
+const analytics = `<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','${gaMeasurementId}');
+window.addEventListener('load',function(){
+  const tag=document.createElement('script');
+  tag.async=true;
+  tag.fetchPriority='low';
+  tag.src='https://www.googletagmanager.com/gtag/js?id=${gaMeasurementId}';
+  document.head.appendChild(tag);
+},{once:true});
+</script>`;
 for (const file of htmlFiles) {
   let html = await fs.readFile(file, 'utf8');
   html = html.replace(/^---\r?\n[\s\S]*?\r?\n---\r?\n/, '');
@@ -130,7 +132,9 @@ for (const file of htmlFiles) {
     if (!/\bwidth=/.test(updated)) updated = updated.replace('<img', `<img width="${cover.width}" height="${cover.height}"`);
     return updated;
   });
-  if (!/<link\b[^>]*rel=["'](?:shortcut )?icon["']/i.test(html)) html = html.replace('</head>', '<link rel="icon" href="/marathon-lore/assets/images/icons/marathon-icon.jpg">\n</head>');
+  const icon = '<link rel="icon" type="image/webp" href="/marathon-lore/assets/images/icons/marathon-brand-mark.webp">';
+  const iconTag = /<link\b[^>]*rel=["'](?:shortcut )?icon["'][^>]*>/i;
+  html = iconTag.test(html) ? html.replace(iconTag, icon) : html.replace('</head>', icon + '\n</head>');
   // data-src keeps decoration out of the preload scanner on mobile.
   html = html.replace(/<video\b[^>]*>[\s\S]*?<\/video>/gi, video => {
     if (!/class=["'][^"']*(?:page-bg-video|viewport-bg-video)/i.test(video)) return video;
@@ -139,11 +143,13 @@ for (const file of htmlFiles) {
       .replace(/\bsrc=/gi, 'data-src=')
       .replace('<video', '<video data-background-video');
   });
-  html = html.replace('</head>', '<link rel="stylesheet" href="/css/mobile.css">\n<script src="/js/site-media.js" defer></script>\n</head>');
   const relative = path.relative(publicDir, file).replaceAll(path.sep, '/');
   const route = relative === 'index.html' ? '/' : '/' + relative.replace(/index\.html$/, '');
   html = applySiteShell(html, route);
-  html = html.replace(/((?:src|href)=["']\/[^"']+\.(?:css|m?js))(?:\?[^"']*)?(["'])/g, `$1?v=${version}$2`);
+  if (html.includes('data-background-video')) {
+    html = html.replace('</head>', '<script src="/js/site-media.js" defer></script>\n</head>');
+  }
+  html = preparePage(html);
   if (!html.includes(`googletagmanager.com/gtag/js?id=${gaMeasurementId}`)) html = html.replace('</head>', analytics + '\n</head>');
   await fs.writeFile(file, html);
 }
@@ -159,4 +165,4 @@ const xmlEscape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;'
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(url => `  <url><loc>${xmlEscape(siteUrl + url.split('/').map(encodeURIComponent).join('/'))}</loc></url>`).join('\n')}\n</urlset>\n`;
 await fs.writeFile(path.join(publicDir, 'sitemap.xml'), sitemap);
 await fs.writeFile(path.join(publicDir, '.nojekyll'), '');
-console.log(`Built ${htmlFiles.length} HTML files into public/ (assets ${version})`);
+console.log(`Built ${htmlFiles.length} HTML files into public/`);

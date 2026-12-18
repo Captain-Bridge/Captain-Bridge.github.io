@@ -9,7 +9,7 @@ let manifest, speakers, active, speaker, cueIndex, request;
 
 export async function loadComms(version) {
   try {
-    const response = await fetch('/contracts/comms.json' + version, { cache: 'no-cache' });
+    const response = await fetch('/contracts/comms.json' + version);
     if (response.ok) manifest = await response.json();
   } catch { /* A missing recording index should not block the contract guide. */ }
 }

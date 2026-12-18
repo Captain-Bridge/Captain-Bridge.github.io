@@ -338,7 +338,7 @@ function shortcuts(event) {
 }
 
 async function start() {
-  const response = await fetch('/factions/data.json', { cache: 'no-cache' });
+  const response = await fetch('/factions/data.json' + new URL(import.meta.url).search);
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();
   factions = data.factions;

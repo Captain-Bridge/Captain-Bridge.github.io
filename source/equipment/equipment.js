@@ -441,7 +441,7 @@ function start(data) {
 }
 
 byId('gear-guide').addEventListener('click', () => byId('gear-info').showModal());
-fetch('/equipment/equipment.json' + previewVersion, { cache: 'no-cache' })
+fetch('/equipment/equipment.json' + previewVersion)
   .then(response => {
     if (!response.ok) throw new Error('HTTP ' + response.status);
     return response.json();

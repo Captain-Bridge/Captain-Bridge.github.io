@@ -254,7 +254,7 @@ function listen() {
 async function start() {
   const version = new URL(import.meta.url).search;
   const [response] = await Promise.all([
-    fetch('/contracts/data.json' + version, { cache: 'no-cache' }), loadComms(version),
+    fetch('/contracts/data.json' + version), loadComms(version),
   ]);
   if (!response.ok) throw Error('合约目录加载失败');
   data = await response.json();

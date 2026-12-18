@@ -1,0 +1,102 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { createHash } from 'node:crypto';
+
+// Each entry uses its own script query for these requests. Include the data
+// in the version even on releases where only the JSON changes.
+const initialData = {
+  '/js/archive-app.js': ['/marathon-lore/content/index.json'],
+  '/js/store.js': ['/store/content/modules/store.json'],
+  '/news/news-list.js': ['/news/data/news-index.json'],
+  '/equipment/equipment.js': ['/equipment/equipment.json'],
+  '/contracts/contracts.js': ['/contracts/data.json', '/contracts/comms.json'],
+  '/factions/factions.js': ['/factions/data.json'],
+  '/flash-boosts/flash-boosts.js': ['/flash-boosts/boosts.json'],
+  '/map/atlas/atlas.js': ['/map/atlas/zones.json', '/map/atlas/surfaces.json'],
+};
+
+// A pin or UI update must not evict megabytes of unchanged 3D data. Ship
+// the file hashes in the existing zone index, without another HTTP request.
+export async function writeAtlasIndex(dir, atlas) {
+  const folder = path.join(dir, 'map/atlas');
+  const assets = {};
+  for (const name of (await fs.readdir(folder)).sort()) {
+    if (!/\.(?:bin|gz|webp)$/.test(name)) continue;
+    const bytes = await fs.readFile(path.join(folder, name));
+    assets[name] = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  }
+  await fs.writeFile(path.join(folder, 'zones.json'), JSON.stringify({ ...atlas, assets }));
+}
+
+export async function buildAssets(dir, files) {
+  const read = url => fs.readFile(path.join(dir, url), 'utf8');
+  const shared = '/css/shared.css';
+  // Keep the cascade and relative URL base intact. These three sheets are
+  // always used together, and stay cached across section changes.
+  const styles = await Promise.all(['/css/mobile.css', '/css/site.css', '/css/navigation.css'].map(read));
+  await fs.writeFile(path.join(dir, shared), styles.join('\n'));
+
+  const paths = files.map(file => '/' + path.relative(dir, file).replaceAll(path.sep, '/')).sort();
+  const lazyData = {
+    '/js/site-ui.js': ['/site-search.json'],
+    '/js/archive-app.js': paths.filter(url => /^\/marathon-lore\/content\/(modules\/.*|tag-index)\.json$/.test(url)),
+    '/map/atlas/atlas.js': ['/contracts/data.json', '/map/atlas/mesh-worker.js'],
+  };
+  const assets = new Map();
+  for (const url of [shared, ...paths.filter(url => /\.(?:css|m?js)$/.test(url))]) {
+    assets.set(url, { text: await read(url), imports: new Set() });
+  }
+  const inputs = new Set([...Object.values(initialData).flat(), ...Object.values(lazyData).flat()]);
+  const hashes = new Map();
+  for (const url of inputs) {
+    const bytes = await fs.readFile(path.join(dir, url));
+    hashes.set(url, createHash('sha256').update(bytes).digest('hex'));
+  }
+
+  // These are static local ES module imports. Resolve dependencies first so
+  // a changed leaf also changes the URL of each script importing it.
+  function compile(url) {
+    const asset = assets.get(url);
+    if (!asset) throw new Error(`Missing local asset: ${url}`);
+    if (asset.version) return asset;
+    if (asset.compiling) throw new Error(`Circular static import: ${url}`);
+    asset.compiling = true;
+    if (url.endsWith('js')) {
+      asset.output = asset.text.replace(/^(\s*import\s+[^;'"]*?\bfrom\s*['"])(\.{0,2}\/[\w./-]+\.m?js)(['"])/gm,
+        (_, prefix, specifier, quote) => {
+          const child = path.posix.resolve(path.posix.dirname(url), specifier);
+          const dependency = compile(child);
+          asset.imports.add(child + dependency.version);
+          for (const nested of dependency.imports) asset.imports.add(nested);
+          return prefix + specifier + dependency.version + quote;
+        });
+    }
+    const hash = createHash('sha256').update(asset.output ?? asset.text);
+    for (const input of [...(initialData[url] || []), ...(lazyData[url] || [])]) {
+      hash.update(input).update(hashes.get(input));
+    }
+    asset.version = '?v=' + hash.digest('hex').slice(0, 12);
+    return asset;
+  }
+  for (const url of assets.keys()) {
+    const { output, text } = compile(url);
+    if (output && output !== text) await fs.writeFile(path.join(dir, url), output);
+  }
+
+  return function preparePage(html) {
+    const hints = new Set();
+    html = html.replace(/((?:src|href)=["'])(\/(?!\/)[^"']+?\.(?:css|m?js))(?:\?[^"']*)?(["'])/g,
+      (_, attr, url, quote) => {
+        const { version, imports } = compile(url);
+        for (const dependency of imports) hints.add(`<link rel="modulepreload" fetchpriority="low" href="${dependency}">`);
+        for (const data of initialData[url] || []) {
+          hints.add(`<link rel="preload" as="fetch" fetchpriority="low" crossorigin media="(scripting: enabled)" href="${data}${version}">`);
+        }
+        return attr + url + version + quote;
+      });
+    if (!html.includes('href="/fonts/Maratype.otf"')) {
+      hints.add('<link rel="preload" href="/fonts/Maratype.otf" as="font" type="font/otf" crossorigin>');
+    }
+    return html.replace('</head>', [...hints, '</head>'].join('\n'));
+  };
+}

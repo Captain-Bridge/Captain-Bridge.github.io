@@ -218,5 +218,45 @@
     "path": "/news/assets/covers/3fd03bb86d4396.webp",
     "width": 1280,
     "height": 720
+  },
+  "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt7cd09e0f29dbc37a/6851827ffbb60ea01bbbb8c6/blog_1920x590.jpg": {
+    "path": "/news/assets/covers/d89cfbbda1cf89.webp",
+    "width": 1280,
+    "height": 393
+  },
+  "https://images.contentstack.io/v3/assets/blte410e3b15535c144/bltee69d8d88cd9faf6/6b1b5724dbadc9938a817e98/Symbiosis_Post_Blog_1920x1080.jpg": {
+    "path": "/news/assets/covers/4c6ae0232c7989.webp",
+    "width": 1280,
+    "height": 720
+  },
+  "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt51751fa8f0f76caa/6b0ec50985e08dc013be63b4/Symbiosis_Launch_Blog_1920x590.jpg": {
+    "path": "/news/assets/covers/e02b2998bb2773.webp",
+    "width": 1280,
+    "height": 393
+  },
+  "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt35d77342c9eff641/6b0ec5b980e541556c47c3aa/Sandbox_Blog_1920x590.jpg": {
+    "path": "/news/assets/covers/930b50be6f648c.webp",
+    "width": 1280,
+    "height": 393
+  },
+  "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt4eb3fcbe7a5c7d53/6b0f168a175b8ef59f4afb67/Extraction_Blog_1920x590.jpg": {
+    "path": "/news/assets/covers/02e2d9e5fc1078.webp",
+    "width": 1280,
+    "height": 393
+  },
+  "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt43307550cd49bd38/6b0e14b25648e31daa421d19/FOM2_Blog_1920x590.jpg": {
+    "path": "/news/assets/covers/9948fefa7a8ce4.webp",
+    "width": 1280,
+    "height": 393
+  },
+  "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt3fe29acb356f0d9b/6af4df796214fe37a16334a6/Expedition_Header_1080x1080.jpg": {
+    "path": "/news/assets/covers/a7da0b68cd5aa1.webp",
+    "width": 900,
+    "height": 900
+  },
+  "https://images.contentstack.io/v3/assets/blte410e3b15535c144/blt565fc1371ea8d018/6af2ede0fc76733b95c2fb58/Crew_Up_Blog_1920x590.jpg": {
+    "path": "/news/assets/covers/bc447b345d3ffa.webp",
+    "width": 1280,
+    "height": 393
   }
 }

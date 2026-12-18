@@ -40,6 +40,48 @@ test('homepage and header share every destination, with original quotations and 
   for (const text of baseline.quote) assert.ok(home.includes(text), text);
 });
 
+test('the landing page uses local covers and only requests essential scripts and styles', async () => {
+  const home = await fs.readFile(path.join(root, 'public/index.html'), 'utf8');
+  assert.doesNotMatch(home, /<script[^>]*\bsrc="https?:|as="fetch"|site-media\.js/);
+  assert.equal(home.match(/rel="stylesheet"/g).length, 2);
+  assert.match(home, /rel="icon"[^>]*marathon-brand-mark\.webp/);
+  const news = await json('public/news/data/news-index.json');
+  const covers = await json('source/news/assets/cover-index.json');
+  const original = await json('source/news/data/marathon-news.json');
+  for (const [i, item] of original.items.entries()) {
+    const cover = covers[item.images?.primary?.url];
+    if (!cover) continue;
+    assert.equal(news.items[i].image, cover.path);
+    if (i < 3) assert.ok(home.includes(`src="${cover.path}"`));
+    await fs.access(path.join(root, 'public', cover.path));
+  }
+});
+
+test('data preloads match their entry version and leave on-demand content alone', async () => {
+  for (const [page, entry, data] of [
+    ['store', 'js/store', ['store/content/modules/store']],
+    ['marathon-lore', 'js/archive-app', ['marathon-lore/content/index']],
+    ['news', 'news/news-list', ['news/data/news-index']],
+    ['equipment', 'equipment/equipment', ['equipment/equipment']],
+    ['contracts', 'contracts/contracts', ['contracts/data', 'contracts/comms']],
+    ['factions', 'factions/factions', ['factions/data']],
+    ['flash-boosts', 'flash-boosts/flash-boosts', ['flash-boosts/boosts']],
+    ['map', 'map/atlas/atlas', ['map/atlas/zones', 'map/atlas/surfaces']],
+  ]) {
+    const html = await fs.readFile(path.join(root, 'public', page, 'index.html'), 'utf8');
+    const version = html.split(`src="/${entry}.js?v=`)[1]?.split('"')[0];
+    assert.match(version, /^[a-f0-9]{12}$/);
+    const hints = [...html.matchAll(/<link [^>]*as="fetch"[^>]*href="([^"]+)"/g)];
+    assert.deepEqual(hints.map(match => match[1]), data.map(url => `/${url}.json?v=${version}`));
+    assert.ok(hints.every(hint => hint[0].includes('crossorigin')));
+    assert.equal(html.includes('site-media.js'), html.includes('data-background-video'));
+  }
+  const shop = await fs.readFile(path.join(root, 'public/store/index.html'), 'utf8');
+  const markdown = (await fs.readFile(path.join(root, 'public/js/archive-store.mjs'), 'utf8'))
+    .match(/from '\.\/(archive-markdown\.mjs\?v=[a-f0-9]+)'/)[1];
+  assert.ok(shop.includes(`href="/js/${markdown}"`));
+});
+
 test('every encyclopedia directory jump reaches a section with the advertised entry count', async () => {
   const index = await fs.readFile(path.join(root, 'public/marathon-lore/entries/index.html'), 'utf8');
   const jumps = [...index.matchAll(/<a href="#(list-[^"]+)">[^<]+<small>(\d+)<\/small>/g)];
