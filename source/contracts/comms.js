@@ -12,7 +12,8 @@ let manifest, speakers, active, speaker, cueIndex, request, loop, stallTimer;
 
 function mediaPath(name) {
   const version = manifest.files?.[name]?.sha256.slice(0, 12) || manifest.build;
-  return `/contracts/comms/${name}?v=${version}`;
+  const audioRoot = document.documentElement.lang === 'en' && name.endsWith('.m4a') ? '/en' : '';
+  return `${audioRoot}/contracts/comms/${name}?v=${version}`;
 }
 
 export async function loadComms(version) {

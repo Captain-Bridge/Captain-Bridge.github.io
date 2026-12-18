@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 
 // Each entry uses its own script query for these requests. Include the data
 // in the version even on releases where only the JSON changes.
-const initialData = {
+const pageData = {
   '/js/archive-app.js': ['/marathon-lore/content/index.json'],
   '/js/store.js': ['/store/content/modules/store.json'],
   '/news/news-list.js': ['/news/data/news-index.json'],
@@ -34,10 +34,13 @@ export async function writeAtlasIndex(dir, atlas) {
   await fs.writeFile(path.join(folder, 'zones.json'), JSON.stringify({ ...atlas, assets, files }));
 }
 
-export async function writeCommsIndex(dir) {
+export async function writeCommsIndex(dir, videos = dir) {
   const index = path.join(dir, 'contracts/comms.json');
   const comms = JSON.parse(await fs.readFile(index, 'utf8'));
-  comms.files = await fingerprints(path.join(dir, 'contracts/comms'), /\.(?:m4a|mp4)$/);
+  comms.files = {
+    ...await fingerprints(path.join(videos, 'contracts/comms'), /\.mp4$/),
+    ...await fingerprints(path.join(dir, 'contracts/comms'), /\.m4a$/),
+  };
   await fs.writeFile(index, JSON.stringify(comms));
 }
 
@@ -55,6 +58,13 @@ export async function buildAssets(dir, files) {
     '/js/archive-app.js': paths.filter(url => /^\/marathon-lore\/content\/(modules\/.*|tag-index)\.json$/.test(url)),
     '/map/atlas/atlas.js': ['/contracts/data.json', '/map/atlas/mesh-worker.js'],
   };
+  const initialData = { ...pageData };
+  for (const table of [initialData, lazyData]) {
+    for (const [entry, inputs] of Object.entries(table)) {
+      if (!paths.includes('/en' + entry)) continue;
+      table['/en' + entry] = inputs.map(input => paths.includes('/en' + input) ? '/en' + input : input);
+    }
+  }
   const assets = new Map();
   for (const url of [shared, ...paths.filter(url => /\.(?:css|m?js)$/.test(url))]) {
     assets.set(url, { text: await read(url), imports: new Set() });

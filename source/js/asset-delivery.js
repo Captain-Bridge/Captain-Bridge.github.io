@@ -2,7 +2,7 @@
 // authorize the bytes always come from the original site.
 const main = 'https://marathon.uesc.top';
 const edge = 'https://asia.uesc.top';
-const files = /^\/(?:map\/atlas\/[a-z0-9-]+\.(?:[a-z]+\.)?(?:bin|webp)|contracts\/comms\/[0-9A-F]{8}\.m4a)\?v=[0-9a-f]{12}$/;
+const files = /^\/(?:map\/atlas\/[a-z0-9-]+\.(?:[a-z]+\.)?(?:bin|webp)|(?:en\/)?contracts\/comms\/[0-9A-F]{8}\.m4a)\?v=[0-9a-f]{12}$/;
 const movies = /^\/contracts\/comms\/[a-z]+\.mp4\?v=[0-9a-f]{12}$/;
 const key = 'uesc.asset-route.v1';
 const minute = 60000;

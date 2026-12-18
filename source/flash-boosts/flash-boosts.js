@@ -96,7 +96,8 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (character) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]
 ));
 const normalize = (value) => value.normalize('NFKC').toLowerCase();
-const state = { lang: 'cn', focus: 'all', rarity: 'all', shell: 'all', query: '', boost: '', build: new Map() };
+const defaultLanguage = document.documentElement.lang === 'en' ? 'en' : 'cn';
+const state = { lang: defaultLanguage, focus: 'all', rarity: 'all', shell: 'all', query: '', boost: '', build: new Map() };
 let boosts = [];
 let bySlug = new Map();
 let searchIndex = new Map();
@@ -113,7 +114,7 @@ function readLocation() {
   const params = locationParams();
   let savedLanguage;
   try { savedLanguage = localStorage.getItem('fb_lang'); } catch {}
-  const language = params.get('lang') || savedLanguage;
+  const language = params.get('lang') || (defaultLanguage === 'en' ? 'en' : savedLanguage || defaultLanguage);
   if (Object.hasOwn(LANGS, language)) state.lang = language;
   const focus = params.get('focus');
   const rarity = params.get('rarity');
@@ -146,7 +147,7 @@ function writeLocation() {
   const params = new URLSearchParams();
   for (const field of ['lang', 'focus', 'rarity', 'shell', 'build', 'boost']) url.searchParams.delete(field);
   if (state.boost) params.set('boost', state.boost);
-  if (state.lang !== 'cn') params.set('lang', state.lang);
+  if (state.lang !== defaultLanguage) params.set('lang', state.lang);
   for (const field of filters) {
     if (state[field] !== 'all') params.set(field, state[field]);
   }

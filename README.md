@@ -6,11 +6,13 @@
 
 **线上地址**：<https://marathon.uesc.top>
 
+[English edition](https://marathon.uesc.top/en/) · [双语内容维护](locales/README.md)
+
 ## 站点模块
 
 - **首页**（`/`）用游戏主视觉和引文串联十个栏目，提供最新三篇新闻和站内搜索。
 - **百科**（`/marathon-lore/`）：按分类加载的交互应用，含收藏品、武器、阵营、赛季等文档；`/marathon-lore/entries/` 提供可独立阅读、分享和索引的条目目录
-- **新闻**（`/news/`）：从 Bungie 官方源同步的新闻归档，当前 72 篇，支持中英文阅读
+- **新闻**（`/news/`）：从 Bungie 官方源同步的新闻归档，支持中英文阅读
 - [**商店**](source/store/README.md)（`/store/`）支持按类别、型号和稀有度浏览单品，查看外观大图和本机收藏。
 - **阵营升级**（`/factions/`）提供六个阵营的永久升级、临时覆盖及巅峰奖励，支持检索材料和分享指定档位。数据来源见 [维护说明](source/factions/README.md)。
 - **远征闪刷加成**（`/flash-boosts/`）支持简体、繁体与英文查询，以及升阶预览和配装分享。82 项的模型图片和条目数据见[维护说明](source/flash-boosts/README.md)。

@@ -254,7 +254,7 @@ function renderDetail(item, compareId) {
       <div class="gear-title">
         <p class="gear-eyebrow">${item.mode ? esc(item.mode) + ' / ' : ''}<span>${grade(item)}</span> / ${esc(label(item))}${item.ammo && item.ammo !== item.tier ? ' / ' + esc(item.ammo) : ''}</p>
         <h2>${esc(item.name)}</h2>
-        <p class="gear-en" lang="en">${esc(item.en)}</p>
+        ${item.en === item.name ? '' : `<p class="gear-en" lang="en">${esc(item.en)}</p>`}
         <p class="gear-value"><strong>${price(item)}</strong> 信用点 · 基础价值</p>
       </div>
     </div>
@@ -385,7 +385,7 @@ function start(data) {
       numberedMods.set(normalize(item.name), item.id);
       numberedMods.set(normalize(item.en), item.id);
     }
-    search.set(item.id, normalize([item.name, item.en, item.effect, item.effectEn, item.lore, item.ammo, grade(item), item.mode,
+    search.set(item.id, normalize([item.name, item.alias, item.en, item.effect, item.effectEn, item.lore, item.ammo, grade(item), item.mode,
       ...(item.traits || []).flatMap(({ owner, name, effect }) => [owner, name, effect]),
       ...(item.builtIn || []).flatMap(parts => [parts.length === 2 ? '双芯片' : '专属效果', ...parts.flat()]),
       item.id, label(item), data.frames[item.frame]?.name, ...(item.count || []), ...Object.keys(metrics(item) || {}),

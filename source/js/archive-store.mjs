@@ -6,7 +6,7 @@ const groups = {
 };
 
 export function storeGroup(item) {
-  return Object.keys(groups).find(key => item.category.endsWith(groups[key])) || 'other';
+  return item.group || Object.keys(groups).find(key => item.category.endsWith(groups[key])) || 'other';
 }
 
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s·._\-[\]]/g, '');
@@ -17,7 +17,7 @@ export function catalogRows(shop) {
   const rank = item => order.get(item.id) ?? order.size;
   return [...shop.items].sort((a, b) => rank(a) - rank(b)).map(item => {
     const group = storeGroup(item);
-    const model = group === 'shell' || group === 'weapon' ? item.category.slice(0, -groups[group].length) : '';
+    const model = item.model ?? (group === 'shell' || group === 'weapon' ? item.category.slice(0, -groups[group].length) : '');
     const text = normalize([item.title, item.category, item.rarity].join(' '));
     return { item, group, model, text };
   });
@@ -169,6 +169,7 @@ export function detailMarkup(row) {
 export function storeDescription(markdown) {
   const body = markdown.replace(/^#{1,2} .+$/gm, '')
     .replace(/^(?:外壳|框架)(?:型号|风格)：.+$/gm, '')
+    .replace(/^(?:SHELL|FRAME) (?:MODEL|STYLE):.+$/gm, '')
     .replace(/^(?:<span[^>]*>)?[一—]{6,}(?:<\/span>)?$/gm, '')
     .replace(/\n---\s+\*\*适配武器\*\*[\s\S]*$/, '');
   return markdownToHtml(body);

@@ -102,19 +102,19 @@ function summarize(...values) {
 // ---------------------------------------------------------------
 // 1. 新闻列表 /news/
 // ---------------------------------------------------------------
-async function buildNews(sourceDir) {
+async function buildNews(sourceDir, english = false) {
   const data = await readJson(path.join(sourceDir, 'news/data/marathon-news.json'));
   const items = data && Array.isArray(data.items) ? data.items : [];
   if (!items.length) return '';
 
   const list = items
     .map((it) => {
-      const zh = it?.content?.zh || {};
+      const zh = it?.content?.[english ? 'en' : 'zh'] || {};
       const title = zh.title || it?.content?.en?.title || it?.slug || '';
       const summary = zh.excerpt || zh.subtitle || zh.bodyText || '';
       const date = fmtDate(it?.publishedAt);
       const category = it?.category || '';
-      const href = it?.localPath || '';
+      const href = it?.localPath ? (english ? '/en' : '') + it.localPath : '';
       const meta = [category, date].filter(Boolean).join(' · ');
       const link = href ? `<a href="${esc(href)}">${esc(title)}</a>` : `<strong>${esc(title)}</strong>`;
       const tail = summary ? ` — ${esc(String(summary).slice(0, 160))}` : '';
@@ -122,21 +122,22 @@ async function buildNews(sourceDir) {
     })
     .join('\n');
 
-  return `<h2>Marathon 新闻归档（${items.length} 条）</h2>\n<ul>\n${list}\n</ul>`;
+  const heading = english ? `Marathon news (${items.length})` : `Marathon 新闻归档（${items.length} 条）`;
+  return `<h2>${heading}</h2>\n<ul>\n${list}\n</ul>`;
 }
 
 // ---------------------------------------------------------------
 // 2. 百科 /marathon-lore/
 // ---------------------------------------------------------------
 // 遍历模块树，收集叶子条目（带 title + summary 或 bodyFile 的节点）。
-async function buildLore(sourceDir) {
+async function buildLore(sourceDir, english = false) {
   const index = await readJson(path.join(sourceDir, 'marathon-lore/content/index.json'));
   const modules = Array.isArray(index) ? index : [];
   if (!modules.length) return '';
 
   const sections = [];
   for (const mod of modules) {
-    const moduleRel = String(mod?.module || '').replace(/^\/marathon-lore\/content\//, '');
+    const moduleRel = String(mod?.module || '').replace(/^\/(?:en\/)?marathon-lore\/content\//, '');
     if (!moduleRel) continue;
     const moduleData = await readJson(path.join(sourceDir, 'marathon-lore/content', moduleRel));
     const entries = moduleData ? collectLoreEntries(moduleData) : [];
@@ -146,33 +147,33 @@ async function buildLore(sourceDir) {
       .map(({ entry: e, url }) => {
         const meta = Array.isArray(e.meta) && e.meta.length ? ` <small>（${e.meta.map(esc).join(' / ')}）</small>` : '';
         const summary = e.summary ? ` — ${esc(String(e.summary).slice(0, 160))}` : '';
-        return `  <li><a href="${esc(url)}">${esc(e.title)}</a>${summary}${meta}</li>`;
+        return `  <li><a href="${english ? '/en' : ''}${esc(url)}">${esc(e.title)}</a>${summary}${meta}</li>`;
       })
       .join('\n');
 
     sections.push(
-      `<section>\n<h3>${esc(mod.title)}（${entries.length} 项）</h3>\n<p>${esc(mod.summary || '')}</p>\n<ul>\n${items}\n</ul>\n</section>`
+      `<section>\n<h3>${esc(mod.title)}${english ? ` (${entries.length} entries)` : `（${entries.length} 项）`}</h3>\n<p>${esc(mod.summary || '')}</p>\n<ul>\n${items}\n</ul>\n</section>`
     );
   }
 
   if (!sections.length) return '';
-  return `<h2>百科条目总览</h2>\n${sections.join('\n')}`;
+  return `<h2>${english ? 'Codex index' : '百科条目总览'}</h2>\n${sections.join('\n')}`;
 }
 
 // ---------------------------------------------------------------
 // 3. 商店目录 /store/
 // ---------------------------------------------------------------
-async function buildStore(sourceDir) {
+async function buildStore(sourceDir, english = false) {
   const data = await readJson(path.join(sourceDir, 'store/content/modules/store.json'));
   if (!data) return '';
   const items = Array.isArray(data.items) ? data.items : [];
   const catalogCount = items.filter(item => item.availability !== 'archive').length;
   const itemRows = items.map((item) => {
-    const meta = [item.category, item.rarity, item.availability === 'archive' && '历史收录'].filter(Boolean).join(' · ');
+    const meta = [item.category, item.rarity, item.availability === 'archive' && (english ? 'Archived' : '历史收录')].filter(Boolean).join(' · ');
     return `  <li><strong>${esc(item.title)}</strong> — ${esc(meta)}</li>`;
   }).join('\n');
   return [
-    `<h2>商店目录（${catalogCount} 件外观）</h2>`,
+    english ? `<h2>Store (${catalogCount} cosmetics)</h2>` : `<h2>商店目录（${catalogCount} 件外观）</h2>`,
     `<p>${esc(data.summary)}</p>`,
     `<ul>\n${itemRows}\n</ul>`,
   ].filter(Boolean).join('\n');
@@ -181,7 +182,7 @@ async function buildStore(sourceDir) {
 // ---------------------------------------------------------------
 // 6. 经典 Marathon 终端目录 /Classic-marathon/
 // ---------------------------------------------------------------
-async function buildClassic(sourceDir) {
+async function buildClassic(sourceDir, english = false) {
   const editions = [
     ['M1', 'Marathon 1'],
     ['M2', 'Marathon 2: Durandal'],
@@ -194,10 +195,12 @@ async function buildClassic(sourceDir) {
     const terminalCount = levels.reduce((sum, level) => sum + (Array.isArray(level.terminals) ? level.terminals.length : 0), 0);
     const rows = levels.map((level) => {
       const count = Array.isArray(level.terminals) ? level.terminals.length : 0;
+      if (english) return `  <li>${esc(level.name || level.id)} (${count})</li>`;
       return `  <li>${esc(level.name || level.id)}（${count} 个终端）</li>`;
     }).join('\n');
-    sections.push(`<section><h3>${esc(title)}</h3><p>收录 ${terminalCount} 个终端。</p><ul>\n${rows}\n</ul></section>`);
+    sections.push(`<section><h3>${esc(title)}</h3><p>${english ? terminalCount + ' terminals' : `收录 ${terminalCount} 个终端。`}</p><ul>\n${rows}\n</ul></section>`);
   }
+  if (english) return `<h2>Classic Marathon terminals</h2>\n${sections.join('\n')}`;
   return `<h2>经典 Marathon 终端中文资料</h2>\n<p>浏览原始三部曲的章节、终端文本和图像记录。</p>\n${sections.join('\n')}`;
 }
 
@@ -314,7 +317,7 @@ async function enhanceLandingPages(publicDir) {
       }
       if (!entry.name.toLowerCase().endsWith('.html')) continue;
       const route = routeFromPublicFile(publicDir, file);
-      if (route.startsWith('/news/articles/') || route.startsWith('/marathon-lore/entry/')) continue;
+      if (route.startsWith('/en/') || route.startsWith('/news/articles/') || route.startsWith('/marathon-lore/entry/')) continue;
       let html = await fs.readFile(file, 'utf8');
       const meta = pageSeoFor(route, html);
       html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)}</title>`);
@@ -422,6 +425,12 @@ export async function prerender(root) {
   // 3. 商店和经典终端目录
   tasks.push((async () => inject(path.join(publicDir, 'store/index.html'), await buildStore(sourceDir)))());
   tasks.push((async () => inject(path.join(publicDir, 'Classic-marathon/index.html'), await buildClassic(sourceDir)))());
+
+  const english = path.join(publicDir, 'en');
+  for (const [section, body] of [
+    ['news', buildNews(sourceDir, true)], ['marathon-lore', buildLore(english, true)],
+    ['store', buildStore(english, true)], ['Classic-marathon', buildClassic(sourceDir, true)],
+  ]) tasks.push(body.then(html => inject(path.join(english, section, 'index.html'), html)));
 
   const results = await Promise.all(tasks);
   const injected = results.filter(Boolean).length;

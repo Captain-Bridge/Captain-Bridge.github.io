@@ -16,10 +16,10 @@ function uniqueTags(values) {
 
 function bodyTags(text) {
   const lastLine = text.trimEnd().split(/\r?\n/).at(-1).trim();
-  return normalizeTagList(lastLine.match(/^标签：(.+)$/)?.[1].split('；'));
+  return normalizeTagList(lastLine.match(/^(?:标签：|TAGS:\s*)(.+)$/i)?.[1].split(/[；;]/));
 }
 
-async function buildNodeMetadata(nodes, pathTags, readBody) {
+async function buildNodeMetadata(nodes, pathTags, readBody, english) {
   await Promise.all(nodes.map(async node => {
     if (isDetailNode(node)) {
       node.meta = uniqueTags([...pathTags, ...bodyTags(await readBody(node.bodyFile))]);
@@ -27,14 +27,14 @@ async function buildNodeMetadata(nodes, pathTags, readBody) {
     }
     const children = getNodeChildren(node);
     if (![node.children, node.nodes, node.entries].some(Array.isArray)) return;
-    node.count = `${children.length} 项`;
-    await buildNodeMetadata(children, [...pathTags, node.title], readBody);
+    node.count = english ? String(children.length) : `${children.length} 项`;
+    await buildNodeMetadata(children, [...pathTags, node.title], readBody, english);
   }));
 }
 
-export async function buildLore(root) {
-  const source = path.join(root, 'source');
-  const output = path.join(root, 'public');
+export async function buildLore(root, english = false) {
+  const output = path.join(root, 'public', english ? 'en' : '');
+  const source = english ? output : path.join(root, 'source');
   const bodies = new Map();
   function readBody(file) {
     if (!file) return '';
@@ -46,11 +46,11 @@ export async function buildLore(root) {
     const data = JSON.parse(await fs.readFile(path.join(source, item.module), 'utf8'));
     const category = { ...item, ...data };
     const entries = collectLoreEntries(category);
-    const count = `${entries.length} 条`;
+    const count = english ? String(entries.length) : `${entries.length} 条`;
     for (const section of category.sections || []) {
       const sectionEntries = entries.filter(record => record.section === section);
-      section.count = `${sectionEntries.length} 条`;
-      await buildNodeMetadata(getSectionItems(section), [category.title, section.title], readBody);
+      section.count = english ? String(sectionEntries.length) : `${sectionEntries.length} 条`;
+      await buildNodeMetadata(getSectionItems(section), [category.title, section.title], readBody, english);
     }
     await fs.writeFile(path.join(output, item.module), JSON.stringify({ ...data, count }));
     return { indexItem: { ...item, count }, category, entries };
@@ -88,15 +88,16 @@ export async function buildLore(root) {
     const description = stripHtmlTags(entry.summary || entry.note || `${category.title} / ${section.title} / ${entry.title}`).slice(0, 155);
     const interactive = '/marathon-lore/#marathon-lore/' + [category.id, section.id, ...nodePath].map(encodeURIComponent).join('/');
     const title = `${entry.title} - 马拉松中文百科`;
-    const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: entry.title, description, url: siteUrl + url, inLanguage: 'zh-CN', isPartOf: { '@type': 'WebSite', name: '马拉松中文站', url: siteUrl } }).replaceAll('<', '\\u003c');
+    const canonical = siteUrl + (english ? '/en' : '') + url;
+    const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: entry.title, description, url: canonical, inLanguage: 'zh-CN', isPartOf: { '@type': 'WebSite', name: '马拉松中文站', url: siteUrl } }).replaceAll('<', '\\u003c');
     const html = `<!DOCTYPE html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)}</title><meta name="description" content="${esc(description)}">
-<link rel="canonical" href="${esc(siteUrl + url)}">
+<link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="/marathon-lore/assets/images/icons/marathon-icon.jpg">
 <link rel="stylesheet" href="/css/community-theme.css"><link rel="stylesheet" href="/css/lore-article.css">
-<meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(siteUrl + url)}"><meta property="og:image" content="${siteUrl}/images/share-card.webp">
+<meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${siteUrl}/images/share-card.webp">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${siteUrl}/images/share-card.webp">
 <script type="application/ld+json">${jsonLd}</script>
 </head><body class="lore-article-page">

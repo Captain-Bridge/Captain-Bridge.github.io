@@ -1,0 +1,35 @@
+/* Latin labels have longer words. Keep the shared type and section colors. */
+.site-navigation a { padding-inline: clamp(6px, .8vw, 16px); font-size: clamp(13px, 1vw, 17px); }
+.site-navigation a, .site-label, .node-copy strong { letter-spacing: 0; }
+.site-navigation a, .node-copy strong { white-space: normal; line-height: 1.15; }
+.site-label { text-transform: uppercase; }
+.site-design :where(h1, h2, h3, p, dt, dd, button, label) { overflow-wrap: anywhere; }
+@media (min-width: 1001px) and (max-width: 1299px) {
+  .site-navigation a { font-size: 12px; padding-inline: 4px; }
+  .site-header .site-brand strong { display: none; }
+}
+
+.site-navigation a { overflow-wrap: normal; }
+@media (min-width: 1001px) {
+  .site-navigation { grid-template-columns: .85fr .85fr .85fr .8fr .8fr 1.05fr 1.1fr .95fr .85fr 1.12fr .9fr; }
+  .site-navigation a { white-space: nowrap; }
+}
+@media (min-width: 1001px) and (max-width: 1140px) {
+  .site-header .site-news-back { max-width: 85px; line-height: 1.2; }
+}
+.site-store .feature-copy { max-width: 48%; }
+.site-store .feature-copy strong { font-size: clamp(24px, 4.4cqw, 74px); text-wrap: balance; }
+.site-store .shop-filters button { min-width: 0; }
+@media (max-width: 740px) {
+  .site-store .feature-copy strong { font-size: clamp(21px, 6cqw, 32px); margin-block: .36em; }
+  .site-store .feature-info { font-size: 11px; }
+  .site-store .feature-action { margin-top: 14px; }
+  .site-store .shop-filters { gap: 2px; padding-block: 5px; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .site-store .shop-filters button { flex-direction: column; gap: 2px; font-size: clamp(11px, 3vw, 13px); min-height: 46px; }
+  .site-store .shop-filters small { font-size: 11px; }
+  .site-store .shop-filters button:not([aria-pressed="true"]) { background: #ffffff08; }
+  .site-contracts .ct-types button { line-height: 1.2; min-height: 46px; }
+}
+.site-equipment .gear-summary > span { padding-right: 4px; }
+.site-equipment .gear-row .gear-label strong, .site-lore .entry-card { overflow-wrap: anywhere; }
+.site-map .map-panel button, .site-map .map-panel input { line-height: 1.2; }

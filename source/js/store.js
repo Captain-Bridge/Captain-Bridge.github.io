@@ -110,6 +110,12 @@ function mount(shop) {
 
   const dialog = find('.shop-dialog');
   const saveDetail = find('.detail-save');
+  // A modal makes the global language switch inaccessible until it closes.
+  const alternate = document.querySelector('.site-header .site-language')?.cloneNode(true);
+  if (alternate) {
+    alternate.className = 'detail-language';
+    saveDetail.after(alternate);
+  }
   const zoom = find('.shop-zoom');
   const viewer = find('.store-detail-visual');
   const prose = find('.store-markdown');
@@ -166,6 +172,7 @@ function mount(shop) {
     }
     current = row;
     const { item, group } = row;
+    if (alternate) alternate.hash = '#catalog/' + encodeURIComponent(item.id);
     const { visual, heading } = detailMarkup(row);
     viewer.dataset.group = group;
     viewer.classList.toggle('showroom', Boolean(item.showroom));

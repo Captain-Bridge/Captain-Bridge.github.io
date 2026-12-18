@@ -2,6 +2,40 @@
   document.documentElement.classList.add('js-enabled');
   const toggle = document.querySelector('.site-menu-toggle');
   const header = document.querySelector('.site-header');
+  const language = header?.querySelector('.site-language');
+  // Details, loadouts and the 3D viewer can change the URL without reloading.
+  // Re-read it at activation as pushState/replaceState do not fire hashchange.
+  if (language) {
+    const toEnglish = language.hreflang === 'en';
+    function pairPage() {
+      const url = new URL(location.href);
+      url.pathname = (toEnglish ? '/en' + url.pathname : url.pathname.replace(/^\/en(?=\/)/, ''))
+        .replace(/\/index\.html$/, '/');
+      const tag = url.hash.match(/^(#\/?marathon-lore\/tags\/)(.+)$/);
+      if (tag) {
+        const labels = JSON.parse(document.querySelector('#tag-links')?.textContent || '{}');
+        try {
+          const key = decodeURIComponent(tag[2]).toLowerCase();
+          if (Object.hasOwn(labels, key)) url.hash = tag[1] + encodeURIComponent(labels[key]);
+        } catch { /* Keep an unrecognized legacy fragment as given. */ }
+      }
+      if (language.dataset.terminal) url.hash = language.dataset.terminal;
+      if (url.pathname.endsWith('/flash-boosts/')) {
+        url.searchParams.delete('lang');
+        const build = new URLSearchParams(url.hash.slice(1));
+        if (build.has('lang') || !toEnglish) {
+          build.set('lang', toEnglish ? 'en' : 'cn');
+          url.hash = build.toString();
+        }
+      }
+      language.href = url.href;
+    }
+    pairPage();
+    for (const event of ['focus', 'pointerenter', 'pointerdown', 'contextmenu', 'click']) {
+      language.addEventListener(event, pairPage);
+    }
+    for (const event of ['pageshow', 'hashchange', 'popstate']) window.addEventListener(event, pairPage);
+  }
   const close = () => {
     header?.classList.remove('is-open');
     toggle?.setAttribute('aria-expanded', 'false');

@@ -1,0 +1,129 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+import { collectLoreEntries } from '../source/js/archive-data.mjs';
+import { catalogRows } from '../source/js/archive-store.mjs';
+import { equipmentDirectory } from '../source/equipment/archive-equipment.mjs';
+import { equipmentDirectory as englishDirectory } from '../public/en/equipment/archive-equipment.mjs';
+
+const dir = fileURLToPath(new URL('../public/', import.meta.url));
+const read = file => fs.readFile(path.join(dir, file), 'utf8');
+const data = async file => JSON.parse(await read(file));
+const paired = file => Promise.all([data(file), data('en/' + file)]);
+const noHan = value => assert.doesNotMatch(value, /\p{Script=Han}/u);
+
+test('every page has reversible language links, its own canonical URL and navigation in its locale', async () => {
+  const tree = new Set((await fs.readdir(dir, { recursive: true })).map(name => name.replaceAll('\\', '/')));
+  const pages = [...tree].filter(file => file.endsWith('index.html') && !file.startsWith('en/'));
+  assert.equal(pages.length, [...tree].filter(file => file.endsWith('index.html') && file.startsWith('en/')).length);
+  for (const file of pages) {
+    const page = '/' + encodeURI(file.slice(0, -10));
+    const [zh, en] = (await Promise.all([read(file), read('en/' + file)])).map(page => page.replaceAll('&#39;', "'"));
+    assert.ok(zh.includes('class="site-language" href="/en' + page + '"'), file);
+    assert.ok(en.includes('class="site-language" href="' + page + '"'), file);
+    assert.match(en, /<html lang="en"/);
+    assert.ok(en.includes('rel="canonical" href="https://marathon.uesc.top/en' + page + '"'), file);
+    for (const html of [zh, en]) {
+      assert.ok(html.includes('hreflang="zh-CN" href="https://marathon.uesc.top' + page + '"'), file);
+      assert.ok(html.includes('hreflang="en" href="https://marathon.uesc.top/en' + page + '"'), file);
+    }
+    for (const match of en.matchAll(/<a\s[^>]*?\bhref="(\/(?!\/)[^"]*)"/g)) {
+      if (match[0].includes('site-language')) continue;
+      const route = decodeURIComponent(match[1].split(/[?#]/)[0]);
+      if (!route.endsWith('/')) continue;
+      assert.ok(route.startsWith('/en/') && tree.has(route.slice(1) + 'index.html'), file + ' → ' + route);
+    }
+    if (file.startsWith('news/articles/')) {
+      assert.match(en, /lang="en" data-lang-panel="en"/);
+      assert.match(en, /hidden data-lang-panel="zh"/);
+      assert.match(en, /setLanguage\("en"\)/);
+    }
+  }
+});
+
+test('the English search index preserves every address and covers the same entries', async () => {
+  const [zh, en] = await paired('site-search.json');
+  assert.deepEqual(en.map(row => row[2]), zh.map(row => '/en' + row[2]));
+  for (const [title, group] of en) noHan(title + group);
+  for (const page of ['store', 'news', 'marathon-lore', 'Classic-marathon']) {
+    assert.match(await read('en/' + page + '/index.html'), /class="seo-static-content"/);
+  }
+});
+
+test('Codex and store documents retain their identities, images and log associations', async () => {
+  const [index, english] = await paired('marathon-lore/content/index.json');
+  for (const [i, section] of index.entries()) {
+    const zh = collectLoreEntries(await data(section.module));
+    const en = collectLoreEntries(await data(english[i].module));
+    assert.deepEqual(en.map(row => row.url), zh.map(row => row.url));
+    const docs = entry => [entry, ...(entry.logs || [])];
+    for (const [j, { entry }] of zh.entries()) {
+      const translated = docs(en[j].entry);
+      assert.equal(translated.length, docs(entry).length);
+      for (const [k, item] of docs(entry).entries()) {
+        const other = translated[k];
+        assert.equal(item.id, other.id);
+        assert.equal(item.image, other.image);
+        noHan(other.title || '');
+        if (item.bodyFile) {
+          assert.equal(other.bodyFile, '/en' + item.bodyFile);
+          noHan(await read(other.bodyFile));
+        }
+      }
+    }
+  }
+  const [zhShop, enShop] = await paired('store/content/modules/store.json');
+  const directory = shop => catalogRows(shop).map(row => [row.item.id, row.group, row.item.image]);
+  assert.deepEqual(directory(enShop), directory(zhShop));
+  for (const item of enShop.items) if (item.bodyFile) noHan(await read(item.bodyFile));
+});
+
+test('gear variants, map points, textures and contract targets remain aligned', async () => {
+  const [gear, translated] = await paired('equipment/equipment.json');
+  const zh = equipmentDirectory(gear.items);
+  const en = englishDirectory(translated.items);
+  const groups = map => [...map.values()].map(items => items.map(item => item.id));
+  for (const category of ['weapons', 'implants', 'mods']) assert.deepEqual(groups(en[category]), groups(zh[category]));
+  const [map, english] = await paired('map/atlas/zones.json');
+  const coordinates = atlas => atlas.zones.map(z => [z.slug, z.points.map(p => [p.id, p.xyz, p.kind])]);
+  assert.deepEqual(coordinates(map), coordinates(english));
+  assert.deepEqual(map.files, english.files);
+  const [contracts, localized] = await paired('contracts/data.json');
+  const list = dataset => dataset.factions.flatMap(f => ['priority', 'standard', 'target', 'vip']
+    .flatMap(type => f[type].flat()).map(c => [c.id, c.objectives.map(o => [o.track, o.count, o.zones]), c.log]));
+  assert.deepEqual(list(localized), list(contracts).map(([id, steps, log]) => [id, steps, log ? '/en' + log : log]));
+});
+
+test('English transmissions use their own timed audio and share the video files', async () => {
+  const [zh, en] = await paired('contracts/comms.json');
+  assert.deepEqual(Object.keys(en.files).sort(), Object.keys(zh.files).sort());
+  assert.deepEqual(Object.keys(en.contracts).sort(), Object.keys(zh.contracts).sort());
+  for (const [file, { size, sha256 }] of Object.entries(en.files)) {
+    if (file.endsWith('.mp4')) {
+      assert.deepEqual(en.files[file], zh.files[file]);
+      continue;
+    }
+    const bytes = await fs.readFile(path.join(dir, 'en/contracts/comms', file));
+    assert.equal(bytes.length, size);
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), sha256);
+    assert.notEqual(zh.files[file].sha256, sha256);
+  }
+  for (const scene of [...Object.values(en.intro), ...Object.values(en.contracts).flatMap(Object.values)]) {
+    assert.ok(en.files[scene.id + '.m4a']);
+    for (const [i, [start, , line]] of scene.cues.entries()) {
+      assert.ok(start >= (scene.cues[i - 1]?.[0] || 0) && start < scene.duration);
+      noHan(line);
+    }
+  }
+});
+
+test('classic terminals have English text at each original level, state and page', async () => {
+  const paths = async prefix => (await fs.readdir(path.join(dir, prefix, 'Classic-marathon'), { recursive: true }))
+    .filter(file => file.endsWith('.txt')).sort();
+  const files = await paths('');
+  assert.deepEqual(await paths('en'), files);
+  for (const file of files) noHan(await read('en/Classic-marathon/' + file));
+});

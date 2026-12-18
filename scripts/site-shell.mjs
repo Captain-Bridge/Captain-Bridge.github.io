@@ -16,7 +16,9 @@ const flashBoostRelatedRoutes = new Set([
   '/news/articles/dev-deep-dive-expedition-phase-1/',
   '/news/articles/marathon-update-1-3-0/',
 ]);
-export function applySiteShell(html, route) {
+export function applySiteShell(html, route, english = false) {
+  const compact = english ? { '互动地图': 'Maps', '装备图鉴': 'Gear', '阵营升级': 'Factions', '阵营合约': 'Contracts',
+    '远征闪刷加成': 'Boosts', '经典马拉松终端': 'Terminals', '社区内容': 'About' } : {};
   const section = route === '/' ? 'home' : route.startsWith('/marathon-lore/') ? 'lore' : route.startsWith('/news/') ? 'news' : route.startsWith('/Classic-marathon/') ? 'classic' : route.split('/')[1];
   const isNewsArticle = route.startsWith('/news/articles/');
   const isArticle = isNewsArticle || route.startsWith('/marathon-lore/entry/');
@@ -34,8 +36,9 @@ export function applySiteShell(html, route) {
 <header class="site-header${isNewsArticle ? ' site-header--news-article' : ''}">
   ${headerLink}
   <button class="site-menu-toggle" type="button" aria-label="导航" aria-expanded="false" aria-controls="site-navigation"><span>导航</span><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg></button>
-  <nav id="site-navigation" class="site-navigation" aria-label="站点导航">${links.map(({ href, nav, title, number }) => `<a href="${href}"${nav ? ` title="${title}"` : ''}${active(href) ? ` class="is-current" aria-current="${isNewsArticle ? 'location' : 'page'}"` : ''} data-number="${number}">${nav || title}</a>`).join('')}</nav>
+  <nav id="site-navigation" class="site-navigation" aria-label="站点导航">${links.map(({ href, nav, title, number }) => `<a href="${href}"${(nav || compact[title]) ? ` title="${title}"` : ''}${active(href) ? ` class="is-current" aria-current="${isNewsArticle ? 'location' : 'page'}"` : ''} data-number="${number}">${compact[title] || nav || title}</a>`).join('')}</nav>
   ${searchControl}
+  <!-- language-switch -->
 </header>`;
   const footer = `<footer class="archive-footer">
     <a class="footer-wordmark" href="/" aria-label="返回首页">MARATHON</a>

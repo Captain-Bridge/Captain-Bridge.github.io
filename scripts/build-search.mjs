@@ -3,7 +3,7 @@ import path from 'node:path';
 import { collectLoreEntries } from '../source/js/archive-data.mjs';
 
 // Only index titles with a direct destination. The client loads these records on demand.
-export async function buildSearch(publicDir) {
+export async function buildSearch(publicDir, translate) {
   const read = async file => JSON.parse(await fs.readFile(path.join(publicDir, file), 'utf8'));
   const rows = [['浏览全部百科条目', '百科', '/marathon-lore/entries/']];
   for (const category of await read('marathon-lore/content/index.json')) {
@@ -32,13 +32,25 @@ export async function buildSearch(publicDir) {
       }
     }
   }
-  for (const boost of await read('flash-boosts/boosts.json')) {
-    rows.push([boost.name.cn, '远征闪刷加成', '/flash-boosts/#boost=' + boost.slug, boost.name.en + ' ' + boost.name.tw]);
+  for (const boost of await read(translate ? '../flash-boosts/boosts.json' : 'flash-boosts/boosts.json')) {
+    rows.push([translate ? boost.name.en : boost.name.cn, '远征闪刷加成', '/flash-boosts/#boost=' + boost.slug, boost.name.en + ' ' + boost.name.tw]);
   }
   for (const item of (await read('store/content/modules/store.json')).items) {
     if (item.availability !== 'archive') {
       rows.push([item.title, '商店 · ' + item.category, '/store/#catalog/' + encodeURIComponent(item.id)]);
     }
+  }
+  if (translate) {
+    const chinese = JSON.parse(await fs.readFile(path.join(publicDir, '../site-search.json'), 'utf8'));
+    const names = new Map(chinese.map(row => [row[2], row[0]]));
+    for (const row of rows) {
+      row[1] = translate(row[1]);
+      const url = row[2].replace(/^\/en\//, '/');
+      if (!names.has(url)) throw new Error('Unpaired search link: ' + url);
+      row[2] = '/en' + url;
+      row[3] = names.get(url);
+    }
+    rows[0][0] = translate(rows[0][0]);
   }
   await fs.writeFile(path.join(publicDir, 'site-search.json'), JSON.stringify(rows));
 }

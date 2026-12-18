@@ -352,3 +352,11 @@ html:has(.shop-dialog[open]) { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .shop-feature .store-image, .store-card-media .store-image { transition: none; }
 }
+
+.detail-top .detail-language {
+  display: inline-flex; min-width: 44px; min-height: 42px; align-items: center;
+  justify-content: center; gap: 6px; margin-left: auto; padding-inline: 11px;
+  color: var(--signal); font-weight: bold; text-decoration: none; background: #0c0d10d6;
+}
+.detail-top .detail-language:hover { color: var(--print); background: var(--signal); }
+@media (max-width: 740px) { .detail-language svg { display: none; } }

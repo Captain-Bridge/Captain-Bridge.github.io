@@ -8,6 +8,7 @@ import { buildLore } from './build-lore.mjs';
 import { buildSearch } from './build-search.mjs';
 import { prerender } from './prerender.mjs';
 import { applySiteShell } from './site-shell.mjs';
+import { buildEnglish, localizePage } from './english.mjs';
 import { itemModels } from '../source/equipment/item-models.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -105,6 +106,7 @@ async function listFiles(dir, result = []) {
   }
   return result;
 }
+await buildEnglish(root);
 const files = await listFiles(publicDir);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
 const preparePage = await buildAssets(publicDir, files);
@@ -146,7 +148,10 @@ for (const file of htmlFiles) {
   });
   const relative = path.relative(publicDir, file).replaceAll(path.sep, '/');
   const route = relative === 'index.html' ? '/' : '/' + relative.replace(/index\.html$/, '');
-  html = applySiteShell(html, route);
+  const english = route.startsWith('/en/');
+  const baseRoute = english ? route.slice(3) : route;
+  html = applySiteShell(html, baseRoute, english);
+  html = localizePage(html, baseRoute, english);
   if (html.includes('data-background-video')) {
     html = html.replace('</head>', '<script src="/js/site-media.js" defer></script>\n</head>');
   }
