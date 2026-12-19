@@ -1458,8 +1458,8 @@ try {
               errors.push('Shared build did not show all six effect summaries');
             }
             await evaluate("location.hash = 'build=thermal-energizer'");
-            if (!await waitFor("document.querySelector('.boost-effect-summary small')?.textContent.includes('暴徒') && !document.querySelector('.boost-effect-summary dd')")) {
-              errors.push('Build effects did not show the shell requirement for an effect without numeric stats');
+            if (!await waitFor("document.querySelector('.boost-effect-summary > small')?.textContent.includes('暴徒') && document.querySelector('.boost-effect-summary .effect-values')?.textContent.includes('30 秒') && !document.querySelector('.boost-effect-summary > dl')")) {
+              errors.push('Missing shell requirement or extended duration cap for Thermal Energizer');
             }
             await evaluate("document.querySelector('#boost-clear').click()");
             if (!await evaluate("document.querySelector('#boost-effects').hidden && document.querySelector('#boost-effects-jump').hidden")) {

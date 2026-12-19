@@ -1,5 +1,6 @@
 import { createGlossary } from '/js/term-cards.mjs';
 import { gameTerms } from '/js/game-terms.mjs';
+import { effectValues } from '/js/effect-values.mjs';
 
 const glossary = createGlossary(gameTerms);
 const closeTerm = glossary.bind(document.getElementById('boost-workspace'));
@@ -238,6 +239,7 @@ function renderCard(boost, copy, lazy) {
         ${boostImage(boost, lazy)}
       </div>
       <p class="boost-effect">${glossary.annotate(boost.effect[lang], lang)}</p>
+      ${effectValues(boost.slug, lang, copies ? copies - 1 : undefined)}
       ${requirements.length ? `<p class="boost-requirements">${requirements.map(escape).join(' · ')}</p>` : ''}
       <div class="boost-tier-picker" role="group" aria-label="${escape(`${copy.chooseTier} · ${name}`)}">
         ${boost.stats.length === 1 ? `<span class="boost-stat-label">${escape(boost.stats[0].label[lang])}</span>` : ''}
@@ -274,6 +276,7 @@ function renderEffectSummary({ boost, copies, tier, name }, copy) {
   return `<li class="boost-effect-summary" data-tier="${tier}">
       <div class="boost-effect-heading">${boostImage(boost)}<strong>${escape(name)}</strong><span class="boost-tier">${copy.tiers[tier]}</span></div>
       <p>${glossary.annotate(boost.effect[lang], lang)}</p>
+      ${effectValues(boost.slug, lang, copies - 1)}
       ${stats.length ? `<dl>${stats.map((stat) => `<div><dt>${escape(stat.label[lang])}</dt><dd>${escape(statValue(stat, copies - 1, lang))}</dd></div>`).join('')}</dl>` : ''}
       ${requirements.length ? `<small>${requirements.map(escape).join(' · ')}</small>` : ''}
     </li>`;

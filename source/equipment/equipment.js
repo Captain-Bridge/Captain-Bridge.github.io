@@ -3,6 +3,7 @@ import { directoryRows, equipmentDirectory, implantKey, modKey, modLevel, modNam
 import { itemModels } from './item-models.mjs';
 import { createGlossary } from '/js/term-cards.mjs';
 import { equipmentTerms } from './gear-terms.mjs';
+import { effectValues } from '/js/effect-values.mjs';
 
 const byId = id => document.getElementById(id);
 const app = byId('gear-app');
@@ -274,6 +275,7 @@ function renderDetail(item, compareId) {
     <div class="gear-body">
       ${tierPicker(item)}
       <p class="gear-effect">${explain(item.effect)}</p>
+      ${effectValues(item.id, document.documentElement.lang.startsWith('en') ? 'en' : 'cn')}
       ${item.count ? `<p class="gear-quantity">${esc(item.count[0])} <strong>${esc(item.count[1])}</strong></p>` : ''}
       ${item.effectEn ? `<details class="gear-original"><summary>英文原文</summary><p class="gear-effect" lang="en">${explain(item.effectEn, 'en')}</p></details>` : ''}
       ${item.lore ? `<details><summary>补充说明</summary><p class="gear-effect">${explain(item.lore)}</p></details>` : ''}

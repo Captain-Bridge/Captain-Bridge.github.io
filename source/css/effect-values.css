@@ -1,0 +1,12 @@
+.effect-values {
+  margin-block: 10px; padding: 10px 12px; border-inline-start: 2px solid var(--acid);
+  background: color-mix(in srgb, var(--acid) 5%, transparent); font-size: 13px; line-height: 1.5;
+}
+.effect-values strong { color: var(--acid); font-size: 12px; letter-spacing: .06em; }
+.effect-values dl { display: grid; gap: 3px; margin: 5px 0 0; }
+.effect-values dl > div { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 0 8px; }
+.effect-values dt { color: var(--soft); }
+.effect-values dd { margin: 0; font-weight: bold; font-variant-numeric: tabular-nums; }
+.effect-values small { display: block; margin-top: 6px; color: var(--soft); font-size: 12px; }
+.effect-values small.mismatch { color: #ffc489; }
+.boost-effect-summary .effect-values { padding: 6px 8px; margin-bottom: 0; }
