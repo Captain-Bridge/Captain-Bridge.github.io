@@ -87,16 +87,16 @@
 }
 #ct-header .ct-crest { position: absolute; z-index: -1; top: 20%; right: 3%; width: 23%; height: 68%; opacity: .12; background: var(--faction) }
 @media(min-width:1180px) {
-  #ct-header { padding-right: 30% }
-  #ct-header::before {
+  #ct-header:not(:has(.ct-art)) { padding-right: 30% }
+  #ct-header:not(:has(.ct-art))::before {
     content: ""; position: absolute; z-index: -2; inset: 0 0 0 73%; background-color: var(--faction);
     background-image: radial-gradient(#10111770 .7px,transparent 1px); background-size: 5px 5px;
   }
-  #ct-header::after {
+  #ct-header:not(:has(.ct-art))::after {
     content: ""; position: absolute; bottom: 14px; right: 15px; width: 7%; height: 13px;
     background: repeating-linear-gradient(90deg,#0e1014 0 2px,transparent 2px 4px,#0e1014 4px 5px,transparent 5px 8px);
   }
-  #ct-header .ct-crest { background: var(--print); opacity: 1; width: 18%; right: 4.5%; top: 21%; height: 58% }
+  #ct-header:not(:has(.ct-art)) .ct-crest { background: var(--print); opacity: 1; width: 18%; right: 4.5%; top: 21%; height: 58% }
 }
 .ct-line { font-size: 13px; gap: 12px; color: var(--faction); flex-wrap: wrap }
 .ct-line span { border: 1px solid currentColor; padding: 0 5px; font-size: 12px }
@@ -116,6 +116,14 @@
 .ct-story h3::after {
   content: ""; width: 32px; height: 9px;
   background: repeating-linear-gradient(-60deg,currentColor 0 2px,transparent 2px 5px);
+}
+@media (min-width: 1080px) {
+  #ct-header:has(.ct-art) {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+    grid-template-rows: repeat(5, auto) 1fr; column-gap: clamp(18px, 2vw, 32px);
+  }
+  #ct-header:has(.ct-art) .ct-crest { right: 56%; width: 18%; opacity: .08 }
+  .ct-story:has(.ct-art) { grid-area: 1 / 2 / -1 / 3; margin: 0; background: #0c092380 }
 }
 .ct-archive { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 5px; font-size: 13px; color: var(--faint) }
 .ct-replays { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px }
@@ -260,10 +268,12 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
 .ct-layers span, .ct-layers select { color: var(--faint); margin-left: auto }
 .ct-layers select { color-scheme: dark; max-width: 100%; border: 1px solid var(--edge); padding: 5px; background: #18221a }
 .ct-layers button, .ct-zoom button { font-weight: 650; padding: 6px 9px; background: #263129 }
-.ct button.ct-camera { position: relative; display: block; width: 100%; cursor: zoom-in }
+.ct button.ct-camera, .ct button.ct-art { position: relative; display: block; width: 100%; cursor: zoom-in }
+.ct button.ct-art { margin: 8px 0 10px }
+.ct-art:not(:hover, :focus-visible) .ct-expand { visibility: hidden }
 .ct-frame { position: relative; display: block; aspect-ratio: 1.52; background: #0c120e }
 .ct-frame img { display: block; width: 100%; height: 100%; object-fit: contain }
-.ct-frame:not(.ct-unmarked)::after {
+.ct-frame:not(.ct-unmarked, .ct-art-frame)::after {
   --bar: linear-gradient(#d1ff35 0 0);
   content: ''; position: absolute; inset: 0; margin: auto; width: 14%; aspect-ratio: 1;
   filter: drop-shadow(0 1px 1px #000) drop-shadow(0 0 1px #0009);
@@ -289,6 +299,8 @@ body:has(.ct-player[open], .ct-enlarged[open]) { overflow: hidden }
 .ct-enlarged [data-magnify] { margin-left: auto }
 .ct-enlarged button:last-child { flex: none; width: 34px; height: 40px; font: 28px/1 var(--mono) }
 .ct-viewport { width: 100%; aspect-ratio: 1.52; overflow: auto; cursor: zoom-in; overscroll-behavior: contain }
+.ct-art-view { width: min(944px, 98vw, calc((98dvh - 50px) * 944 / 340)) }
+.ct-art-view .ct-viewport, .ct-art-frame { aspect-ratio: 944 / 340 }
 .ct-viewport.ct-magnified { cursor: zoom-out }
 .ct-magnified .ct-frame { width: 200% }
 .ct-map { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1.52; background: #0c120e }

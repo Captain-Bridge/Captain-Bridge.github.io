@@ -1,4 +1,4 @@
-import { showLocations } from './positions.js';
+import { enlarge, showLocations } from './positions.js';
 import { closeComms, commsButtons, commsFor, loadComms, openComms } from './comms.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -104,11 +104,21 @@ function drawHeader(group) {
     <p>${escape(c.description)}</p>
     <section class="ct-story" aria-labelledby="ct-story-title">
       <h3 id="ct-story-title">合约剧情</h3>
+      ${c.storyImage ? `<button class="ct-art" aria-label="放大图片预览" aria-haspopup="dialog">
+        <span class="ct-frame ct-art-frame"><img src="${escape(c.storyImage)}" width="944" height="340"
+          alt="${escape(c.name)}" decoding="async"></span>
+        <span class="ct-expand" aria-hidden="true">放大图片</span>
+      </button>` : ''}
       <p>${escape(c.brief)}</p>
     </section>
     <div class="ct-archive"><a href="${faction.contact}">阵营代理 · ${escape(faction.agent)} ↗</a>
       ${c.log ? `<a href="${c.log}">合约日志 ↗</a>` : ''}</div>
     ${commsButtons(commsFor(data, faction, c))}`;
+  const art = $('.ct-art');
+  if (art) {
+    art.querySelector('img').onerror = () => art.remove();
+    art.onclick = () => enlarge($('#ct-header'), art);
+  }
 }
 function drawRewards() {
   const c = current;

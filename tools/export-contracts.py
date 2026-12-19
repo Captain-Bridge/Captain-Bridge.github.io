@@ -265,10 +265,16 @@ def main():
     parser.add_argument("snapshot", type=Path)
     parser.add_argument("--output", type=Path, default=SOURCE / "contracts")
     parser.add_argument("--catalog-only", action="store_true")
+    parser.add_argument("--list-art", action="store_true", help="列出离线快照中尚未提取的剧情配图资源标签")
     parser.add_argument("--english-variants", type=Path, help="导出按合约编号区分的英文剧情与任务描述")
     args = parser.parse_args()
     reader = Contracts(args.snapshot)
     dataset = reader.export()
+    if args.list_art or not args.catalog_only:
+        from contract_art import export_art
+        export_art(reader, dataset, args.snapshot, None if args.list_art else args.output)
+        if args.list_art:
+            return
     if args.english_variants:
         variants = reader.english_variants()
         args.english_variants.write_text(json.dumps(variants, ensure_ascii=False, indent=2, sort_keys=True) + "\n",

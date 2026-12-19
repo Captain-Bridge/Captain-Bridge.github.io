@@ -22,14 +22,15 @@ const unique = (xs) => [...new Set(xs)];
 const fixed = new Set(['interaction', 'object', 'facility', 'delivery', 'exit']);
 const layerKey = l => l.title || l.type;
 
-function enlarge(root, button) {
+export function enlarge(root, button) {
+  const story = button.matches('.ct-art');
   const dialog = document.createElement('dialog');
-  dialog.className = 'ct-enlarged';
-  dialog.setAttribute('aria-label', '放大查看近景');
+  dialog.className = story ? 'ct-enlarged ct-art-view' : 'ct-enlarged';
+  dialog.setAttribute('aria-label', story ? '放大图片预览' : '放大查看近景');
   dialog.innerHTML = `<div class="ct-filmbar"><strong></strong>
     <button aria-label="两倍放大" aria-pressed="false" data-magnify>2×</button>
-    <button aria-pressed="true" data-reticle>显示标记</button>
-    <button aria-label="关闭近景" data-dismiss autofocus>×</button></div>
+    ${story ? '' : '<button aria-pressed="true" data-reticle>显示标记</button>'}
+    <button aria-label="${story ? '关闭图片' : '关闭近景'}" data-dismiss autofocus>×</button></div>
     <div class="ct-viewport"></div>`;
   const viewport = dialog.querySelector('.ct-viewport');
   const frame = button.querySelector('.ct-frame').cloneNode(true);

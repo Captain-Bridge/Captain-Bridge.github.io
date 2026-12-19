@@ -115,6 +115,7 @@ test('contract stories match the in-game story panel, including rank-specific En
   for (const c of contracts) {
     assert.ok(c.brief.trim() && english.get(c.id)?.brief.trim(), c.id);
     assert.notEqual(c.brief, c.description, c.id);
+    assert.equal(english.get(c.id).storyImage, c.storyImage, c.id);
   }
   const sample = contract('EFD844CD');
   assert.equal(sample.name, '宇宙语言[2/5]');
@@ -124,6 +125,31 @@ test('contract stories match the in-game story panel, including rank-specific En
   assert.match(english.get('FE9983A3').brief, /Including on Tau Ceti IV\.$/);
   assert.match(english.get('C6A81DEC').description, /^Skilled Runners can defeat hostiles/);
   assert.match(english.get('14DA7793').description, /^Skilled Runners can eliminate hostiles/);
+});
+
+test('contract banners use the game texture shared by each display slot, without placeholders', async () => {
+  const files = new Set();
+  for (const kind of kinds) {
+    for (const c of factions.flatMap(f => f[kind].flat())) {
+      if (kind === 'standard') {
+        assert.equal(c.storyImage, undefined, c.id);
+        continue;
+      }
+      assert.match(c.storyImage, /^\/contracts\/story-art\/[0-9A-F]{8}\.webp$/, c.id);
+      files.add(c.storyImage);
+    }
+  }
+  assert.equal(contract('EFD844CD').storyImage, '/contracts/story-art/80ACC15F.webp');
+  assert.equal(contract('52C2AC51').storyImage, contract('ACDE84FA').storyImage);
+  assert.equal(contract('010FBCDF').storyImage, '/contracts/story-art/80ACC17B.webp');
+  assert.equal(files.size, 94);
+  for (const file of files) {
+    const image = await fs.readFile(path('public' + file));
+    assert.equal(image.toString('ascii', 8, 16), 'WEBPVP8L', file);
+    const size = image.readUInt32LE(21);
+    assert.equal(1 + (size & 0x3fff), 944, file);
+    assert.equal(1 + ((size >>> 14) & 0x3fff), 340, file);
+  }
 });
 
 test('descriptions, game reward overrides, known reputation and XP availability are preserved', async () => {

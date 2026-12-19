@@ -841,6 +841,7 @@ try {
         }
         if (ready && name === 'contracts') {
           if (requests.some(url => url.includes('/contracts/views/'))) errors.push('Eager contract close-up');
+          if (new Set(requests.filter(url => url.includes('/contracts/story-art/'))).size > 1) errors.push('Eager contract banners');
           if (requests.some(url => /\/contracts\/comms\/.*\.(mp4|m4a)/.test(url))) errors.push('Eager contract media');
           const issue = await evaluate(`(async () => {
             const el = selector => document.querySelector(selector);
@@ -888,7 +889,7 @@ try {
             q.dispatchEvent(new Event('input'));
             click('[data-type=standard]');
             click('.ct-levels button:last-child');
-            if (el('.ct-heading h2').textContent !== '纳米指数III' ||
+            if (el('.ct-heading h2').textContent !== '纳米指数III' || el('.ct-art') ||
                 !el('#ct-rewards').textContent.includes('随机豪华护盾植入物') ||
                 !el('.ct-links a').href.includes('/map/outpost/')) return 'Wrong standard contract tier';
             q.value = '伟大循环不可或缺';
@@ -898,6 +899,21 @@ try {
             if (location.hash !== '#EFD844CD' || !story?.offsetHeight || !story.innerText.includes('带着目的去杀戮') ||
                 !el('#ct-header').innerText.includes('合约剧情') || !el('#ct-header').innerText.includes('使用终结技'))
               return 'Contract story search, visibility or description failed';
+            const banner = el('.ct-story .ct-art img');
+            await banner.decode();
+            if (!banner.src.includes('/contracts/story-art/80ACC15F.webp') || !banner.offsetWidth ||
+                banner.naturalWidth !== 944 || banner.naturalHeight !== 340 ||
+                banner.getBoundingClientRect().bottom > story.getBoundingClientRect().top) return 'Wrong story banner';
+            click('.ct-art');
+            const preview = el('.ct-art-view[open]');
+            if (preview?.querySelector('img')?.src !== banner.src || preview.querySelector('[data-reticle]'))
+              return 'Wrong story preview';
+            click('.ct-art-view [data-magnify]');
+            if (!preview.querySelector('.ct-magnified')) return 'Story zoom failed';
+            click('.ct-art-view [data-dismiss]');
+            if (preview.open) return 'Story preview still open';
+            banner.dispatchEvent(new Event('error'));
+            if (el('.ct-art') || !story.offsetHeight) return 'Missing banner hid story';
             q.value = '火焰测试';
             q.dispatchEvent(new Event('input'));
             click('.ct-rows a');
