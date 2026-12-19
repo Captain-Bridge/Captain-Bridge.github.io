@@ -13,6 +13,7 @@ const pageData = {
   '/factions/factions.js': ['/factions/data.json'],
   '/flash-boosts/flash-boosts.js': ['/flash-boosts/boosts.json'],
   '/map/atlas/atlas.js': ['/map/atlas/zones.json', '/map/atlas/surfaces.json'],
+  '/map/intros/archive.mjs': ['/map/atlas/intros.json'],
 };
 
 // Keep the short cache keys, but verify downloads against the full digest
@@ -31,7 +32,30 @@ export async function writeAtlasIndex(dir, atlas) {
   const folder = path.join(dir, 'map/atlas');
   const files = await fingerprints(folder, /\.(?:bin|gz|webp)$/);
   const assets = Object.fromEntries(Object.entries(files).map(([name, file]) => [name, file.sha256.slice(0, 12)]));
-  await fs.writeFile(path.join(folder, 'zones.json'), JSON.stringify({ ...atlas, assets, files }));
+  // Only index a view from the same scene and placement. Day and night share IDs.
+  const zones = await Promise.all(atlas.zones.map(async zone => {
+    const views = new Map();
+    for (const section of ['contracts', 'map']) {
+      const base = `/${section}/views/${zone.slug}`;
+      const names = await fs.readdir(path.join(dir, base)).catch(error => {
+        if (error.code === 'ENOENT') return [];
+        throw error;
+      });
+      for (const name of names) {
+        const id = /^[mpn]-(.+)\.webp$/.exec(name)?.[1];
+        if (!id) continue;
+        if (views.has(id)) throw new Error(`Duplicate view for ${zone.slug}/${id}`);
+        views.set(id, base + '/' + name);
+      }
+    }
+    const points = zone.points.map(point => {
+      const view = views.get(point.id);
+      if (!view) throw new Error(`Missing view for ${zone.slug}/${point.id}`);
+      return { ...point, view };
+    });
+    return { ...zone, points };
+  }));
+  await fs.writeFile(path.join(folder, 'zones.json'), JSON.stringify({ ...atlas, zones, assets, files }));
 }
 
 export async function writeCommsIndex(dir, videos = dir) {
@@ -56,7 +80,7 @@ export async function buildAssets(dir, files) {
   const lazyData = {
     '/js/site-ui.js': ['/site-search.json'],
     '/js/archive-app.js': paths.filter(url => /^\/marathon-lore\/content\/(modules\/.*|tag-index)\.json$/.test(url)),
-    '/map/atlas/atlas.js': ['/contracts/data.json', '/map/atlas/mesh-worker.js'],
+    '/map/atlas/atlas.js': ['/contracts/data.json', '/map/atlas/mesh-worker.js', '/map/atlas/intros.json'],
   };
   const initialData = { ...pageData };
   for (const table of [initialData, lazyData]) {

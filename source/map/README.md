@@ -11,6 +11,30 @@
 | 低温档案室 | marathon_deck_001 | 80B2A6F9 | 7 | 355 |
 | 间域 | sanctuary | 80AACDFA | 6 | 17 |
 
+## 点位近景
+
+选择点位后，详情卡片按需读取一张 912 × 600 的 WebP，点击可放大。按地图和原始放置记录精确匹配，其中 1,237 条复用合约攻略图，1,458 条由地图导出。日夜场景分开匹配。1,648 张带目标模型并支持开关准星，1,034 张展示点位环境，13 张仅有附近可站立位置的参考视角。后两类不画目标标记。
+
+准备[合约近景的离线场景、材质与导航数据](../contracts/README.md)，用 `python -B tools/render-contract-views.py artifacts/contracts --atlas --list-files` 列出所需模型缓冲，补齐到 `artifacts/contracts/views/files/` 后运行 `python -B tools/render-contract-views.py artifacts/contracts --atlas`。默认输出到 `source/map/views/`。`scripts/build-assets.mjs` 在构建时检查每个点位的图片是否唯一并写入发布目录的 `zones.json`。
+
+## 开局通讯
+
+`tools/export-run-intros.py` 从四个场景的 `solo_player_vo_exp.es` 核对六个播放事件。通用事件内的 32 组地图条件及 5 组挑战条件分别归类。共 294 组，其中通用 83 组、挑战 5 组、外围 55 组、恐怖沼泽 53 组、夜间 33 组、前哨 37 组、低温档案室 28 组。间域训练、团队死斗报时和合约联络另有触发事件，不计入普通疾行开场。
+
+按 `AA35` 随机选项、`AA38` 顺序片段、`AA3F` 语音引用解析。通用事件中有一组连播两段，外围和沼泽各有一组信号覆盖，开头之后从四句中选择一句。八段插话缺少可靠的角色归属。所有候选项合计 303 个简中音源，同一索引配对简中与英文字幕。该清单不代表每条语音都会在当前轮换中播出。
+
+使用同版 `voice`、`voice2` 和 `geo` 的合约快照，运行 `python -B tools/export-run-intros.py artifacts/contracts --list-clips`。从 `sr_audio_01d6_cs` 离线副本导出所列音源到 `artifacts/contracts/intro/files/<标签>.bin`。准备 FFmpeg 和 vgmstream-cli，再运行以下命令。
+
+```powershell
+python -B tools/export-run-intros.py artifacts/contracts --decoder artifacts/contracts/vgm/vgmstream-cli.exe
+```
+
+台词文本和音源索引保存在 `artifacts/contracts/intro/`。网页按需加载 `atlas/intros.json`，点击对应台词时才读取 `atlas/intro/` 内的语音。
+
+地图的「开局通讯」可以进入[完整语音库](/map/intros/)。独立页面支持按分类、台词、三位序号或音源标签查找，按八位标签分享定位链接，收听时可切换中英对照。连续两段的通讯自动衔接。信号覆盖保留全部候选回复，可以分别试听。「连续播放」会依序播放筛选结果中的全部音源，包括每个候选分支。
+
+已有仓库内的音频和字幕时，运行 `python -B tools/package-run-intros.py` 即可生成离线版。`artifacts/contracts/intro/开局通讯.html` 可单独打开。`开局通讯.zip` 解压后包含相同播放器、按分类命名的原声、中英台词和 M3U8 播放列表。离线版本复用网站的界面和 M4A 文件，不再转码，打包产物不进入发布站点。
+
 ## 数据口径
 
 - `atlas/zones.json` 的 `source` 记录原表和记录号，或场景对象表和记录的字节偏移。沼泽日夜共用的相同来源只计一次。共 1,929 条独立来源，含 33 个主地标、75 个区域位置、13 个保险库区域位置、27 间上锁房间、104 个撤离候选位置、296 个设施、585 个物资、633 个合约与活动、15 个敌人和 148 个危险物候选位置。按视图相加为 2,695 条。
@@ -102,4 +126,4 @@ npm.cmd run check:browser
 
 新构建需复查地标数量、表结构、实例类型、地形包围盒、远景过滤列表与日夜分组，更新游戏版本和测试基准。
 
-发布时仅复制 `index.html` 和 `atlas/`。早期平面图、标注 JSON 和旧版脚本留在源码中供核对。
+发布时仅复制 `index.html`、`atlas/`、`intros/` 和 `views/`。早期平面图、标注 JSON 和旧版脚本留在源码中供核对。

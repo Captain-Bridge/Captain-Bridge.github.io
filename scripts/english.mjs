@@ -95,7 +95,7 @@ export async function buildEnglish(root) {
     await write(path.join(output, file), compileScript(file, raw));
   }
   for (const folder of ['', 'about', 'equipment', 'news', 'marathon-lore', 'factions',
-    'contracts', 'store', 'flash-boosts', 'Classic-marathon', 'map']) {
+    'contracts', 'store', 'flash-boosts', 'Classic-marathon', 'map', 'map/intros']) {
     await write(path.join(output, folder, 'index.html'), await read(path.join(source, folder, 'index.html')));
   }
   const index = await json(path.join(source, 'marathon-lore/content/index.json'));

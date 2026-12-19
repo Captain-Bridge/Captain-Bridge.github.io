@@ -78,6 +78,7 @@ const routes = [
   ['flash-boosts', '/flash-boosts/', '.boost-card'],
   ['equipment', '/equipment/', '.gear-row'],
   ['atlas', '/map/', '.map-plane[data-renderer]'],
+  ['intros', '/map/intros/?group=perimeter#80BACAB4', '.tx-line[aria-current]'],
   ['factions', '/factions/', '.fac-node[aria-pressed="true"]'],
   ['contracts', '/contracts/', '.ct-step[aria-pressed="true"]'],
   ['store', '/store/', '.store-card'],
@@ -551,6 +552,33 @@ try {
             }
           }
         }
+        if (ready && name === 'intros') {
+          const player = await evaluate(`(() => {
+            const el = selector => document.querySelector(selector);
+            const count = selector => document.querySelectorAll(selector).length;
+            if (count('.tx-line') !== 59 || el('.tx-line[aria-current]').dataset.clip !== '80BACAB4')
+              return 'Missing run intro or wrong selected clip';
+            if (el('audio').currentSrc || performance.getEntriesByType('resource').some(r => r.name.includes('.m4a')))
+              return 'Audio loaded before playback';
+            el('.tx-bilingual').click();
+            const category = el('.tx-tools select');
+            category.value = 'all';
+            category.dispatchEvent(new Event('change'));
+            if (count('.tx-line') !== 303) return 'Missing intro recordings';
+            category.value = 'override';
+            category.dispatchEvent(new Event('change'));
+            if (count('.tx-signal') !== 8 || !el('.tx-alt').offsetWidth) return 'Missing alternate lines or translation';
+            const query = el('.tx-tools input[type=search]');
+            query.value = 'candles';
+            query.dispatchEvent(new Event('input'));
+            if (count('.tx-line') !== 5 || !el('.tx-line').innerText.includes('异常信号覆盖'))
+              return 'Voice search lost signal context';
+            query.value = 'no such transmission';
+            query.dispatchEvent(new Event('input'));
+            if (count('.tx-line') || !el('.tx-toggle').disabled) return 'Empty result can still play';
+          })()`);
+          if (player) errors.push(player);
+        }
         if (ready && name === 'atlas') {
           const overview = await evaluate(`(async () => {
             const el = selector => document.querySelector(selector);
@@ -565,6 +593,22 @@ try {
               await new Promise(done=>setTimeout(done,65));
             await tick();
             const files=performance.getEntriesByType('resource').map(r=>r.name);
+            if (files.some(name => name.includes('/views/') || name.includes('/atlas/intro')))
+              return 'Point images or dialogue downloaded before selection';
+            el('.intro-toggle').click();
+            try {
+              for (let i=0; i<100 && !el('.intro-list article'); i++) await tick();
+              const group = el('.intro-tools select');
+              if (group.value !== 'perimeter' || count('.intro-list article') !== 55)
+                return 'Missing current map voice lines for ' + group.value + ' / ' + el('.intro-count').textContent;
+              group.value = 'override';
+              group.dispatchEvent(new Event('change'));
+              if (count('.intro-list section button') !== 8) return 'Missing alternate voices';
+              const library = el('.intro-browser footer a');
+              if (library?.pathname !== '/map/intros/' || library.search !== '?group=override') return 'Lost audio library filter';
+            } finally {
+              el('.intro-browser').close();
+            }
             if (!el('.model-texture[aria-pressed=true]') || el('.map-plane canvas').hidden ||
               !files.some(name=>name.includes('.paint.webp')) || !files.some(name=>name.includes('.land.webp')))
               return 'Default 3D overview is missing game materials';
@@ -581,6 +625,13 @@ try {
             await tick();
             if (el('.point-card').hidden || !el('.point-card h2').textContent.includes('目标锁定装置') ||
                 !location.search.includes('site=')) return 'Incorrect 3D details or share URL';
+            const preview = el('.site-preview img');
+            await preview.decode();
+            if (preview.naturalWidth !== 912 || !preview.src.includes(new URLSearchParams(location.search).get('site')))
+              return 'Wrong location preview';
+            el('.site-preview').click();
+            if (el('.site-viewer[open] img')?.src !== preview.src) return 'Wrong enlarged location';
+            el('.site-viewer').close();
             el('#pin-found').click();
             if(!el('.model-sites .visited[aria-current]')) return 'Unable to record explored points';
             el('#pin-hide-found').click();

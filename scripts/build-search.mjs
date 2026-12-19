@@ -17,6 +17,7 @@ export async function buildSearch(publicDir, translate) {
   for (const zone of (await read('map/atlas/zones.json')).zones) {
     rows.push([zone.name, '互动地图', `/map/${zone.slug}/`, zone.en]);
   }
+  rows.push([translate ? 'ONI · Run intros' : 'ONI · 疾行开局通讯', '互动地图', '/map/intros/', '开场语音 台词 广播 异常信号']);
   for (const item of (await read('equipment/equipment.json')).items) {
     rows.push([item.name, `装备图鉴 · ${item.tier}`, '/equipment/#' + item.id, item.en]);
   }

@@ -3,6 +3,7 @@ import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
+import { filterIntros, introGroups } from '../source/map/intros/catalog.mjs';
 
 const read = (path) => readFile(new URL('../' + path, import.meta.url));
 const atlas = 'public/map/atlas/';
@@ -68,14 +69,76 @@ test('all game POI entries and the six map views are reachable', async () => {
   const [, day, night] = zones;
   assert.equal(day.scene, night.scene);
   assert.notEqual(day.nav, night.nav);
-  assert.deepEqual(
-    day.points.filter((p) => p.kind === 'poi'),
-    night.points.filter((p) => p.kind === 'poi')
-  );
+  // The landmarks share placement data, but the two scenes have separate cameras and lighting.
+  const landmarks = zone => zone.points.filter(p => p.kind === 'poi').map(({ view, ...p }) => p);
+  assert.deepEqual(landmarks(day), landmarks(night));
   assert.equal(day.points.filter((p) => p.name === '网络信号塔').length, 0);
   assert.equal(night.points.filter((p) => p.name === '网络信号塔').length, 7);
   assert.ok(zones[0].points.some((p) => p.name === '储水库仓库' && p.kind === 'lock'));
   assert.equal(new Set(zones[4].points.filter((p) => p.kind === 'vault').map((p) => p.name)).size, 7);
+});
+
+test('each atlas marker uses its own scene and placement, without copying contract views', async () => {
+  const counts = { m: 0, p: 0, n: 0, reused: 0 };
+  for (const {slug, points} of zones) {
+    const folder = section => new URL(`../public/${section}/views/${slug}/`, import.meta.url);
+    const files = new Set(await readdir(folder('map')));
+    const shared = new Set(slug === 'limbo' ? [] : await readdir(folder('contracts')));
+    for (const p of points) {
+      const [file] = p.view.split('/').slice(-1);
+      assert.ok('mpn'.includes(file[0]));
+      assert.equal(file.slice(1), '-' + p.id + '.webp');
+      const common = shared.has(file);
+      assert.equal(p.view, `/${common ? 'contracts' : 'map'}/views/${slug}/${file}`);
+      if (common) counts.reused++;
+      else assert.ok(files.delete(file), p.view);
+      counts[file[0]]++;
+    }
+    assert.equal(files.size, 0, slug);
+  }
+  assert.deepEqual(counts, { m: 1648, p: 1034, n: 13, reused: 1237 });
+});
+
+test('entry dialogue keeps ordered lines, alternate signals and both subtitle tracks', async () => {
+  const entries = JSON.parse(await read(atlas + 'intros.json'));
+  assert.equal(entries.length, 294);
+  assert.equal(entries.filter(r => r.group === 'challenge').length, 5);
+  assert.equal(entries.filter(r => r.lines.length === 2).length, 1);
+  const overrides = entries.filter(r => r.override);
+  assert.deepEqual(overrides.map(r => r.group), ['perimeter', 'dire-marsh']);
+  for (const row of overrides) {
+    assert.equal(row.lines[0].zh, '异常信号覆盖…');
+    assert.equal(row.override.length, 4);
+  }
+  const lines = entries.flatMap(r => [...r.lines, ...(r.override || [])]);
+  assert.equal(lines.length, 303);
+  assert.equal(new Set(lines.map(l => l.clip)).size, lines.length);
+  assert.ok(lines.every(l => l.zh.trim() && l.en.trim() && /^[0-9A-F]{8}$/.test(l.clip)));
+  assert.deepEqual((await readdir(new URL('../public/map/atlas/intro/', import.meta.url))).sort(),
+    lines.map(l => l.clip + '.m4a').sort());
+});
+
+test('the standalone intro player shares both subtitle languages and preserves the full event when searching', async () => {
+  const entries = JSON.parse(await read(atlas + 'intros.json'));
+  const keys = Object.keys(introGroups(false));
+  assert.deepEqual(keys, Object.keys(introGroups(true)));
+  assert.deepEqual(keys.map(key => filterIntros(entries, key, '').length), [294, 83, 5, 55, 53, 33, 37, 28, 2]);
+  for (const term of ['80bacab4', '蜡烛噼啪', 'candles SPIT']) {
+    const result = filterIntros(entries, 'override', term);
+    assert.equal(result.length, 1);
+    assert.equal(result[0].lines[0].zh, '异常信号覆盖…');
+    assert.equal(result[0].override.length, 4);
+    assert.equal(filterIntros(entries, 'dire-marsh-night', term).length, 0);
+  }
+  const [pair] = filterIntros(entries, 'common', 'their final moments');
+  assert.deepEqual(pair.lines.map(part => part.clip), ['80BAC866', '80BAC8AF']);
+  for (const folder of ['public/', 'public/en/']) {
+    const page = String(await read(folder + 'map/intros/index.html'));
+    const version = page.match(/\/map\/intros\/archive\.mjs\?v=(\w+)/)[1];
+    assert.ok(page.includes('/map/atlas/intros.json?v=' + version));
+    assert.ok(page.includes(folder === 'public/' ? '疾行开局通讯' : 'Run intros'));
+    assert.doesNotMatch(page, /\.m4a|data:audio/);
+  }
 });
 
 test('every landmark has an isolated volume containing its own marker', () => {

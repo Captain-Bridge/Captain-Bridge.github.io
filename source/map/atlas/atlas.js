@@ -6,6 +6,7 @@ import { landmarkRegion } from './regions.js';
 import { Camera, project, unproject } from './camera.js';
 import { renderer, fetchMesh, loadSurface } from './terrain.js';
 import { createDelivery } from '/js/asset-delivery.js';
+import { createLocationPreview, setupIntros } from '/map/atlas/field-guide.mjs';
 
 const $ = (s) => document.querySelector(s);
 const el = (tag, text, cls) => {
@@ -49,6 +50,7 @@ const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
 const degrees = Math.PI / 180;
 const signed = (n) => (n > 0 ? '+' + n : String(n));
 const version = new URL(import.meta.url).search;
+const locationPreview = createLocationPreview(card);
 const delivery = createDelivery();
 let assetVersions, assetFiles;
 const assetQuery = name => assetVersions?.[name] ? '?v=' + assetVersions[name] : version;
@@ -875,6 +877,7 @@ function drawer(open) {
 function show(point, focus = false, link = true) {
   selected = point;
   card.hidden = !point;
+  locationPreview(point, point && (simple ? pointLabels.get(point) : point.name));
   $('.region-info').setAttribute('aria-expanded', !!point && region?.point === point);
   if (link && !simple) urlPoint(point?.id);
   if (simple) layers.select(point);
@@ -1112,6 +1115,7 @@ async function openZone() {
         const pin = {
           id: contractSite, kind: 'mission', name: point.device || '当前合约', en: 'Contract',
           source: contractSite, xyz: point.xyz, near: point.near, text: point.name,
+          view: point.view && '/contracts/views/' + zone.slug + '/' + point.view,
         };
         zone = { ...zone, points: [...zone.points, pin] };
       }
@@ -1564,6 +1568,7 @@ plane.addEventListener('keydown', (e) => {
   }
 });
 document.addEventListener('keydown', (e) => {
+  if ($('dialog[open]')) return;
   if (
     e.code === 'KeyH' &&
     ready &&
@@ -1571,7 +1576,6 @@ document.addEventListener('keydown', (e) => {
     !e.altKey &&
     !e.metaKey &&
     !e.repeat &&
-    !$('dialog').open &&
     !e.target.closest?.('input,textarea,select,[contenteditable]')
   ) {
     togglePins();
@@ -1583,12 +1587,11 @@ document.addEventListener('keydown', (e) => {
     !e.altKey &&
     !e.metaKey &&
     !e.repeat &&
-    !$('dialog').open &&
     !e.target.closest?.('input,textarea,select') &&
     ['[', ']'].includes(e.key)
   )
     stepRegion(e.key === ']' ? 1 : -1);
-  if (e.key !== 'Escape' || $('dialog').open || !zone) return;
+  if (e.key !== 'Escape' || !zone) return;
   if (planner.active) {
     if ($('.atlas').classList.contains('route-settings')) planner.hideSettings();
     else exitRoutes();
@@ -1644,6 +1647,7 @@ $('.open-list').onclick = () => drawer($('.open-list').getAttribute('aria-expand
 $('.close-list').onclick = () => drawer(false);
 $('.atlas-map').addEventListener('pointerdown', () => drawer(false), true);
 $('.atlas-help').onclick = () => $('.atlas-guide').showModal();
+setupIntros(() => zone?.slug, version);
 $('.close-card').onclick = () => show(null);
 $('.point-focus').onclick = () => (simple ? model.focus(selected.id) : focusPoint(selected));
 $('#pin-near').onclick = () => {

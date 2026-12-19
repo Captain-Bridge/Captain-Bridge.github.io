@@ -76,7 +76,7 @@ await fs.cp(sourceDir, publicDir, {
     if (SOURCE_ONLY_PATHS.has(relative)) return false;
     if (relative.startsWith('store/content/docs/') && name.endsWith('.md') && !storeDocs.has('/' + relative)) return false;
     // Retain the old 2D sources for comparison without shipping the old tiles or scripts.
-    if (relative.startsWith('map/') && !/^map\/(?:index\.html$|atlas(?:\/|$))/.test(relative)) return false;
+    if (relative.startsWith('map/') && !/^map\/(?:index\.html$|(?:atlas|intros|views)(?:\/|$))/.test(relative)) return false;
     // Only publish cost and reward thumbnails used by the current upgrade tree.
     if (/^factions\/(data|rewards)\//.test(relative) && !factionArt.has('/' + relative)) return false;
     if (/^((marathon-lore|store)\/content\/docs|item-models|cosmetics)\/.*\.webp$/i.test(relative) && !archiveArt.has('/' + relative)) return false;
