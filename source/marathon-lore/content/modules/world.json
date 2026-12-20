@@ -912,10 +912,10 @@
               "title": "超越计划",
               "count": "已完成",
               "icon": "badge",
-              "iconImage": "/item-models/9E3A6378-small.webp",
+              "iconImage": "/item-models/BC6C83E6-small.webp",
               "summary": "携带超越计划撤离。",
               "bodyFile": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond.md",
-              "image": "/item-models/9E3A6378.webp",
+              "image": "/item-models/BC6C83E6.webp",
               "logs": [
                 {
                   "id": "project_beyond_01",

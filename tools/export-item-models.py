@@ -8,6 +8,8 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import collectibles
+import gear_materials
 import showroom
 import yokai_pack
 from equipment_models import Models, tag, raster, shade
@@ -145,16 +147,22 @@ def save_art(folder, code, image, by_pixels):
     return by_pixels[digest]
 
 
-def export(folder, showroom_only=False, backpack_only=False):
+def export(folder, showroom_only=False, backpack_only=False, collections_only=False, gear_only=False):
     manifest = json.loads(Path(__file__).with_name('item-models.json').read_bytes())
     catalog = json.loads((SOURCE / 'equipment/equipment.json').read_bytes())
     F.check(catalog['build'] == manifest['build'], '装备与物品图片版本')
     entries = manifest['entries']
-    gear = {} if backpack_only else {item['id']: item for item in catalog['items']}
+    collections = {path: code for path, code in entries.items()
+                   if path.startswith('world/') and '_collection/' in path}
+    collectible_codes = set(collections.values())
+    gear = {} if backpack_only or collections_only else {item['id']: item for item in catalog['items']}
+    if gear_only:
+        gear = {k: v for k, v in gear.items() if v['kind'] in ('core', 'implant')}
     reader = F.Factions(folder)
     renderer, models = MaterialRenderer(reader), Models(reader)
     indices = {tag(reader.labels, 48+32*i): i for i in range(F.u32(reader.labels, 8))}
-    reader.slots = reader.read('80A84204')
+    if not collections_only and not gear_only:
+        reader.slots = reader.read('80A84204')
     parents = {}
     for code, item in gear.items():
         if item['kind'] != 'weapon':
@@ -174,7 +182,22 @@ def export(folder, showroom_only=False, backpack_only=False):
     # A partial run still resolves parents from the same inventory tables.
     # Keep non-store archive equipment on its existing preview pipeline.
     shop = {code for path, code in entries.items() if path.startswith('store/')}
-    if backpack_only:
+    if gear_only:
+        # Validate the existing sharing scheme before writing any partial export.
+        module = (SOURCE / 'equipment/item-models.mjs').read_text(encoding='utf8')
+        current = json.loads(module.split('export const itemModels = ', 1)[1].strip().removesuffix(';'))
+        owners = {}
+        for code in sorted(equipment):
+            key, _, category, ui, style, pickup = reader.inventory_art(indices[code])
+            owner = owners.setdefault((category, ui), code)
+            F.check(key == code and current.get(code) == owner, '装备图片索引变更，请执行完整导出')
+        F.check(owners and not set(owners.values()).intersection(
+            v for k, v in current.items() if k not in equipment), '装备图片与其他类别共用，请执行完整导出')
+        selected = equipment
+    elif collections_only:
+        F.check(collectible_codes, '请检查世界收藏品索引')
+        selected = collectible_codes
+    elif backpack_only:
         F.check(yokai_pack.ITEM in shop, '请检查商店背包索引')
         selected = {yokai_pack.ITEM}
     elif showroom_only:
@@ -189,12 +212,24 @@ def export(folder, showroom_only=False, backpack_only=False):
         signature = None
         label = reader.read(tag(reader.labels, 64+32*i))
         if not F.equipment.pointer(label, 136):
-            F.check(code not in equipment and F.u16(label, 192) != NONE, code)
+            F.check(code not in equipment and code not in collectible_codes and F.u16(label, 192) != NONE, code)
             images[code] = save_art(dest, code, reward_preview(reader, label), by_pixels)
             continue
         key, _, category, ui, style, pickup = reader.inventory_art(i)
         F.check(key == code, code)
-        if code == yokai_pack.ITEM:
+        if code in gear and gear[code]['kind'] in ('core', 'implant'):
+            kind = gear[code]['kind']
+            F.check(category == (63 if kind == 'core' else 57) and ui == pickup != NONE, code)
+            signature = kind, ui
+            if signature in cache:
+                images[code] = cache[signature]
+                continue
+            entity = reader.equipment_entity(ui)
+            image = gear_materials.render(renderer, entity, reader.reward_slots(renderer, entity, ui))
+        elif code in collectible_codes:
+            F.check(category == 66 and ui in collectibles.VIEWS, f'请检查收藏品资源 {code}')
+            image = collectibles.render(renderer, ui, reader.equipment_entity(ui))
+        elif code == yokai_pack.ITEM:
             F.check(category == 41 and style != NONE, '妖怪之担外观索引')
             image = yokai_pack.render(renderer, i, renderer.style_entity(style))
         elif i in parents and code in shop:
@@ -227,6 +262,14 @@ def export(folder, showroom_only=False, backpack_only=False):
         images[code] = save_art(dest, code, image, by_pixels)
         if signature is not None:
             cache[signature] = images[code]
+    if gear_only:
+        F.check(all(current[k] == v for k, v in images.items()), '装备图片索引变更，请执行完整导出')
+        print(f'{len(images)} 条核心与植入物记录，{len(by_pixels)} 组图片')
+        return
+    if collections_only:
+        link_images(collections, images)
+        print(f'{len(collections)} 个世界收藏品，{len(by_pixels)} 组图片')
+        return
     if showroom_only or backpack_only:
         F.check(all(images[k] == k for k in selected), '预览图重复，请执行完整导出')
         print(f'{len(images)} 组外观预览')
@@ -245,5 +288,7 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--showroom', action='store_true', help='只重新导出展示用外壳与商店武器风格')
     mode.add_argument('--backpack', action='store_true', help='只重新导出商店背包「妖怪之担」')
+    mode.add_argument('--collections', action='store_true', help='只重新导出百科世界收藏品')
+    mode.add_argument('--cores-implants', action='store_true', help='只重新导出装备图鉴的核心与植入物')
     args = parser.parse_args()
-    export(args.dump, args.showroom, args.backpack)
+    export(args.dump, args.showroom, args.backpack, args.collections, args.cores_implants)

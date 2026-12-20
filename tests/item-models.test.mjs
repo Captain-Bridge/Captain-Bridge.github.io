@@ -58,7 +58,7 @@ test('showroom uses renders only and keeps reference captures out of the publish
   }
 });
 
-test('world collectibles use the correct models and keep their log illustrations separate', () => {
+test('world collectibles use the correct models and keep their log illustrations separate', async () => {
   const counts = new Map();
   const images = new Set();
   let logs = 0;
@@ -72,20 +72,48 @@ test('world collectibles use the correct models and keep their log illustrations
     counts.set(area, (counts.get(area) || 0) + 1);
     const hash = manifest.entries[key];
     assert.match(hash, /^[A-F0-9]{8}$/, key);
-    // 超越计划 and 个人日志：里德将军 both use geometry resource 80A875F0.
-    const model = hash === 'BC6C83E6' ? '9E3A6378' : hash;
-    assert.equal(entry.image, `/item-models/${model}.webp`);
-    assert.equal(entry.iconImage, `/item-models/${model}-small.webp`);
+    assert.equal(entry.image, `/item-models/${hash}.webp`, key);
+    assert.equal(entry.iconImage, `/item-models/${hash}-small.webp`, key);
+    const html = await readFile(new URL(`../public/marathon-lore/entry/${key}/index.html`, import.meta.url), 'utf8');
+    assert.ok(html.includes(`src="${entry.image}"`), key);
+    const capture = entry.bodyFile.replace(/\.md$/, '.webp');
+    assert.ok(!html.includes(capture), key);
+    await assert.rejects(readFile(new URL('../public' + capture, import.meta.url)), { code: 'ENOENT' }, key);
     images.add(entry.image);
   }
   assert.deepEqual(Object.fromEntries(counts), {
     perimeter: 13, dire_marsh: 9, dire_marsh_night: 10, out_post: 10, cryo_archive: 9
   });
-  assert.equal(images.size, 50);
+  assert.equal(images.size, 51);
   assert.equal(logs, 486);
   const night = 'world/dire_marsh_night/dmn_collection/';
+  assert.equal(manifest.entries[night + 'arachne_requiem'], '05E382BB');
+  assert.equal(manifest.entries[night + 'dead_end'], '62B4F821');
   assert.equal(manifest.entries[night + 'col_anomalous_research'], 'B80E0755');
   assert.equal(manifest.entries[night + 'UESC_anomalous_research'], 'B80E0754');
+});
+
+test('core finishes follow the shell and implant markings follow the item across tiers', async () => {
+  const byFinish = new Map();
+  for (const item of catalog.items.filter(i => ['core', 'implant'].includes(i.kind))) {
+    const finish = item.kind === 'core' ? item.shell || 'universal' :
+      item.type === '护盾' ? (item.name.startsWith('加固护盾') ? 'reinforced' : 'shield') :
+        item.type + '/' + item.name;
+    const key = itemModels[item.id];
+    assert.ok(key, item.name);
+    if (byFinish.has(finish)) assert.equal(key, byFinish.get(finish), item.name);
+    byFinish.set(finish, key);
+  }
+  // 8 shells + universal, 18 markings on each of 3 bodies and 2 shield models.
+  assert.equal(byFinish.size, 9 + 3 * 18 + 2);
+  assert.equal(new Set(byFinish.values()).size, byFinish.size);
+  const images = await Promise.all([...byFinish.values()].map(async key => {
+    const file = 'item-models/' + key + '.webp';
+    const bytes = await readFile(new URL('../source/' + file, import.meta.url));
+    assert.deepEqual(await readFile(new URL('../public/' + file, import.meta.url)), bytes);
+    return bytes.toString('base64');
+  }));
+  assert.equal(new Set(images).size, byFinish.size);
 });
 
 test('archive, store and equipment reference complete pairs of published renders', async () => {

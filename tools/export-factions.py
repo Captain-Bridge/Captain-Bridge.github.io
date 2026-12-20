@@ -175,9 +175,12 @@ class Factions(equipment.Dump):
         return tuple(slots)
 
     def reward_icons(self, destination, renderer, build):
+        from gear_materials import render
+
         catalog = json.loads((equipment.SOURCE / 'equipment/equipment.json').read_bytes())
         check(catalog['build'] == build, '装备图鉴构建号')
         weapons = {item['id']: item for item in catalog['items'] if item['kind'] == 'weapon'}
+        gear = {item['id'] for item in catalog['items'] if item['kind'] in ('implant', 'core')}
         weapon_labels = {tag(self.labels, p): tag(self.labels, p+16)
                          for p in range(48, 48+u32(self.labels, 8)*32, 32) if tag(self.labels, p) in weapons}
         destination.mkdir(parents=True, exist_ok=True)
@@ -209,7 +212,11 @@ class Factions(equipment.Dump):
                 asset = next(v for v in (ui, pickup, style) if v != NONE)
                 entity = self.equipment_entity(asset)
             slots = self.reward_slots(renderer, entity, asset)
-            image = renderer.thumbnail(entity, slots, backpack=backpack)
+            if code in gear:
+                check(category in (57, 63) and ui == pickup == asset, code)
+                image = render(renderer, entity, slots).resize((128, 128), Image.Resampling.LANCZOS)
+            else:
+                image = renderer.thumbnail(entity, slots, backpack=backpack)
             icons[code] = save_icon(destination, code, image, by_pixels)
         return icons
 
