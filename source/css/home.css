@@ -13,6 +13,9 @@
   min-height: clamp(394px,32vw,680px);
 }
 .landing-plates { position: absolute; inset: 0 0 0 38%; --controls-width: 222px; }
+.landing:has(.plate-picker[aria-expanded=true])::after {
+  content: ""; position: absolute; inset: 0; background: #07061c40;
+}
 /* Fade the composited covers, including their bottom shadows, into the same background. */
 .plate-reel {
   --plate-fade: linear-gradient(90deg, transparent 1%, #0001 6%, #0005 14%, #000b 22%, #000e 29%, black 37%);
@@ -56,22 +59,42 @@
   width: var(--controls-width); display: grid; grid-template-columns: 1fr 2fr 1fr 1fr;
   border: 1px solid #e8e3ff91; background: #0b0824de;
 }
-.plate-controls button, .plate-picker {
+.plate-controls button { border: 0; border-radius: 0; background: none; padding: 0; cursor: pointer; }
+.plate-controls > button {
   position: relative; display: flex; align-items: center; justify-content: center; gap: 8px;
-  height: 44px; border: 0; color: white; background: none; padding: 0; cursor: pointer;
+  height: 44px; color: white;
 }
-.plate-controls > :is(button, label) + button, .plate-picker { border-left: 1px solid #e8e3ff4d; }
-.plate-controls :is(button,.plate-picker):is(:hover,:focus-within) { background: #302674; color: var(--signal); }
-.plate-controls button:focus-visible, .plate-picker:focus-within { outline: 2px solid var(--signal); outline-offset: -3px; }
+.plate-controls > button:not(:first-child) { border-left: 1px solid #e8e3ff4d; }
+.plate-controls > button:is(:hover,:focus-visible,[aria-expanded=true]) { background: #302674; color: var(--signal); }
+.plate-controls button:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
 .plate-prev::before, .plate-next::before, .plate-picker::after {
   content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 2px 2px 0 0;
   transform: translateX(-2px) rotate(45deg);
 }
 .plate-prev::before { transform: translateX(2px) rotate(-135deg); }
 .plate-picker::after { width: 5px; height: 5px; transform: translateY(-2px) rotate(135deg); }
-.plate-picker select {
-  position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer;
-  color-scheme: dark; font-size: 16px;
+.plate-picker[aria-expanded=true]::after { transform: translateY(2px) rotate(-45deg); }
+.plate-options {
+  position: absolute; right: -1px; bottom: calc(100% + 7px); width: var(--controls-width);
+  background: var(--print); border: 1px solid #bdaffc99; box-shadow: 0 8px 22px #05031b66;
+  max-height: calc(100dvh - 68px); overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; scrollbar-color: var(--signal) var(--print);
+}
+.plate-options:lang(en) { min-width: 222px; }
+.plate-controls .plate-options button {
+  display: grid; grid-template-columns: 44px 1fr 32px; align-items: center; text-align: left;
+  width: 100%; min-height: clamp(36px, 3vw, 42px); color: var(--stock); font: 650 14px/1.25 var(--ui);
+}
+.plate-options button + button { border-top: 1px solid #302f48; }
+.plate-options span { color: #bdaffc; text-align: center; font: bold 12px/1 var(--technical); }
+.plate-options button:is(:hover,:focus-visible) { background: var(--cobalt); color: white; }
+.plate-options button[aria-selected=true] {
+  background: var(--signal); color: var(--print); font-weight: 800; outline-color: var(--print);
+}
+.plate-options button:is(:hover,:focus-visible,[aria-selected=true]) span { color: inherit; }
+.plate-options button[aria-selected=true]::after {
+  content: ""; width: 10px; height: 5px; border: solid currentColor; border-width: 0 0 2px 2px;
+  transform: translateY(-2px) rotate(-45deg);
 }
 .plate-playback::after {
   content: ""; width: 4px; height: 14px; border-inline: 4px solid var(--signal); box-sizing: content-box;
@@ -228,6 +251,7 @@ body:has(#ios-guide[open]) { overflow: hidden; }
   .landing-links:lang(en) a { padding-inline: 11px; font-size: 14px; }
   .landing-plates { --controls-width: 174px; }
   .plate-controls { grid-template-columns: 1fr 1.4fr 1fr 1fr; }
+  .plate-controls .plate-options button { grid-template-columns: 36px 1fr 24px; }
   .plate-counter span { display: none; }
   .plate-register { right: 15%; }
   .plate span { font-size: 14px; gap: 8px; }
@@ -251,6 +275,9 @@ body:has(#ios-guide[open]) { overflow: hidden; }
   }
   .plate:first-child::after { background: linear-gradient(-100deg,#13032ced 6%,#180443b3 26%,transparent 41%); }
   .plate-controls { bottom: auto; top: 14px; right: 12px; }
+  .landing:has(.plate-picker[aria-expanded=true])::after { background: #07061c88; }
+  .plate-options { top: calc(100% + 7px); bottom: auto; max-height: calc(100dvh - 134px); }
+  .plate-controls .plate-options button { min-height: 44px; }
   .plate span { right: 12px; top: 60px; font-size: 13px; }
   .plate::after { background: linear-gradient(-125deg,#050323ed 5%,#09052899 27%,transparent 56%); }
   .plate-register { inset: 16px max(42%, var(--controls-width) + 24px) 44% 7%; }

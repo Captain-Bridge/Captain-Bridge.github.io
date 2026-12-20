@@ -164,13 +164,27 @@ try {
             errors.push('Home cover is unavailable without scripts');
           }
         }
+        if (name === 'home') {
+          if (!await evaluate(`(() => {
+            const picker = document.querySelector('.plate-picker');
+            const menu = document.querySelector('.plate-options');
+            picker.click();
+            const panel = menu.getBoundingClientRect();
+            const cover = document.querySelector('.landing').getBoundingClientRect();
+            const fits = panel.height > 0 && panel.top >= cover.top && panel.bottom <= cover.bottom &&
+              panel.left >= 0 && panel.right <= innerWidth && menu.scrollWidth <= menu.clientWidth;
+            picker.click();
+            return fits && menu.hidden;
+          })()`)) errors.push('Cover list is clipped or cannot be dismissed');
+        }
         if (name === 'home' && (width === 390 || width === 1440)) {
           if (await evaluate("document.querySelector('.landing-plates [hidden] img[src]') !== null")) errors.push('Inactive features loaded on startup');
           const destinations = ['/marathon-lore/#marathon-lore/runner', '/map/perimeter/', '/news/articles/marathon-starter-tips/',
             '/equipment/', '/contracts/', '/flash-boosts/', '/factions/'];
           const clock = "document.querySelector('.plate-meter').getAnimations()[0]";
           const toggle = "document.querySelector('.plate-playback')";
-          const picker = "document.querySelector('.plate-picker select')";
+          const picker = "document.querySelector('.plate-picker')";
+          const options = "document.querySelector('.plate-options')";
           const active = "document.querySelector('.plate:not([hidden]):not([inert])')";
           const checkSlide = async (i, state) => {
             if (!await waitFor(`(() => {
@@ -178,17 +192,27 @@ try {
               return document.querySelectorAll('.plate:not([hidden])').length === 1 &&
                 plate?.getAttribute('href') === '${destinations[i]}' && plate.querySelector('img').naturalWidth > 0 &&
                 Number(document.querySelector('.plate-counter b').textContent) === ${i + 1} &&
-                ${picker}.selectedIndex === ${i} && ${clock}.playState === '${state}';
+                ${options}.hidden && ${picker}.getAttribute('aria-expanded') === 'false' &&
+                ${options}.children[${i}].getAttribute('aria-selected') === 'true' && ${clock}.playState === '${state}';
             })()`)) errors.push(`Home feature ${i + 1} failed (${state})`);
           };
           if (!await evaluate(`${clock}.playState === 'running' && ${clock}.currentTime > 0`)) errors.push('Home slideshow did not start');
+          await evaluate(`${picker}.click()`);
+          if (!await evaluate(`${picker}.getAttribute('aria-expanded') === 'true' &&
+            ${options}.children.length === ${destinations.length} && document.activeElement === ${options}.firstElementChild &&
+            ${clock}.playState === 'paused'`)) errors.push('Opening the cover list did not focus the active cover and pause rotation');
+          await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'End', code: 'End' });
+          if (!await evaluate(`document.activeElement === ${options}.lastElementChild`)) errors.push('Cover list keyboard navigation failed');
+          await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape' });
+          if (!await evaluate(`document.activeElement === ${picker}`)) errors.push('Cover picker lost focus on Escape');
+          await checkSlide(0, 'running');
           await evaluate(`${toggle}.click()`);
           if (!await evaluate(`${clock}.playState === 'paused' && ${toggle}.ariaLabel === '播放轮播'`)) errors.push('Cannot pause home slideshow');
           await evaluate("document.querySelector('.plate-prev').click()");
           await checkSlide(destinations.length - 1, 'paused');
           await evaluate("document.querySelector('.plate-next').click()");
           await checkSlide(0, 'paused');
-          await evaluate(`${picker}.selectedIndex = 4; ${picker}.dispatchEvent(new Event('change'))`);
+          await evaluate(`${picker}.click(); ${options}.children[4].click()`);
           await checkSlide(4, 'paused');
           await evaluate(`${toggle}.click()`);
           await evaluate("for (let i = 0; i < 3; i++) document.querySelector('.plate-next').click()");

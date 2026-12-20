@@ -15,9 +15,11 @@ function startSlideshow() {
   const plates = [...reel.querySelectorAll('.plate')];
   const controls = document.querySelector('.plate-controls');
   const control = controls.querySelector('.plate-playback');
-  const picker = controls.querySelector('select');
+  const picker = controls.querySelector('.plate-picker');
+  const menu = controls.querySelector('.plate-options');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const number = n => String(n).padStart(2, '0');
+  const wrap = index => (index + plates.length) % plates.length;
   let current = 0;
   let pending;
   let fade;
@@ -28,8 +30,7 @@ function startSlideshow() {
   const clock = controls.querySelector('.plate-meter').animate(
     { transform: ['scaleX(0)', 'scaleX(1)'] }, { duration: 6000, fill: 'both' }
   );
-  const canPlay = () => !paused && visible && !document.hidden && !reel.contains(document.activeElement);
-  const pickerOpen = () => CSS.supports('selector(select:open)') && picker.matches(':open');
+  const canPlay = () => menu.hidden && !paused && visible && !document.hidden && !reel.contains(document.activeElement);
   function sync() {
     if (pending) return;
     if (canPlay()) clock.play();
@@ -45,16 +46,69 @@ function startSlideshow() {
   }
 
   const counter = controls.querySelector('.plate-counter b');
-  counter.textContent = number(1);
   controls.querySelector('.plate-counter span').textContent = ' / ' + number(plates.length);
-  plates.forEach((plate, index) => {
+  const choices = plates.map((plate, index) => {
     const title = plate.querySelector('span').firstChild.textContent.trim();
-    picker.add(new Option(number(index + 1) + '  ' + title, index));
+    const item = document.createElement('button');
+    item.type = 'button';
+    item.id = 'plate-option-' + index;
+    item.tabIndex = -1;
+    item.setAttribute('role', 'option');
+    const serial = document.createElement('span');
+    serial.textContent = number(index + 1);
+    item.append(serial, title);
+    item.addEventListener('click', () => {
+      setMenuOpen(false, true);
+      change(index);
+    });
+    menu.append(item);
+    return item;
   });
+  function markCurrent() {
+    counter.textContent = number(current + 1);
+    picker.setAttribute('aria-describedby', choices[current].id);
+    choices.forEach((item, i) => item.setAttribute('aria-selected', String(i === current)));
+  }
+  markCurrent();
+
+  function setMenuOpen(open, restoreFocus = false) {
+    menu.hidden = !open;
+    picker.setAttribute('aria-expanded', String(open));
+    sync();
+    if (open) {
+      const selected = choices[current];
+      selected.focus({ preventScroll: true });
+      // On short landscape screens scroll only the list, never the page.
+      menu.scrollTop = selected.offsetTop + selected.offsetHeight - menu.clientHeight;
+    } else if (restoreFocus) picker.focus({ preventScroll: true });
+  }
+  picker.addEventListener('click', () => setMenuOpen(menu.hidden));
+  picker.addEventListener('keydown', event => {
+    if (!['ArrowDown', 'ArrowUp'].includes(event.key)) return;
+    event.preventDefault();
+    setMenuOpen(true);
+  });
+  menu.addEventListener('keydown', event => {
+    const i = choices.indexOf(event.target);
+    if (event.key === 'Escape' || event.key === 'Tab') {
+      if (event.key === 'Escape') event.preventDefault();
+      setMenuOpen(false, true);
+      return;
+    }
+    const target = { ArrowDown: wrap(i + 1), ArrowUp: wrap(i - 1), Home: 0, End: choices.length - 1 }[event.key];
+    if (target === undefined) return;
+    event.preventDefault();
+    choices[target].focus();
+  });
+  function dismissMenu(event) {
+    if (!menu.hidden && !menu.contains(event.target) && !picker.contains(event.target)) setMenuOpen(false);
+  }
+  document.addEventListener('pointerdown', dismissMenu);
+  document.addEventListener('focusin', dismissMenu);
+
   controls.hidden = false;
   controls.querySelector('.plate-prev').addEventListener('click', () => step(-1));
   controls.querySelector('.plate-next').addEventListener('click', () => step(1));
-  picker.addEventListener('change', () => change(picker.selectedIndex));
   control.addEventListener('click', () => setPaused(!paused));
   motion.addEventListener('change', () => setPaused(motion.matches));
   document.addEventListener('visibilitychange', sync);
@@ -79,7 +133,7 @@ function startSlideshow() {
       plate.inert = plate === previous;
     }
     current = index;
-    counter.textContent = number(index + 1);
+    markCurrent();
     const duration = motion.matches ? 0 : automatic ? 650 : 220;
     fade = next.animate({ opacity: [0, 1] }, { duration, easing: 'ease-in-out' });
     fade.onfinish = () => {
@@ -89,7 +143,6 @@ function startSlideshow() {
     };
   }
 
-  const wrap = index => (index + plates.length) % plates.length;
   function step(direction) {
     const from = pending && !pending.automatic ? pending.index : current;
     change(wrap(from + direction), direction);
@@ -113,19 +166,15 @@ function startSlideshow() {
         continue;
       }
       if (pending !== request) return;
-      if (!automatic || (canPlay() && !pickerOpen())) display(index, automatic);
+      if (!automatic || canPlay()) display(index, automatic);
       break;
     }
     pending = null;
-    picker.selectedIndex = current;
     sync();
   }
 
   clock.onfinish = () => {
-    if (clock.playState !== 'finished') return;
-    // Leave the selection alone while the visitor is reading the list.
-    if (pickerOpen()) clock.currentTime = 0;
-    else change(wrap(current + 1), 1, true);
+    if (clock.playState === 'finished' && canPlay()) change(wrap(current + 1), 1, true);
   };
   setPaused(paused);
 }
