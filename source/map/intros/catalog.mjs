@@ -1,10 +1,14 @@
+export function introSpeaker(part, en) {
+  return en && part.speakerEn ? part.speakerEn : part.speaker;
+}
+
 // Keep both halves of a sequence and the context of a matching signal together.
 export function filterIntros(rows, group, query) {
   const term = query.trim().toLowerCase();
   return rows.filter(row => {
     if (group !== 'all' && (group === 'override' ? !row.override : group !== row.group)) return false;
     return !term || row.tracks?.some(track => track.no === term) || [...row.lines, ...(row.override || [])].some(part =>
-      [part.zh, part.en, part.clip].some(text => text.toLowerCase().includes(term)));
+      [part.zh, part.en, part.clip, part.speaker, part.speakerEn].some(text => text?.toLowerCase().includes(term)));
   });
 }
 
@@ -18,7 +22,7 @@ export function introGroups(en) {
     'dire-marsh-night': ['恐怖沼泽 · 夜间', 'Dire Marsh · Night'],
     outpost: ['前哨', 'Outpost'],
     'cryo-archive': ['低温档案室', 'Cryo Archive'],
-    override: ['异常信号', 'Signal overrides'],
+    override: ['异常信号 · 杜兰德尔', 'Durandal overrides'],
   };
   return Object.fromEntries(Object.entries(groups).map(([key, pair]) => [key, pair[en ? 1 : 0]]));
 }

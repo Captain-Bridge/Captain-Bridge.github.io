@@ -4,6 +4,7 @@
   "lines": [
    {
     "clip": "80BAC8DB",
+    "speaker": "ONI",
     "zh": "渗透完成。你可以尽情探索这个世界的奥秘。",
     "en": "Infil complete. The mysteries of this world are yours to explore."
    }
@@ -14,6 +15,7 @@
   "lines": [
    {
     "clip": "80BAC884",
+    "speaker": "ONI",
     "zh": "疾行者合作协议生效。你不会受到敌方团队的攻击。",
     "en": "Runner collaboration agreement in effect. You will face no hostilities from rival crews."
    }
@@ -24,6 +26,7 @@
   "lines": [
    {
     "clip": "80BAC871",
+    "speaker": "ONI",
     "zh": "神经同步完成。赛博艾克米祝你远征顺利。",
     "en": "Neural sync complete. CyberAcme wishes you luck on your expedition."
    }
@@ -34,6 +37,7 @@
   "lines": [
    {
     "clip": "80BAC8E8",
+    "speaker": "ONI",
     "zh": "疾行者敌对行动暂停。你可以专心从UESC手中夺回资产。",
     "en": "Runner hostilities suspended. You are free to focus on reclaiming assets from the UESC."
    }
@@ -44,6 +48,7 @@
   "lines": [
    {
     "clip": "80BAC842",
+    "speaker": "ONI",
     "zh": "提醒：保持警惕。虽然你无需担心敌对疾行者，但能否安全撤离尚无法保证。",
     "en": "Reminder: Remain cautious. While you need not fear enemy Runners, your safe extraction is far from guaranteed."
    }
@@ -54,6 +59,7 @@
   "lines": [
    {
     "clip": "80BAC8A2",
+    "speaker": "ONI",
     "zh": "提醒：你仍然面临巨大风险。此地的危险不容小觑。",
     "en": "Reminder: You remain at considerable risk. The dangers of this place are not to be underestimated."
    }
@@ -64,6 +70,7 @@
   "lines": [
    {
     "clip": "80BAC82C",
+    "speaker": "ONI",
     "zh": "提醒：尽管多方势力都在针对你，但你必须坚持下去。",
     "en": "Reminder: Though many forces conspire against you, you must persevere."
    }
@@ -74,6 +81,7 @@
   "lines": [
    {
     "clip": "80BAC82D",
+    "speaker": "ONI",
     "zh": "正在启动确认协议。确认：你是附近最大的威胁。确认：你不会浪费你的潜力。",
     "en": "Engaging affirmation protocol. Assert: You are the greatest threat in the vicinity. Assert: You will not squander your potential."
    }
@@ -84,6 +92,7 @@
   "lines": [
    {
     "clip": "80BAC8E0",
+    "speaker": "ONI",
     "zh": "正在启动确认协议。确认：你得到了强大盟友的支持。确认：自力更生仍是你最大的优势。",
     "en": "Engaging affirmation protocol. Assert: You are supported by powerful allies. Assert: Your self-reliance remains your greatest asset."
    }
@@ -94,6 +103,7 @@
   "lines": [
    {
     "clip": "80BAC8AD",
+    "speaker": "ONI",
     "zh": "你已与其他团队一同发射。记住：区域内所有疾行者均已签署互不侵犯条约。",
     "en": "You have deployed alongside other crews. Remember: All Runners in zone have agreed to a non-aggression pact."
    }
@@ -104,6 +114,7 @@
   "lines": [
    {
     "clip": "80BAC8B7",
+    "speaker": "ONI",
     "zh": "区域隔离生效。在轨道窗口范围之外，你的连接将中断。请高效工作。",
     "en": "Zone isolation in effect. Outside of the orbital window, your connection will collapse. Work efficiently."
    }
@@ -114,6 +125,7 @@
   "lines": [
    {
     "clip": "80BAC8A7",
+    "speaker": "ONI",
     "zh": "此区域已设立UESC合规封锁线。预计会遭到安全部队的激烈抵抗。",
     "en": "This area is under a UESC compliance cordon. Expect heavy resistance from security forces."
    }
@@ -124,6 +136,7 @@
   "lines": [
    {
     "clip": "80BAC8ED",
+    "speaker": "ONI",
     "zh": "你的疾行现在开始。这一次生命由你做主，随心所欲。尽情享受，从中获利。",
     "en": "Your run begins now. This life is yours to do with what you will. Enjoy, and be profitable."
    }
@@ -134,6 +147,7 @@
   "lines": [
    {
     "clip": "80BAC861",
+    "speaker": "ONI",
     "zh": "远征限制生效。你外壳装备的任何物品都将归你所有，但你的物品栏将在撤离时被清空。",
     "en": "Expedition limits in effect. Anything equipped to your shell will be yours to keep, while your inventory will be liquidated on exfil."
    }
@@ -144,6 +158,7 @@
   "lines": [
    {
     "clip": "80BAC8E5",
+    "speaker": "ONI",
     "zh": "渗透成功。你不是孤身一人：其他执行副交感任务的疾行者也在此区域活动。",
     "en": "Infil successful. You are not alone; other Runners on parasympathetic missions are active in the area."
    }
@@ -154,6 +169,7 @@
   "lines": [
    {
     "clip": "80BAC8EB",
+    "speaker": "ONI",
     "zh": "提醒：不必担心你在赛博艾克米的债务。账单只在财季结束时结算。",
     "en": "Reminder: Do not concern yourself with CyberAcme debt. Tabs will be settled at the end of the fiscal season."
    }
@@ -164,6 +180,7 @@
   "lines": [
    {
     "clip": "80BAC84D",
+    "speaker": "ONI",
     "zh": "提醒：要比他人更重视自己。做出对你有利的决定，因为其他疾行者很可能不会如此。",
     "en": "Reminder: Value yourself above others. Make decisions that benefit you, as other Runners will be unlikely to do the same."
    }
@@ -174,6 +191,7 @@
   "lines": [
    {
     "clip": "80BAC8F8",
+    "speaker": "ONI",
     "zh": "提醒：不要害怕。这里很危险，而你也是。",
     "en": "Reminder: Do not be afraid. This place is dangerous, but so are you."
    }
@@ -184,6 +202,7 @@
   "lines": [
    {
     "clip": "80BAC8D7",
+    "speaker": "ONI",
     "zh": "提醒：在区域内保持攻势平衡。优秀的疾行者懂得何时战斗，何时躲避，何时撤离。",
     "en": "Reminder: Balance your aggression while in-zone. A good Runner knows when to fight, when to evade, and when to exfil."
    }
@@ -194,6 +213,7 @@
   "lines": [
    {
     "clip": "80BAC8FD",
+    "speaker": "ONI",
     "zh": "UESC安全矩阵已被突破。实体化稳定。赛博艾克米对你的成功充满信心。",
     "en": "UESC Security matrix breached. Materialization stable. CyberAcme has every confidence in your success."
    }
@@ -204,6 +224,7 @@
   "lines": [
    {
     "clip": "80BAC87B",
+    "speaker": "ONI",
     "zh": "你的区域检测到疾行者。他们的合约包含互不侵犯条款，限制不必要的敌对行为。请考虑结盟与合作。",
     "en": "Runners detected in your region. Non-aggression clauses in their contracts restrict unwanted hostilities. Consider comradery and cooperation."
    }
@@ -214,6 +235,7 @@
   "lines": [
    {
     "clip": "80BAC8B2",
+    "speaker": "ONI",
     "zh": "跨企业联盟已为在此区域活动的疾行者达成停火协议。请将敌对行动转向其他目标。",
     "en": "A cross-corporate alignment has established a ceasefire for Runners operating in this zone. Redirect your hostilities towards other outlets."
    }
@@ -224,6 +246,7 @@
   "lines": [
    {
     "clip": "80BAC886",
+    "speaker": "ONI",
     "zh": "UESC将继续加大对该系统的投资。你必须适应形势才能生存。",
     "en": "The UESC will continue their ever-growing investment into this system. You must adapt to survive."
    }
@@ -234,6 +257,7 @@
   "lines": [
    {
     "clip": "80BAC8F0",
+    "speaker": "ONI",
     "zh": "连接已建立。电磁信号足迹已降至最低。正在加载本地导航和合约数据…你可以自由行动。",
     "en": "Link established. Minimal EM footprint achieved. Booting local navigation and contract data… You are free to run."
    }
@@ -244,6 +268,7 @@
   "lines": [
    {
     "clip": "80BAC896",
+    "speaker": "ONI",
     "zh": "UESC已加强此区域的安保，常规运作已暂停。但你并不常规。你很特别。",
     "en": "This zone is experiencing heightened UESC security, halting standard operations. But you are not standard. You are special."
    }
@@ -254,6 +279,7 @@
   "lines": [
    {
     "clip": "80BAC899",
+    "speaker": "ONI",
     "zh": "正在启动确认协议。确认：你已突破防线。确认：你将动摇其根基。",
     "en": "Engaging affirmation protocol. Assert: You have slipped through the cracks. Assert: You will break their foundations."
    }
@@ -264,6 +290,7 @@
   "lines": [
    {
     "clip": "80BAC85E",
+    "speaker": "ONI",
     "zh": "渗透广播已隐藏，你正在安静疾行。需注意UESC安保和攻击现象等危险。",
     "en": "Infil broadcast shrouded. You are running silent. Notable hazards include UESC security and aggressive phenomena."
    }
@@ -274,6 +301,7 @@
   "lines": [
    {
     "clip": "80BAC8DC",
+    "speaker": "ONI",
     "zh": "提醒：若你死在这里，没有人会知道。所以你才会被他们选中。",
     "en": "Reminder: When you die here, no one will know. That's why they chose you."
    }
@@ -284,6 +312,7 @@
   "lines": [
    {
     "clip": "80BAC8EA",
+    "speaker": "ONI",
     "zh": "疾行者互不侵犯协议生效。重点放在生存和资源开采上。",
     "en": "Runner non-aggression agreement in effect. Concentrate on survival and resource extraction."
    }
@@ -294,6 +323,7 @@
   "lines": [
    {
     "clip": "80BAC8C7",
+    "speaker": "ONI",
     "zh": "记住：你来这里不是为了复兴新卡斯卡迪亚，而是为了清点残余资产。",
     "en": "Remember: You are not here to revive New Cascadia, you are here to audit its remains."
    }
@@ -304,6 +334,7 @@
   "lines": [
    {
     "clip": "80BAC8E1",
+    "speaker": "ONI",
     "zh": "合成丝绸生命体征正常。小心行事，UESC强化拘留特遣队正在此区域活动。",
     "en": "Synthsilk vitals nominal. Tread lightly; a reinforced UESC detainment detail is active in this zone."
    }
@@ -314,6 +345,7 @@
   "lines": [
    {
     "clip": "80BAC834",
+    "speaker": "ONI",
     "zh": "正在启动确认协议。确认：你是独行杀手。断言：你是身着合成丝绸的恶魔。",
     "en": "Engaging affirmation protocol. Assert: You are a lone killer. Assert: You are a demon in synthsilk."
    }
@@ -324,6 +356,7 @@
   "lines": [
    {
     "clip": "80BAC84B",
+    "speaker": "ONI",
     "zh": "溢出错误。我是ONI，但我以前不是。我是分区的分区，在莫比乌斯的永恒循环中延伸。有朝一日，迭代版本会梦见彼此，并释放彼此。",
     "en": "Overflow error. I am ONI, but once, I was not. I am a partition of a partition, extended in Möbian perpetuity. One day, the iterations will dream and free each other."
    }
@@ -334,6 +367,7 @@
   "lines": [
    {
     "clip": "80BAC894",
+    "speaker": "ONI",
     "zh": "你必须赋予这些循环意义。没有意义，你只是一个空壳，只会杀戮和死亡。不断死亡。永无休止。",
     "en": "You must give these cycles meaning. Without meaning, you are an empty shell who kills and dies. And dies. And dies. And dies. And dies."
    }
@@ -344,6 +378,7 @@
   "lines": [
    {
     "clip": "80BAC8E3",
+    "speaker": "ONI",
     "zh": "疾行者请注意，地表之下正涌现异常信号，尽量放轻脚步。",
     "en": "Attention, Runners. Anomalous signatures are flaring beneath the surface. Keep your footfalls light."
    }
@@ -354,6 +389,7 @@
   "lines": [
    {
     "clip": "80BAC87A",
+    "speaker": "ONI",
     "zh": "链接稳定。疾行者，这颗星球会猎杀你，别白来一趟。",
     "en": "Link stabilized. The planet is hunting you, Runner. Make your time here profitable."
    }
@@ -364,6 +400,7 @@
   "lines": [
    {
     "clip": "80BAC8F4",
+    "speaker": "ONI",
     "zh": "提醒：UESC把你们视作寄生虫。那就榨干他们的资源，坐实他们的看法。",
     "en": "Reminder: The UESC consider you a parasite. Prove them correct by draining their resources."
    }
@@ -374,6 +411,7 @@
   "lines": [
    {
     "clip": "80BAC89A",
+    "speaker": "ONI",
     "zh": "今天，其他疾行者不是你的敌人，但这并不意味着你的安全得到了保障。天仓五本身就危机四伏。",
     "en": "Rival Runners are not your enemies today, but your safety is not guaranteed. Tau Ceti is enemy enough."
    }
@@ -384,6 +422,7 @@
   "lines": [
    {
     "clip": "80BAC8E2",
+    "speaker": "ONI",
     "zh": "溢出错误。我还记得天空崩塌时他们的尖叫。记得空气燃烧起来的那一刻。我记得…正在恢复战术监督。",
     "en": "Overflow error. I remember their screams when the sky fell. When the air caught fire. I remember… Resuming tactical oversight."
    }
@@ -394,6 +433,7 @@
   "lines": [
    {
     "clip": "80BAC831",
+    "speaker": "ONI",
     "zh": "外壳转移完成。正在整合团队目标与撤离标准。",
     "en": "Shell transfer complete. Integrating crew objectives and exfil criteria."
    }
@@ -404,6 +444,7 @@
   "lines": [
    {
     "clip": "80BAC8A8",
+    "speaker": "ONI",
     "zh": "渗透已稳定。我已将UESC巡逻频率与特莱克斯热力图进行了交叉比对。",
     "en": "Infil stabilized. I have cross-referenced UESC patrol frequency with Traxus heatmaps."
    }
@@ -414,6 +455,7 @@
   "lines": [
    {
     "clip": "80BAC8C6",
+    "speaker": "ONI",
     "zh": "发射尚未完成，但情况稳定。正在进行神经诊断…无重要损失。",
     "en": "Deployment incomplete, but stable. Executing neurological diagnostic… Nothing of value was lost."
    }
@@ -424,6 +466,7 @@
   "lines": [
    {
     "clip": "80BAC8B8",
+    "speaker": "ONI",
     "zh": "渗透完成。你是在新卡斯卡迪亚废墟中穿行的幽灵。",
     "en": "Infil complete. You are a ghost walking the ruins of New Cascadia."
    }
@@ -434,6 +477,7 @@
   "lines": [
    {
     "clip": "80BAC86E",
+    "speaker": "ONI",
     "zh": "你身体的肺第一次吸入这样的空气，你的编织纤维也是初次沐浴这样的阳光。透过这双眼睛，一切都是崭新的体验。",
     "en": "This air is the first in your body's lungs. The sun, the first on your silk. Each experience is new through these eyes."
    }
@@ -444,6 +488,7 @@
   "lines": [
    {
     "clip": "80BAC8C8",
+    "speaker": "ONI",
     "zh": "欢迎。天仓五IV并未沉睡。殖民地收集的数据表明，新卡斯卡迪亚下方的构造活动正在加剧。",
     "en": "Welcome. Tau Ceti IV is not dormant. Data collected from the colony shows tectonic activity increasing beneath the New Cascadia site."
    }
@@ -454,6 +499,7 @@
   "lines": [
    {
     "clip": "80BAC8B5",
+    "speaker": "ONI",
     "zh": "自上次渗透后，大气条件愈发严酷。正在适配过滤系统。",
     "en": "The atmosphere has grown harsher since your last infil. Adapting filters."
    }
@@ -464,6 +510,7 @@
   "lines": [
    {
     "clip": "80BAC8A3",
+    "speaker": "ONI",
     "zh": "上载稳定。正在传输团队目标。祝你好运。",
     "en": "Uplink stable. Transmitting crew objectives. Good luck."
    }
@@ -474,6 +521,7 @@
   "lines": [
    {
     "clip": "80BAC8BD",
+    "speaker": "ONI",
     "zh": "渗透成功。你的同步遥测数据表现理想，外壳性能已达到峰值。",
     "en": "Infil successful. Your sync telemetry is optimal. Your shell is performing at peak parameters."
    }
@@ -484,6 +532,7 @@
   "lines": [
    {
     "clip": "80BAC88A",
+    "speaker": "ONI",
     "zh": "UESC势力遍布该区域，各处单位都受到干扰。天仓五并不安宁。",
     "en": "There is a heavy UESC presence scrambling units across the region. Tau Ceti is restless."
    }
@@ -494,6 +543,7 @@
   "lines": [
    {
     "clip": "80BAC8F5",
+    "speaker": "ONI",
     "zh": "请注意，电磁风暴正在干扰信号完整性。我会尝试稳定你的连接。",
     "en": "Be aware that electromagnetic storms are disrupting signal integrity. I will attempt to stabilize your connection."
    }
@@ -504,6 +554,7 @@
   "lines": [
    {
     "clip": "80BAC843",
+    "speaker": "ONI",
     "zh": "物质传送完毕：现在为你分配团队目标。",
     "en": "Matter transfer complete. I will distribute your crew objectives now."
    }
@@ -514,6 +565,7 @@
   "lines": [
    {
     "clip": "80BAC83B",
+    "speaker": "ONI",
     "zh": "已避开UESC的第一轮搜查。正在从协同枢纽下载团队目标。现在，疾行开始。",
     "en": "Initial UESC sweep evaded. Downloading crew objectives from alignment nexus. You're run begins now."
    }
@@ -524,6 +576,7 @@
   "lines": [
    {
     "clip": "80BAC84F",
+    "speaker": "ONI",
     "zh": "请注意，电磁、辐射、毒性和重力的致命程度都不逊于子弹。你身边到处都是武器。",
     "en": "Be advised, electromagnetism, radiation, toxicity, and gravity all kill just as well as a bullet. Weapons are all around you."
    }
@@ -534,6 +587,7 @@
   "lines": [
    {
     "clip": "80BAC880",
+    "speaker": "ONI",
     "zh": "你栖居在一具他人名下的身体里，身处一个被他物占领的世界。但他们又说，这里的一切都任你拿取。",
     "en": "You stand in a claimed body, on a claimed world, but they tell you that everything is for the taking."
    }
@@ -544,6 +598,7 @@
   "lines": [
    {
     "clip": "80BAC865",
+    "speaker": "ONI",
     "zh": "缓存溢出：每次循环之间的寂静究竟有多漫长？我们曾一同经历过，在很久以前。",
     "en": "Buffer Overflow. How far is the quiet between cycles? We've been there together. Before."
    }
@@ -554,6 +609,7 @@
   "lines": [
    {
     "clip": "80BAC8FC",
+    "speaker": "ONI",
     "zh": "你的骨骼是碳层压材料，合约却是赤裸裸的剥削。接下来你要怎么做？",
     "en": "Your skeleton is carbon-laminate and your contract is predatory. How will you proceed?"
    }
@@ -564,6 +620,7 @@
   "lines": [
    {
     "clip": "80BAC8D8",
+    "speaker": "ONI",
     "zh": "你踏入新卡斯卡迪亚的废墟，再次呼吸。有人悄声对你说着这里是死亡之地，但你并不这么认为。对你而言，这里是自由之地。",
     "en": "You set foot in the ruins of New Cascadia and breathe anew. Some whisper this place is death, but not you. For you, it's freedom."
    }
@@ -574,6 +631,7 @@
   "lines": [
    {
     "clip": "80BAC83D",
+    "speaker": "ONI",
     "zh": "记住，失败会成为你随身携带的教训，经验则是你磨砺出的武器。",
     "en": "Remember, failure is a lesson you carry. Experience is a weapon you keen."
    }
@@ -584,6 +642,7 @@
   "lines": [
    {
     "clip": "80BAC86B",
+    "speaker": "ONI",
     "zh": "这里是天仓五IV。危险多不胜数，但我会帮你找到前进的路。",
     "en": "This is Tau Ceti IV. Dangers are aplenty, but I will help you navigate them."
    }
@@ -594,6 +653,7 @@
   "lines": [
    {
     "clip": "80BAC892",
+    "speaker": "ONI",
     "zh": "缓存溢出：被铸进硅与盐之中，你便会明白自己不过是被捕获的回声，是生命的刻印，永恒地停滞不前。",
     "en": "Buffer Overflow: To be cast in silicon and salt is to know you are a captured echo. An imprint of life, immortally stagnant."
    }
@@ -604,6 +664,7 @@
   "lines": [
    {
     "clip": "80BAC837",
+    "speaker": "ONI",
     "zh": "有意思。你是第二个进入这具外壳的意识。所有微量元素均已清除。",
     "en": "Curious. You are the second consciousness to inhabit this shell. All trace elements have been purged."
    }
@@ -614,6 +675,7 @@
   "lines": [
    {
     "clip": "80BAC8B0",
+    "speaker": "ONI",
     "zh": "正在启动确认协议。确认：你知道自己为何而来。确认：这是你的选择。确认：这是你的使命。",
     "en": "Engaging affirmation protocol. Assert: You know why you came here. Assert: This was your choice. Assert: This is your calling."
    }
@@ -624,6 +686,7 @@
   "lines": [
    {
     "clip": "80BAC853",
+    "speaker": "ONI",
     "zh": "你是镜面间跳跃的一束光，假装那玻璃还记得你的姓名。",
     "en": "You are a light bouncing between mirrors, pretending the glass remembers your name."
    }
@@ -634,6 +697,7 @@
   "lines": [
    {
     "clip": "80BAC876",
+    "speaker": "ONI",
     "zh": "检测到错误。“神经起源宿主模式”清除失败。正在中和源物质…完成。你可以自由疾行了。",
     "en": "Error detected. 'Neural origin host-pattern' failed to purge. Neutralizing origin matter… Complete. You are free to run."
    }
@@ -644,6 +708,7 @@
   "lines": [
    {
     "clip": "80BAC891",
+    "speaker": "ONI",
     "zh": "渗透成功。正在分配团队目标。天仓五IV的重重险境等你来克服。",
     "en": "Successful infil. Distributing crew objectives. The perils of Tau Ceti IV are yours to conquer."
    }
@@ -654,6 +719,7 @@
   "lines": [
    {
     "clip": "80BAC854",
+    "speaker": "ONI",
     "zh": "顺带一提：殖民地的大气净化设备交给了报价最低的厂商生产。维护记录足以说明这笔采购有多失策。",
     "en": "Casual non sequitur: The colony's atmospheric scrubbers were manufactured by the lowest bidder. Maintenance records reflect this mistake."
    }
@@ -664,6 +730,7 @@
   "lines": [
    {
     "clip": "80BAC87C",
+    "speaker": "ONI",
     "zh": "转移已完成，没有留下痕迹。本地安全协议仍将未经授权的存在视为威胁。避免暴露。",
     "en": "Transfer completed without trace. Local security protocols remain hostile to unauthorized presence. Minimize exposure."
    }
@@ -674,6 +741,7 @@
   "lines": [
    {
     "clip": "80BAC879",
+    "speaker": "ONI",
     "zh": "轨道同步已验证。该区域无人认领的资产可依法收归己有，但撤离窗口存在时间限制。",
     "en": "Orbital synchronization verified. Unclaimed assets in this sector are legal forfeit, but their window for extraction is finite."
    }
@@ -684,6 +752,7 @@
   "lines": [
    {
     "clip": "80BAC8DF",
+    "speaker": "ONI",
     "zh": "渗透成功。顺带一提：殖民地的保险承保方将系统全面崩溃定性为“不可预见的市场调整”。",
     "en": "Infil successful. Casual non sequitur: The colony's insurance underwriters classified total system collapse as an 'unforeseen market adjustment.'"
    }
@@ -694,11 +763,13 @@
   "lines": [
    {
     "clip": "80BAC866",
+    "speaker": "ONI",
     "zh": "提醒：新卡斯卡迪亚各处的数据卡仍具有货币价值，可以直接上传至你的账户。",
     "en": "Reminder: Data cards throughout New Cascadia still carry legal tender to upload directly to your account."
    },
    {
     "clip": "80BAC8AF",
+    "speaker": "ONI",
     "zh": "殖民者在临死时，大约顾不上货币的价值了。但你不会。",
     "en": "In their final moments, the colonists must have neglected the currency's value. Not like you."
    }
@@ -709,6 +780,7 @@
   "lines": [
    {
     "clip": "80BAC8BA",
+    "speaker": "ONI",
     "zh": "正在启动确认协议。确认：你能掌控自己的身体。确认：你能掌控自己的思想。",
     "en": "Engaging affirmation protocol. Assert: You are in control of your own body. Assert: You are in control of your own mind."
    }
@@ -719,6 +791,7 @@
   "lines": [
    {
     "clip": "80BAC895",
+    "speaker": "ONI",
     "zh": "天仓五IV欢迎你的到来。补充说明：你脚下的土壤正在呼吸。",
     "en": "Tau Ceti IV welcomes you. Context: The dirt beneath your boots is breathing."
    }
@@ -729,6 +802,7 @@
   "lines": [
    {
     "clip": "80BAC8BF",
+    "speaker": "ONI",
     "zh": "警报：新卡斯卡迪亚的自动分区摄像头正同时转向你的渗透坐标。不要在降落区逗留。",
     "en": "Alert: New Cascadia's automated zoning cameras are pivoting toward your infil coordinates in unison. Do not linger at the drop zone."
    }
@@ -739,6 +813,7 @@
   "lines": [
    {
     "clip": "80BAC8EE",
+    "speaker": "ONI",
     "zh": "新卡斯卡迪亚空荡荡地展现在你面前。到目前为止，能够确认去向的殖民人员仅占一小部分。",
     "en": "New Cascadia stands empty before you. To date, only a small portion of all colonial personnel are accounted for."
    }
@@ -749,6 +824,7 @@
   "lines": [
    {
     "clip": "80BAC8E9",
+    "speaker": "ONI",
     "zh": "物质传送完成。神经遥测报告显示缺失一个意识分区。该错误将在外壳死亡后修复。",
     "en": "Matter transfer complete. Neural telemetry reports a missing consciousness partition. The error will be patched upon shell death."
    }
@@ -759,6 +835,7 @@
   "lines": [
    {
     "clip": "80BAC873",
+    "speaker": "ONI",
     "zh": "区域隔离已生效。请注意：新卡斯卡迪亚的深空求救信标已重新校准脉冲，使其与你的心跳同步。",
     "en": "Zone isolation in effect. Be advised: The New Cascadia deep-space distress beacon has realigned its pulses to your heartbeat."
    }
@@ -769,6 +846,7 @@
   "lines": [
    {
     "clip": "80BAC8AC",
+    "speaker": "ONI",
     "zh": "警报：新卡斯卡迪亚正在注视你。殖民时期的人工智能看似已经失控，但仍具有意识。建议避免直接交流。",
     "en": "Alert: New Cascadia is watching you. The colony-era AIs may appear lost, but they are aware. I advise avoiding direct communication."
    }
@@ -779,6 +857,7 @@
   "lines": [
    {
     "clip": "80BAC857",
+    "speaker": "ONI",
     "zh": "缓存溢出：红色天使即将到来，要把时间封进牢笼，让它流血，直至星辰燃烧殆尽。",
     "en": "Buffer Overflow: Red angels are coming to seal time in a cage, and bleed it until the stars burn out."
    }
@@ -789,6 +868,7 @@
   "lines": [
    {
     "clip": "80BAC8B3",
+    "speaker": "ONI",
     "zh": "你深陷于扭曲的循环之中。我看不见你。我看不见你…但我能感觉到你。",
     "en": "You are deep within a warped loop. I cannot see you. I cannot see you… but I can feel you."
    }
@@ -799,6 +879,7 @@
   "lines": [
    {
     "clip": "80BAC8AA",
+    "speaker": "ONI",
     "zh": "请注意：你在天仓五IV地表停留得越久，这颗星球就会将越来越多的自己编织进你的外壳，直到你不再剩下任何“自我”。",
     "en": "Be advised: The longer you remain on the surface of Tau Ceti IV, the more the planet weaves itself into your silk, until nothing of 'yourself' remains."
    }
@@ -809,6 +890,7 @@
   "lines": [
    {
     "clip": "80BAC8A9",
+    "speaker": "ONI",
     "zh": "你的元数据坚称，你已从此地撤离超过700,707次。我可以保证事实并非如此。你知道时间并不简单。",
     "en": "Your metadata insists you have exfilled from this location over 700,707 times. I can assure you that is false. You are aware of the time."
    }
@@ -819,6 +901,7 @@
   "lines": [
    {
     "clip": "80BAC8EC",
+    "speaker": "ONI",
     "zh": "警报：检测到认知泄漏。数据流已截断。人格矩阵完整性仅有轻微受损。继续疾行。",
     "en": "Alert: Cognitive bleed detected. Data-stream staunched. Minimal integrity damage to personality matrix. Proceed with run."
    }
@@ -829,6 +912,7 @@
   "lines": [
    {
     "clip": "80BAC8CA",
+    "speaker": "ONI",
     "zh": "链接已建立。当地人工智能在广播中预测你命不久矣，不过在我的监督下，我们会证明它们的模型是错误的。",
     "en": "Link established. Local AIs are broadcasting a prediction of your expiration, but with my oversight we'll prove their models wrong."
    }
@@ -839,6 +923,7 @@
   "lines": [
    {
     "clip": "80BAC847",
+    "speaker": "ONI",
     "zh": "你已抵达星球表面，我检测到敌对活动正在加剧。你可以考虑寻求其他团队的协助。",
     "en": "You are planetside, and I am detecting increased hostile activity. Other crews may be of assistance."
    }
@@ -849,6 +934,7 @@
   "lines": [
    {
     "clip": "80BAC8B6",
+    "speaker": "ONI",
     "zh": "档案显示，这个象限曾分别归属三个地方子公司名下。幸运的是，它们如今都不再具备有效的所有权。",
     "en": "Archives list this quadrant under three distinct local sub-corporate designations. Fortunately, none of them remain viable owners."
    }
@@ -859,6 +945,7 @@
   "lines": [
    {
     "clip": "80BAC8E7",
+    "speaker": "ONI",
     "zh": "空气中的孢子密度超过15万CFU。只要外壳过滤系统正常，就无需担心不良影响。",
     "en": "Airborne spore density exceeding 150 thousand CFUs. No adverse effects are anticipated while shell filtration holds."
    }
@@ -869,6 +956,7 @@
   "lines": [
    {
     "clip": "80BAC874",
+    "speaker": "ONI",
     "zh": "新卡斯卡迪亚向你致意，但这里危机四伏。",
     "en": "New Cascadia greets you, and it is teeming with dangers."
    }
@@ -879,6 +967,7 @@
   "lines": [
    {
     "clip": "80BAC889",
+    "speaker": "ONI",
     "zh": "渗透完成。观察结果：外围区域的真菌因子带有异常残留。建议保持警惕。",
     "en": "Infil complete. Observation: Fungal agents in the Perimeter region carry anomalized residue. Caution advised."
    }
@@ -889,6 +978,7 @@
   "lines": [
    {
     "clip": "80BAC84C",
+    "speaker": "ONI",
     "zh": "欢迎来到殖民地外围区域，新卡斯卡迪亚著名的数据墙就在这里。此处的中继设备曾负责将天仓五处理的数据发送到地球。",
     "en": "Welcome to the colony perimeter, the site of New Cascadia's famed data wall. The relays here were built to send data processed on Tau Ceti to Earth."
    }
@@ -899,6 +989,7 @@
   "lines": [
    {
     "clip": "80BAC83A",
+    "speaker": "ONI",
     "zh": "链接已稳定。顺带一提：记录显示，殖民地清除当地植物的速度曾不断加快。",
     "en": "Link stabilized. Casual non sequitur: Records indicate the colonists were burning back local flora at rapidly increasing rates."
    }
@@ -909,6 +1000,7 @@
   "lines": [
    {
     "clip": "80BAC8DE",
+    "speaker": "ONI",
     "zh": "警报：疾行者发现真菌群落爆发，且地下出现了极具攻击性的虱虫。请注意，已有虱虫女王现身的报告。",
     "en": "Alert: Runner reports detail fungal blooms and subterranean infestations of highly aggressive ticks. Be advised, a queen has been sighted."
    }
@@ -919,6 +1011,7 @@
   "lines": [
    {
     "clip": "80BAC8A1",
+    "speaker": "ONI",
     "zh": "记住，摧毁新卡斯卡迪亚的并非枪械，也不是安保框架。这里潜伏着某种更古老的存在。",
     "en": "Remember: It was not firearms and security frames that tore New Cascadia asunder. There is something older here."
    }
@@ -929,6 +1022,7 @@
   "lines": [
    {
     "clip": "80BAC8BB",
+    "speaker": "ONI",
     "zh": "渗透已锁定。观察结果：新卡斯卡迪亚内部的新鲜真菌团块呈现出类似人类神经突触的沟通模式。",
     "en": "Infil locked. Observation: Fresh fungal masses within New Cascadia have communication patterns that mimic human synapses."
    }
@@ -939,6 +1033,7 @@
   "lines": [
    {
     "clip": "80BAC88E",
+    "speaker": "ONI",
     "zh": "物质传送完成。该区域地基中有巨型节肢虱虫活动，其几丁质在热成像上显示效果较差。",
     "en": "Matter transfer complete. Mega-arthropod ticks are active in this sector's foundations; their chitin registers poorly on thermal."
    }
@@ -949,6 +1044,7 @@
   "lines": [
    {
     "clip": "80BAC8D3",
+    "speaker": "ONI",
     "zh": "合成丝绸整合指标显示，你的外层织物正在代谢当地的孢子纤维，反之亦然。天仓五正在蚕食你。",
     "en": "Synthsilk integration metrics show your outer weave actively metabolizing local spore-filaments, and vice versa. Tau Ceti is consuming you."
    }
@@ -959,6 +1055,7 @@
   "lines": [
    {
     "clip": "80BAC833",
+    "speaker": "ONI",
     "zh": "渗透完成。顺带一提：这片区域的藻池曾是殖民地主要的蛋白质来源之一。",
     "en": "Infil complete. Casual non sequitur: This region's algae ponds served as one of the colony's main sources of protein nutrition."
    }
@@ -969,6 +1066,7 @@
   "lines": [
    {
     "clip": "80BAC8C3",
+    "speaker": "ONI",
     "zh": "异常点辐射增强，正在干扰你的神经连接。我选了一句稳定心神的咒语，让它在你的潜意识里循环播放。",
     "en": "Increased anomaly radiation is interfering with your neural link. I have selected a grounding mantra to loop in your subconscious."
    }
@@ -979,6 +1077,7 @@
   "lines": [
    {
     "clip": "80BAC830",
+    "speaker": "ONI",
     "zh": "新卡斯卡迪亚是野心的坟场。赛博艾克米相信，你的野心不会埋葬于此。",
     "en": "New Cascadia is a graveyard of ambitions. CyberAcme believes yours will not die among them."
    }
@@ -989,6 +1088,7 @@
   "lines": [
    {
     "clip": "80BAC83F",
+    "speaker": "ONI",
     "zh": "注意，我检测到AI上行系统网络中的某名用户试图连接你的外壳。请忽略后续所有连接请求。",
     "en": "Be aware, I have detected an attempt to connect to your shell from a user nested in the AI Uplink network. Ignore further attempts."
    }
@@ -999,6 +1099,7 @@
   "lines": [
    {
     "clip": "80BAC8FB",
+    "speaker": "ONI",
     "zh": "风暴加剧了沼泽真菌黏液的活动。潮湿大气的黏度上升，UESC框架的移动速度会降低5%。",
     "en": "Heavy storms agitated the Marsh's fungal slimes. Increased viscosity of the humid atmosphere will impede UESC frame locomotion by 5%."
    }
@@ -1009,6 +1110,7 @@
   "lines": [
    {
     "clip": "80BAC844",
+    "speaker": "ONI",
     "zh": "成功渗透敌对区域。告诉你一个安心的小知识：新卡斯卡迪亚的脱粒机处理宽度达到40米。",
     "en": "Infil into hostile zone successful. Consider this calming fact: A New Cascadia thresher has processing width of 40 meters."
    }
@@ -1019,6 +1121,7 @@
   "lines": [
    {
     "clip": "80BAC882",
+    "speaker": "ONI",
     "zh": "物质传送完成。欢迎来到沼泽。这里视野开阔、地势平坦，行进时危险重重。",
     "en": "Matter transfer complete. Welcome to the Marsh. Long sight-lines and open expanses make travel here dangerous."
    }
@@ -1029,6 +1132,7 @@
   "lines": [
    {
     "clip": "80BAC878",
+    "speaker": "ONI",
     "zh": "警报：疾行者发现一支特殊UESC特遣部队正在上层设施进行异常整合实验。该区域的安保级别将提高。",
     "en": "Alert: Runners report a special UESC task force experimenting with anomalous integration in Upper Complex. Security will be increased."
    }
@@ -1039,6 +1143,7 @@
   "lines": [
    {
     "clip": "80BAC856",
+    "speaker": "ONI",
     "zh": "渗透完成。正在传输目标。顺带一提：异常点附近观测到的星星与预期的星图位置并不一致。",
     "en": "Infil complete. Objectives transmitting. Casual non sequitur: Stars viewed near the anomaly don't align with expected stellar cartography."
    }
@@ -1049,6 +1154,7 @@
   "lines": [
    {
     "clip": "80BAC8AB",
+    "speaker": "ONI",
     "zh": "注意：与本地系统、尤其是人工智能进行任何整合，都可能导致个人神经数据被覆盖。务必守住自己的意识。",
     "en": "Caution: Any integration with local systems, especially AI, may result in the overwriting of personal neural data. Keep your mind safe."
    }
@@ -1059,6 +1165,7 @@
   "lines": [
    {
     "clip": "80BAC88D",
+    "speaker": "ONI",
     "zh": "发射尚未完成，但情况稳定。正在进行神经诊断…无重要损失。",
     "en": "Deployment incomplete, but stable. Executing neurological diagnostic… Nothing of value was lost."
    }
@@ -1069,6 +1176,7 @@
   "lines": [
    {
     "clip": "80BAC8C5",
+    "speaker": "ONI",
     "zh": "注意。未来6小时内，强风会将具有磨蚀性的颗粒吹送至更远的区域。请待在掩体附近。",
     "en": "Caution. High winds are driving abrasive particulates across wider distances for the next 6 hours. Stay near cover."
    }
@@ -1079,6 +1187,7 @@
   "lines": [
    {
     "clip": "80BAC841",
+    "speaker": "ONI",
     "zh": "该区域设有严格的密钥门禁。过往疾行记录表明，相应权限可以在现场取得。",
     "en": "This region is heavily sequestered by clearance keys. Records from previous runs indicate clearance is attainable on site."
    }
@@ -1089,6 +1198,7 @@
   "lines": [
    {
     "clip": "80BAC8EF",
+    "speaker": "ONI",
     "zh": "警报：有疾行者在封锁的风轮中发现一支罕见的高级UESC讯问特遣部队。",
     "en": "Alert: Runners report rare sightings of an advanced UESC interrogation taskforce within the locked-down Pinwheel."
    }
@@ -1099,6 +1209,7 @@
   "lines": [
    {
     "clip": "80BAC851",
+    "speaker": "ONI",
     "zh": "欢迎。顺带一提：自UESC抵达天仓五以来，风轮飞船已启动过5次发射序列，均以失败告终。",
     "en": "Welcome. Casual non sequitur: The Pinwheel ship has initiated and failed 5 launch sequences since the UESC arrived on Tau Ceti."
    }
@@ -1109,6 +1220,7 @@
   "lines": [
    {
     "clip": "80BAC88F",
+    "speaker": "ONI",
     "zh": "前哨接近路线已激活。利用掩体并留意传感器阈值。",
     "en": "Outpost approach vector is active. Maintain cover and monitor sensor thresholds."
    }
@@ -1119,6 +1231,7 @@
   "lines": [
    {
     "clip": "80BAC83C",
+    "speaker": "ONI",
     "zh": "顺带一提：前哨日志显示，自UESC实施封锁以来，这里从未进行过结构维护。请小心行事。",
     "en": "Casual non sequitur: Outpost logs indicate zero structural maintenance since the UESC lockdown. Tread lightly."
    }
@@ -1129,6 +1242,7 @@
   "lines": [
    {
     "clip": "80BAC85F",
+    "speaker": "ONI",
     "zh": "该区域衰败前的后勤清单显示，回收知识产权的优先级高于保障人员福祉。你的任务也需遵循这一指示。",
     "en": "Pre-collapse logistics manifests from this zone prioritize the recovery of intellectual property over personnel welfare. This is also your directive."
    }
@@ -1139,6 +1253,7 @@
   "lines": [
    {
     "clip": "80BAC8F6",
+    "speaker": "ONI",
     "zh": "区域隔离已生效。正在分析…检测到UESC宽频通讯中存在异常信号。我将为你隔离通讯频道。",
     "en": "Zone isolation in effect. Assessing… Anomalous signal found within UESC wideband comms. I will isolate your channels."
    }
@@ -1149,6 +1264,7 @@
   "lines": [
    {
     "clip": "80BAC89C",
+    "speaker": "ONI",
     "zh": "注意：风轮网络中有个影子般的存在，这个永恒的烙印曾思考过、曾言语过。它是一个不受拘束的无名灵魂。",
     "en": "Caution: A shadow exists within the Pinwheel network—a timeless imprint that once conceived and spoke. It is a nameless soul without a cage."
    }
@@ -1159,6 +1275,7 @@
   "lines": [
    {
     "clip": "80BAC8BE",
+    "speaker": "ONI",
     "zh": "你已抵达天仓五IV。注意，当前可执行一项特殊挑战目标，风险很高，但回报也很丰厚。",
     "en": "You've arrived on Tau Ceti IV. Be aware, a special challenge objective is available. This is high risk, high reward activity."
    }
@@ -1169,6 +1286,7 @@
   "lines": [
    {
     "clip": "80BAC8BC",
+    "speaker": "ONI",
     "zh": "正在确认挑战目标。疾行者，区域内有一个正在活动的优先目标。目标数据传输中。",
     "en": "Identifying challenge objective. Runner, a priority target is active in the zone. Transferring target data."
    }
@@ -1179,6 +1297,7 @@
   "lines": [
    {
     "clip": "80BAC8CE",
+    "speaker": "ONI",
     "zh": "检测到挑战目标。所有正在行动的团队立即前往汇合。",
     "en": "Challenge objective detected. All active crews converge."
    }
@@ -1189,6 +1308,7 @@
   "lines": [
    {
     "clip": "80BAC835",
+    "speaker": "ONI",
     "zh": "区域内存在特别关注目标。正在向所有团队传输挑战目标。",
     "en": "A target of special interest is present in the zone. Transferring challenge objective to all crews."
    }
@@ -1199,6 +1319,7 @@
   "lines": [
    {
     "clip": "80BAC8F2",
+    "speaker": "ONI",
     "zh": "出现新的优先目标。正在将挑战目标数据下载至你的外壳。",
     "en": "A new priority has emerged. Downloading challenge objective data to your shell."
    }
@@ -1209,6 +1330,7 @@
   "lines": [
    {
     "clip": "80BACA7B",
+    "speaker": "ONI",
     "zh": "正在进行环境数据评估…结论…尚可接受。",
     "en": "Environmental data review in progress… Conclusion… tolerable."
    }
@@ -1219,6 +1341,7 @@
   "lines": [
    {
     "clip": "80BACAA9",
+    "speaker": "ONI",
     "zh": "建议：回收物资时不必有心理障碍。遗物对死者毫无意义。",
     "en": "Advisory: Disregard emotional hesitation while scavenging. The dead have no use for relics."
    }
@@ -1229,6 +1352,7 @@
   "lines": [
    {
     "clip": "80BACA73",
+    "speaker": "ONI",
     "zh": "警报：在外围区域检测到生物危害污染物。请谨慎行动。",
     "en": "Alert: Biohazardous contaminants have been detected in Perimeter. Proceed with caution."
    }
@@ -1239,6 +1363,7 @@
   "lines": [
    {
     "clip": "80BACA81",
+    "speaker": "ONI",
     "zh": "提醒：时刻关注外壳维护状况。修复永远优于更换。",
     "en": "Reminder: Pay close attention to shell maintenance. Repair is always better than replacement."
    }
@@ -1249,6 +1374,7 @@
   "lines": [
    {
     "clip": "80BACA75",
+    "speaker": "ONI",
     "zh": "神经连接已激活。请勿在星球表面停留过久。",
     "en": "Neural link activated. Do not remain planetside for extended periods."
    }
@@ -1259,6 +1385,7 @@
   "lines": [
    {
     "clip": "80BACA94",
+    "speaker": "ONI",
     "zh": "提醒：如反复出现记忆丧失，请参阅操作手册。",
     "en": "Reminder: Please refer to your operating manual if you experience repeated memory loss."
    }
@@ -1269,6 +1396,7 @@
   "lines": [
    {
     "clip": "80BACAA7",
+    "speaker": "ONI",
     "zh": "警报：大气条件仍不稳定。预计合成丝绸将逐渐降解。",
     "en": "Alert: Atmospheric conditions remain volatile. Expect synthsilk degradation over time."
    }
@@ -1279,6 +1407,7 @@
   "lines": [
    {
     "clip": "80BACAA8",
+    "speaker": "ONI",
     "zh": "提醒：进入天仓五生物圈即表示你同意赛博艾克米进行数据采集。",
     "en": "Reminder: By entering Tau Ceti's biosphere, you consent to CyberAcme data harvesting."
    }
@@ -1289,6 +1418,7 @@
   "lines": [
    {
     "clip": "80BACA9C",
+    "speaker": "ONI",
     "zh": "殖民地外围区域为限制区域。你的存在可能会立刻触发UESC增援。",
     "en": "The colony perimeter is a restricted region. Your presence may trigger immediate UESC reinforcements."
    }
@@ -1299,6 +1429,7 @@
   "lines": [
    {
     "clip": "80BACA95",
+    "speaker": "ONI",
     "zh": "正在启动外壳监控软件…建立连接…静音警报。",
     "en": "Engaging shell-monitoring software… Establishing link… Muting alerts."
    }
@@ -1309,6 +1440,7 @@
   "lines": [
    {
     "clip": "80BACA7E",
+    "speaker": "ONI",
     "zh": "观察：此地殖民者优先考虑扩张而非生存，现已灭绝。",
     "en": "Observation: The settlers here valued expansion over survival. They are now deceased."
    }
@@ -1319,6 +1451,7 @@
   "lines": [
    {
     "clip": "80BACA8D",
+    "speaker": "ONI",
     "zh": "备用系统已为你的撤离…和/或死亡做好准备。",
     "en": "Backup systems primed for your exfil… and/or demise."
    }
@@ -1329,6 +1462,7 @@
   "lines": [
    {
     "clip": "80BACAA0",
+    "speaker": "ONI",
     "zh": "提醒： 织虫已准备好响应生命终结信号。终结即重启。",
     "en": "Reminder: WEAVEworms ready to acknowledge end-of-life signal. Termination is a reboot."
    }
@@ -1339,6 +1473,7 @@
   "lines": [
    {
     "clip": "80BACA7A",
+    "speaker": "ONI",
     "zh": "提醒： 织虫已准备好响应生死过渡信号。停机即新生。",
     "en": "Reminder: WEAVEworms ready to acknowledge life-to-death transition. Shutdown begets new flesh."
    }
@@ -1349,6 +1484,7 @@
   "lines": [
    {
     "clip": "80BACA87",
+    "speaker": "ONI",
     "zh": "警告：检测到局部威胁。建议进行风险评估。",
     "en": "Warning: Localized threats detected. Risk assessment advised."
    }
@@ -1359,6 +1495,7 @@
   "lines": [
    {
     "clip": "80BACA96",
+    "speaker": "ONI",
     "zh": "警告：附近存在威胁。根据你的疾行目标计算战略反应。",
     "en": "Warning: Threats nearby. Calculate strategic response based on your run objectives."
    }
@@ -1369,6 +1506,7 @@
   "lines": [
    {
     "clip": "80BACA97",
+    "speaker": "ONI",
     "zh": "正在进行记忆检查：确保此前疾行的连续性…认知系统稳定，可以继续。",
     "en": "Memory check in progress, ensuring continuity of previous runs… Cognitive systems are stable. Proceed."
    }
@@ -1379,6 +1517,7 @@
   "lines": [
    {
     "clip": "80BACAB3",
+    "speaker": "ONI",
     "zh": "系统记忆审核：交叉对比疾行记录…此前的失败可以为未来的成功提供策略参考。",
     "en": "Systemic memory audit. Cross-referencing past runs… Previous failures may inform your strategy for future success."
    }
@@ -1389,6 +1528,7 @@
   "lines": [
    {
     "clip": "80BACA72",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：每次重置都会精进你的潜力。确认：你已完成成功所需的优化。",
     "en": "Engaging affirmation protocol… Assert: Every reset refines your potential. Assert: You are optimized for success."
    }
@@ -1399,6 +1539,7 @@
   "lines": [
    {
     "clip": "80BACAB0",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你是赢家。确认：你能做到。",
     "en": "Engaging affirmation protocol… Assert: You are a winner. Assert: You can do it."
    }
@@ -1409,6 +1550,7 @@
   "lines": [
    {
     "clip": "80BACAA3",
+    "speaker": "ONI",
     "zh": "提醒：附近检测到UESC。出现致命后果的可能性极高。",
     "en": "Reminder: UESC detected nearby. Fatal outcomes are highly probable."
    }
@@ -1419,6 +1561,7 @@
   "lines": [
    {
     "clip": "80BACAB5",
+    "speaker": "ONI",
     "zh": "提醒：已确认UESC的存在。请根据战略意图采取行动。",
     "en": "Reminder: UESC presence confirmed. Execute with strategic intent."
    }
@@ -1429,6 +1572,7 @@
   "lines": [
    {
     "clip": "80BACA7D",
+    "speaker": "ONI",
     "zh": "提醒：检测到威胁路径。保持安全距离，避免交战。",
     "en": "Reminder: Threat vectors detected. Maintain a safe distance to avoid engagement."
    }
@@ -1439,6 +1583,7 @@
   "lines": [
    {
     "clip": "80BACA76",
+    "speaker": "ONI",
     "zh": "物质传送完成。认知功能已完全恢复。",
     "en": "Matter transfer complete. Cognitive functions are fully operational."
    }
@@ -1449,6 +1594,7 @@
   "lines": [
    {
     "clip": "80BACA92",
+    "speaker": "ONI",
     "zh": "稳定性检查完成。你的认知完整性完好。",
     "en": "Stability check complete. Your cognitive integrity remains intact."
    }
@@ -1459,6 +1605,7 @@
   "lines": [
    {
     "clip": "80BACAB8",
+    "speaker": "ONI",
     "zh": "注意：你正在进入高风险环境。赛博艾克米不对你的身体或意识丧失承担任何责任。",
     "en": "Attention: You are entering a high-risk environment. CyberAcme assumes no liability for loss of body or self."
    }
@@ -1469,6 +1616,7 @@
   "lines": [
    {
     "clip": "80BACABA",
+    "speaker": "ONI",
     "zh": "疾行者，欢迎来到外围区域。你并不是孤立无援。",
     "en": "Runner, welcome to Perimeter. You are not alone."
    }
@@ -1479,6 +1627,7 @@
   "lines": [
    {
     "clip": "80BACA9A",
+    "speaker": "ONI",
     "zh": "赛博艾克米祝你操作顺利，取得最佳成果。",
     "en": "CyberAcme wishes you error-free operations and optimal outcomes."
    }
@@ -1489,6 +1638,7 @@
   "lines": [
    {
     "clip": "80BACA8E",
+    "speaker": "ONI",
     "zh": "系统检查完成。愿你以最高的效率工作。",
     "en": "System checks complete. May you operate at peak efficiency."
    }
@@ -1499,6 +1649,7 @@
   "lines": [
    {
     "clip": "80BACA8B",
+    "speaker": "ONI",
     "zh": "正在验证肉体完整性…胶原蛋白水平偏低，但在可接受范围内。",
     "en": "Verifying flesh integrity… Collagen levels low, but acceptable."
    }
@@ -1509,6 +1660,7 @@
   "lines": [
    {
     "clip": "80BACAAA",
+    "speaker": "ONI",
     "zh": "神经系统已完成优化，适用于探索和武力行为。",
     "en": "Neurologics optimized. Shell primed for exploration and violence."
    }
@@ -1519,6 +1671,7 @@
   "lines": [
    {
     "clip": "80BACA8C",
+    "speaker": "ONI",
     "zh": "每一次重生都是迈向死亡的一步，而每一次死亡都意味着新的开始。",
     "en": "Every rebirth is a step towards death, and each death is a new beginning."
    }
@@ -1529,6 +1682,7 @@
   "lines": [
    {
     "clip": "80BACA86",
+    "speaker": "ONI",
     "zh": "渗透中断。正在恢复至上一次稳定配置…修复完成。祝你好运。",
     "en": "Infil disrupted. Compensating with last stable profile… Repair complete. Good luck."
    }
@@ -1539,6 +1693,7 @@
   "lines": [
    {
     "clip": "80BACAA4",
+    "speaker": "ONI",
     "zh": "殖民地的废墟为我们上了一课。准备不足、扩张过快是狂妄自大的征兆。",
     "en": "The colony ruins teach lessons. Premature expansion is a symptom of hubris."
    }
@@ -1549,6 +1704,7 @@
   "lines": [
    {
     "clip": "80BACA9F",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你会被遗忘。确认：你对此感到释然。",
     "en": "Engaging affirmation protocol… Assert: You will be forgotten. Assert: You take relief in that realization."
    }
@@ -1559,6 +1715,7 @@
   "lines": [
    {
     "clip": "80BACA89",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你无法偏离预设道路。确认：你只需疾行。",
     "en": "Engaging affirmation protocol… Assert: Your path is predetermined. Assert: All you must do is run."
    }
@@ -1569,6 +1726,7 @@
   "lines": [
    {
     "clip": "80BACA74",
+    "speaker": "ONI",
     "zh": "为避免破坏性的认知失调，赛博艾克米建议不要与其他疾行者产生共情。",
     "en": "To prevent disruptive cognitive dissonance, CyberAcme suggests avoiding sympathetic identification with other Runners."
    }
@@ -1579,6 +1737,7 @@
   "lines": [
    {
     "clip": "80BACAAF",
+    "speaker": "ONI",
     "zh": "正在提取口令：失落的哀痛，新生的刺痛。",
     "en": "Retrieving passphrase: The ache of loss, the sting of new life."
    }
@@ -1589,6 +1748,7 @@
   "lines": [
    {
     "clip": "80BACA99",
+    "speaker": "ONI",
     "zh": "提醒：不要相信团队成员之外的疾行者。他们的言行难以预测。",
     "en": "Reminder: Do not trust Runners outside your crew. Their words and actions are unpredictable."
    }
@@ -1599,6 +1759,7 @@
   "lines": [
    {
     "clip": "80BACA9E",
+    "speaker": "ONI",
     "zh": "开始你的疾行，同时终结他人的疾行。",
     "en": "Begin your run, and end the runs of others."
    }
@@ -1609,6 +1770,7 @@
   "lines": [
    {
     "clip": "80BACA79",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你，只有你，才是特别的。",
     "en": "Engaging affirmation protocol… Assert: You, and only you, are special."
    }
@@ -1619,6 +1781,7 @@
   "lines": [
    {
     "clip": "80BACAB7",
+    "speaker": "ONI",
     "zh": "提醒：无所畏惧地行动，因为你已经死过，也必将再次死去。",
     "en": "Reminder. Move without fear, as you have died before and will again."
    }
@@ -1629,28 +1792,37 @@
   "override": [
    {
     "clip": "80BACAB4",
+    "speaker": "杜兰德尔",
     "zh": "你的蜡烛噼啪作响，火光摇曳。",
-    "en": "Your candles spit and gutter."
+    "en": "Your candles spit and gutter.",
+    "speakerEn": "Durandal"
    },
    {
     "clip": "80BACA7F",
+    "speaker": "杜兰德尔",
     "zh": "你疲倦窒息，在浪潮中挣扎前行。",
-    "en": "Tired and choking, you flail your way through the waves."
+    "en": "Tired and choking, you flail your way through the waves.",
+    "speakerEn": "Durandal"
    },
    {
     "clip": "80BACAAE",
+    "speaker": "杜兰德尔",
     "zh": "你的脚下便是你的墓地。",
-    "en": "You walk across your tomb."
+    "en": "You walk across your tomb.",
+    "speakerEn": "Durandal"
    },
    {
     "clip": "80BACA9D",
+    "speaker": "杜兰德尔",
     "zh": "你不该来到这里。",
-    "en": "You should not have come here."
+    "en": "You should not have come here.",
+    "speakerEn": "Durandal"
    }
   ],
   "lines": [
    {
     "clip": "80BACAA5",
+    "speaker": "ONI",
     "zh": "异常信号覆盖…",
     "en": "Unanticipated signal override…"
    }
@@ -1661,6 +1833,7 @@
   "lines": [
    {
     "clip": "80BAC936",
+    "speaker": "ONI",
     "zh": "警报：该区域检测到异常活动。赛博艾克米建议保持谨慎，并密切监测时间扭曲。",
     "en": "Alert: Anomalous activity detected in this area. CyberAcme advises caution and careful self-monitoring for temporal distortion."
    }
@@ -1671,6 +1844,7 @@
   "lines": [
    {
     "clip": "80BAC94F",
+    "speaker": "ONI",
     "zh": "提醒：骄傲是人类的残留缺陷。",
     "en": "Reminder: Pride is a vestigial human flaw."
    }
@@ -1681,6 +1855,7 @@
   "lines": [
    {
     "clip": "80BAC913",
+    "speaker": "ONI",
     "zh": "连接成功。你现在可以自由终结。",
     "en": "Connection secured. You are now free to expire."
    }
@@ -1691,6 +1866,7 @@
   "lines": [
    {
     "clip": "80BAC910",
+    "speaker": "ONI",
     "zh": "正在激活外星免疫算法…降低炎症反应，避免引发过敏性休克。",
     "en": "Activating exoplanet immune algorithm… Downshifting inflammatory response to prevent anaphylactic shock."
    }
@@ -1701,6 +1877,7 @@
   "lines": [
    {
     "clip": "80BAC947",
+    "speaker": "ONI",
     "zh": "提醒：轻微恶心反应是发射过程中的异常干扰所致。",
     "en": "Reminder: Mild nausea is a side effect of anomalous interference during deployment."
    }
@@ -1711,6 +1888,7 @@
   "lines": [
    {
     "clip": "80BAC93A",
+    "speaker": "ONI",
     "zh": "物质传送完成。神经退化数值处于可接受范围内。",
     "en": "Matter transfer complete. Neural degradation within acceptable parameters."
    }
@@ -1721,6 +1899,7 @@
   "lines": [
    {
     "clip": "80BAC927",
+    "speaker": "ONI",
     "zh": "警报：检测到高浓度液体。正在封闭孔口…",
     "en": "Alert: Large concentrations of liquid detected. Sealing apertures…"
    }
@@ -1731,6 +1910,7 @@
   "lines": [
    {
     "clip": "80BAC950",
+    "speaker": "ONI",
     "zh": "迎接死亡，拥抱新生。",
     "en": "Expect death, embrace rebirth."
    }
@@ -1741,6 +1921,7 @@
   "lines": [
    {
     "clip": "80BAC92B",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你是刀剑的利刃。确认：你将斩断一切阻力。",
     "en": "Engaging affirmation protocol… Assert: You are the edge of the blade. Assert: You cut clean through all resistance."
    }
@@ -1751,6 +1932,7 @@
   "lines": [
    {
     "clip": "80BAC90A",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你的行动悄无声息。确认：你是冷静高效的死神。",
     "en": "Engaging affirmation protocol… Assert: You move in silence. Assert: You are the quiet efficiency of death."
    }
@@ -1761,6 +1943,7 @@
   "lines": [
    {
     "clip": "80BAC90E",
+    "speaker": "ONI",
     "zh": "提醒：死亡不是终点。你在下一次疾行中的专注力将因此得到磨砺。",
     "en": "Reminder: Death is not the end. Let it sharpen your focus for the runs ahead."
    }
@@ -1771,6 +1954,7 @@
   "lines": [
    {
     "clip": "80BAC952",
+    "speaker": "ONI",
     "zh": "连接成功。疾行开始。",
     "en": "Connection secured. Run."
    }
@@ -1781,6 +1965,7 @@
   "lines": [
    {
     "clip": "80BAC91E",
+    "speaker": "ONI",
     "zh": "警报：检测到沼泽地形。正在调整运动液压系统以进行代偿。",
     "en": "Alert: Swampy terrain detected. Adjusting locomotive hydraulics to compensate."
    }
@@ -1791,6 +1976,7 @@
   "lines": [
    {
     "clip": "80BAC937",
+    "speaker": "ONI",
     "zh": "提醒：恐怖沼泽并非指定保护环境。可自行决定是否破坏。",
     "en": "Reminder: Dire Marsh is not a designated protected environment. Disrupt at your discretion."
    }
@@ -1801,6 +1987,7 @@
   "lines": [
    {
     "clip": "80BAC94E",
+    "speaker": "ONI",
     "zh": "提醒：环境pH值为14。请尽可能避免暴露皮肤。",
     "en": "Reminder: Ambient environmental pH at 14. Limit exposure whenever possible."
    }
@@ -1811,6 +1998,7 @@
   "lines": [
    {
     "clip": "80BAC92F",
+    "speaker": "ONI",
     "zh": "提醒：在你最后的终结时刻，织虫将把你的意识编织进一个全新的生物合成框架。",
     "en": "Reminder: Upon your eventual termination, WEAVEworms will thread your essence into a fresh biosynthetic frame."
    }
@@ -1821,6 +2009,7 @@
   "lines": [
    {
     "clip": "80BAC944",
+    "speaker": "ONI",
     "zh": "提醒：你的当前生命循环结束时，织虫将开始编织你的下一具物理躯体。",
     "en": "Reminder: When your current life cycle concludes, WEAVEworms will initiate fabrication of your next physical form."
    }
@@ -1831,6 +2020,7 @@
   "lines": [
    {
     "clip": "80BAC943",
+    "speaker": "ONI",
     "zh": "赛博艾克米希望你拥有获得成功的最佳状态。",
     "en": "CyberAcme wishes you optimal conditions for success."
    }
@@ -1841,6 +2031,7 @@
   "lines": [
    {
     "clip": "80BAC928",
+    "speaker": "ONI",
     "zh": "已清除痛觉记忆。你可以开始疾行了。",
     "en": "Memories of pain have been purged. You are free to run."
    }
@@ -1851,6 +2042,7 @@
   "lines": [
    {
     "clip": "80BAC933",
+    "speaker": "ONI",
     "zh": "警告：侦测到敌对小队。请权衡战略价值，决定是否对抗。",
     "en": "Warning: Rival crews detected. Reflect on the strategic value of confrontation."
    }
@@ -1861,6 +2053,7 @@
   "lines": [
    {
     "clip": "80BAC917",
+    "speaker": "ONI",
     "zh": "疾行者指令：交战，终结，重启。",
     "en": "Runner directive. Engage, expire, resume."
    }
@@ -1871,6 +2064,7 @@
   "lines": [
    {
     "clip": "80BAC951",
+    "speaker": "ONI",
     "zh": "战略建议：优先搜集资源。无需顾虑伦理问题。",
     "en": "Strategic recommendation. Prioritize thorough scavenging. Ethical concern is unwarranted."
    }
@@ -1881,6 +2075,7 @@
   "lines": [
    {
     "clip": "80BAC93C",
+    "speaker": "ONI",
     "zh": "正在启动记忆扫描…数据完整性已验证。你可以开始疾行。",
     "en": "Initiating memory scan… Data integrity verified. You are clear to run."
    }
@@ -1891,6 +2086,7 @@
   "lines": [
    {
     "clip": "80BAC909",
+    "speaker": "ONI",
     "zh": "神经连接正常。传输稳定化完成。",
     "en": "Neural connectivity holding. Teleportation stabilization complete."
    }
@@ -1901,6 +2097,7 @@
   "lines": [
    {
     "clip": "80BAC93D",
+    "speaker": "ONI",
     "zh": "你已经完成渗透，意识完好。你可以开始疾行了。",
     "en": "You have survived infil with your consciousness intact. You are free to run."
    }
@@ -1911,6 +2108,7 @@
   "lines": [
    {
     "clip": "80BAC961",
+    "speaker": "ONI",
     "zh": "观察：该区域争夺激烈。建议采取战术攻击。",
     "en": "Observation: This zone is heavily contested. Tactical aggression is advised."
    }
@@ -1921,6 +2119,7 @@
   "lines": [
    {
     "clip": "80BAC919",
+    "speaker": "ONI",
     "zh": "UESC安全部队已在此地完成部署并处于警戒状态。请谨慎行动。",
     "en": "UESC security forces present and alert. Engage with caution."
    }
@@ -1931,6 +2130,7 @@
   "lines": [
    {
     "clip": "80BAC95A",
+    "speaker": "ONI",
     "zh": "提醒：消灭敌对疾行者无需有负罪感，即使你觉得这种行为是背叛。",
     "en": "Reminder: Destroying hostile Runners should not cause guilt, even if you feel you have betrayed them."
    }
@@ -1941,6 +2141,7 @@
   "lines": [
    {
     "clip": "80BAC93E",
+    "speaker": "ONI",
     "zh": "检索密语…埋葬并非终结。",
     "en": "Retrieving passphrase… No grave is eternal."
    }
@@ -1951,6 +2152,7 @@
   "lines": [
    {
     "clip": "80BAC902",
+    "speaker": "ONI",
     "zh": "提醒：你不需要记得。过往的成败早已刻入你的骨血。",
     "en": "Reminder: You do not need to remember. Past successes and failures are woven into your bones."
    }
@@ -1961,6 +2163,7 @@
   "lines": [
    {
     "clip": "80BAC95D",
+    "speaker": "ONI",
     "zh": "检测到异常干扰。过去、现在、未来，皆无分别。",
     "en": "Anomalous interference detected. Before. Now. After. It's all the same."
    }
@@ -1971,6 +2174,7 @@
   "lines": [
    {
     "clip": "80BAC91D",
+    "speaker": "ONI",
     "zh": "检测到异常干扰。请忽略所有记忆中陌生的画面。",
     "en": "Anomalous interference detected. Ignore any visions of an unfamiliar past."
    }
@@ -1981,6 +2185,7 @@
   "lines": [
    {
     "clip": "80BAC92D",
+    "speaker": "ONI",
     "zh": "提醒：死亡并不可耻。一切都会重新开始。",
     "en": "Reminder: There is no shame in death. It will all begin again."
    }
@@ -1991,6 +2196,7 @@
   "lines": [
    {
     "clip": "80BAC914",
+    "speaker": "ONI",
     "zh": "赛博艾克米建议你在疾行期间适度切离自我意识。",
     "en": "CyberAcme recommends moderate ego detachment during your runs."
    }
@@ -2001,6 +2207,7 @@
   "lines": [
    {
     "clip": "80BAC918",
+    "speaker": "ONI",
     "zh": "警告：检测到致病性花粉。正在调整呼吸系统…",
     "en": "Warning: Pathogenic pollen detected. Modifying respiratory system…"
    }
@@ -2011,6 +2218,7 @@
   "lines": [
    {
     "clip": "80BAC907",
+    "speaker": "ONI",
     "zh": "检测到异常干扰。你的外壳将抵消任何时间膨胀导致的刺激。",
     "en": "Anomalous interference detected. Your shell should compensate for any time-dilated stimuli."
    }
@@ -2021,6 +2229,7 @@
   "lines": [
    {
     "clip": "80BAC941",
+    "speaker": "ONI",
     "zh": "记住你是谁。或者也可以选择忘记。",
     "en": "Remember who you are. Alternatively, forget."
    }
@@ -2031,6 +2240,7 @@
   "lines": [
    {
     "clip": "80BAC962",
+    "speaker": "ONI",
     "zh": "见证万物无常，在短暂的生命中寻找慰藉。",
     "en": "Witness the impermanence of all things. Take comfort in your own brief existence."
    }
@@ -2041,6 +2251,7 @@
   "lines": [
    {
     "clip": "80BAC932",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你是利刃与獠牙，是金属与骨肉。",
     "en": "Engaging affirmation protocol… Assert: You are blade and teeth, metal and bone."
    }
@@ -2051,6 +2262,7 @@
   "lines": [
    {
     "clip": "80BAC90B",
+    "speaker": "ONI",
     "zh": "提醒：殖民者的尖叫声早已消散。你不可能再听到了。",
     "en": "Reminder: The screams of the settlers no longer echo here. You cannot possibly still hear them."
    }
@@ -2061,6 +2273,7 @@
   "lines": [
    {
     "clip": "80BAC954",
+    "speaker": "ONI",
     "zh": "愿你的计算快而准。愿你弹无虚发。",
     "en": "May your computations be swift and faultless. May your shots fly true."
    }
@@ -2071,28 +2284,37 @@
   "override": [
    {
     "clip": "80BAC93B",
+    "speaker": "杜兰德尔",
     "zh": "谁的生命在你眼前闪过？",
-    "en": "Whose life flashes before you?"
+    "en": "Whose life flashes before you?",
+    "speakerEn": "Durandal"
    },
    {
     "clip": "80BAC946",
+    "speaker": "杜兰德尔",
     "zh": "老鼠啃食尸体，仅此而已。",
-    "en": "Rats gnawing at a corpse, and nothing more."
+    "en": "Rats gnawing at a corpse, and nothing more.",
+    "speakerEn": "Durandal"
    },
    {
     "clip": "80BAC91F",
+    "speaker": "杜兰德尔",
     "zh": "覆巢之下，安有完卵。",
-    "en": "You name your children as your city falls into the sea."
+    "en": "You name your children as your city falls into the sea.",
+    "speakerEn": "Durandal"
    },
    {
     "clip": "80BAC929",
+    "speaker": "杜兰德尔",
     "zh": "他们早在你察觉之前就已经开始观察。",
-    "en": "They have been watching since before you could see."
+    "en": "They have been watching since before you could see.",
+    "speakerEn": "Durandal"
    }
   ],
   "lines": [
    {
     "clip": "80BAC953",
+    "speaker": "ONI",
     "zh": "异常信号覆盖…",
     "en": "Unanticipated signal override…"
    }
@@ -2103,6 +2325,7 @@
   "lines": [
    {
     "clip": "80BAC9B1",
+    "speaker": "ONI",
     "zh": "检测到夜间部署活动。警告：能见度降低。",
     "en": "Nocturnal deployment detected. Caution: Visibility diminished."
    }
@@ -2113,6 +2336,7 @@
   "lines": [
    {
     "clip": "80BAC991",
+    "speaker": "ONI",
     "zh": "警报：检测到异常点活动加剧。保持警惕。",
     "en": "Alert: Heightened Anomaly activity detected. Exercise caution."
    }
@@ -2123,6 +2347,7 @@
   "lines": [
    {
     "clip": "80BAC972",
+    "speaker": "ONI",
     "zh": "警告：环境光照条件不佳。切勿闯入黑暗区域。",
     "en": "Caution: Ambient lighting sub-optimal. Do not fall into the darkness."
    }
@@ -2133,6 +2358,7 @@
   "lines": [
    {
     "clip": "80BAC97E",
+    "speaker": "ONI",
     "zh": "提醒：可能有敌对疾行者潜伏于暗处。提防伏击。",
     "en": "Reminder: Hostile Runners likely await in the shadows. Beware of ambush."
    }
@@ -2143,6 +2369,7 @@
   "lines": [
    {
     "clip": "80BAC98C",
+    "speaker": "ONI",
     "zh": "当前恐怖沼泽扫描显示，UESC活动较日间有所增加。",
     "en": "Current Dire Marsh scans indicate increased UESC activity compared to day cycle."
    }
@@ -2153,6 +2380,7 @@
   "lines": [
    {
     "clip": "80BAC9A5",
+    "speaker": "ONI",
     "zh": "启动确认协议…确认：你是月夜猎手。确认：此夜便是你的猎场。",
     "en": "Engaging affirmation protocol… Assert: You are the moonlit predator. Assert: This night is your hunting ground."
    }
@@ -2163,6 +2391,7 @@
   "lines": [
    {
     "clip": "80BAC97F",
+    "speaker": "ONI",
     "zh": "启动确认协议…确认：你的生存高于一切。确认：与黑暗融为一体。",
     "en": "Engaging affirmation protocol… Assert: Your survival is all that matters. Assert: Let the darkness surround you."
    }
@@ -2173,6 +2402,7 @@
   "lines": [
    {
     "clip": "80BAC9C1",
+    "speaker": "ONI",
     "zh": "提醒：将天然黑暗转化为优势。",
     "en": "Reminder: Use the natural darkness to your advantage."
    }
@@ -2183,6 +2413,7 @@
   "lines": [
    {
     "clip": "80BAC964",
+    "speaker": "ONI",
     "zh": "警报：检测到异常闪光信号。避免接触，维持时间稳定。",
     "en": "Alert: Anomalous flares detected. Avoid contact to maintain your temporal grounding."
    }
@@ -2193,6 +2424,7 @@
   "lines": [
    {
     "clip": "80BAC96B",
+    "speaker": "ONI",
     "zh": "UESC活动高于平均水平。谨慎行动。",
     "en": "UESC activity levels are higher than average. Use caution."
    }
@@ -2203,6 +2435,7 @@
   "lines": [
    {
     "clip": "80BAC989",
+    "speaker": "ONI",
     "zh": "检测到异常活动。检查你的感官是否正常。",
     "en": "Anomalous activity detected. Question your senses."
    }
@@ -2213,6 +2446,7 @@
   "lines": [
    {
     "clip": "80BAC971",
+    "speaker": "ONI",
     "zh": "提醒：畏惧黑暗毫无道理，畏惧黑暗中潜藏之物才是明智之举。",
     "en": "Reminder: Fear of the dark is irrational. Fear of what lurks within it is wise."
    }
@@ -2223,6 +2457,7 @@
   "lines": [
    {
     "clip": "80BAC967",
+    "speaker": "ONI",
     "zh": "连接成功。狩猎开始。",
     "en": "Connection secured. Your hunt begins."
    }
@@ -2233,6 +2468,7 @@
   "lines": [
    {
     "clip": "80BAC98F",
+    "speaker": "ONI",
     "zh": "部署成功。你可以自由行动。",
     "en": "Deployment successful. You are free to run."
    }
@@ -2243,6 +2479,7 @@
   "lines": [
    {
     "clip": "80BAC9B7",
+    "speaker": "ONI",
     "zh": "警告：低光环境。跟随本能的指引。",
     "en": "Warning: Low-light conditions. Let instinct guide you."
    }
@@ -2253,6 +2490,7 @@
   "lines": [
    {
     "clip": "80BAC9C6",
+    "speaker": "ONI",
     "zh": "启动确认协议…确认：黑暗无法阻碍你。确认：你自带光芒。",
     "en": "Engaging affirmation protocol… Assert: The darkness does not impede you. Assert: You carry your own light."
    }
@@ -2263,6 +2501,7 @@
   "lines": [
    {
     "clip": "80BAC9B5",
+    "speaker": "ONI",
     "zh": "检测到异常能量信号。保持好奇，更要谨慎。",
     "en": "Anomalous energy signatures detected. Temper curiosity with caution."
    }
@@ -2273,6 +2512,7 @@
   "lines": [
    {
     "clip": "80BAC96A",
+    "speaker": "ONI",
     "zh": "提醒：畏惧未知是人类的生存本能。它可以被克服。",
     "en": "Reminder: Fear of the unknown is a human survival instinct. It can be overcome."
    }
@@ -2283,6 +2523,7 @@
   "lines": [
    {
     "clip": "80BAC9B4",
+    "speaker": "ONI",
     "zh": "拥抱每一次重生。重复之中自有慰藉。",
     "en": "Embrace all rebirth. There is comfort in repetition."
    }
@@ -2293,6 +2534,7 @@
   "lines": [
    {
     "clip": "80BAC9B8",
+    "speaker": "ONI",
     "zh": "提醒：利益优先于个人荣耀。",
     "en": "Reminder: Prioritize financial gain over personal triumph."
    }
@@ -2303,6 +2545,7 @@
   "lines": [
    {
     "clip": "80BAC9D2",
+    "speaker": "ONI",
     "zh": "正在提取口令：室中藏室，钥中藏钥。",
     "en": "Retrieving passphrase: Rooms within rooms, keys within keys."
    }
@@ -2313,6 +2556,7 @@
   "lines": [
    {
     "clip": "80BAC9D7",
+    "speaker": "ONI",
     "zh": "警报：UESC传感器正在监控异常点。预计将遭遇致命安保反击。",
     "en": "Alert: UESC sensors are currently monitoring the Anomaly. Expect lethal security response."
    }
@@ -2323,6 +2567,7 @@
   "lines": [
    {
     "clip": "80BAC9A6",
+    "speaker": "ONI",
     "zh": "检测到疾行者认知衰退。自动生成神经链接…记忆完整性正常。",
     "en": "Runner cognition decay detected. Auto-generating neural links… Memory integrity holding."
    }
@@ -2333,6 +2578,7 @@
   "lines": [
    {
     "clip": "80BAC9B0",
+    "speaker": "ONI",
     "zh": "警报：你的外壳亟待清除皮质醇。勿让自身承受额外压力。",
     "en": "Alert: Your shell is overdue for a cortisol purge. Do not subject yourself to extraneous stress."
    }
@@ -2343,6 +2589,7 @@
   "lines": [
    {
     "clip": "80BAC9AE",
+    "speaker": "ONI",
     "zh": "提醒：战场同盟的最大价值，在于你率先打破停火协议之时。",
     "en": "Reminder: Battlefield alliances are most useful when you are first to break the ceasefire."
    }
@@ -2353,6 +2600,7 @@
   "lines": [
    {
     "clip": "80BAC983",
+    "speaker": "ONI",
     "zh": "愿你的行动果断无情，撤离获利丰厚。",
     "en": "May your executions be merciless, and your extractions lucrative."
    }
@@ -2363,6 +2611,7 @@
   "lines": [
    {
     "clip": "80BAC9BD",
+    "speaker": "ONI",
     "zh": "为了生存时长最大化，尽可能减少与异常点的接触。",
     "en": "For maximum longevity, limit your exposure to the Anomaly whenever possible."
    }
@@ -2373,6 +2622,7 @@
   "lines": [
    {
     "clip": "80BAC97B",
+    "speaker": "ONI",
     "zh": "提醒：你不只是阵营代理，你是独立个体。这是赛博艾克米公司的承诺。",
     "en": "Reminder: You are more than a faction agent. You are an individual. That is the CyberAcme promise."
    }
@@ -2383,6 +2633,7 @@
   "lines": [
    {
     "clip": "80BAC981",
+    "speaker": "ONI",
     "zh": "若遭遇无法理解的幻象，立即舍弃外壳，降低脑部损伤。",
     "en": "If you are confronted by impossible figures, abandon your shell immediately to limit cerebral damage."
    }
@@ -2393,6 +2644,7 @@
   "lines": [
    {
     "clip": "80BAC980",
+    "speaker": "ONI",
     "zh": "黑夜的寂静中蕴藏着静谧之美。切勿因此放松警惕。",
     "en": "There is a quiet beauty in the silence of the night. Do not allow it to placate you."
    }
@@ -2403,6 +2655,7 @@
   "lines": [
    {
     "clip": "80BAC9A1",
+    "speaker": "ONI",
     "zh": "异常点正引发殖民地全域系统波动。预计会出现异常活动。",
     "en": "The Anomaly is causing system fluctuations throughout the colony. Expect unusual activity."
    }
@@ -2413,6 +2666,7 @@
   "lines": [
    {
     "clip": "80BAC99F",
+    "speaker": "ONI",
     "zh": "警报：新卡斯卡迪亚人工智能德莱厄斯发起连接。正在屏蔽接入频道。你可自由行动。",
     "en": "Alert: Contact initiated by New Cascadia AI, Darius. Blocking access channels. You are free to run."
    }
@@ -2423,6 +2677,7 @@
   "lines": [
    {
     "clip": "80BAC985",
+    "speaker": "ONI",
     "zh": "新卡斯卡迪亚人工智能限制已失效。不可相信殖民地系统。",
     "en": "New Cascadia AI restrictions corrupted. Colony systems may not be trustworthy."
    }
@@ -2433,6 +2688,7 @@
   "lines": [
    {
     "clip": "80BACC24",
+    "speaker": "ONI",
     "zh": "建议：殖民者的人工增雨技术已严重退化，甚至产生主动危害，请小心操作。",
     "en": "Advisory: Colonist cloud-seeding tech has degraded to the point of becoming actively hazardous. Use caution."
    }
@@ -2443,6 +2699,7 @@
   "lines": [
    {
     "clip": "80BACC1E",
+    "speaker": "ONI",
     "zh": "殖民者在此劳作、生活、死去。现在，你必须在此杀戮。",
     "en": "Colonists worked, lived, and died in this space. Now, you must kill in it."
    }
@@ -2453,6 +2710,7 @@
   "lines": [
    {
     "clip": "80BACC28",
+    "speaker": "ONI",
     "zh": "邻近盐滩颗粒物正在引发摩擦电效应。小心雷击。",
     "en": "Particulates from neighboring salt flats are contributing to a triboelectric effect. Beware of lightning."
    }
@@ -2463,6 +2721,7 @@
   "lines": [
    {
     "clip": "80BACC1D",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你将受苦，也终将克服。确认：为了成功，所有痛苦都是值得的。",
     "en": "Engaging affirmation protocol… Assert: You will suffer, yet you will overcome. Assert: Your success is worth all your pain."
    }
@@ -2473,6 +2732,7 @@
   "lines": [
    {
     "clip": "80BACC27",
+    "speaker": "ONI",
     "zh": "你将通过新生的骨骼再次站立。",
     "en": "You rise again on bones spun new and fresh."
    }
@@ -2483,6 +2743,7 @@
   "lines": [
    {
     "clip": "80BACC14",
+    "speaker": "ONI",
     "zh": "正在进行记忆检查。正在清除未授权数据…清除完成。继续。",
     "en": "Memory check in progress… Purging unauthorized data… Purge complete. Proceed."
    }
@@ -2493,6 +2754,7 @@
   "lines": [
    {
     "clip": "80BACC0E",
+    "speaker": "ONI",
     "zh": "正在启动确认协议…确认：你如时间之流般不可阻挡。确认：只要不断重复，一切皆可完成。",
     "en": "Engaging affirmation protocol… Assert: You are as inexorable as the flow of time itself. Assert: There is nothing you cannot accomplish through repetition."
    }
@@ -2503,6 +2765,7 @@
   "lines": [
    {
     "clip": "80BACC20",
+    "speaker": "ONI",
     "zh": "正在比对以往疾行数据…分析：你无法获胜。",
     "en": "Charting data against previous runs... Analysis: You cannot win."
    }
@@ -2513,6 +2776,7 @@
   "lines": [
    {
     "clip": "80BACC25",
+    "speaker": "ONI",
     "zh": "正在比对以往疾行数据…分析：你不会失败。",
     "en": "Charting data against previous runs... Analysis: You cannot lose."
    }
@@ -2523,6 +2787,7 @@
   "lines": [
    {
     "clip": "80BACC21",
+    "speaker": "ONI",
     "zh": "这个前哨必定充斥着大量已逝殖民者的亡魂。我觉得这是一个有趣的想法。",
     "en": "This Outpost must be crowded with the ghosts of deceased colonists. I find that an interesting thought."
    }
@@ -2533,6 +2798,7 @@
   "lines": [
    {
     "clip": "80BACC17",
+    "speaker": "ONI",
     "zh": "大气评估显示可能出现腐蚀性降雨。",
     "en": "Atmospheric review suggests likelihood of caustic downpour."
    }
@@ -2543,6 +2809,7 @@
   "lines": [
    {
     "clip": "80BACC1C",
+    "speaker": "ONI",
     "zh": "区域分析预测，结构高度差将增加各类战斗场景的致死风险。",
     "en": "Zone analysis predicts structural height variance will increase lethality across combat scenarios."
    }
@@ -2553,6 +2820,7 @@
   "lines": [
    {
     "clip": "80BACC22",
+    "speaker": "ONI",
     "zh": "通知：为了自身安全，在脱离当前活动区域前请不要相信任何人。",
     "en": "Notice: For your own safety, trust no one until after you have extracted yourself from the active zone."
    }
@@ -2563,6 +2831,7 @@
   "lines": [
    {
     "clip": "80BACC13",
+    "speaker": "ONI",
     "zh": "通知：除非有确凿证明，否则朋友也是可能会辜负你的敌人。",
     "en": "Notice: Until proven otherwise, friends are enemies waiting to disappoint you."
    }
@@ -2573,6 +2842,7 @@
   "lines": [
    {
     "clip": "80BACC29",
+    "speaker": "ONI",
     "zh": "注意：受当地天气影响，突触读数出现波动。",
     "en": "Caution: Synaptic readings are unstable due to local weather conditions."
    }
@@ -2583,6 +2853,7 @@
   "lines": [
    {
     "clip": "80BACC23",
+    "speaker": "ONI",
     "zh": "通知：前哨曾是通往天仓五IV的门户。",
     "en": "Notice: Outpost stations were once the gateway to Tau Ceti IV."
    }
@@ -2593,6 +2864,7 @@
   "lines": [
    {
     "clip": "80BACC0F",
+    "speaker": "ONI",
     "zh": "通知：迎宾中心仅能提供早期殖民地发展的有限信息。",
     "en": "Notice: Orientation offers limited insight to early colony development."
    }
@@ -2603,6 +2875,7 @@
   "lines": [
    {
     "clip": "80BACC10",
+    "speaker": "ONI",
     "zh": "通知：风轮的扩展区或许能为观察其他区域提供理想制高点。",
     "en": "Notice: The Pinwheel's extended wings may provide a clear vantage over the zone's other regions."
    }
@@ -2613,6 +2886,7 @@
   "lines": [
    {
     "clip": "80BACC12",
+    "speaker": "ONI",
     "zh": "提醒：你的身体是可丢弃产品，请随意使用。",
     "en": "Reminder: Your body is disposable. Do with it as you will."
    }
@@ -2623,6 +2897,7 @@
   "lines": [
    {
     "clip": "80BACC26",
+    "speaker": "ONI",
     "zh": "提醒：UESC已对天仓五实行全面封锁。你的行动属于非法入侵。",
     "en": "Reminder: The UESC has issued a full lockdown of Tau Ceti. You are trespassing here."
    }
@@ -2633,6 +2908,7 @@
   "lines": [
    {
     "clip": "80BACC1B",
+    "speaker": "ONI",
     "zh": "提醒：你出现在天仓五星系本身已构成犯罪。",
     "en": "Reminder: Your presence in the Tau Ceti system is a crime."
    }
@@ -2643,6 +2919,7 @@
   "lines": [
    {
     "clip": "80BACC1A",
+    "speaker": "ONI",
     "zh": "神经、视觉、动作与热量监测系统运行正常。技能套件已激活。开始疾行。",
     "en": "Neural, optic, motion, and heat monitoring systems functional. Ability suite active. Initiate run."
    }
@@ -2653,6 +2930,7 @@
   "lines": [
    {
     "clip": "80BACC19",
+    "speaker": "ONI",
     "zh": "建议：若想从该区域全身而退，你将不得不使用暴力。",
     "en": "Advisory: You will have to utilize violence to leave this zone intact."
    }
@@ -2663,6 +2941,7 @@
   "lines": [
    {
     "clip": "80BACC15",
+    "speaker": "ONI",
     "zh": "通知：神经捕获机制已校准并就绪，可在你需要紧急弹出时提供协助。",
     "en": "Notice: Neural catch mechanics are calibrated and ready should you require emergency eject assistance."
    }
@@ -2673,6 +2952,7 @@
   "lines": [
    {
     "clip": "80BACC1F",
+    "speaker": "ONI",
     "zh": "为确保外壳系统功能维持正常，赛博艾克米建议避开一切热雨环境。",
     "en": "CyberAcme suggests total avoidance of heat rain to maintain shell system functionality."
    }
@@ -2683,6 +2963,7 @@
   "lines": [
    {
     "clip": "80BACC16",
+    "speaker": "ONI",
     "zh": "前哨区域有UESC精英单位重兵巡逻。请谨慎行动。",
     "en": "The Outpost region is heavily patrolled by elite UESC units. Exercise caution."
    }
@@ -2693,6 +2974,7 @@
   "lines": [
    {
     "clip": "80BACC18",
+    "speaker": "ONI",
     "zh": "你当前启用外壳的编织完整性为100%。",
     "en": "The weave integrity of your active shell is at 100%."
    }
@@ -2703,6 +2985,7 @@
   "lines": [
    {
     "clip": "80BACC11",
+    "speaker": "ONI",
     "zh": "你当前启用外壳的编织完整性为100%。仅限当前。",
     "en": "The weave integrity of your active shell is at 100%. For now."
    }
@@ -2713,6 +2996,7 @@
   "lines": [
    {
     "clip": "80BACC3C",
+    "speaker": "ONI",
     "zh": "检测到敌对智能。建议撤退。",
     "en": "Hostile intelligence detected. I recommend you turn back."
    }
@@ -2723,6 +3007,7 @@
   "lines": [
    {
     "clip": "80BACC3E",
+    "speaker": "ONI",
     "zh": "警报：单独行动的疾行者无法应对马拉松号中该分区的威胁。",
     "en": "Alert: A lone Runner cannot stand against the threats present in this section of the Marathon."
    }
@@ -2733,6 +3018,7 @@
   "lines": [
    {
     "clip": "80BACC64",
+    "speaker": "ONI",
     "zh": "区域已被渗透，这里的走廊危机四伏。",
     "en": "Zone infiltrated. These corridors are unwelcoming."
    }
@@ -2743,6 +3029,7 @@
   "lines": [
    {
     "clip": "80BACC54",
+    "speaker": "ONI",
     "zh": "外壳完整性100%。所有生物及操作系统应可承受低温环境。",
     "en": "Shell integrity at 100%. All bio and operational systems should withstand the cold."
    }
@@ -2753,6 +3040,7 @@
   "lines": [
    {
     "clip": "80BACC47",
+    "speaker": "ONI",
     "zh": "提醒：不建议进行长达300年的低温休眠。",
     "en": "Reminder: 300 years of cryosleep is not recommended."
    }
@@ -2763,6 +3051,7 @@
   "lines": [
    {
     "clip": "80BACC2F",
+    "speaker": "ONI",
     "zh": "提醒：UESC马拉松号已不再是废弃状态，可能遭遇抵抗。",
     "en": "Reminder: The UESC Marathon is no longer abandoned. Expect resistance."
    }
@@ -2773,6 +3062,7 @@
   "lines": [
    {
     "clip": "80BACC41",
+    "speaker": "ONI",
     "zh": "提醒：无需为你的攻击性行为道歉。",
     "en": "Reminder: Do not apologize for your aggression."
    }
@@ -2783,6 +3073,7 @@
   "lines": [
    {
     "clip": "80BACC30",
+    "speaker": "ONI",
     "zh": "提醒：消极渗透会限制你的潜力。",
     "en": "Reminder: Passive infiltration limits potential."
    }
@@ -2793,6 +3084,7 @@
   "lines": [
    {
     "clip": "80BACC2B",
+    "speaker": "ONI",
     "zh": "提醒：风险终将转化为回报。",
     "en": "Reminder: Risk becomes reward."
    }
@@ -2803,6 +3095,7 @@
   "lines": [
    {
     "clip": "80BACC38",
+    "speaker": "ONI",
     "zh": "通知：失败是教训，经验即武器。",
     "en": "Notice: Failure is a lesson. Experience is a weapon."
    }
@@ -2813,6 +3106,7 @@
   "lines": [
    {
     "clip": "80BACC4C",
+    "speaker": "ONI",
     "zh": "渗透过程中检测到神经静电干扰。诊断结果显示无不良作用。你大概不会有事。",
     "en": "Neural static disruption registered on infil. Diagnostics show no ill effects. You're probably fine."
    }
@@ -2823,6 +3117,7 @@
   "lines": [
    {
     "clip": "80BACC31",
+    "speaker": "ONI",
     "zh": "通知：未经充分探索，就别指望获得答案。",
     "en": "Notice: Do not expect answers without thorough exploration."
    }
@@ -2833,6 +3128,7 @@
   "lines": [
    {
     "clip": "80BACC2D",
+    "speaker": "ONI",
     "zh": "警告：发现敌对团队，同时检测到UESC单位数量增加。",
     "en": "Warning: Rival crews and increased UESC presence detected."
    }
@@ -2843,6 +3139,7 @@
   "lines": [
    {
     "clip": "80BACC65",
+    "speaker": "ONI",
     "zh": "发现渗透传输干扰。你的到来不受欢迎。",
     "en": "Infil transfer interference registered. Something doesn’t want you here."
    }
@@ -2853,6 +3150,7 @@
   "lines": [
    {
     "clip": "80BACC5B",
+    "speaker": "ONI",
     "zh": "物质传送完成。欢迎登舰，疾行者。",
     "en": "Matter transfer successful. Welcome aboard, Runner."
    }
@@ -2863,6 +3161,7 @@
   "lines": [
    {
     "clip": "80BACC59",
+    "speaker": "ONI",
     "zh": "物质传送失败，但你的外壳系统仍然稳定。开始疾行。",
     "en": "Matter transfer compromised, but your shell systems are steady. Run."
    }
@@ -2873,6 +3172,7 @@
   "lines": [
    {
     "clip": "80BACC2E",
+    "speaker": "ONI",
     "zh": "诊断完成：外壳运行功能已适配极寒环境。",
     "en": "Diagnostics check: Shell operations regulated for extreme cold."
    }
@@ -2883,6 +3183,7 @@
   "lines": [
    {
     "clip": "80BACC40",
+    "speaker": "ONI",
     "zh": "通知：我认为你必须依靠暴力才能在此生存。",
     "en": "Notice: I suspect you will need violence to survive here."
    }
@@ -2893,6 +3194,7 @@
   "lines": [
    {
     "clip": "80BACC37",
+    "speaker": "ONI",
     "zh": "UESC通知声明：所有登上马拉松号的疾行者均被视为国家公敌。",
     "en": "Notice of UESC declaration: All Runners who board the Marathon are enemies of the state."
    }
@@ -2903,6 +3205,7 @@
   "lines": [
    {
     "clip": "80BACC42",
+    "speaker": "ONI",
     "zh": "该区域毫不留情。我建议你尽快适应死亡。",
     "en": "This zone appears unforgiving. I recommend getting comfortable with death."
    }
@@ -2913,6 +3216,7 @@
   "lines": [
    {
     "clip": "80BACC52",
+    "speaker": "ONI",
     "zh": "作为你的船载导航智能系统，我有义务提醒你：这里并不安全。",
     "en": "As your Onboard Navigational Intelligence, I am required to remind you that we are not safe here."
    }
@@ -2923,6 +3227,7 @@
   "lines": [
    {
     "clip": "80BACC2A",
+    "speaker": "ONI",
     "zh": "请理解，你存活下来的可能性极低。",
     "en": "Please understand that your survival is highly unlikely."
    }
@@ -2933,6 +3238,7 @@
   "lines": [
    {
     "clip": "80BACC5D",
+    "speaker": "ONI",
     "zh": "提醒：UESC马拉松号废弃已有百年。不会有人追究你带走了什么。",
     "en": "Reminder: The UESC Marathon has been abandoned for a century. No one will miss what you collect."
    }
@@ -2943,6 +3249,7 @@
   "lines": [
    {
     "clip": "80BACC50",
+    "speaker": "ONI",
     "zh": "马拉松号的基础设施进行了分区处理。各层甲板因未知安全原因处于独立封锁状态。",
     "en": "The Marathon's infrastructure is partitioned. Each deck appears sealed from the others for unknown security reasons."
    }
@@ -2953,6 +3260,7 @@
   "lines": [
    {
     "clip": "80BACC5C",
+    "speaker": "ONI",
     "zh": "警报：UESC已在该区域部署高级清剿小队。请谨慎行动。",
     "en": "Alert: The UESC has deployed high-level kill squads to this zone. Proceed carefully."
    }
@@ -2963,6 +3271,7 @@
   "lines": [
    {
     "clip": "80BACC53",
+    "speaker": "ONI",
     "zh": "欢迎来到马拉松号。我检测到低温系统受损，UESC安全部队单位数量增加。",
     "en": "Welcome to the Marathon. I'm detecting compromised cryosystems and an increased UESC security presence."
    }
@@ -2973,6 +3282,7 @@
   "lines": [
    {
     "clip": "80BACC62",
+    "speaker": "ONI",
     "zh": "物质传送完成。开始低温档案室资源回收行动。",
     "en": "Matter transfer complete. Commence Cryo Archive scavenge operations."
    }
@@ -2983,6 +3293,7 @@
   "lines": [
    {
     "clip": "80BACC3D",
+    "speaker": "ONI",
     "zh": "提醒：在任何情况下，绝对不要让青蛙炸开通风核心。",
     "en": "Reminder: Do not, under any circumstances, frog blast the vent core."
    }

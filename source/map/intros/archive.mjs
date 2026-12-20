@@ -1,4 +1,4 @@
-import { filterIntros, introGroups } from './catalog.mjs';
+import { filterIntros, introGroups, introSpeaker } from './catalog.mjs';
 
 const en = document.documentElement.lang.startsWith('en');
 const t = (zh, english) => en ? english : zh;
@@ -37,7 +37,7 @@ function mount({ rows, audioFiles }) {
       const alternate = i >= row.lines.length;
       const track = {
         ...part, alternate, group: row.group, no: number(tracks.length + 1),
-        speaker: alternate ? t('未识别信号', 'Unknown signal') : 'ONI',
+        speaker: introSpeaker(part, en),
         text: en ? part.en : part.zh,
         continues: i + 1 < row.lines.length,
       };
@@ -48,7 +48,7 @@ function mount({ rows, audioFiles }) {
   const url = track => audioFiles ? audioFiles[track.clip] : '/map/atlas/intro/' + track.clip + '.m4a';
   const filters = groupKeys.map(key => ({ key, count: filterIntros(rows, key, '').length }));
   const filterLabel = t('通讯分类', 'Categories');
-  const search = t('搜索中英文台词或语音编号', 'Find a line or clip ID');
+  const search = t('搜索角色、台词或语音编号', 'Find a speaker, line or clip ID');
   total.textContent = summary(rows.length, tracks.length);
   panel.innerHTML = `<aside class="tx-side">
       <h2>${filterLabel}</h2>
@@ -217,7 +217,7 @@ function mount({ rows, audioFiles }) {
       for (const [index, track] of row.tracks.entries()) {
         if (row.override && index === row.lines.length) {
           const hint = document.createElement('p');
-          hint.textContent = t('覆盖后接续以下四句之一，发言人身份未确认。', 'One of these four replies follows the override. Speaker unconfirmed.');
+          hint.textContent = t(`信号覆盖后，${track.speaker}会接着说以下四句之一。`, `${track.speaker} follows the override with one of these four lines.`);
           fragment.append(hint);
         }
         const note = row.lines.length > 1 ? t('连句 ', 'Sequence ') + (index + 1) + '/' + row.lines.length : '';

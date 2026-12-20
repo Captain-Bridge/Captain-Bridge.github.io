@@ -23,7 +23,7 @@ def player(rows, sources):
     # cannot rely on fetch() or module imports, even from a sibling folder.
     page = re.sub(r'<a class="tx-map".+?</a>', '', read('index.html'))
     first, _, script = read('archive.mjs').partition('\n')
-    check(first == "import { filterIntros, introGroups } from './catalog.mjs';", '请核对播放器引用')
+    check(first == "import { filterIntros, introGroups, introSpeaker } from './catalog.mjs';", '请核对播放器引用')
     data = json.dumps(dict(rows=rows, audioFiles=sources), ensure_ascii=False).replace('<', r'\u003c')
     page = page.replace('<link rel="stylesheet" href="/map/intros/archive.css">',
                         '<style>\n' + read('archive.css') + '</style>')
@@ -42,19 +42,19 @@ def main():
     transcript = [
         '# 疾行开局通讯 · 中英对照\n',
         f'游戏构建 {BUILD} · 简中原声 · 简中与英文字幕。按开局事件归类，实际播放取决于当局条件。\n',
-        '连续台词按序播放。异常信号覆盖后每次只接续一条回复，发言人身份未确认。以下收录所有候选回复。\n',
+        '连续台词按序播放。ONI 报告异常信号覆盖后，杜兰德尔会接着说其中一句。以下收录全部候选回复。\n',
     ]
     for index, (key, label) in enumerate(NAMES.items(), 1):
         group = [r for r in rows if r['group'] == key]
         transcript.append(f'## {label} · {len(group)} 组\n')
         for n, row in enumerate(group, 1):
             transcript.append(f'### {label} {n:02d}\n')
-            for part, item in enumerate(row['lines'] + row.get('override', []), 1):
+            for item in row['lines'] + row.get('override', []):
                 clip, zh, en = item['clip'], item['zh'], item['en']
                 check(re.fullmatch('[0-9A-F]{8}', clip) and clip not in files and zh and en, clip)
                 data = (ATLAS / 'intro' / (clip + '.m4a')).read_bytes()
                 check(data[4:8] == b'ftyp', clip)
-                speaker = '未识别信号' if part > len(row['lines']) else 'ONI'
+                speaker = item['speaker']
                 title = re.sub(r'[^\w\u4e00-\u9fff]+', '', zh)[:16]
                 num = f'{len(files) + 1:03d}'
                 name = f'简中语音/{index:02d} {label}/{num}-{speaker}-{title}-{clip}.m4a'

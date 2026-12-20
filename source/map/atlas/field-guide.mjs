@@ -1,5 +1,5 @@
 import { escapeHtml as esc } from '/js/archive-markdown.mjs';
-import { filterIntros, introGroups } from '/map/intros/catalog.mjs';
+import { filterIntros, introGroups, introSpeaker } from '/map/intros/catalog.mjs';
 
 const en = document.documentElement.lang.startsWith('en');
 const T = (zh, english) => en ? english : zh;
@@ -94,19 +94,18 @@ export function setupIntros(getZone, version) {
   toggle.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-9v14M10 2v20m4-16v12m4-10v8m4-6v4"/></svg><span>${title}</span>`;
   atlas.querySelector('.atlas-help').before(toggle);
 
-  const box = dialog('intro-browser', 'ONI　/　' + title);
+  const box = dialog('intro-browser', title);
   const filter = T('筛选通讯', 'Filter intros');
-  const search = T('搜索台词', 'Find a line');
+  const search = T('搜索角色或台词', 'Find a speaker or line');
   const play = T('播放', 'Play');
   const pause = T('暂停', 'Pause');
-  const unknown = T('未识别信号', 'Unidentified signal');
   box.insertAdjacentHTML('beforeend', `<div class="intro-tools">
     <select aria-label="${filter}">${Object.entries(groups).map(([key, label]) =>
       `<option value="${key}">${label}</option>`).join('')}</select>
     <input aria-label="${search}" type="search" placeholder="${search}">
     </div><p class="intro-count" aria-live="polite"></p>
     <div class="intro-list"></div>
-    <footer>${T('简中语音。信号覆盖后的说话人尚未确认。', 'Chinese audio. Signal overrides have no confirmed speaker.')}
+    <footer>${T('简中原声，可用中英文角色名搜索。', 'Chinese audio. Search by speaker in either language.')}
       <a href="${en ? '/en' : ''}/map/intros/">${T('完整语音库', 'Audio library')} ↗</a></footer>`);
   const select = box.querySelector('select');
   const query = box.querySelector('input');
@@ -177,8 +176,8 @@ export function setupIntros(getZone, version) {
     const count = result.reduce((sum, row) => sum + row.lines.length + (row.override?.length || 0), 0);
     status.textContent = en ? `${result.length} groups · ${count} clips` : `${result.length} 组通讯 · ${count} 段语音`;
     list.innerHTML = result.map(row => `<article>
-      <small>${groups[row.group]}　/　ONI</small>${line(row.lines)}
-      ${row.override ? `<section><small>${unknown}　/　${T('接续其中一句', 'One of the following')}</small>
+      <small>${groups[row.group]}　/　${esc(introSpeaker(row.lines[0], en))}</small>${line(row.lines)}
+      ${row.override ? `<section><small>${esc(introSpeaker(row.override[0], en))}　/　${T('接续其中一句', 'One of the following')}</small>
         ${row.override.map(p => line([p])).join('')}</section>` : ''}
     </article>`).join('') || `<p>${T('没有匹配的台词，试试其他地图或关键词。', 'No matching lines. Try a different map or keyword.')}</p>`;
     list.scrollTop = 0;

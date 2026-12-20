@@ -102,7 +102,7 @@ test('lazy title search has unique internal destinations and a small index', asy
     assert.match(url, /^\/[^/]/);
     assert.ok(!links.has(url), url);
     links.add(url);
-    pages.add(decodeURIComponent(url.split('#')[0]));
+    pages.add(decodeURIComponent(url.split(/[?#]/, 1)[0]));
   }
   for (const page of pages) await fs.access(path.join(root, 'public', page, page.endsWith('/') ? 'index.html' : ''));
   for (const section of ['marathon-lore', 'news', 'map', 'equipment', 'contracts', 'factions', 'flash-boosts', 'store']) {

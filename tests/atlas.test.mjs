@@ -3,7 +3,7 @@ import { gunzipSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
-import { filterIntros, introGroups } from '../source/map/intros/catalog.mjs';
+import { filterIntros, introGroups, introSpeaker } from '../source/map/intros/catalog.mjs';
 
 const read = (path) => readFile(new URL('../' + path, import.meta.url));
 const atlas = 'public/map/atlas/';
@@ -105,10 +105,12 @@ test('entry dialogue keeps ordered lines, alternate signals and both subtitle tr
   assert.equal(entries.filter(r => r.group === 'challenge').length, 5);
   assert.equal(entries.filter(r => r.lines.length === 2).length, 1);
   const overrides = entries.filter(r => r.override);
+  assert.ok(entries.flatMap(r => r.lines).every(line => introSpeaker(line, false) === 'ONI'));
   assert.deepEqual(overrides.map(r => r.group), ['perimeter', 'dire-marsh']);
   for (const row of overrides) {
     assert.equal(row.lines[0].zh, '异常信号覆盖…');
     assert.equal(row.override.length, 4);
+    assert.ok(row.override.every(line => introSpeaker(line, false) === '杜兰德尔' && introSpeaker(line, true) === 'Durandal'));
   }
   const lines = entries.flatMap(r => [...r.lines, ...(r.override || [])]);
   assert.equal(lines.length, 303);
@@ -123,6 +125,13 @@ test('the standalone intro player shares both subtitle languages and preserves t
   const keys = Object.keys(introGroups(false));
   assert.deepEqual(keys, Object.keys(introGroups(true)));
   assert.deepEqual(keys.map(key => filterIntros(entries, key, '').length), [294, 83, 5, 55, 53, 33, 37, 28, 2]);
+  for (const name of ['杜兰德尔', 'DURANDAL']) {
+    assert.deepEqual(filterIntros(entries, 'all', name), entries.filter(row => row.override));
+  }
+  for (const name of ['德莱厄斯', 'Darius']) {
+    const mentions = filterIntros(entries, 'all', name);
+    assert.deepEqual(mentions.flatMap(row => row.lines.map(line => [line.clip, line.speaker])), [['80BAC99F', 'ONI']]);
+  }
   for (const term of ['80bacab4', '蜡烛噼啪', 'candles SPIT']) {
     const result = filterIntros(entries, 'override', term);
     assert.equal(result.length, 1);
@@ -133,6 +142,9 @@ test('the standalone intro player shares both subtitle languages and preserves t
   const [pair] = filterIntros(entries, 'common', 'their final moments');
   assert.deepEqual(pair.lines.map(part => part.clip), ['80BAC866', '80BAC8AF']);
   for (const folder of ['public/', 'public/en/']) {
+    const search = JSON.parse(await read(folder + 'site-search.json'));
+    const route = folder === 'public/' ? '/map/intros/?group=override' : '/en/map/intros/?group=override';
+    assert.ok(search.some(([title, , path]) => path === route && /杜兰德尔|Durandal/.test(title)));
     const page = String(await read(folder + 'map/intros/index.html'));
     const version = page.match(/\/map\/intros\/archive\.mjs\?v=(\w+)/)[1];
     assert.ok(page.includes('/map/atlas/intros.json?v=' + version));

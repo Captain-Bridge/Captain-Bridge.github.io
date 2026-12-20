@@ -26,6 +26,7 @@ NAMES = {
     'common': '通用', 'challenge': '挑战目标', 'perimeter': '外围区域', 'dire-marsh': '恐怖沼泽',
     'dire-marsh-night': '恐怖沼泽（夜间）', 'outpost': '前哨', 'cryo-archive': '低温档案室',
 }
+SPEAKER_TABLE = '80A5AF31'
 
 
 class Intros:
@@ -35,6 +36,11 @@ class Intros:
         self.voice = Snapshot(root / 'voice')
         self.extra = Snapshot(root / 'voice2')
         self.sources = {}
+        names = self.geo(SPEAKER_TABLE)
+        self.speakers = {
+            lang: localized(names, self.geo(tag(names, offset)))
+            for lang, offset in (('zh', 60), ('en', 24))
+        }
 
     @lru_cache(None)
     def strings(self, table_id, lang):
@@ -46,6 +52,11 @@ class Intros:
         kind = tag(d, at-4)
         check(tag(d, at+8) == event, f'事件编号不匹配 {event}')
         if kind == '8080AA3F':
+            # +148 may be the PA channel, while +152 identifies the actual voice.
+            speaker = u(d, at+152)
+            name = self.speakers['zh'][speaker]
+            english = self.speakers['en'][speaker]
+            check(name and english, f'缺少角色名 {speaker:08X}')
             sound = self.voice(self.voice.handles[q(d, at+40)])
             entry, = rows(sound, 32, 4, 0x0014)
             clip = tag(sound, entry)
@@ -54,7 +65,10 @@ class Intros:
             en = self.strings(table, 24)[index]
             check(zh and en and clip not in self.sources, f'未知语音片段 {clip}')
             self.sources[clip] = [event, table, f'{index:08X}']
-            return dict(clip=clip, zh=zh, en=en)
+            line = dict(clip=clip, speaker=name, zh=zh, en=en)
+            if english != name:
+                line['speakerEn'] = english
+            return line
         if kind == '8080AA38':
             return {'sequence': [self.parse(d, p+32+u(d, p+32), event)
                                  for p in rows(d, at+40, 40, 0xAA3B)]}
@@ -109,14 +123,14 @@ def audio(root, player, output, clip):
 def transcript(entries):
     yield '# 疾行开局通讯\n'
     yield f'游戏版本 {BUILD} · {len(entries)} 组 · 简体中文。按开局事件与条件整理。收录候选台词，实际播放取决于当局。'
-    yield '常规播报归入 ONI 通讯。异常信号覆盖后的发言人身份未确认。每次覆盖只接续一个分支。'
+    yield 'ONI 报告异常信号覆盖后，杜兰德尔会接着说其中一句。'
     for group, label in NAMES.items():
         matches = [row for row in entries if row['group'] == group]
         yield f'\n## {label} · {len(matches)} 组\n'
         for i, row in enumerate(matches, 1):
-            yield f"{i}. " + ' '.join(t['zh'] for t in row['lines'])
+            yield f"{i}. " + ' '.join(f"{t['speaker']}　{t['zh']}" for t in row['lines'])
             for follow in row.get('override', []):
-                yield '    - 未识别信号　' + follow['zh']
+                yield f"    - {follow['speaker']}　{follow['zh']}"
 
 
 def main():
@@ -128,6 +142,9 @@ def main():
     source = Intros(args.root)
     entries = list(source.catalogue())
     check(BUILD == '27320986' and len(entries) == 294 and len(source.sources) == 303, '请重新核对开局事件')
+    check(Counter(t['speaker'] for row in entries for t in row['lines']) == {'ONI': 295}
+          and Counter(t['speaker'] for row in entries for t in row.get('override', [])) == {'杜兰德尔': 8},
+          '请重新核对开局通讯角色')
     if args.list_clips:
         print(' '.join(sorted(source.sources)))
         return
