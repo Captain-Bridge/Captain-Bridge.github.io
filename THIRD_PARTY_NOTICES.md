@@ -18,8 +18,17 @@ Marathon、Bungie 及相关名称、标志和游戏作品的权利归 Bungie 或
 
 ## 字体
 
-- **Noto Sans SC**　[随站分发的三个字重](source/marathon-lore/assets/fonts/)来自 [@fontsource/noto-sans-sc](https://www.npmjs.com/package/@fontsource/noto-sans-sc)，适用 [SIL Open Font License 1.1](source/marathon-lore/assets/fonts/OFL.txt)。字体内的 Adobe 版权声明和保留字体名随许可文本一同保留。
-- **Maratype**　[展示字体](source/fonts/Maratype.otf)的字体元数据标注设计者为 imago。[设计者的发布页](https://www.behance.net/gallery/227048755/MARATYPE-custom-display-font)列出 Personal License。本站不授予该字体的再分发或嵌入许可。复用代码时，请单独确认授权或换用有权使用的字体。
+### Maratype
+
+网站、离线速查和 Android 应用使用 [Maratype 1.000](source/fonts/Maratype.otf) 展示标题。设计者为 [Artyom Galinov（imago）](https://www.behance.net/gallery/227048755/MARATYPE-custom-display-font)。[随包授权说明原文](source/fonts/READ_ME_BEFORE_USE.txt)保留了设计者署名 `imago?#6712` 和团队署名 `metamorphosiis`。
+
+经逐字节比对，[JustFreeFonts](https://justfreefonts.com/fonts/maratype/) 和 [MadFonts](https://madfonts.com/maratype-font/) 两份字体包中的字体与本站使用的文件一致，随附的说明也完全相同。说明的 `USAGE RIGHTS` 部分允许免费使用和再分发，不限制商业用途，鼓励署名但不强制。
+
+作者在 Behance 的发布页将该资源标为 `Personal License`，与上述随包说明的表述有差异。本站保留两处来源供查证，不另行授予字体权利。复用时请核对所用版本的授权，有疑问时请向设计者确认。
+
+### Noto Sans SC
+
+[随站分发的三个字重](source/marathon-lore/assets/fonts/)来自 [@fontsource/noto-sans-sc](https://www.npmjs.com/package/@fontsource/noto-sans-sc)，适用 [SIL Open Font License 1.1](source/marathon-lore/assets/fonts/OFL.txt)。字体内的 Adobe 版权声明和保留字体名随许可文本一同保留。
 
 ## 其他来源
 

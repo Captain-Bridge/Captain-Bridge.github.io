@@ -1,0 +1,2 @@
+# Preserve the original font notice, including its CRLF endings and trailing spaces.
+source/fonts/READ_ME_BEFORE_USE.txt -text whitespace=cr-at-eol,-blank-at-eol

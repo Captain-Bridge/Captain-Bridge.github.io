@@ -15,6 +15,9 @@ test('community pages link to source, feedback and separate code, content and th
   const repo = 'https://github.com/Captain-Bridge/Captain-Bridge.github.io';
   for (const lang of ['', 'en']) {
     const page = await fs.readFile(path.join(root, 'public', lang, 'about/index.html'), 'utf8');
+    for (const name of ['Steam / 白枭', 'Bilibili / 告知幸运的白枭']) {
+      assert.ok(page.includes(`translate="no">${name}</strong>`), name);
+    }
     for (const href of [repo, repo + '/issues', '/LICENSE.txt', repo + '/blob/master/CONTENT_LICENSE.md',
       repo + '/blob/master/THIRD_PARTY_NOTICES.md']) {
       assert.ok(page.includes(`href="${href}" target="_blank" rel="noopener noreferrer"`), href);
@@ -27,11 +30,13 @@ test('community pages link to source, feedback and separate code, content and th
 
 test('published code and bundled fonts ship with their own license texts', async () => {
   const read = file => fs.readFile(path.join(root, file), 'utf8');
-  const fontLicense = 'marathon-lore/assets/fonts/OFL.txt';
   assert.equal(await read('public/LICENSE.txt'), await read('LICENSE'));
-  assert.equal(await read('public/' + fontLicense), await read('source/' + fontLicense));
+  for (const notice of ['marathon-lore/assets/fonts/OFL.txt', 'fonts/READ_ME_BEFORE_USE.txt']) {
+    assert.equal(await read('public/' + notice), await read('source/' + notice));
+  }
   assert.match(await read('LICENSE'), /^Mozilla Public License Version 2\.0/);
-  assert.match(await read('source/' + fontLicense), /SIL OPEN FONT LICENSE Version 1\.1/);
+  assert.match(await read('source/marathon-lore/assets/fonts/OFL.txt'), /SIL OPEN FONT LICENSE Version 1\.1/);
+  assert.match(await read('source/fonts/READ_ME_BEFORE_USE.txt'), /designer: imago\?#6712/);
 });
 
 test('shared choice menus reach both languages, dynamic pages and the offline web reader', async () => {
