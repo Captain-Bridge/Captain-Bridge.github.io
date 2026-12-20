@@ -1,7 +1,7 @@
 """Offline showroom poses fitted to the game's screenshots for build 27320986."""
 import numpy as np
 
-from equipment_models import tag
+from equipment_models import bind_pose, tag, uint
 
 
 def joints(raw, stream):
@@ -60,14 +60,46 @@ SPECIAL = {
 }
 
 
-def pose_mesh(dump, mesh, vertices, normals, tangents, pose, head=False):
-    look = turn(pose[2])
+# The shop preview rigs in sr_ui use AF42 parent links and BF47 bind matrices.
+# The three 81-joint variants have identical names, parents and bind transforms.
+PREVIEW_RIGS = {
+    0: '80A666C6', 1: '80A669D7', 2: '80A66B37', 3: '80A6695E', 4: '80A668F2',
+    5: '80A6666D', 6: '80A666C6', 43: '80A666C6', 49: '80A6643E',
+}
+# Name hashes in the order hip, knee, ankle, shoulder, elbow, wrist. Ordinal
+# bone indices differ even between two skeletons with the same joint count.
+LIMBS = {
+    1: (0x09AF5D69, 0x1B4DB135, 0x5D508B0F, 0xA22B23D1, 0x04157A89, 0x67CB838C),
+    -1: (0x8CD20F9F, 0x3F4AD48B, 0x5DE0B9B9, 0x505F0217, 0xCD1D78A3, 0xEA6B9DDE),
+}
+NECK = 0x10BB4E0D
+
+
+def preview_rig(dump, category):
+    key = PREVIEW_RIGS[category]
+    data = dump.read(key)
+    pivots = np.array(bind_pose(data))[:, :3, 3].astype(float)
+    count = len(pivots)
+    p = data.index(bytes.fromhex('42 AF 80 80'))
+    if uint(data, p-12) != 0x8080BFCD or uint(data, p-8) != count:
+        raise ValueError(f'外壳骨架与绑定矩阵不符 {key}')
+    joints = np.frombuffer(data, '<i4', count*4, p+8).reshape(count, 4)
+    parents = joints[:, 1]
+    if parents[0] != -1 or np.any(parents[1:] < 0) or np.any(parents >= np.arange(count)):
+        raise ValueError(f'外壳骨架层级不符 {key}')
+    ids = {int(name): i for i, name in enumerate(joints[:, 0].view('<u4'))}
+    return pivots, parents, ids
+
+
+def pose_mesh(dump, mesh, vertices, normals, tangents, pose, head=False, head_turn=None, rig=None):
+    # Apply the same rotation to separate faces and helmet bones in body meshes.
+    look = turn(pose[2] if head_turn is None else head_turn)
     if pose in (POSES[6], POSES[1]):
         # The hood is pitched down towards the raised hands.
         a = np.radians(27 if pose == POSES[6] else 15)
         look = look @ np.array([[np.cos(a), 0., np.sin(a)], [0., 1., 0.],
                                 [-np.sin(a), 0., np.cos(a)]])
-    pivot = np.array([.0, 0., 1.56])
+    pivot = rig[0][rig[2][NECK]] if rig else np.array([.0, 0., 1.56])
     if head:
         return (((vertices-pivot) @ look.T + pivot).astype(np.float32),
                 (normals @ look.T).astype(np.float32), tangents @ look.T)
@@ -75,26 +107,39 @@ def pose_mesh(dump, mesh, vertices, normals, tangents, pose, head=False):
     raw = np.frombuffer(dump.read(dump.buffers[tag(model, 304)]), '<i2').reshape(-1, 12)
     data = dump.read(dump.buffers[tag(model, 328)])
     ids, weight = joints(raw, np.frombuffer(data, np.uint8))
-    # Bone numbers beyond the root vary by shell. Locate the chains through
-    # the weighted centres of their original vertices in the shared bind pose.
-    index = ids.ravel()
-    mass = np.bincount(index, weights=weight.ravel())
-    centers = np.column_stack([np.bincount(index, weights=(coord[:, None]*weight).ravel())
-                               for coord in vertices.T]) / np.maximum(.01, mass[:, None])
+    if rig:
+        centers, parents, names = rig
+        if ids.max() >= len(centers):
+            raise ValueError(f'外壳网格引用超出绑定骨架 {mesh}')
+        rotations = {names[NECK]: look}
+    else:
+        # Legacy archive exports do not require the separate UI resource dump.
+        index = ids.ravel()
+        mass = np.bincount(index, weights=weight.ravel())
+        centers = np.column_stack([np.bincount(index, weights=(coord[:, None]*weight).ravel())
+                                   for coord in vertices.T]) / np.maximum(.01, mass[:, None])
     linear = np.repeat(np.eye(3)[None], len(centers), axis=0)
     move = np.zeros_like(centers)
     for side, arm, step in ((1, pose[3], pose[5]), (-1, pose[4], pose[6])):
+        if rig and pose == POSES[5]:
+            arm = ((8, 10, -29), (2, 2, -27)) if side == 1 else ((-11, -7, -27), (3, -3, -25))
+        elif rig and pose == POSES[6]:
+            arm = ((20, 3, -26), (12, -23, 14)) if side == 1 else ((18, -3, -25), (8, 13, 13))
         if side == -1 and arm == REST:
             arm = ((-3, -8, -29), (6, 0, -26))
-        shoulder = np.array([.0, .204*side, 1.472])
-        elbow = np.array([.087, .371*side, 1.23])
-        wrist = np.array([.309, .422*side, 1.143])
+        if rig:
+            chain = [names[name] for name in LIMBS[side]]
+            hip, knee, ankle, shoulder, elbow, wrist = centers[chain]
+        else:
+            shoulder = np.array([.0, .204*side, 1.472])
+            elbow = np.array([.087, .371*side, 1.23])
+            wrist = np.array([.309, .422*side, 1.143])
+            knee = np.array([.025, .151*side, .52])
+            hip = np.array([0, .112*side, .975])
+            ankle = np.array([-.035, .184*side, .104])
         upper = rotation(elbow - shoulder, arm[0])
         target = shoulder + upper @ (elbow-shoulder)
         lower = rotation(wrist - elbow, arm[1])
-        knee = np.array([.025, .151*side, .52])
-        hip = np.array([0, .112*side, .975])
-        ankle = np.array([-.035, .184*side, .104])
         stride = np.array([*step, 0]) * .01
         # Lift the rear heel and bend the knee independently during a step.
         bend, toe = 0., 0.
@@ -110,6 +155,13 @@ def pose_mesh(dump, mesh, vertices, normals, tangents, pose, head=False):
         thigh = rotation(knee-hip, knee + mid_step - hip)
         shin = rotation(ankle-knee, ankle + stride - mid_step - knee)
         foot = rotation(np.array([1., 0., 0.]), np.array([1., 0., -np.tan(np.radians(toe))]))
+        if rig:
+            rotations.update(zip(chain[:5], (thigh, shin, foot, upper, lower)))
+            if pose == POSES[6] and side == 1:
+                rotations[chain[5]] = rotation(np.array([.12, 0., -.05]), np.array([.035, -.094, .145]))
+            if pose == POSES[1] and side == -1:
+                rotations[chain[5]] = rotation(np.array([.12, 0., -.05]), np.array([.12, .01, -.02]))
+            continue
         for j, (x, y, z) in enumerate(centers):
             if y*side < 0:
                 continue
@@ -128,7 +180,13 @@ def pose_mesh(dump, mesh, vertices, normals, tangents, pose, head=False):
                     linear[j], move[j] = shin, hip + thigh @ (knee-hip) - shin @ knee
                 else:
                     linear[j], move[j] = thigh, hip - thigh @ hip
-    if pose == POSES[1]:
+    if rig:
+        # Children follow the rotated joint without pulling armour, fingers
+        # or the helmet towards the nearest estimated vertex centre.
+        for j, parent in enumerate(parents[1:], 1):
+            linear[j] = rotations.get(j, linear[parent])
+            move[j] = move[parent] + (linear[parent] - linear[j]) @ centers[j]
+    elif pose == POSES[1]:
         # Keep the near hand open in the outstretched pose.
         hand = (centers[:, 1] < -.33) & (centers[:, 0] > .30)
         base = np.array([.31, -.422, 1.143])

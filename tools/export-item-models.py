@@ -11,6 +11,7 @@ from PIL import Image
 import collectibles
 import gear_materials
 import showroom
+import store_materials
 import yokai_pack
 from equipment_models import Models, tag, raster, shade
 from faction_materials import MaterialRenderer, view_basis, OFFSETS
@@ -147,7 +148,8 @@ def save_art(folder, code, image, by_pixels):
     return by_pixels[digest]
 
 
-def export(folder, showroom_only=False, backpack_only=False, collections_only=False, gear_only=False):
+def export(folder, showroom_only=False, backpack_only=False, collections_only=False, gear_only=False,
+           store_only=False):
     manifest = json.loads(Path(__file__).with_name('item-models.json').read_bytes())
     catalog = json.loads((SOURCE / 'equipment/equipment.json').read_bytes())
     F.check(catalog['build'] == manifest['build'], '装备与物品图片版本')
@@ -200,6 +202,9 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
     elif backpack_only:
         F.check(yokai_pack.ITEM in shop, '请检查商店背包索引')
         selected = {yokai_pack.ITEM}
+    elif store_only:
+        F.check(shop and yokai_pack.ITEM in shop, '请检查商店模型索引')
+        selected = shop
     elif showroom_only:
         store = json.loads((SOURCE / 'store/content/modules/store.json').read_bytes())
         selected = set(manifest['references']) | {
@@ -232,8 +237,10 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
         elif code == yokai_pack.ITEM:
             F.check(category == 41 and style != NONE, '妖怪之担外观索引')
             image = yokai_pack.render(renderer, i, renderer.style_entity(style))
-        elif i in parents and code in shop:
-            image = showroom.render(renderer, i, renderer.style_entity(style), category, parents[i])
+        elif code in shop:
+            F.check(style != NONE and (i in parents or category in (*range(7), 39, 43, 49)),
+                    f'请检查商店外观类型 {code}')
+            image = store_materials.render(renderer, i, renderer.style_entity(style), category, parents.get(i))
         elif i in parents:
             image = weapon(reader, models, i, parents[i])
         elif ui in range(1033, 1039):
@@ -270,7 +277,7 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
         link_images(collections, images)
         print(f'{len(collections)} 个世界收藏品，{len(by_pixels)} 组图片')
         return
-    if showroom_only or backpack_only:
+    if showroom_only or backpack_only or store_only:
         F.check(all(images[k] == k for k in selected), '预览图重复，请执行完整导出')
         print(f'{len(images)} 组外观预览')
         return
@@ -287,8 +294,9 @@ if __name__ == '__main__':
     parser.add_argument('dump', type=Path)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--showroom', action='store_true', help='只重新导出展示用外壳与商店武器风格')
+    mode.add_argument('--store', action='store_true', help='只导出商店外壳、武器风格、挂件和背包')
     mode.add_argument('--backpack', action='store_true', help='只重新导出商店背包「妖怪之担」')
     mode.add_argument('--collections', action='store_true', help='只重新导出百科世界收藏品')
     mode.add_argument('--cores-implants', action='store_true', help='只重新导出装备图鉴的核心与植入物')
     args = parser.parse_args()
-    export(args.dump, args.showroom, args.backpack, args.collections, args.cores_implants)
+    export(args.dump, args.showroom, args.backpack, args.collections, args.cores_implants, args.store)

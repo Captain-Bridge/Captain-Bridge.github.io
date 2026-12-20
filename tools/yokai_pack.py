@@ -3,11 +3,11 @@ import math
 
 import numpy as np
 from numba import njit
-from PIL import Image
 
 from equipment_models import raster, tag, typed_rows, ushort
 from faction_materials import OFFSETS, view_basis
-from showroom import light
+from showroom import finish
+from store_materials import light
 
 ITEM = '233D2C9E'
 BODY = '80AB81F6'
@@ -143,7 +143,7 @@ def apply_material(depth, coords, normals, tangents, cb, maps, print_depth, prin
     return colors, finish
 
 
-def render(renderer, index, entity, size=768):
+def render(renderer, index, entity, size=960):
     mesh = renderer.mesh_key(entity)
     points, normals, uv, batches = renderer.mesh(mesh)
     if mesh != '80AB8205' or set(batches) != {BODY, PRINT}:
@@ -175,7 +175,6 @@ def render(renderer, index, entity, size=768):
     _, directions = project(BODY, normals @ basis)
     _, tangents = project(BODY, tangents[:, :3] @ basis)
     print_depth, print_uv = project(PRINT, texcoords)
-    colors, finish = apply_material(depth, coords, directions, tangents, cb, maps,
+    colors, packed = apply_material(depth, coords, directions, tangents, cb, maps,
                                     print_depth, print_uv, ink, decals)
-    rgba, _ = light(depth, directions, colors, finish, finish, OFFSETS, False, index)
-    return Image.fromarray(rgba).resize((size, size), Image.Resampling.LANCZOS)
+    return finish(*light(depth, directions, colors, packed, packed, OFFSETS, False, index))

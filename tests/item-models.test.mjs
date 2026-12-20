@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { itemModels } from '../source/equipment/item-models.mjs';
@@ -135,6 +136,31 @@ test('archive, store and equipment reference complete pairs of published renders
   }
   const published = new Set(await readdir(new URL('../public/item-models/', import.meta.url)));
   assert.deepEqual(published, new Set([...models].flatMap(id => [id + '.webp', id + '-small.webp'])));
+});
+
+test('store models keep separate transparent previews and matching thumbnails', async () => {
+  const images = new Map();
+  for (const item of store.items) {
+    const code = manifest.entries['store/' + item.id];
+    if (!code) continue;
+    assert.equal(item.detailImage, `/item-models/${code}.webp`, item.id);
+    const dimensions = [];
+    for (const url of [item.detailImage, item.iconImage]) {
+      const data = await readFile(new URL('../public' + url, import.meta.url));
+      assert.equal(data.toString('ascii', 8, 16), 'WEBPVP8X', url);
+      assert.ok(data[20] & 0x10, `Missing alpha channel in ${url}`);
+      const digest = createHash('sha256').update(data).digest('hex');
+      assert.ok(!images.has(digest), `${url} duplicates ${images.get(digest)}`);
+      images.set(digest, url);
+      dimensions.push([data.readUIntLE(24, 3) + 1, data.readUIntLE(27, 3) + 1]);
+    }
+    const [[w, h], [tw, th]] = dimensions;
+    assert.ok(tw <= 224 && th <= 192, item.id);
+    const scale = Math.min(224 / w, 192 / h);
+    assert.ok(Math.abs(tw - w * scale) <= 1 && Math.abs(th - h * scale) <= 1, item.id);
+    if (item.showroom) assert.ok(Math.max(w, h) >= 1024, item.id);
+  }
+  assert.equal(images.size, 164 * 2);
 });
 
 test('profile art and sticker exports preserve the inventory mapping on all archive and store surfaces', async () => {

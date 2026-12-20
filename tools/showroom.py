@@ -38,9 +38,14 @@ def shell_parts(renderer, entity):
 
 
 def style_parts(renderer, entity, parent):
+    main = (renderer.mesh_key(entity), None)
+    if main[0] == '80ABE575':
+        # 危害复合体 has a self-contained receiver. The standard Bully sight
+        # and magazine both sit outside its bounds at their default mounts.
+        return [main]
     base_style = renderer.dump.inventory_art(parent)[4]
     root = renderer.dump.equipment_entity(base_style)
-    return [(renderer.mesh_key(entity), None), *renderer.attachments(root)]
+    return [main, *renderer.attachments(root)]
 
 
 def cloth_mesh(renderer, key):
@@ -124,13 +129,24 @@ def read_maps(renderer, material, shell, hair):
 
 
 @njit(cache=True)
-def sample(tex, s, t):
+def sample(tex, s, t, filtered=False):
     h, w = tex.shape[:2]
-    return tex[math.floor(t*h) % h, math.floor(s*w) % w]
+    if not filtered or w == h == 1:
+        return tex[math.floor(t*h) % h, math.floor(s*w) % w]
+    x, y = s*w - .5, t*h - .5
+    i, j = math.floor(x), math.floor(y)
+    u, v = x-i, y-j
+    result = np.empty(4, np.uint8)
+    for k in range(4):
+        top = tex[j % h, i % w, k]*(1-u) + tex[j % h, (i+1) % w, k]*u
+        bottom = tex[(j+1) % h, i % w, k]*(1-u) + tex[(j+1) % h, (i+1) % w, k]*u
+        result[k] = round(top*(1-v) + bottom*v)
+    return result
 
 
 @njit(cache=True)
-def project(points, normals, tangents, faces, uv, maps, depth, directions, colors, masks, params, glass):
+def project(points, normals, tangents, faces, uv, maps, depth, directions, colors, masks, params,
+            glass, filtered=False, ink=None):
     color, detail, surface, dye = maps
     height, width = depth.shape
     for a, b, c in faces:
@@ -148,16 +164,32 @@ def project(points, normals, tangents, faces, uv, maps, depth, directions, color
                 if min(u, v, w) < -1e-6:
                     continue
                 d = w*z + u*bz + v*cz
-                if d <= depth[j, i]:
+                if d <= depth[j, i] - (1. if ink is not None else 0.):
                     continue
                 old_depth = depth[j, i]
-                depth[j, i] = d
                 s = w*uv[a, 0] + u*uv[b, 0] + v*uv[c, 0]
                 t = w*uv[a, 1] + u*uv[b, 1] + v*uv[c, 1]
-                co = sample(color, s, t)
-                ns = sample(detail, s, t)
-                dm = sample(dye, s, t)
-                sm = sample(surface, s, t)
+                if ink is not None:
+                    # Project the print onto the existing surface. Transparent
+                    # pixels must not write depth or replace its normal and AO.
+                    coverage, cutoff, palette, emission = ink
+                    if old_depth < -1e5 or sample(coverage, s, t, True)[2] <= cutoff:
+                        continue
+                    zone = math.floor(s)
+                    if 0 <= zone < len(palette) and palette[zone, 3]:
+                        for k in range(3):
+                            colors[j, i, k] = palette[zone, k]
+                    else:
+                        paint = sample(color, s, t, True)
+                        for k in range(3):
+                            colors[j, i, k] = paint[2-k]
+                    params[j, i, 2] = emission
+                    continue
+                depth[j, i] = d
+                co = sample(color, s, t, filtered)
+                ns = sample(detail, s, t, filtered)
+                dm = sample(dye, s, t, filtered)
+                sm = sample(surface, s, t, filtered)
                 for k in range(4):
                     ch = 2-k if k != 3 else 3
                     if glass and k < 3 and d - old_depth < 160:
@@ -178,11 +210,15 @@ def project(points, normals, tangents, faces, uv, maps, depth, directions, color
                         directions[j, i, k] += f * (normals[m, k]*dz + tangents[m, k]*dx + bt*dy)
 
 
-def layers(renderer, index, entity, category, parent=None, size=1536):
-    shell = parent is None
-    if shell:
+def frame(renderer, index, entity, category, parent, size, camera=None, head_turn=None, rig=None):
+    """Pose the parts together, then fit a single camera to the assembled model."""
+    shell = parent is None and category != 39
+    if category == 39:
+        pieces = [(renderer.mesh_key(entity), None)]
+        basis = view_basis(np.eye(3, dtype=np.float32), *(camera or (78, 10)))
+    elif shell:
         pose = SPECIAL.get(index, POSES[category])
-        basis = view_basis(np.eye(3, dtype=np.float32), *pose[:2])
+        basis = view_basis(np.eye(3, dtype=np.float32), *(camera or pose[:2]))
         pieces = shell_parts(renderer, entity)
     else:
         pieces = style_parts(renderer, entity, parent)
@@ -190,7 +226,7 @@ def layers(renderer, index, entity, category, parent=None, size=1536):
             basis = view_basis(np.eye(3, dtype=np.float32), 10, 4)
             roll = -73
         else:
-            basis = view_basis(np.eye(3, dtype=np.float32), 138, 9)
+            basis = view_basis(np.eye(3, dtype=np.float32), *(camera or (138, 9)))
             roll = 2
         c, s = math.cos(math.radians(roll)), math.sin(math.radians(roll))
         basis = basis @ np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]], np.float32)
@@ -205,9 +241,9 @@ def layers(renderer, index, entity, category, parent=None, size=1536):
             raw = np.frombuffer(dump.read(dump.buffers[tag(dump.read(key), 304)]), '<i2').reshape(-1, 12)
             tangent = raw[:, 8:12].astype(np.float32) / 32767
         if shell and not fabric:
+            head = j > 0 and pts[:, 2].min() > 1.35
             pts, ns, tangent[:, :3] = pose_mesh(
-                dump, key, pts, ns, tangent[:, :3], pose,
-                head=j > 0 and pts[:, 2].min() > 1.35)
+                dump, key, pts, ns, tangent[:, :3], pose, head=head, head_turn=head_turn, rig=rig)
         elif not shell and placement is not None:
             linear = placement[:3, :3].T
             pts = pts @ linear + placement[:3, 3]
@@ -228,12 +264,19 @@ def layers(renderer, index, entity, category, parent=None, size=1536):
     scale = size / max(extent[:2])
     pad = math.ceil(size * .025)
     width, height = (2*(math.ceil(span * scale / 2) + pad) for span in extent[:2])
+    for view, *_ in parts:
+        view[:] = (view - low) * scale + pad
+    return parts, height, width
+
+
+def layers(renderer, index, entity, category, parent=None, size=1536):
+    shell = parent is None
+    parts, height, width = frame(renderer, index, entity, category, parent, size)
     depth = np.full((height, width), -1e6, np.float32)
     directions = np.zeros((height, width, 3), np.float32)
     colors = np.zeros((height, width, 4), np.uint8)
     masks, params = np.zeros_like(colors), np.zeros_like(colors)
     for view, normals, tangent, uv, batches, key, slot, fabric in parts:
-        view = (view - low) * scale + pad
         for mat, groups in batches.items():
             if mat == '80AB6CFF':  # overlapping depth pre-pass
                 continue
