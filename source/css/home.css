@@ -109,6 +109,40 @@
 .landing-links a:first-child { color: var(--print); background: var(--signal); border-color: var(--signal); }
 .landing-links a:hover { color: var(--print); background: white; border-color: white; }
 .landing-links span { font-size: 22px; }
+.app-links {
+  display: flex; gap: 9px; color: #a5f9ff; margin-top: 7px; pointer-events: auto;
+}
+.app-links[hidden], .app-links [hidden] { display: none; }
+.app-links :is(a,button,small) {
+  width: clamp(154px,12.6vw,252px); min-height: 44px; padding: 0 16px;
+  font: 700 clamp(14px,1vw,17px)/1.2 var(--technical); color: inherit;
+  display: flex; justify-content: space-between; align-items: center;
+  background: #0c1232ab; border: 1px solid #a5f9ff78; border-radius: 0; cursor: pointer;
+}
+.app-links :is(a,button):hover { color: var(--print); background: var(--cyan); }
+.app-links small { border: 0; padding-inline: 5px; font-size: 12px; background: none; cursor: default; }
+.app-links small[data-ready] { color: var(--signal); }
+#ios-guide {
+  width: min(430px,calc(100% - 32px)); max-height: 90dvh; padding: 24px;
+  background: linear-gradient(155deg,#3213bf -22%,transparent 45%),#0a091b;
+  color: white; border: 1px solid #736b9e; border-top: 4px solid var(--signal);
+  overscroll-behavior: contain;
+}
+#ios-guide::backdrop { background: #040316d9; }
+body:has(#ios-guide[open]) { overflow: hidden; }
+#ios-guide button { font: inherit; font-weight: 800; color: inherit; border: 0; cursor: pointer; border-radius: 0; }
+#ios-guide form { position: absolute; top: 12px; right: 12px; }
+#ios-guide form button { background: transparent; font-size: 28px; width: 44px; height: 44px; }
+.ios-brand { display: flex; align-items: center; gap: 14px; font: 700 14px var(--technical); color: var(--cyan); }
+.ios-brand img { border-radius: 12px; }
+#ios-guide h2 { font-size: 24px; line-height: 1.25; margin-top: 16px; }
+#ios-guide ol { padding: 0; list-style: none; counter-reset: step; line-height: 1.55; }
+#ios-guide li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #59597a; }
+#ios-guide li::before { counter-increment: step; content: counter(step,decimal-leading-zero); color: var(--signal); font-family: monospace; }
+#ios-guide p { font-size: 14px; color: #c9c7e9; line-height: 1.6; }
+#ios-guide .copy-install-url, #ios-guide input {
+  margin-top: 18px; width: 100%; background: var(--signal); color: var(--print); min-height: 46px; font-size: 16px; text-align: center;
+}
 .home-heading {
   padding: 0 var(--edge-space); display: flex; align-items: center; justify-content: space-between;
   min-height: 58px; border-bottom: 1px solid var(--print);
@@ -189,7 +223,8 @@
   .node-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
   .node-copy > span { font-size: 14px; }
   .landing-line { letter-spacing: .1em; }
-  .landing-links a { width: 135px; }
+  .landing-links a, .app-links :is(a,button,small) { width: 141px; padding-inline: 10px; }
+  .app-links:lang(en) :is(a,button) { font-size: 13px; }
   .landing-links:lang(en) a { padding-inline: 11px; font-size: 14px; }
   .landing-plates { --controls-width: 174px; }
   .plate-controls { grid-template-columns: 1fr 1.4fr 1fr 1fr; }
@@ -224,8 +259,12 @@
   .landing-tag { font-size: 15px; text-shadow: 0 1px 4px #000; }
   .site-home .landing h1 { font-size: 28.5vw; }
   .landing-line { font-size: 11px; }
-  .landing-links { width: 100%; margin-top: 21px; }
-  .landing-links a { width: auto; flex: 1; }
+  .landing-links { width: 100%; margin-top: 21px; gap: 6px; }
+  .app-links { gap: 6px; margin-top: 6px; }
+  .landing-links a, .landing-links:lang(en) a, .app-links :is(a,button,small) {
+    width: auto; flex: 1; padding-inline: clamp(8px,3vw,15px);
+  }
+  .app-links svg { width: 16px; }
   .node-link { padding: 16px 13px; gap: 18px; }
   .node-copy strong { font-size: clamp(17px,4.8vw,24px); }
   .node-copy > span { font-size: 12px; }
@@ -243,6 +282,7 @@
   .home-original-quote > div { columns: 1; font-size: 14px; }
 }
 @media(max-width:380px) {
+  .landing-links span { font-size: 17px; }
   .landing-plates { --controls-width: 158px; }
   .node-link { padding-inline: 10px; }
   .node-id { font-size: 9px; }

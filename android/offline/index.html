@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'">
+  <title>马拉松 · 离线速查</title>
+  <link rel="stylesheet" href="reader.css">
+  <script defer src="reader.js"></script>
+</head>
+<body>
+  <main id="catalog">
+    <header>
+      <div><strong>MARATHON</strong><span>离线速查</span></div>
+      <small id="stamp">正在读取内置资料…</small>
+    </header>
+    <div class="controls">
+      <input id="search" aria-label="搜索离线资料" type="search" placeholder="查名称、任务目标、效果或日志正文" autocomplete="off">
+      <nav aria-label="资料分类"></nav>
+    </div>
+    <div class="status"><span id="count" role="status"></span><button id="reset">重置筛选</button></div>
+    <div id="results"></div>
+    <button id="more" hidden>查看更多</button>
+  </main>
+  <article hidden>
+    <div class="controls"><button id="back">← 返回列表</button><button id="save"></button></div>
+    <div id="detail"></div>
+  </article>
+</body>
+</html>

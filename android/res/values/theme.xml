@@ -1,0 +1,10 @@
+<resources>
+    <style name="Archive" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#0a091b</item>
+        <item name="android:colorAccent">#caff00</item>
+        <item name="android:navigationBarColor">#0a091b</item>
+        <item name="android:statusBarColor">#0a091b</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+    <color name="night">#100936</color>
+</resources>

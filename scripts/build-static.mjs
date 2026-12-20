@@ -9,6 +9,7 @@ import { buildSearch } from './build-search.mjs';
 import { prerender } from './prerender.mjs';
 import { applySiteShell } from './site-shell.mjs';
 import { buildEnglish, localizePage } from './english.mjs';
+import { buildWebApp, webAppHead } from './web-app.mjs';
 import { itemModels } from '../source/equipment/item-models.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -152,6 +153,7 @@ for (const file of htmlFiles) {
   const baseRoute = english ? route.slice(3) : route;
   html = applySiteShell(html, baseRoute, english);
   html = localizePage(html, baseRoute, english);
+  html = html.replace('</head>', webAppHead(english) + '\n</head>');
   if (html.includes('data-background-video')) {
     html = html.replace('</head>', '<script src="/js/site-media.js" defer></script>\n</head>');
   }
@@ -160,6 +162,7 @@ for (const file of htmlFiles) {
   await fs.writeFile(file, html);
 }
 await prerender(root);
+await buildWebApp(root, publicDir);
 await checkContent(publicDir);
 
 // Build-output mtimes describe a build, not a content modification. Omit lastmod

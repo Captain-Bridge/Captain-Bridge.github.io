@@ -8,6 +8,10 @@ public/
 _multiconfig.yml
 .npm-cache/
 artifacts/
+*.jks
+*.keystore
+*.p12
+*.dpapi
 .codewhale
 
 # Python 缓存

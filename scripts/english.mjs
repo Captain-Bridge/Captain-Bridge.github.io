@@ -34,7 +34,7 @@ const localizedData = ['equipment/equipment.json', 'map/atlas/zones.json', 'map/
   'factions/data.json', 'store/content/modules/store.json', 'marathon-lore/content/index.json'];
 const resources = new Set([...scripts, ...localizedData, 'contracts/comms.json', 'news/data/news-index.json',
   'site-search.json', 'marathon-lore/content/tag-index.json']);
-const routeLink = /(<a\s[^>]*?\bhref=["'])(\/(?=["'#?]|(?:marathon-lore|news|map|equipment|factions|contracts|flash-boosts|store|Classic-marathon|about)\/))/g;
+const routeLink = /(<a\s[^>]*?\bhref=["'])(\/(?=["'#?]|(?:marathon-lore|news|map|equipment|factions|contracts|flash-boosts|store|Classic-marathon|about|offline)\/))/g;
 function englishLinks(html) {
   return html.replace(routeLink, (_, attr, route) => attr + '/en' + route);
 }
