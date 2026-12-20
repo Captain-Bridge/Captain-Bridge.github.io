@@ -393,7 +393,20 @@ try {
             const el = selector => document.querySelector(selector);
             const cards = () => [...document.querySelectorAll('.shop-product:not([hidden]) .store-card')];
             const type = q => { const input = el('.shop-search input'); input.value = q; input.dispatchEvent(new Event('input')); };
-            const select = (cls, value) => { const menu = el(cls + ' select'); menu.value = value; menu.dispatchEvent(new Event('change')); };
+            const select = (cls, value) => {
+              const control = el(cls + ' select');
+              control.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+              control.click();
+              const menu = el('.choice-popup');
+              if (!menu || menu.children.length !== control.options.length ||
+                  menu.children[control.selectedIndex]?.getAttribute('aria-selected') !== 'true')
+                throw Error('Stale or missing options for ' + cls);
+              const rect = menu.getBoundingClientRect();
+              if (rect.top < 0 || rect.left < 0 || rect.right > innerWidth + 1 || rect.bottom > innerHeight + 1)
+                throw Error('Clipped list for ' + cls);
+              menu.children[[...control.options].findIndex(o => o.value === value)].click();
+              if (control.value !== value || menu.isConnected) throw Error('Selection failed for ' + cls);
+            };
             if (cards().length !== 234 || /组合包|售价|参考价/.test(document.body.innerText)) return 'Unexpected shop content';
             const hero = () => el('.shop-feature').dataset.storeId;
             const first = hero();

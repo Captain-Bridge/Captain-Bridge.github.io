@@ -71,9 +71,9 @@ export async function writeCommsIndex(dir, videos = dir) {
 export async function buildAssets(dir, files) {
   const read = url => fs.readFile(path.join(dir, url), 'utf8');
   const shared = '/css/shared.css';
-  // Keep the cascade and relative URL base intact. These three sheets are
+  // Keep the cascade and relative URL base intact. These sheets are
   // always used together, and stay cached across section changes.
-  const styles = await Promise.all(['/css/mobile.css', '/css/site.css', '/css/navigation.css'].map(read));
+  const styles = await Promise.all(['/css/mobile.css', '/css/site.css', '/css/navigation.css', '/css/choices.css'].map(read));
   await fs.writeFile(path.join(dir, shared), styles.join('\n'));
 
   const paths = files.map(file => '/' + path.relative(dir, file).replaceAll(path.sep, '/')).sort();

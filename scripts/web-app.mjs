@@ -49,8 +49,12 @@ export async function buildWebApp(root, dir) {
       .replace('</head>', webAppHead(english) + canonical + '\n</head>');
     await fs.writeFile(path.join(folder, 'index.html'), page);
   }
-  for (const file of ['reader.css', 'reader.js']) {
-    await fs.copyFile(path.join(reader, file), path.join(out, file));
+  // Keep the web reader self-contained, including its variant menu when offline.
+  for (const ext of ['css', 'js']) {
+    const file = 'reader.' + ext;
+    const source = await fs.readFile(path.join(reader, file), 'utf8');
+    const choices = await fs.readFile(path.join(dir, ext, 'choices.' + ext), 'utf8');
+    await fs.writeFile(path.join(out, file), source + '\n' + choices);
   }
   await fs.copyFile(path.join(dir, 'fonts/Maratype.otf'), path.join(out, 'maratype.otf'));
 

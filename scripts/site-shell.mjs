@@ -69,6 +69,10 @@ export function applySiteShell(html, route, english = false) {
     html = html.replace('</main>', '<aside class="expedition-tool-link"><a class="text-link" href="/flash-boosts/">查询闪刷加成与预览配装 <span aria-hidden="true">↗</span></a></aside>\n</main>');
   }
   html = html.replace('</body>', `${footer}\n</body>`);
+  // Some controls only exist after the viewer or the item details have loaded.
+  if (html.includes('<select') || ['store', 'contracts', 'map'].includes(section)) {
+    html = html.replace('</head>', '<script src="/js/choices.js" defer></script>\n</head>');
+  }
   html = html.replace('</head>', '<link rel="stylesheet" href="/css/shared.css">\n<script src="/js/site-ui.js" defer></script>\n</head>');
   return html;
 }

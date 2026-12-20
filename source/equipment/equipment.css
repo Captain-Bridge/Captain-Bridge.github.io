@@ -180,7 +180,7 @@
 .gear-links .gear-stats { padding-top: 0; }
 .gear-body .gear-extra { margin-top: 12px; }
 .gear-extra strong { color: var(--acid); }
-#gear-preview-model { width: 100%; margin-top: 14px; height: 44px; padding: 0 12px; border: 1px solid var(--line); background: var(--raised); font-size: 14px; }
+#gear-preview-model { width: 100%; margin-top: 14px; height: 44px; padding: 0 27px 0 12px; border: 1px solid var(--line); background-color: var(--raised); font-size: 14px; }
 .gear-panel.gear-compare { grid-template-columns: repeat(auto-fit, minmax(min(225px, 100%), 1fr)); }
 .gear-compare span { color: var(--soft); font-size: .88em; font-weight: 400; }
 .gear-compare dd { color: var(--acid); }

@@ -2,6 +2,7 @@
   "name": "marathon-archive",
   "version": "0.0.0",
   "private": true,
+  "license": "MPL-2.0",
   "scripts": {
     "build": "node scripts/build-static.mjs",
     "check:content": "node tools/check-content.mjs",

@@ -85,6 +85,7 @@ await fs.cp(sourceDir, publicDir, {
     return !(/^README(?:\.|$)/i.test(name) || name.endsWith('.sync-report.json') || name === '_data' || name === 'templete.json');
   },
 });
+await fs.copyFile(path.join(root, 'LICENSE'), path.join(publicDir, 'LICENSE.txt'));
 await writeAtlasIndex(publicDir, atlas);
 await writeCommsIndex(publicDir);
 await buildNewsIndex(root);

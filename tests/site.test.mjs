@@ -11,6 +11,43 @@ import { markdownToHtml, escapeHtml } from '../source/js/archive-markdown.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const json = async relative => JSON.parse(await fs.readFile(path.join(root, relative), 'utf8'));
 
+test('community pages link to source, feedback and separate code, content and third-party terms', async () => {
+  const repo = 'https://github.com/Captain-Bridge/Captain-Bridge.github.io';
+  for (const lang of ['', 'en']) {
+    const page = await fs.readFile(path.join(root, 'public', lang, 'about/index.html'), 'utf8');
+    for (const href of [repo, repo + '/issues', '/LICENSE.txt', repo + '/blob/master/CONTENT_LICENSE.md',
+      repo + '/blob/master/THIRD_PARTY_NOTICES.md']) {
+      assert.ok(page.includes(`href="${href}" target="_blank" rel="noopener noreferrer"`), href);
+    }
+    assert.ok(page.includes(lang ? 'Marathon Archive on GitHub' : '本站 GitHub 仓库'));
+    assert.ok(page.includes(lang ? 'Original content · CC BY-NC-SA 4.0' : '原创内容 · CC BY-NC-SA 4.0'));
+    assert.ok(page.includes(lang ? 'Third-party notices' : '第三方声明'));
+  }
+});
+
+test('published code and bundled fonts ship with their own license texts', async () => {
+  const read = file => fs.readFile(path.join(root, file), 'utf8');
+  const fontLicense = 'marathon-lore/assets/fonts/OFL.txt';
+  assert.equal(await read('public/LICENSE.txt'), await read('LICENSE'));
+  assert.equal(await read('public/' + fontLicense), await read('source/' + fontLicense));
+  assert.match(await read('LICENSE'), /^Mozilla Public License Version 2\.0/);
+  assert.match(await read('source/' + fontLicense), /SIL OPEN FONT LICENSE Version 1\.1/);
+});
+
+test('shared choice menus reach both languages, dynamic pages and the offline web reader', async () => {
+  const built = file => fs.readFile(path.join(root, 'public', file), 'utf8');
+  for (const lang of ['', 'en/']) {
+    for (const route of ['equipment', 'flash-boosts', 'contracts', 'store', 'map', 'map/intros', 'map/perimeter']) {
+      const page = await built(lang + route + '/index.html');
+      assert.match(page, /src="\/js\/choices\.js\?v=[a-f0-9]+"/, lang + route);
+    }
+  }
+  for (const ext of ['css', 'js']) {
+    const shared = await built(ext + '/choices.' + ext);
+    assert.ok((await built('offline/reader.' + ext)).includes(shared));
+  }
+});
+
 test('homepage and header share every destination, with original quotations and local game sources', async () => {
   const home = await fs.readFile(path.join(root, 'public/index.html'), 'utf8');
   const baseline = await json('tests/fixtures/home-copy.json');
