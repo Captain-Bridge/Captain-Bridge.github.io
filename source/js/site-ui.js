@@ -1,5 +1,12 @@
 (() => {
   document.documentElement.classList.add('js-enabled');
+  // A home-screen app can be resumed on any page, including the map or a guide.
+  if ((navigator.standalone || matchMedia('(display-mode: standalone)').matches) &&
+      !document.querySelector('script[src^="/app/install.js"]')) {
+    const sync = document.createElement('script');
+    sync.src = '/app/install.js';
+    document.head.appendChild(sync);
+  }
   const toggle = document.querySelector('.site-menu-toggle');
   const header = document.querySelector('.site-header');
   const language = header?.querySelector('.site-language');

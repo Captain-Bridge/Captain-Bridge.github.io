@@ -25,7 +25,7 @@ const saved = new Set();
 try {
   for (const key of JSON.parse(localStorage.getItem(savedKey) || '[]')) saved.add(key);
 } catch { /* Browsers can block storage. Keep search accessible. */ }
-let rows, matches, current, category = '全部', limit = 0, scroll = 0;
+let rows, matches, current, revision, category = '全部', limit = 0, scroll = 0;
 
 function appendPage() {
   const slice = matches.slice(limit, limit + 36);
@@ -47,6 +47,7 @@ function appendPage() {
 }
 
 function filter(reset = true) {
+  if (!rows) return;
   const words = $('#search').value.trim().split(/\s+/).map(normalize);
   matches = [];
   for (const row of rows) {
@@ -85,6 +86,7 @@ function route() {
   $('article').hidden = !v;
   $('#catalog').hidden = !!v;
   if (!v) {
+    current = null;
     if (category === '已收藏') filter(false);
     window.scrollTo(0, scroll);
     return;
@@ -121,22 +123,53 @@ function route() {
   window.scrollTo(0, 0);
 }
 
-async function start() {
-  const snapshot = await (await fetch(web ? '/offline/index.json' : 'index.json')).json();
-  previews = snapshot.previews || {};
-  rows = snapshot.rows;
-  $('#stamp').textContent = 'UESC  /  ' + snapshot.date + '  /  ' + rows.length + (en ? ' entries · ZH' : ' 条资料');
-  rows.forEach((row, i) => {
+let requestId = 0;
+async function refreshData() {
+  const id = ++requestId;
+  const response = await fetch(web ? '/offline/index.json' : 'index.json', { cache: 'no-store' });
+  if (!response.ok) throw Error('Unavailable snapshot');
+  const snapshot = await response.json();
+  if (id !== requestId || (rows && snapshot.revision === revision)) return;
+  const y = window.scrollY;
+  const selected = current?.variants[Number(location.hash.split('/')[1])]?.link;
+  const next = snapshot.rows;
+  if (snapshot.schema !== 1 || !next?.length) throw Error('Unknown snapshot');
+  next.forEach((row, i) => {
     row.id = i;
-    row.key = row.variants[0].link;
+    // A new grade may sort before the grade originally used as the bookmark.
+    row.key = row.variants.find(v => saved.has(v.link))?.link || row.variants[0].link;
     row.titleKey = normalize(row.title);
     row.search = row.variants.map(v => normalize([row.title, row.group, row.meta, v.name, v.en, v.tag, ...v.sections].join(' ')));
   });
-  for (const group of ['全部', '已收藏', ...new Set(rows.map(r => r.group))]) {
+  rows = next;
+  revision = snapshot.revision;
+  previews = snapshot.previews || {};
+  $('#stamp').textContent = 'UESC  /  ' + snapshot.date + '  /  ' + rows.length + (en ? ' entries · ZH' : ' 条资料');
+  const categories = new Set(['全部', '已收藏', ...rows.map(r => r.group)]);
+  $('nav').replaceChildren();
+  for (const group of categories) {
     const b = el('button', groupLabel(group));
     b.onclick = () => select(group);
     $('nav').append(b);
   }
+  if (selected) {
+    const row = rows.find(r => r.variants.some(v => v.link === selected));
+    const hash = row ? '#' + row.id + '/' + row.variants.findIndex(v => v.link === selected) : '';
+    history.replaceState(null, '', location.pathname + location.search + hash);
+  }
+  select(categories.has(category) ? category : '全部');
+  route();
+  if (!current) while (limit < matches.length && $('#more').offsetTop < y + innerHeight) appendPage();
+  window.scrollTo(0, y);
+}
+
+function reloadGuide() {
+  refreshData().catch(() => {
+    if (!rows) $('#stamp').textContent = en ? 'Reopen the guide to retry.' : '内置资料读取失败，请重新打开离线速查。';
+  });
+}
+
+function start() {
   $('#reset').onclick = () => { $('#search').value = ''; select('全部'); };
   $('#search').oninput = () => filter();
   $('#more').onclick = appendPage;
@@ -148,9 +181,12 @@ async function start() {
     catch { $('#save').textContent = en ? 'Session only' : '仅本次有效'; }
   };
   history.scrollRestoration = 'manual';
-  window.onhashchange = route;
-  select('全部');
-  route();
+  window.onhashchange = () => { if (rows) route(); };
+  if (web) {
+    navigator.serviceWorker?.addEventListener('controllerchange', reloadGuide);
+    window.addEventListener('pageshow', event => { if (event.persisted) reloadGuide(); });
+  } else window.addEventListener('archive-updated', reloadGuide);
+  reloadGuide();
 }
 
-start().catch(() => { $('#stamp').textContent = en ? 'Reopen the guide to retry.' : '内置资料读取失败，请重新打开离线速查。'; });
+start();

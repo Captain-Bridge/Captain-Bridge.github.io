@@ -2,6 +2,7 @@
 import { copyFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { collectLoreEntries } from '../source/js/archive-data.mjs';
 import { effectValues } from '../source/js/effect-values.mjs';
 import { equipmentDirectory, directoryRows, modName } from '../source/equipment/archive-equipment.mjs';
@@ -102,24 +103,38 @@ export function snapshot() {
   return rows;
 }
 
+const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+
+// Rebuilding unchanged data on another day must not trigger a download.
+export function encodeSnapshot(rows, previews, date) {
+  const schema = 1;
+  const revision = sha256(JSON.stringify({ schema, rows, previews }));
+  const bytes = Buffer.from(JSON.stringify({ schema, revision, date, rows, previews }));
+  if (!rows.length || bytes.length > 16 * 1024 * 1024) throw Error('Invalid offline snapshot size');
+  const version = { schema, revision, size: bytes.length, sha256: sha256(bytes) };
+  return { bytes, version };
+}
+
+export function writeSnapshot(out, assets = source) {
+  const rows = snapshot();
+  const previews = {};
+  for (const { variants } of rows) for (const { image } of variants) {
+    if (!image || Object.hasOwn(previews, image)) continue;
+    if (!/^(equipment\/models|item-models|flash-boosts\/images|factions\/rewards)\/[\w-]+\.webp$/.test(image))
+      throw Error('Unexpected offline preview: ' + image);
+    previews[image] = 'data:image/webp;base64,' + readFileSync(join(assets, image), 'base64');
+  }
+  const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
+  const { bytes, version } = encodeSnapshot(rows, previews, date);
+  mkdirSync(out, { recursive: true });
+  writeFileSync(join(out, 'index.json'), bytes);
+  writeFileSync(join(out, 'version.json'), JSON.stringify(version));
+  console.log(rows.length + ' rows, ' + Object.keys(previews).length + ' previews, revision ' + version.revision.slice(0, 12));
+  return version;
+}
+
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const out = resolve(process.argv[2]);
-  const rows = snapshot();
-  mkdirSync(out, { recursive: true });
-  const files = new Map();
-  for (const row of rows) for (const v of row.variants) if (v.image) {
-    if (!files.has(v.image)) {
-      if (!/^(equipment\/models|item-models|flash-boosts\/images|factions\/rewards)\/[\w-]+\.webp$/.test(v.image))
-        throw Error(v.image);
-      // Keep asset names flat. aapt2 on Windows can emit backslashes for subdirectories.
-      const dest = 'art-' + files.size + '.webp';
-      copyFileSync(join(source, v.image), join(out, dest));
-      files.set(v.image, dest);
-    }
-    v.image = files.get(v.image);
-  }
+  writeSnapshot(out);
   copyFileSync(join(source, 'fonts/Maratype.otf'), join(out, 'maratype.otf'));
-  const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
-  writeFileSync(join(out, 'index.json'), JSON.stringify({ date, rows }));
-  console.log(rows.length + ' rows, ' + files.size + ' previews');
 }

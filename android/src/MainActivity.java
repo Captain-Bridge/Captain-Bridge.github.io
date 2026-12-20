@@ -7,9 +7,12 @@ import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Insets;
 import android.net.ConnectivityManager;
+import android.net.Network;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.Gravity;
 import android.view.View;
 import android.view.WindowInsets;
@@ -18,6 +21,9 @@ import android.widget.*;
 import android.window.OnBackInvokedDispatcher;
 import java.io.IOException;
 import java.util.Collections;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+import org.json.JSONException;
 
 public final class MainActivity extends Activity {
     private static final String SITE = "marathon.uesc.top";
@@ -34,6 +40,14 @@ public final class MainActivity extends Activity {
     private String failed;
     private boolean offline;
     private int readerReturnIndex = -1;
+    private OfflineStore archive;
+    private static final ExecutorService downloads = Executors.newSingleThreadExecutor();
+    private final Handler main = new Handler(Looper.getMainLooper());
+    private final Runnable refreshArchive = this::checkArchive;
+    private boolean started, checking;
+    private final ConnectivityManager.NetworkCallback connectivity = new ConnectivityManager.NetworkCallback() {
+        @Override public void onAvailable(Network network) { main.post(refreshArchive); }
+    };
 
     private int dp(int value) {
         return Math.round(value * getResources().getDisplayMetrics().density);
@@ -41,6 +55,7 @@ public final class MainActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        archive = new OfflineStore(getFilesDir(), () -> getAssets().open("index.json"));
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(INK);
@@ -126,7 +141,7 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setGeolocationEnabled(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString() + " UESCArchive/1");
+        settings.setUserAgentString(settings.getUserAgentString() + " UESCArchive/1.1");
         CookieManager.getInstance().setAcceptThirdPartyCookies(view, false);
         view.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
@@ -182,11 +197,11 @@ public final class MainActivity extends Activity {
                 case "/reader.js": mime = "application/javascript"; break;
                 case "/index.json": mime = "application/json"; break;
                 case "/maratype.otf": mime = "font/otf"; break;
-                default: if (path.matches("/art-[0-9]+\\.webp")) mime = "image/webp";
             }
             if (mime != null) try {
-                return new WebResourceResponse(mime, mime.equals("image/webp") ? null : "UTF-8", 200, "OK",
-                        Collections.singletonMap("Cache-Control", "no-store"), getAssets().open(path.substring(1)));
+                return new WebResourceResponse(mime, "UTF-8", 200, "OK",
+                        Collections.singletonMap("Cache-Control", "no-store"),
+                        path.equals("/index.json") ? archive.open() : getAssets().open(path.substring(1)));
             } catch (IOException ignored) { }
         }
         return new WebResourceResponse("text/plain", "UTF-8", 404, "Not Found", null, null);
@@ -258,6 +273,45 @@ public final class MainActivity extends Activity {
                 && web.copyBackForwardList().getCurrentIndex() <= readerReturnIndex) showReader();
         else if (!offline && web.canGoBack()) web.goBack();
         else finish();
+    }
+
+    private void checkArchive() {
+        if (!started || checking || getSystemService(ConnectivityManager.class).getActiveNetwork() == null) return;
+        checking = true;
+        main.removeCallbacks(refreshArchive);
+        downloads.execute(() -> {
+            try {
+                boolean changed = archive.update();
+                main.post(() -> {
+                    if (!isDestroyed() && changed && reader != null) {
+                        reader.evaluateJavascript("window.dispatchEvent(new Event('archive-updated'))", null);
+                    }
+                    scheduleArchiveCheck(30);
+                });
+            } catch (IOException | JSONException | RuntimeException unavailable) {
+                // A weak connection or a partial deployment must never interrupt reading.
+                main.post(() -> scheduleArchiveCheck(3));
+            }
+        });
+    }
+
+    private void scheduleArchiveCheck(int minutes) {
+        checking = false;
+        if (started) main.postDelayed(refreshArchive, minutes * 60000L);
+    }
+
+    @Override protected void onStart() {
+        super.onStart();
+        started = true;
+        // Also receives the current default network when returning to the foreground.
+        getSystemService(ConnectivityManager.class).registerDefaultNetworkCallback(connectivity);
+    }
+
+    @Override protected void onStop() {
+        started = false;
+        getSystemService(ConnectivityManager.class).unregisterNetworkCallback(connectivity);
+        main.removeCallbacks(refreshArchive);
+        super.onStop();
     }
 
     @Override public void onBackPressed() { back(); }

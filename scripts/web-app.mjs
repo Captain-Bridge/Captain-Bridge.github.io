@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { snapshot } from '../android/export.mjs';
+import { writeSnapshot } from '../android/export.mjs';
 import { localizePage } from './english.mjs';
 
 const icons = [192, 512].map(size => ({
@@ -36,7 +36,6 @@ export async function buildWebApp(root, dir) {
   const out = path.join(dir, 'offline');
   await fs.mkdir(out, { recursive: true });
   const html = (await fs.readFile(path.join(reader, 'index.html'), 'utf8'))
-    .replace("default-src 'self';", "default-src 'self'; img-src 'self' data:;")
     .replace('href="reader.css"', 'href="/offline/reader.css"')
     .replace('src="reader.js"', 'src="/offline/reader.js"')
     .replace('</head>', '<meta name="robots" content="noindex">\n<script src="/app/install.js" defer></script>\n</head>')
@@ -55,23 +54,13 @@ export async function buildWebApp(root, dir) {
   }
   await fs.copyFile(path.join(dir, 'fonts/Maratype.otf'), path.join(out, 'maratype.otf'));
 
-  // One transfer instead of hundreds of tiny requests. Each shared thumbnail occurs once.
-  const rows = snapshot();
-  const images = [...new Set(rows.flatMap(r => r.variants.map(v => v.image)).filter(Boolean))];
-  const previews = {};
-  for (const image of images) {
-    if (!/^(equipment\/models|item-models|flash-boosts\/images|factions\/rewards)\/[\w-]+\.webp$/.test(image))
-      throw Error('Unexpected offline preview: ' + image);
-    previews[image] = 'data:image/webp;base64,' + await fs.readFile(path.join(dir, image), 'base64');
-  }
-  const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'Asia/Shanghai' });
-  await fs.writeFile(path.join(out, 'index.json'), JSON.stringify({ date, rows, previews }));
+  const { revision } = writeSnapshot(out, dir);
 
   const files = ['/offline/', '/en/offline/', '/offline/reader.js', '/offline/reader.css', '/offline/maratype.otf',
-    '/offline/index.json', '/app/install.js', '/app/icon-180.png', '/app/zh.webmanifest', '/app/en.webmanifest'];
+    '/app/install.js', '/app/icon-180.png', '/app/zh.webmanifest', '/app/en.webmanifest'];
   const worker = await fs.readFile(path.join(root, 'scripts/offline-worker.js'), 'utf8');
   const hash = createHash('sha256').update(worker);
   for (const url of files) hash.update(await fs.readFile(path.join(dir, url.endsWith('/') ? url + 'index.html' : url)));
   await fs.writeFile(path.join(dir, 'sw.js'), worker.replace('__VERSION__', hash.digest('hex').slice(0, 16))
-    .replace('__FILES__', JSON.stringify(files)));
+    .replace('__REVISION__', revision).replace('__FILES__', JSON.stringify(files)));
 }

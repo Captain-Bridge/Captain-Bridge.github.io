@@ -11,7 +11,7 @@ test('两个首页直接下载同一个带签名的 Android 安装包', async ()
   // The release build runs apksigner verify. Here we check that Pages copied the binary, not a placeholder.
   assert.equal(apk.readUInt32LE(), 0x04034b50);
   for (const entry of ['AndroidManifest.xml', 'classes.dex', 'assets/index.json', 'assets/index.html',
-    'assets/reader.js', 'assets/reader.css', 'assets/art-0.webp', 'APK Sig Block 42']) {
+    'assets/reader.js', 'assets/reader.css', 'assets/version.json', 'APK Sig Block 42']) {
     assert.ok(apk.includes(entry), entry);
   }
   for (const file of ['public/index.html', 'public/en/index.html']) {
