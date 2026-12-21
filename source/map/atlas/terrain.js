@@ -363,6 +363,7 @@ layout(location=0) out vec4 color;
 void main(){
   vec3 normal=normalize(cross(dFdx(world),dFdy(world)));
   if(world.z>ceiling) discard;
+  if(model<.5 && world.z<slab.x) discard;
   float cut=dot(clipPlane.xyz,world)-clipPlane.w;
   if(model>.5 && (world.z<slab.x || world.z>=slab.y || cut>0.))discard;
   if(guide>.5 && surface>.9 && abs(world.z-deck)>2.2 && deck<1000.) discard;
@@ -421,17 +422,18 @@ void main(){
 const scanFS = `#version 300 es
 precision highp float;
 in vec3 world;
-uniform float surface, mono;
+uniform float surface, mono, deck, solid;
 uniform vec2 interval;
 layout(location=1) out vec4 ink;
 void main(){
+  if(deck<1000. && abs(world.z-deck)>2.2)discard;
   vec3 n=abs(normalize(cross(dFdx(world),dFdy(world))));
   if(surface>.9){
     float z=clamp((world.z-interval.x)/(interval.y-interval.x),0.,1.);
     vec3 ramp=mix(vec3(.13,.37,.84),vec3(.05,.8,.75),smoothstep(.0,.58,z));
     ramp=mix(ramp,vec3(1.,.61,.25),smoothstep(.63,1.,z));
     vec3 color=mix(ramp,vec3(.095,.56,.9),mono);
-    ink=vec4(color*(.095+.06*n.z),0.);
+    ink=vec4(color*(.095+.06*n.z+.32*solid),0.);
   }else{
     float strength=surface>.5?.034:.011+.006*n.x+.009*n.y;
     ink=vec4(vec3(.56,.77,.90)*strength,0.);
@@ -561,7 +563,7 @@ function createGL(gl) {
     'scene pixel density solo night focal albedoMap painted moving viewportRatio scan edges model'
   );
   const scan = program(meshVS, scanFS);
-  const scanUniforms = uniforms(scan, 'origin right down eye frame fly surface interval mono');
+  const scanUniforms = uniforms(scan, 'origin right down eye frame fly surface interval mono deck solid');
   const clearInk = new Float32Array(4);
   const sun = program(shadowVS, shadowFS);
   const sunlightUniforms = uniforms(sun, 'ceiling lightFrame');
@@ -820,6 +822,7 @@ function createGL(gl) {
     gl.uniform1f(a.fly, view.focal ? 1 : 0);
     gl.uniform2f(a.frame, (2 * size) / w, (2 * size) / h);
     gl.uniform1f(a.ceiling, ceiling);
+    gl.uniform2f(a.slab, view.floor ?? -2000, ceiling);
     gl.uniform3fv(a.lightFrame, lightFrame || [0, 0, 1]);
     gl.uniform2fv(a.heightRange, range);
     gl.uniform1f(a.guide, +solo);
@@ -856,8 +859,15 @@ function createGL(gl) {
     if (drawScan) {
       gl.drawBuffers([gl.NONE, gl.COLOR_ATTACHMENT1]);
       gl.clearBufferfv(gl.COLOR, 1, clearInk);
-      gl.enable(gl.BLEND);
-      gl.blendFunc(gl.ONE, gl.ONE);
+      // A plan should show the nearest walkable surface at each pixel.
+      // Reserve additive, see-through accumulation for the X-ray view.
+      if (view.solid) {
+        gl.enable(gl.DEPTH_TEST);
+        gl.depthFunc(gl.LEQUAL);
+      } else {
+        gl.enable(gl.BLEND);
+        gl.blendFunc(gl.ONE, gl.ONE);
+      }
       gl.useProgram(scan);
       for (const [name, value] of Object.entries({ origin, right, down, eye }))
         gl.uniform3fv(scanUniforms[name], value);
@@ -865,12 +875,16 @@ function createGL(gl) {
       gl.uniform2f(scanUniforms.frame, (2 * size) / w, (2 * size) / h);
       gl.uniform2fv(scanUniforms.interval, view.interval);
       gl.uniform1f(scanUniforms.mono, +view.mono);
+      gl.uniform1f(scanUniforms.deck, view.level ?? 2000);
+      gl.uniform1f(scanUniforms.solid, +!!view.solid);
       for (const { vao, runs, nav, land } of drawScan) {
         gl.uniform1f(scanUniforms.surface, nav ? 1 : land ? 0.75 : 0);
         gl.bindVertexArray(vao);
         for (let j = 0; j < runs.length; j += 2) drawLayer(runs[j + 1] - runs[j], runs[j]);
       }
       gl.disable(gl.BLEND);
+      gl.depthFunc(gl.LESS);
+      gl.disable(gl.DEPTH_TEST);
       gl.drawBuffers([gl.COLOR_ATTACHMENT0, gl.COLOR_ATTACHMENT1]);
     }
     gl.bindVertexArray(null);
@@ -1082,7 +1096,8 @@ function software(canvas) {
                 : s[a + 2] + u * (s[b + 2] - s[a + 2]) + t * (s[c + 2] - s[a + 2]);
               if (d <= depth[k] || (focal && d < -4000)) continue;
               const alt = focal ? z + d * ((u * zb) / s[b + 2] + (t * zc) / s[c + 2]) : z + u * zb + t * zc;
-              if (alt > ceiling || (!i && view.level != null && Math.abs(alt - view.level) > 2.2)) continue;
+              if (alt > ceiling || alt < (view.floor ?? -2000) ||
+                (!i && view.level != null && Math.abs(alt - view.level) > 2.2)) continue;
               let rim = false;
               if (band) {
                 const [px, py, pz, c] = model.plane;

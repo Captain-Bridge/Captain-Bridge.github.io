@@ -9,6 +9,13 @@ const symbols = {
   'DNA凭证编码器': 'encoder',
   'DNA测序仪': 'dna',
   '电池输入': 'battery',
+  '电池刷新点': 'cell',
+  '管道小路': 'duct',
+  '梯子': 'ladder',
+  '1级门禁': 'gate1',
+  '2级门禁': 'gate2',
+  '3级门禁': 'gate3',
+  '4级门禁': 'gate4',
   '低温填充站': 'cryo',
   '管控资源': 'stock',
   'UESC T3锁箱': 'vault',
@@ -48,12 +55,44 @@ const aliases = {
   vent: '通风管道',
   drop: 'supply drop 空投',
   battery: 'battery',
+  cell: 'battery 电池 刷新 拾取',
+  duct: 'duct vent 通风管道 小路 近路',
+  ladder: 'ladder 爬梯 竖梯',
   tower: 'signal tower',
   cryo: 'cryo',
   anomaly: 'anomaly',
 };
 export const layerKey = (p) => (['device', 'cache', 'mission', 'enemy'].includes(p.kind) ? p.name : p.kind);
 export const symbol = (p) => symbols[layerKey(p)] || p.kind;
+// Navigation-only records have no photo. Derive stable IDs from world
+// coordinates so saved pins survive a reordering of the asset tables.
+export function accessPoints({ points, access, bounds }) {
+  if (!access) return [];
+  const landmarks = points.filter((p) => p.kind === 'poi');
+  function pin(name, type, xyz, text, trail, tier) {
+    const distance = (p) => Math.hypot(...xyz.map((v, i) => v - p.xyz[i]));
+    const closest = landmarks.reduce((a, b) => (distance(a) <= distance(b) ? a : b));
+    const id = [type, ...(trail || [xyz]).flat()].join('_').replaceAll('.', 'p');
+    return {
+      id, name, xyz, text, trail, tier, access: type, source: id,
+      kind: type === 'cell' ? 'cache' : 'device', near: closest.name,
+    };
+  }
+  return [
+    ...access.batteries.map((xyz) =>
+      pin('电池刷新点', 'cell', xyz, '可拾取电池的候选位置，每局不一定刷新。')),
+    ...access.gates.map(([x, y, z, tier]) =>
+      pin(['', '1级门禁', '2级门禁', '3级门禁', '4级门禁'][tier], 'gate', [x, y, z],
+        '安全通行卡等级 ' + tier + '。门的开放状态以当局为准。', null, tier)),
+    ...access.ladders.map(([x, y, z, top]) =>
+      pin('梯子', 'ladder', [x, y, z < bounds[0][2] ? top : z],
+        '梯脚至梯顶 ' + z.toFixed(1) + ' → ' + top.toFixed(1) + ' m',
+        [[x, y, z], [x, y, top]])),
+    ...access.ducts.map((trail) =>
+      pin('管道小路', 'duct', trail[0],
+        '按管道模型绘制。两端标记表示模型范围，入口和可通行性需在对局中确认。', trail)),
+  ];
+}
 export function classify(points, types) {
   const groups = new Map();
   for (const kind of Object.keys(types))
@@ -74,7 +113,8 @@ export function classify(points, types) {
   return [...groups.values()];
 }
 export function matches(p, query, types) {
-  const text = [p.name, p.en, p.near, p.text, types[p.kind][0], aliases[p.kind], aliases[symbol(p)]]
+  const alternate = p.name === '统舱' ? '筒仓 统仓 筒舱' : p.tier ? ' 一二三四'[p.tier] + '级门' : '';
+  const text = [p.name, p.en, p.near, p.text, types[p.kind][0], aliases[p.kind], aliases[symbol(p)], alternate]
     .filter(Boolean)
     .join(' ')
     .toLowerCase();

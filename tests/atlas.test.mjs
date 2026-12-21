@@ -13,9 +13,9 @@ const loadModule = async (name) =>
   import('data:text/javascript;base64,' + (await read(atlas + name)).toString('base64'));
 const { landmarkRegion } = await loadModule('regions.js');
 const { footprint, splitHeights } = await loadModule('structure.js');
-const { navigationLevels, walkingSurface, passageHeading } = await loadModule('floors.js');
+const { navigationLevels, walkingSurface, passageHeading, walkTrack } = await loadModule('floors.js');
 const { fetchMesh, regionIndices, visibleRuns } = await loadModule('terrain.js');
-const { classify, layerKey, matches, packPins, withinSlice, symbol, nearbyPoints } =
+const { accessPoints, classify, layerKey, matches, packPins, withinSlice, symbol, nearbyPoints } =
   await loadModule('pins.js');
 
 test('individual map files keep their own cache key across unrelated changes', async () => {
@@ -506,7 +506,193 @@ test('an unrestricted orbit keeps labels, picking and flight in the same world f
   }
 });
 
-const { decodeRoutes, routeVia } = await loadModule('routes.js');
+const { decodeRoutes, routeVia, routeSteps, routeIndex, alongRoute, traceArrows } = await loadModule('routes.js');
+
+test('Cryo pickups, graded doors, ladders and duct runs retain independent map identities', () => {
+  const zone = zones.find((z) => z.slug === 'cryo-archive');
+  const pins = accessPoints(zone);
+  assert.deepEqual(['cell', 'gate', 'ladder', 'duct'].map((type) =>
+    pins.filter((p) => p.access === type).length), [278, 46, 117, 205]);
+  assert.ok(pins.every((p) => p.xyz.every((n, i) => zone.bounds[0][i] <= n && n <= zone.bounds[1][i])));
+  assert.deepEqual([1, 2, 3, 4].map((tier) => pins.filter((p) => p.tier === tier).length), [7, 17, 20, 2]);
+  const all = [...zone.points, ...pins];
+  assert.equal(new Set(all.map((p) => p.id)).size, all.length);
+  assert.ok(pins.every((p) => p.near && p.xyz.length === 3 && p.xyz.every(Number.isFinite)));
+  assert.ok(pins.filter((p) => p.access === 'ladder').every(({ trail: [a, b] }) => b[2] > a[2]));
+  assert.ok(pins.filter((p) => p.access === 'duct').some((p) => p.trail.length > 3));
+  assert.equal(all.filter((p) => layerKey(p) === '电池输入').length, 3);
+  assert.equal(all.filter((p) => layerKey(p) === '电池刷新点').length, 278);
+  assert.ok(matches(zone.points.find((p) => p.name === '统舱'), '筒仓', { poi: ['主地标'] }));
+  assert.equal(pins.filter((p) => matches(p, '三级门', { device: ['设施'], cache: ['物资'] })).length, 20);
+  assert.deepEqual(accessPoints(zones[0]), []);
+  // Same XY, wrong floor. A ladder can still be reached at its top.
+  const here = [[1, 1, 6]];
+  const ladder = { xyz: [1, 1, 0], trail: [[1, 1, 0], [1, 1, 6]] };
+  assert.deepEqual(alongRoute(here, [ladder, { xyz: [1, 1, 0] }]).map((v) => v.p), [ladder]);
+});
+
+test('Cryo main routes use Control exclusively and only neighbouring sectors offer shorter bypasses', async () => {
+  const zone = zones.find((z) => z.slug === 'cryo-archive');
+  const stops = zone.points.filter((p) => p.kind === 'poi')
+    .map((p) => ({ ...p, id: Number(p.source.split('/')[1]) }));
+  const data = JSON.parse(gunzipSync(await read(atlas + 'cryo-archive.routes.gz')));
+  const ring = [20, 21, 22, 26, 25, 24];
+  const via = (r, a, b) => routeVia(r.points, stops, a, b).map((p) => p.id);
+  const bypasses = [];
+  const spokes = new Map();
+  for (const id of ring) {
+    const routes = decodeRoutes(data, id, 23);
+    const [spoke] = routes;
+    assert.ok(routes.length >= 2);
+    assert.equal(new Set(routes.map((r) => r.branch)).size, routes.length);
+    assert.ok(routes.every((r) => r.estimate <= spoke.estimate * 1.3));
+    assert.ok(spoke.estimate < 240, 'Detour from ' + id + ' to Control');
+    spokes.set(id, spoke);
+  }
+  assert.equal(Object.keys(data.paths).length, 21);
+  for (const key of Object.keys(data.paths)) {
+    const [a, b] = key.split('-').map(Number);
+    const options = decodeRoutes(data, a, b);
+    const main = options[0], shortcut = options.find((r) => r.kind === 'shortcut');
+    assert.equal(main.kind, 'control');
+    const through = a !== 23 && b !== 23;
+    for (const route of options.filter((r) => r.kind === 'control')) {
+      assert.deepEqual(via(route, a, b), through ? [23] : [], key);
+      assert.deepEqual(route.points[0], main.points[0]);
+      assert.deepEqual(route.points.at(-1), main.points.at(-1));
+      assert.ok(route.estimate >= main.estimate - .1);
+    }
+    if (through) {
+      assert.deepEqual(main.points[0], spokes.get(a).points[0]);
+      assert.deepEqual(main.points.at(-1), spokes.get(b).points[0]);
+      assert.ok(main.estimate <= spokes.get(a).estimate + spokes.get(b).estimate + 1, key);
+    }
+    for (const r of options) for (const [i, link] of r.links.entries()) {
+      if (link.type !== 'passage') continue;
+      const [p, q] = r.gaps[i];
+      assert.ok(Math.abs(p[0] - q[0]) < 2.5 && Math.sign(p[0]) === Math.sign(q[0]));
+      for (const [x, y, z] of [p, q]) {
+        assert.ok(Math.abs(Math.abs(x) - 63) < 1.5 && Math.abs(y - 13.5) < .25 && Math.abs(z - 11.4) < .1);
+      }
+    }
+    if (!shortcut) continue;
+    bypasses.push(key);
+    assert.equal(shortcut.kind, 'shortcut');
+    assert.ok(through && [1, 5].includes(Math.abs(ring.indexOf(a) - ring.indexOf(b))));
+    assert.deepEqual(via(shortcut, a, b), []);
+    assert.ok(shortcut.estimate < main.estimate, key);
+    assert.deepEqual(shortcut.points[0], main.points[0]);
+    assert.deepEqual(shortcut.points.at(-1), main.points.at(-1));
+  }
+  assert.deepEqual(bypasses.sort(), ['20-21', '21-22', '24-25']);
+  assert.ok(decodeRoutes(data, 21, 20)[0].estimate < 310);
+  assert.ok(decodeRoutes(data, 21, 24)[0].estimate < 330);
+  assert.equal(decodeRoutes(data, 21, 22)[1].gaps.length, 0);
+});
+
+test('Clearance follows crossed doorways, not nearby readers, and keeps share indices stable', async () => {
+  const data = JSON.parse(gunzipSync(await read(atlas + 'cryo-archive.routes.gz')));
+  const { access } = zones.find((z) => z.slug === 'cryo-archive');
+  assert.equal(access.gateSpans.length, access.gates.length);
+  // Scan the decoded centimetre coordinates independently of link metadata.
+  // A missed door would otherwise appear as a valid clearance-zero route.
+  const crossings = (points, id) => {
+    const [x, y, z] = access.gates[id];
+    const [dx, dy] = access.gateSpans[id];
+    const width = Math.hypot(dx, dy);
+    assert.ok(width === 1 || width === 2);
+    let last, count = 0;
+    for (const [a, b, c] of points) {
+      const side = (a - x) * dy - (b - y) * dx;
+      if (!side) continue;
+      const across = ((a - x) * dx + (b - y) * dy) / width;
+      if (last && last.side * side < 0) {
+        const t = last.side / (last.side - side);
+        const hit = last.across + (across - last.across) * t;
+        const height = last.c + (c - last.c) * t - z;
+        if (hit > 0 && hit < 2 * width && height > -.45 && height < 1.15) count++;
+      }
+      last = { side, across, c };
+    }
+    return count;
+  };
+  for (const key of Object.keys(data.paths)) {
+    const [a, b] = key.split('-').map(Number);
+    const choices = decodeRoutes(data, a, b);
+    assert.ok(choices.some((r) => !r.tier && r.kind === 'control'), key);
+    for (const [i, r] of choices.entries()) {
+      assert.equal(routeIndex(choices, i, null), i);
+      for (const level of [0, 1, 2, 3, 4]) {
+        const j = routeIndex(choices, i, level);
+        assert.ok(choices[j].tier <= level);
+        if (r.tier <= level) assert.equal(j, i);
+        else assert.equal(choices[j].kind, 'control');
+      }
+      assert.equal(r.tier, Math.max(0, ...r.gates.map((g) => g.at[3])));
+      for (const [id, door] of access.gates.entries()) {
+        const recorded = r.gates.filter((g) => door.every((v, j) => g.at[j] === v));
+        assert.equal(crossings(r.points, id), recorded.length, key + ' gate ' + id);
+      }
+      for (const [n, step] of r.links.entries()) {
+        if (step.type !== 'gate') continue;
+        const id = access.gates.findIndex((p) => p.every((v, j) => v === step.at[j]));
+        assert.notEqual(id, -1);
+        const [dx, dy] = access.gateSpans[id];
+        const [x, y, z] = step.at;
+        const [p, q] = r.gaps[n];
+        const side = ([a, b]) => (a - x) * dy - (b - y) * dx;
+        assert.ok(side(p) * side(q) < 0, key);
+        const t = side(p) / (side(p) - side(q));
+        const hit = p.map((v, j) => v + t * (q[j] - v));
+        const across = ((hit[0] - x) * dx + (hit[1] - y) * dy) / (dx * dx + dy * dy);
+        assert.ok(across > 0 && across < 2 && Math.abs(hit[2] - z) < 1, key);
+      }
+    }
+  }
+  for (const id of [21, 25]) {
+    const routes = decodeRoutes(data, id, 23);
+    assert.deepEqual(routes.map((r) => r.tier).sort(), [0, 2, 3]);
+    assert.deepEqual(routes.find((r) => r.tier === 2).links.map((p) => p.type), ['gate']);
+  }
+  const [center, flank] = decodeRoutes(data, 26, 23);
+  assert.equal(center.tier, 2);
+  assert.equal(flank.tier, 0);
+  assert.ok(flank.estimate - center.estimate < 10);
+  const near = alongRoute(center.points, accessPoints(zones.find((z) => z.slug === 'cryo-archive')));
+  assert.ok(near.some(({ p }) => p.tier === 3));
+});
+
+test('Cryo side passages stop at both tier 3 gates and the ladder in either direction', async () => {
+  const data = JSON.parse(gunzipSync(await read(atlas + 'cryo-archive.routes.gz')));
+  const access = zones.find((z) => z.slug === 'cryo-archive').access;
+  for (const [a, b] of [[21, 20], [25, 24]]) {
+    const [main, short] = decodeRoutes(data, a, b);
+    assert.ok(short.estimate + 45 < main.estimate);
+    const steps = routeSteps(short);
+    assert.deepEqual(steps.filter((s) => s.link).map((s) => s.link.type), ['gate', 'ladder', 'gate']);
+    for (const i of [0, 2]) {
+      const gate = short.links[i].at;
+      assert.equal(gate[3], 3);
+      assert.ok(access.gates.some((p) => p.every((v, j) => v === gate[j])));
+      assert.ok(short.gaps[i].every((p) => Math.hypot(...p.map((v, j) => v - gate[j])) < 2.5));
+    }
+    assert.ok(access.ladders.some((p) => p.every((v, j) => v === short.links[1].at[j])));
+    assert.ok(short.gaps[1][0][2] - short.gaps[1][1][2] > 11);
+    for (const part of short.parts) {
+      const track = walkTrack(part);
+      assert.deepEqual(track.sample(0), part[0]);
+      assert.deepEqual(track.sample(track.length + 16), part.at(-1));
+      assert.ok(Number.isFinite(track.heading(track.length)));
+      assert.ok(Math.abs(steps.filter((s) => s.part === part).reduce((n, s) => n + s.length, 0) - track.length) < 1e-5);
+    }
+  }
+  const walk = walkTrack([[0, 0, 0], [0, 0, 0], [0, -10, 0], [3, -10, 4]]);
+  assert.deepEqual(walk.sample(8), [0, -8, 0]);
+  assert.deepEqual(walk.sample(12.5), [1.5, -10, 2]);
+  const arrows = traceArrows([[[0, 0], [0, 0], [180, 0]]]);
+  assert.equal(arrows.split('M').length - 1, 3);
+  assert.doesNotMatch(arrows, /NaN/);
+});
 
 test('landmark routes follow the current navigation surfaces in both directions', async () => {
   let pairs = 0,
@@ -537,12 +723,19 @@ test('landmark routes follow the current navigation surfaces in both directions'
           reverse = decodeRoutes(data, b.id, a.id);
         assert.ok(options.length && options.length <= 3);
         pairs++;
-        if (options[0].gaps.length) gaps++;
+        if (options.every((r) => r.gaps.length)) gaps++;
         total += options.length;
         for (const [j, r] of options.entries()) {
           assert.ok(r.length > 0 && Number.isFinite(r.high - r.low));
           assert.equal(r.gaps.length, r.parts.length - 1);
-          assert.ok(!r.gaps.length || options.length === 1);
+          if (slug === 'cryo-archive') {
+            assert.equal(r.links.length, r.gaps.length);
+            assert.deepEqual(reverse[j].links, [...r.links].reverse());
+            const crossing = r.gaps.reduce((n, [u, v]) => n + Math.hypot(...u.map((x, k) => x - v[k])), 0);
+            assert.ok(Math.abs(r.estimate - r.length - crossing) < 1e-5);
+            assert.ok(Math.abs(reverse[j].estimate - r.estimate) < 1e-5);
+            assert.ok(Math.abs(r.profile.at(-1).at(-1)[0] - r.estimate) < 1e-5);
+          }
           assert.deepEqual(reverse[j].points, [...r.points].reverse());
           assert.ok(Math.abs(reverse[j].length - r.length) < 1e-5);
           for (const [p, anchor] of [
@@ -575,8 +768,8 @@ test('landmark routes follow the current navigation surfaces in both directions'
           );
           if (a.id === 24 && b.id === 26) {
             assert.deepEqual(
-              options.map((r) => Math.round(r.length)),
-              [288, 352]
+              options.map((r) => Math.round(r.estimate)),
+              [289, 294]
             );
             assert.deepEqual(
               routeVia(r.points, points, 24, 26).map((p) => p.id),
@@ -587,5 +780,5 @@ test('landmark routes follow the current navigation surfaces in both directions'
         }
       }
   }
-  assert.deepEqual([pairs, gaps, total], [114, 22, 231]);
+  assert.deepEqual([pairs, gaps, total], [114, 26, 243]);
 });

@@ -169,3 +169,30 @@ export function passageHeading(index, point, preferred) {
   }
   return preferred + (best * 2 * Math.PI) / n;
 }
+
+// Exactly one continuous navmesh corridor. Sample in metres so frame rate
+// never affects the speed, and clamp at the end rather than crossing a gap.
+export function walkTrack(points) {
+  const stations = [0];
+  const distance = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+  for (let i = 1; i < points.length; i++)
+    stations.push(stations[i - 1] + distance(points[i - 1], points[i]));
+  const length = stations.at(-1);
+  function sample(at) {
+    if (at <= 0) return points[0];
+    if (at >= length) return points.at(-1);
+    let low = 0, high = points.length - 1;
+    while (high - low > 1) {
+      const mid = (high + low) >> 1;
+      if (stations[mid] <= at) low = mid;
+      else high = mid;
+    }
+    const t = (at - stations[low]) / (stations[high] - stations[low]);
+    return points[low].map((x, k) => x + t * (points[high][k] - x));
+  }
+  function heading(at) {
+    const a = sample(Math.min(at, Math.max(0, length - .5))), b = sample(at + 3);
+    return Math.atan2(b[0] - a[0], a[1] - b[1]);
+  }
+  return { sample, heading, length, points };
+}

@@ -194,6 +194,10 @@ def nav(k):
     ) + vec(d, 128)
     a = np.frombuffer(d, "<i4", u(d, 56) * 16, u(d, 64) + 80).reshape(-1, 16)[:, :6]
     assert np.all(a[:, :3] >= 0) and np.max(a) < len(v)
+    if k == 0x80B2A6F9:
+        from cryo_access import cryo_faces
+
+        return v.astype("f4"), cryo_faces(v, a)
     return (
         v.astype("f4"),
         np.concatenate([a[a[:, i] >= 0][:, [0, i - 1, i]] for i in range(2, 6)]).copy(),
@@ -1113,6 +1117,11 @@ def extract(index, night=False):
             item["near"] = nearest["name"]
     print(slug, len(pts), Counter(p["kind"] for p in pts), v.min(0), v.max(0))
     landmark_shapes(g, pts)
+    access = {}
+    if slug == "cryo-archive":
+        from cryo_access import extract_access
+
+        access["access"] = extract_access(ents(g), instances(g), v, read)
     return dict(
         slug=slug,
         name=names0[index] + ("（夜间）" if night else ""),
@@ -1124,6 +1133,7 @@ def extract(index, night=False):
             np.ceil(v.max(0)).astype(int).tolist(),
         ],
         points=pts,
+        **access,
     )
 
 

@@ -1,6 +1,6 @@
 """Build landmark routes from the same TCIV triangles as the web viewer.
 
-Run python -B tools/atlas_routes.py after updating the atlas. Only exact shared
+Run python -B tools/atlas_routes.py after updating the atlas. Only shared
 edges are traversable; disconnected components are never joined as walkable.
 """
 
@@ -15,6 +15,7 @@ from scipy.sparse.csgraph import connected_components, dijkstra
 from scipy.spatial import cKDTree
 
 from atlas_mesh import unpack_mesh
+from cryo_routes import cryo_paths
 
 
 def length(points):
@@ -154,12 +155,8 @@ def encode(line):
     )
 
 
-def atlas_routes(zone, root):
-    slug = zone["slug"]
-    graph = Network(*unpack_mesh((root / (slug + ".nav.bin")).read_bytes(), 5))
-    pois = [p for p in zone["points"] if p["kind"] == "poi"]
+def landmark_paths(graph, pois, ids):
     faces = [graph.snap(p["xyz"]) for p in pois]
-    ids = [int(p["source"].split("/")[1]) for p in pois]
     # The second cost function prefers less vertical travel when feasible.
     depth = np.abs(graph.c[graph.i, 2] - graph.c[graph.j, 2])
 
@@ -174,7 +171,6 @@ def atlas_routes(zone, root):
     primary = paths(graph.cost)
     gentle = paths(graph.cost + 4 * depth)
     routes = {}
-    gaps = 0
     for ia, ib in combinations(range(len(faces)), 2):
         a, b = faces[ia], faces[ib]
         key = str(ids[ia]) + "-" + str(ids[ib])
@@ -184,7 +180,6 @@ def atlas_routes(zone, root):
             first = graph.line(graph.corridor(primary[ia], x))
             last = graph.line(graph.corridor(primary[ib], y)[::-1])
             options.append([encode(first), encode(last)])
-            gaps += 1
             continue
         corridor = graph.corridor(primary[ia], b)
         lines = [graph.line(corridor)]
@@ -207,7 +202,23 @@ def atlas_routes(zone, root):
                 lines.append(line)
         lines.sort(key=lambda l: length(l).sum())
         options.extend([[encode(line)] for line in lines])
-    payload = dict(build=zone.get("build"), ids=ids, paths=routes)
+    return routes
+
+
+def atlas_routes(zone, root):
+    slug = zone["slug"]
+    cryo = slug == "cryo-archive"
+    mesh = unpack_mesh((root / (slug + ".nav.bin")).read_bytes(), 5)
+    graph = Network(*mesh)
+    pois = [p for p in zone["points"] if p["kind"] == "poi"]
+    ids = [int(p["source"].split("/")[1]) for p in pois]
+    payload = dict(build=zone.get("build"), ids=ids)
+    if cryo:
+        routes, payload["plans"] = cryo_paths(graph, dict(zip(ids, pois)), zone["access"], encode)
+    else:
+        routes = landmark_paths(graph, pois, ids)
+    payload["paths"] = routes
+    gaps = sum(all(len(parts) > 1 for parts in options) for options in routes.values())
     data = json.dumps(payload, separators=(",", ":")).encode()
     dest = root / (slug + ".routes.gz")
     dest.write_bytes(gzip.compress(data, compresslevel=9, mtime=0))

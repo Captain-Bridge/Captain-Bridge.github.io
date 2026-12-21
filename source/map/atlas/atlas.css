@@ -298,7 +298,65 @@
 .route-lines { stroke-linejoin:round; stroke-linecap:round }
 .route-lines .trace-back { stroke:#091206; stroke-width:6; opacity:.85 }
 .route-lines .trace { stroke:var(--acid); stroke-width:3.25 }
-.route-lines .trace-direction { stroke:#f7ffb9; stroke-width:3 }
+.route-lines .trace-direction { stroke:#f6ffbe; stroke-width:3.4; filter:drop-shadow(0 1px 1px #07110b) }
+.route-lines .trace-context { stroke:#b2c7da; stroke-width:2; opacity:.5; stroke-dasharray:4 5 }
+.atlas .access-lines,.route-sites { position:absolute; inset:0; width:100%; height:100%; overflow:hidden; pointer-events:none }
+.atlas :is(.route-site,.route-deck button,.walk-controls button,.route-access,.route-guide)[hidden] { display:none }
+.atlas .access-lines,.atlas .route-lines { fill:none }
+.atlas .access-lines { stroke:#53eef4; stroke-width:3; stroke-linecap:round; stroke-linejoin:round; filter:drop-shadow(0 1px 2px #041516) }
+.access-lines path:nth-child(2) { stroke:#fcbd7b }
+.access-lines path:nth-child(3) { stroke:#fff; stroke-width:5 }
+.route-site:not([hidden]) { position:absolute; inset:0 auto auto 0; width:26px; height:26px; border:1px solid; pointer-events:auto;
+  background:#06191cf5; color:#68f1f5; box-shadow:0 2px 5px #0007; font-size:12px; font-weight:700; white-space:nowrap }
+.route-site.gate { color:#e2bbff }
+.route-site.ladder,.route-site.cell { color:#ffc084 }
+.route-site.crossing { width:auto; color:#ffc191; background:#381c10f5; padding:0 5px }
+.route-site:hover { color:white; z-index:1 }
+.route-access>div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,105px),1fr)); gap:5px }
+.route-access button b { margin-left:auto; font:11px var(--mono) }
+.route-access h3 { display:flex; justify-content:space-between; gap:3px; align-items:center }
+.route-access #access-all { font-size:11px; min-height:26px; border-color:#53685f; padding:3px 6px }
+.route-access button { color:var(--muted); text-align:left; justify-content:flex-start; padding:4px 5px; gap:4px; line-height:1.35; min-height:33px; font-size:12px; border:1px solid #35443b }
+.route-access button[aria-pressed=true] { color:#d9f3ea; background:#1d322d; border-color:#49685b }
+.route-access button[aria-pressed=true] svg { color:#68f1f5 }
+.route-access button[data-facility=gate][aria-pressed=true] svg { color:#e2bbff }
+.route-access button:is([data-facility=cell],[data-facility=ladder])[aria-pressed=true] svg { color:#ffc084 }
+.route-access svg,.route-site svg { flex:none; width:17px; height:17px }
+.route-access p { color:var(--muted); font-size:12px; line-height:1.6; margin-top:9px }
+.routing .route-deck:not([hidden]) { display:flex; gap:3px; position:absolute; left:50%; transform:translateX(-50%); top:68px;
+  padding:4px; background:#071610ef; border:1px solid #3d544b; white-space:nowrap }
+.route-deck button { height:32px; min-width:32px; padding:0 8px; font-size:15px; background:#233129 }
+#deck-current,#route-compare { color:var(--acid); font-size:13px; font-weight:700; min-width:62px }
+#route-compare { margin-left:4px; background:#30463d; color:#eefaf7 }
+.ladder-ends:not([hidden]) { display:flex; gap:4px; position:absolute; top:100%; left:50%; transform:translateX(-50%); padding:4px; background:#071610ef }
+.ladder-ends button { font-size:12px; height:29px }
+.ladder-ends button[aria-pressed=true] { color:#141409; background:#ffbf82 }
+.route-guide { margin:0 0 18px }
+.route-guide>div:first-child { display:flex; align-items:center; justify-content:space-between; margin:10px 0; gap:5px }
+#route-walk { background:var(--acid); color:#0b1607; padding:7px 10px; font-size:12px; font-weight:750 }
+.route-steps { display:grid; gap:3px; max-height:215px; overflow:auto; scrollbar-width:thin; scrollbar-color:#456150 transparent }
+.route-steps button { justify-content:start; gap:8px; font-size:12px; text-align:left; padding:6px; min-height:32px; background:#17211e; border-left:2px solid transparent }
+.route-steps button b { font:11px var(--mono); color:#aec0b9 }
+.route-steps i { color:var(--acid); font:700 15px/1 var(--mono) }
+.route-steps small { margin-left:auto; color:#9dc5bc; font-size:11px }
+.route-steps .crossing,.route-steps .crossing small { color:#ffb589 }
+.route-steps button:is(:hover,[aria-pressed=true]) { background:#263621; border-color:var(--acid); color:var(--acid) }
+.walk-guide:not([hidden]) { display:flex; flex-direction:column; align-items:center; gap:8px; position:absolute; top:18px; left:50%; transform:translateX(-50%); pointer-events:none; width:max-content; max-width:88%; text-align:center }
+.walk-guide svg { width:124px; height:124px; background:#07130fcf; border:1px solid #57776e; stroke:var(--acid); stroke-width:2; fill:none; overflow:hidden }
+.walk-guide svg path+path { fill:white; stroke:#122118; stroke-width:1 }
+.walk-guide span { padding:6px 10px; background:#081410e6; color:#e9f8f0; font-size:12px }
+.walk-controls button[aria-pressed=true] { color:var(--ink); background:var(--acid) }
+.walk-controls { gap:4px }
+.site-map .atlas .walking :is(.route-lines,.route-picker,.route-sites,.route-names,.route-deck,.access-lines,.map-pins,.view-controls,.map-compass),
+.site-map .atlas.route-walk :is(.route-options,.route-panel,.lift-off) { display:none }
+@media(max-width:760px) {
+  .route-panel:not(.expanded) .route-guide { margin-bottom:6px }
+  .route-panel:not(.expanded) .route-guide>div:first-child { margin:0 }
+  .route-panel:not(.expanded) .route-steps { display:none }
+  .routing .route-deck:not([hidden]) { top:56px }
+  .walk-controls button { font-size:12px; padding-inline:8px }
+  .walk-guide svg { width:90px; height:90px }
+}
 .route-lines .trace-gap { stroke:#ff854e; stroke-width:4; stroke-dasharray:3 6 }
 .route-lines circle { stroke:var(--acid); stroke-width:3; fill:#0b1306 }
 .route-lines .rupture { stroke:#ff9059; fill:#311308 }
@@ -368,8 +426,25 @@
 .route-list button[aria-pressed=true] b { background:var(--acid); color:var(--ink) }
 .route-list em { margin-left:auto; font:700 14px var(--mono) }
 .route-list .route-via { display:block; color:#e8efe9; margin:12px 0; font-size:12px }
-.route-list button svg { width:100%; height:33px; stroke-width:1.6; background:repeating-linear-gradient(90deg,transparent,transparent calc(10% - 1px),#b4cebb13 calc(10% - 1px),#b4cebb13 10%) }
+.route-list button svg { width:100%; height:33px; stroke-width:1.6; pointer-events:auto; background:repeating-linear-gradient(90deg,transparent,transparent calc(10% - 1px),#b4cebb13 calc(10% - 1px),#b4cebb13 10%) }
 .route-list small { display:block; color:#a4b3a8; margin-top:6px; font:11px var(--mono) }
+.route-clearance:not([hidden]) {
+  display:grid; grid-template-columns:auto 1.4fr repeat(5,1fr); gap:3px; margin-top:12px;
+  font-size:12px; align-items:center; color:#bdcdc2;
+}
+.route-clearance span { margin-right:4px }
+.route-clearance button { height:30px; min-width:0; padding:0 2px; font-size:12px; background:#202634; color:#d3e2e2; border:1px solid #454e62 }
+.route-clearance button:is(:hover,:focus-visible) { border-color:var(--acid) }
+.route-clearance button[aria-pressed=true] { background:var(--acid); color:var(--ink); font-weight:800 }
+.cryo-plans .route-summary { margin:10px 0 }
+.cryo-plans .route-actions { margin-bottom:10px }
+.cryo-plans .route-list { gap:5px }
+.cryo-plans .route-list button { padding:8px 10px; min-width:0 }
+.cryo-plans .route-list .route-via { margin:6px 0 }
+.cryo-plans .route-list button:not([aria-pressed=true]) :is(.route-via,svg,small) { display:none }
+.route-requirement { color:#b2c2ce; display:block; font-size:12px; line-height:1.4; margin-top:4px }
+.cryo-plans .route-list button:disabled { opacity:1; cursor:not-allowed; background:#1b1b26; border-color:#333747; color:#9096aa }
+.cryo-plans .route-list button:disabled .route-requirement { color:#ffb589 }
 @media(max-width:1170px) {
   .zone-tabs a { padding-inline:10px }
   .routing .route-options,.routing .route-panel { padding:16px 12px }
@@ -418,6 +493,18 @@
   .atlas #routes-toggle { padding-inline:6px }
   .routing .route-panel { padding-inline:9px }
 }
+@media(max-width:760px) {
+  .routing .route-panel.cryo-plans:not(.expanded) { height:286px }
+  .route-clearance:not([hidden]) { margin-top:6px }
+  .cryo-plans .route-summary { font-size:11px; margin:6px 0 }
+  .cryo-plans .route-actions { margin-bottom:6px }
+  .cryo-plans:not(.expanded) .route-list button { min-width:0; flex:1; padding:5px 3px; text-align:center }
+  .cryo-plans:not(.expanded) .route-list strong { display:block; line-height:16px }
+  .cryo-plans:not(.expanded) .route-list strong b { display:none }
+  .cryo-plans:not(.expanded) .route-list em { display:block; padding-left:0; font-size:11px }
+  .cryo-plans:not(.expanded) .route-requirement { font-size:10px; line-height:14px; margin-top:1px; text-wrap:balance; word-break:keep-all; overflow-wrap:anywhere }
+  .cryo-plans:not(.expanded) .route-guide { margin:4px 0 0 }
+}
 
 .atlas .route-label.via { color:var(--acid); border-color:var(--acid); background:#17260df2 }
 .atlas .route-label.via:hover { background:var(--acid); color:var(--ink) }
@@ -439,7 +526,8 @@
 
 /* The 3D map and the walkable guide share the camera and the point inspector. */
 .atlas :is(.model-index,.model-camera,.model-local,.model-tools,.model-labels),.atlas #model-locator,
-.site-map .structure :is(.atlas-index,.view-controls,.map-height,.floor-controls,.map-hint,.floor-start,#routes-toggle,.map-tools [data-action=reset]),
+.site-map .structure :is(.atlas-index,.view-controls,.map-height,.floor-controls,.map-hint,.floor-start,.map-tools [data-action=reset]),
+.site-map .structure:not(.cryo) #routes-toggle,
 .structure.model-expanded .map-pins {display:none}
 .atlas #experience { height:35px; margin-left:auto; padding:0 12px; align-self:center; color:#d2e4d6; white-space:nowrap; font-weight:650; border:1px solid #536657 }
 .atlas #experience:hover {border-color:var(--acid);color:var(--acid)}
@@ -532,8 +620,8 @@
   .model-modes svg {width:14px}
   .model-labels button:not([hidden]) {left:8px;padding-inline:5px;font-size:11px}
   .structure .scene-loading:not([hidden]) {transform:translateX(-50%)}
-  .atlas:not(.structure) #experience {font-size:0;padding:0;width:30px;gap:0}
-  .atlas:not(.structure) #experience svg {display:block}
+  .atlas:is(.cryo,:not(.structure)) #experience {font-size:0;padding:0;width:30px;gap:0}
+  .atlas:is(.cryo,:not(.structure)) #experience svg {display:block}
 }
 @media(max-width:380px){
   .model-modes button svg {display:none}

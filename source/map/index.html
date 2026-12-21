@@ -31,6 +31,13 @@ layout: false
     <symbol id="i-drop" viewBox="0 0 24 24"><path d="M2 10a10 8 0 0 1 20 0Zm0 0 8 6m12-6-8 6M8 10q4-16 8 0M8 16h8v6H8z"/></symbol>
     <symbol id="i-dcon" viewBox="0 0 24 24"><path d="M3 8h4m10 0h4v13H3V8m9-6v12m-5-5 5 5 5-5"/></symbol>
     <symbol id="i-battery" viewBox="0 0 24 24"><path d="M5 5h14v17H5zM9 2h6m-2 6-4 6h6l-4 5"/></symbol>
+    <symbol id="i-cell" viewBox="0 0 24 24"><path d="M7 5h10v16H7zM10 2h4m-5 9h6m-3-3v6"/></symbol>
+    <symbol id="i-ladder" viewBox="0 0 24 24"><path d="M6 2v20M18 2v20M6 5h12M6 10h12M6 15h12M6 20h12"/></symbol>
+    <symbol id="i-duct" viewBox="0 0 24 24"><path d="M3 12h9V3h8v11a6 6 0 0 1-6 6H3zM10 3h12M3 10v12"/></symbol>
+    <symbol id="i-gate1" viewBox="0 0 24 24"><path d="M3 22V3h18v19M10 10l3-2v10"/></symbol>
+    <symbol id="i-gate2" viewBox="0 0 24 24"><path d="M3 22V3h18v19M9 10a3 3 0 1 1 5 2l-5 5h7"/></symbol>
+    <symbol id="i-gate3" viewBox="0 0 24 24"><path d="M3 22V3h18v19M9 8h6l-4 4h1a3 3 0 1 1-3 4"/></symbol>
+    <symbol id="i-gate4" viewBox="0 0 24 24"><path d="M3 22V3h18v19M14 19V8l-6 7h9"/></symbol>
     <symbol id="i-dna" viewBox="0 0 24 24"><path d="M6 2c0 10 12 10 12 20M18 2c0 10-12 10-12 20M7 5h10M8 9h8m-8 6h8m-9 4h10"/></symbol>
     <symbol id="i-encoder" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM6 9h6m-6 3h5m4-3v6m3-6v6"/></symbol>
     <symbol id="i-cryo" viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M3 17 21 7M8 3l4 4 4-4M8 21l4-4 4 4"/></symbol>
@@ -100,6 +107,11 @@ layout: false
           <button data-layer="scene" aria-pressed="false"><svg><use href="#i-material"/></svg>完整实景</button>
         </div>
       </section>
+      <section class="route-access" hidden>
+        <h3>沿途设施<button id="access-all" aria-pressed="false">全图点位</button></h3>
+        <div></div>
+        <p>放大可分辨相邻标记。电池不保证当局刷新，管道线仅标示模型走向。</p>
+      </section>
       <section>
         <h3>显示设置</h3>
         <div class="route-palette"><button aria-pressed="true">按高度</button><button aria-pressed="false">单色</button></div>
@@ -119,7 +131,9 @@ layout: false
         <canvas aria-hidden="true"></canvas>
         <div class="map-pins"></div>
         <div class="model-labels" aria-label="展开的高度区间"></div>
-        <svg class="route-lines" aria-hidden="true"><path class="trace-back"/><path class="trace"/><path class="trace-direction"/><path class="trace-gap"/><g></g></svg>
+        <svg class="access-lines" aria-hidden="true"><path/><path/><path/></svg>
+        <svg class="route-lines" aria-hidden="true"><path class="trace-context"/><path class="trace-back"/><path class="trace"/><path class="trace-direction"/><path class="trace-gap"/><g></g></svg>
+        <div class="route-sites"></div>
         <div class="route-names"></div>
         <button class="floor-start" hidden>从这里步行 <span>↗</span></button>
       </div>
@@ -181,6 +195,16 @@ layout: false
       <div class="route-picker" role="group" aria-label="点击地图上的区域名设置起点或终点">
         点区域设为<button aria-pressed="false">A 起点</button><button aria-pressed="true">B 终点</button>
       </div>
+      <div class="route-deck" hidden role="group" aria-label="路线高度">
+        <button id="deck-down" aria-label="下层">↓</button>
+        <button id="deck-current" aria-live="polite">全层</button>
+        <button id="deck-up" aria-label="上层">↑</button>
+        <button id="deck-all" hidden>全层</button>
+        <button id="route-compare">对照实景</button>
+        <div class="ladder-ends" hidden>
+          <button id="deck-top"></button><button id="deck-base"></button>
+        </div>
+      </div>
       <div class="map-scale"><span></span></div>
       <div class="floor-controls" role="group" aria-label="通行高度">
         <span class="floor-key"><i></i>通行高度</span>
@@ -191,9 +215,11 @@ layout: false
       </div>
       <div class="walk-controls" hidden>
         <button class="back-to-map">← 返回通行图</button>
-        <span>步行</span>
+        <button id="walk-speed" aria-pressed="false">8 m/s</button>
+        <button id="walk-follow" hidden>沿线前进</button>
         <button class="lift-off">自由漫游 ↑</button>
       </div>
+      <div class="walk-guide" hidden><svg viewBox="-50 -50 100 100" aria-hidden="true"><path/><path d="M0 -6L5 5 0 3 -5 5Z"/></svg><span></span></div>
       <div class="map-height" hidden>
         <label for="ceiling">高度剖切</label>
         <input type="range" id="ceiling" aria-label="显示高度上限" step="1">
@@ -236,9 +262,22 @@ layout: false
         <button id="route-swap" title="交换起点和终点" aria-label="交换起点和终点"><svg viewBox="0 0 24 24"><path d="M3 8h17l-5-5m6 13H4l5 5"/></svg></button>
         <label><span><b>B</b> 终点</span><select id="route-to" aria-label="路线终点"></select></label>
       </div>
+      <div class="route-clearance" hidden role="group" aria-label="安全权限">
+        <span>安全权限</span>
+        <button data-clearance="">不限</button>
+        <button data-clearance="0">0</button>
+        <button data-clearance="1">1</button>
+        <button data-clearance="2">2</button>
+        <button data-clearance="3">3</button>
+        <button data-clearance="4">4+</button>
+      </div>
       <div class="route-summary" aria-live="polite"></div>
       <div class="route-actions"><button id="route-fit">整条路线</button><button id="route-section">查看路段</button><button id="route-gap" hidden>定位断点</button><button id="route-overview">全图</button></div>
       <div class="route-list" aria-label="候选路线"></div>
+      <div class="route-guide" hidden>
+        <div><strong>分段指引</strong><button id="route-walk">从本段步行 ↗</button></div>
+        <div class="route-steps"></div>
+      </div>
       <p class="route-note">根据游戏内导航面估算，距离不含断点。门锁、跳跃、攀爬和当局变化可能影响通行。</p>
     </aside>
   </div>
@@ -250,6 +289,7 @@ layout: false
     <p>「剖开看」可以沿三个方向移动切面，翻面能从另一侧看。点「分层看」会把同一位置的不同高度上下分开，选中一段即可单独看。高度分段根据附近通行面估算，不代表游戏内的楼层编号。打开「通行面」时，亮绿色表示能落脚的地面，实际通行仍受障碍影响。单独看某一段时可以切换上下相邻的通行高度，比较同一位置的房间与平台。</p>
     <p>默认显示主地标。按设施名称筛选，或直接搜索所有图层。点数字可按高度查看重叠点位，点「剖切」移开该点上方的遮挡。「附近」按三维直线距离列出 60 米内的点位，箭头表示高差。「已探索」记录仅存在本机浏览器中。切到「通行图」可步行、漫游或查看区域路线。</p>
     <h3>区域路线</h3>
+    <p>低温档案室默认俯视。选一段路或点击高度曲线，再用上下箭头按 4 米切层。亮线表示当前层，灰色虚线表示其他高度。点「对照实景」可在同一机位核对建筑。梯子和门禁处会停步，确认当局能通过后，选下一段继续预览。</p>
     <p>用下拉框选择主地标，或选择「A 起点」「B 终点」后点击地图上的区域名。切换候选路线可比较距离和高度变化，重复点「查看路段」能沿线逐段放大。橙色虚线表示导航面分离，点击「定位断点」查看两侧地形。高度按当前路线着色。按 Esc 可返回通行图。</p>
     <h3>通行图与实景</h3>
     <p>通行图优先显示游戏里的导航面，周围的建筑和地形会压暗。点通行面选取附近高度，点击地标可直接查看它所在的通行层。用下方箭头或 Page Up / Page Down 切换附近高度，点击「全层」恢复。数字是相对游戏坐标原点的高度，实际路线受门锁、障碍与当局状态影响。</p>

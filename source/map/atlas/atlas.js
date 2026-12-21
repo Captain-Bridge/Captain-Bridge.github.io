@@ -1,7 +1,7 @@
-import { createLayers, symbol, packPins, withinSlice } from './pins.js';
+import { accessPoints, createLayers, symbol, packPins, withinSlice, matches } from './pins.js';
 import { createStructure } from './structure.js';
 import { createRoutes } from './routes.js';
-import { navigationLevels, band, walkingSurface, passageHeading } from './floors.js';
+import { navigationLevels, band, walkingSurface, passageHeading, walkTrack } from './floors.js';
 import { landmarkRegion } from './regions.js';
 import { Camera, project, unproject } from './camera.js';
 import { renderer, fetchMesh, loadSurface } from './terrain.js';
@@ -94,6 +94,10 @@ const planner = createRoutes({
   project,
   request,
   el,
+  icon,
+  symbol,
+  walk: walkRoute,
+  drawTrails,
   layer: switchLayer,
   frame: frameRoute,
   spin(delta) {
@@ -182,6 +186,7 @@ function frameModel({ center, lo, hi, low, high, tilt, yaw, expanded, site }) {
 function setupExperience(value) {
   simple = value;
   atlas.classList.toggle('structure', value);
+  atlas.classList.toggle('cryo', !!zone.access);
   $('#experience span').textContent = value ? '通行图' : '三维地图';
   layers.closeGroup();
   $('.open-list').lastChild.textContent = '点位';
@@ -222,6 +227,7 @@ function frameRoute(points, minimum, mode, overview) {
   camera.distance = 0;
   if (mode || !routeFramed) {
     const cryo = zone.slug === 'cryo-archive';
+    if (!mode && cryo) mode = 'top';
     camera.orient(defaultAngle(), mode === 'top' ? 0 : 53 * degrees);
     if (mode !== 'top') camera.orbit((cryo ? -2.18 : -0.48) - defaultAngle(), 0);
     routeFramed = true;
@@ -238,9 +244,13 @@ function frameRoute(points, minimum, mode, overview) {
   const screen = points.map((p) => project(p, v));
   const [x, dx] = extent(screen.map((p) => p[0])),
     [y, dy] = extent(screen.map((p) => p[1]));
-  camera.move((x - w / 2) / scale, (y - h / 2) / scale);
+  // Centre the trace between the deck controls and the endpoint picker,
+  // leaving enough room for the label above the topmost destination.
+  const deck = zone.access && $('.route-deck:not([hidden])');
+  const top = deck ? Math.min(h * 0.38, deck.offsetTop + deck.offsetHeight + 50) : 106;
+  const bottom = deck ? Math.min(h * 0.2, 80) : 106;
   const usableX = Math.max(w * 0.49, w - (w < 500 ? 108 : 190)),
-    usableY = Math.max(h * 0.42, h - 212);
+    usableY = Math.max(h * 0.42, h - top - bottom);
   const margin = overview ? (zone.slug === 'cryo-archive' ? 0.81 : 0.94) : 1;
   zoom = clamp(
     margin *
@@ -248,11 +258,17 @@ function frameRoute(points, minimum, mode, overview) {
     0.2,
     110
   );
+  camera.move((x - w / 2) / scale, (y - h / 2 - (top - bottom) / (2 * zoom)) / scale);
   request();
 }
-let routeFramed = false;
+let routeFramed = false, returnToModel;
 function enterRoutes() {
-  const origin = region?.point;
+  const origin = region?.point || (simple && zone.points.find((p) => p.kind === 'poi' && p.id === model.site?.id));
+  returnToModel = simple ? location.href : null;
+  if (simple) {
+    model.leave();
+    setupExperience(false);
+  }
   leaveRegion(false);
   drawer(false);
   show(null, false, false);
@@ -261,10 +277,21 @@ function enterRoutes() {
   planner.open(zone, assetQuery(zone.slug + '.routes.gz'), origin);
 }
 function exitRoutes() {
+  stopWalk(true);
   planner.close();
+  if (returnToModel) {
+    history.replaceState(null, '', returnToModel);
+    returnToModel = null;
+    setupExperience(true);
+    reset();
+    model.open(zone, meshes[0]);
+    filter();
+    return;
+  }
   const url = new URL(location.href);
   url.searchParams.delete('route');
   url.searchParams.delete('alt');
+  url.searchParams.delete('clearance');
   if (zone.slug === 'cryo-archive') url.searchParams.set('mode', 'map');
   history.replaceState(null, '', url);
   measure();
@@ -289,7 +316,7 @@ function placeLanding() {
   stepIn.textContent = walkPending ? '加载实景…' : '从这里步行 ↗';
 }
 function selectLanding([x, y, z]) {
-  routeIndex ??= walkingSurface(meshes[0], region);
+  routeIndex ??= walkingSurface(meshes[0]);
   const height = routeIndex.height(x, y, z, 0.45);
   if (height == null) return;
   levels([x, y, height]);
@@ -303,22 +330,79 @@ function walkLook() {
   camera.orient(walking.yaw, walking.tilt);
   camera.origin = [walking.foot[0], walking.foot[1], walking.foot[2] + eyeHeight];
 }
-function startWalk() {
-  if (!landing || !art || !solo || !routeIndex) return;
+function drawWalkGuide() {
+  const { track, foot, at } = walking;
+  const svg = walkGuide.querySelector('svg');
+  svg.style.display = track ? '' : 'none';
+  let hint = 'WASD / 方向键移动 · 拖动转向 · Shift 加速';
+  if (matchMedia('(pointer:coarse)').matches) hint = '摇杆移动 · 拖动转向 · 点速度加速';
+  if (track) {
+    const [u, v] = camera.right;
+    // A heading-up minimap uses the local floor coordinates even when the
+    // route falls behind the camera or the user looks straight down.
+    svg.firstElementChild.setAttribute('d', 'M' + track.points.map(([x, y]) => {
+      const dx = x - foot[0], dy = y - foot[1];
+      return (3 * (dx * u + dy * v)).toFixed(1) + ',' + (3 * (dx * v - dy * u)).toFixed(1);
+    }).join(' '));
+    if (!follow.hidden)
+      hint = follow.disabled ? '本段结束 · 返回路线查看下一步' :
+        '至本段末端 ' + Math.ceil(track.length - at) + ' m · ' + (walking.auto ? '拖动暂停' : '可手动移动');
+  }
+  walkGuide.querySelector('span').textContent = 'Z ' + foot[2].toFixed(1) + ' m · ' + hint;
+}
+const speedButton = $('#walk-speed'), follow = $('#walk-follow'), walkGuide = $('.walk-guide');
+function sprinting() {
+  return speedButton.getAttribute('aria-pressed') === 'true';
+}
+speedButton.onclick = () => {
+  speedButton.setAttribute('aria-pressed', !sprinting());
+  speedButton.textContent = sprinting() ? '16 m/s' : '8 m/s';
+  plane.focus({ preventScroll: true });
+};
+function autoWalk(on) {
+  if (!walking?.track) return;
+  walking.auto = on;
+  follow.textContent = on ? '暂停' : '沿线前进';
+  follow.setAttribute('aria-pressed', on);
+  if (on) startMotion();
+}
+follow.onclick = () => {
+  autoWalk(!walking.auto);
+  plane.focus({ preventScroll: true });
+};
+async function walkRoute(points) {
+  if (walking || !points.length) return;
+  if (!art) {
+    const url = location.href;
+    const signal = controller.signal;
+    switchLayer(false);
+    await detailLoad;
+    if (!art || walking || !planner.active || signal.aborted || url !== location.href) return;
+  }
+  routeIndex ??= walkingSurface(meshes[0]);
+  landing = points[0];
+  startWalk(walkTrack(points));
+}
+function startWalk(track = null) {
+  if (!landing || !art || (!solo && !track) || !routeIndex) return;
   walkPending = false;
   pending.hidden = true;
   stopMotion();
   const forward = camera.down;
   walking = {
     saved: { ...camera },
+    track, at: 0,
     foot: landing,
     tilt: Math.PI * 0.45,
-    yaw: passageHeading(routeIndex, landing, Math.atan2(-forward[0], forward[1])),
+    yaw: track ? track.heading(0) : passageHeading(routeIndex, landing, Math.atan2(-forward[0], forward[1])),
   };
   camera.distance = 6;
   walkLook();
   ceiling.value = maxHeight;
   solo = false;
+  follow.hidden = !track;
+  follow.disabled = false;
+  autoWalk(false);
   syncMode();
   plane.focus({ preventScroll: true });
   request();
@@ -328,7 +412,7 @@ function stopWalk(restore) {
   stopMotion();
   if (restore) {
     Object.assign(camera, walking.saved);
-    solo = true;
+    solo = !planner.active || planner.settings().scan;
   }
   walking = null;
   landing = null;
@@ -421,6 +505,9 @@ function requestFast() {
 }
 function syncMode() {
   $('.atlas-map').classList.toggle('walking', !!walking);
+  atlas.classList.toggle('route-walk', !!walking?.track);
+  walkGuide.hidden = !walking;
+  $('.back-to-map').textContent = walking?.track ? '← 返回路线' : '← 返回通行图';
   $('.walk-controls').hidden = !walking;
   const guide = solo || !art;
   $('#walkable').setAttribute('aria-pressed', guide);
@@ -454,17 +541,17 @@ function view() {
   return {
     ...camera.view(w, h, scale, lens()),
     model: structure,
-    ...(planner.active ? planner.settings() : {}),
     solo: structure ? !structure.painted : solo || !art,
     level: structure ? null : solo || !art ? level : null,
     fast,
     preview: fast && !painted && !region && !camera.distance,
-    region: structure ? model.box : region,
+    region: walking ? null : structure ? model.box : region,
     painted: structure ? structure.painted : painted,
     bounds: zone.bounds,
     night: zone.slug.endsWith('-night'),
     range: [lo[2], hi[2]],
     ceiling: structure || solo || !art || +ceiling.value === maxHeight ? 2000 : +ceiling.value,
+    ...(planner.active && !walking ? planner.settings() : {}),
   };
 }
 function request() {
@@ -479,7 +566,7 @@ function paint() {
     ? Math.min(
         1.8,
         Math.max(v.solo ? 1.15 : 1.4, window.devicePixelRatio || 1),
-        Math.sqrt((v.solo ? 1600000 : 2600000) / (w * h))
+        Math.sqrt((walking && fast ? 900000 : v.solo ? 1600000 : 2600000) / (w * h))
       )
     : Math.min(1, 1000 / w);
   const width = Math.round(w * ratio),
@@ -501,13 +588,15 @@ function paint() {
     v.painted,
     v.scan,
     v.navOnly,
+    v.solid,
     v.mono,
     v.edges,
     v.interval,
     v.fast,
     v.level,
     v.ceiling,
-    region?.point.id,
+    v.floor,
+    v.region?.point?.id,
     v.model && JSON.stringify(v.model),
     v.region?.x0,
     v.region?.y0,
@@ -521,10 +610,12 @@ function paint() {
     }
     lastDraw = key;
   }
-  if (planner.active) planner.draw(v);
+  if (walking) drawWalkGuide();
+  else if (planner.active) planner.draw(v);
   else {
     if (model.active) {
       if (model.overview) drawPins(v);
+      else drawTrails(v, []);
       model.draw(v);
     } else {
       drawPins(v);
@@ -557,7 +648,26 @@ function togglePins() {
   request();
 }
 $('#pin-toggle').onclick = $('#model-pins').onclick = togglePins;
+function drawTrails(view, points) {
+  const paths = $('.access-lines').children;
+  const strokes = ['', '', ''];
+  for (const p of points) {
+    if (!p.trail || (region && !region.includes(p))) continue;
+    if (!p.trail.some((xyz) => withinSlice(xyz, view) &&
+      (view.level == null ? xyz[2] <= view.ceiling : Math.abs(xyz[2] - view.level) < 3.5))) continue;
+    const coords = p.trail.map((q) => project(q, view));
+    if (coords.some((xy) => !xy)) continue;
+    const i = p === selected || p === model.site ? 2 : p.access === 'duct' ? 0 : 1;
+    if (i !== 2 && view.scale < 2.5) continue;
+    strokes[i] += 'M' + coords.map(([x, y]) => x.toFixed(1) + ',' + y.toFixed(1)).join(' ');
+    if (i !== 2 && view.scale < 5) continue;
+    for (const [x,y] of [coords[0], coords.at(-1)])
+      strokes[i] += 'M' + (x - 2).toFixed(1) + ',' + y.toFixed(1) + 'a2 2 0 1 0 4 0a2 2 0 1 0 -4 0';
+  }
+  for (const [i, d] of strokes.entries()) paths[i].setAttribute('d', d);
+}
 function drawPins(v) {
+  drawTrails(v, pins.hidden ? [] : visible);
   if (pins.hidden) return;
   const placements = [];
   const priority = selected?.id || model.site?.id;
@@ -566,7 +676,9 @@ function drawPins(v) {
     : markers;
   for (const marker of order) {
     const { node, point, width, height, stem } = marker;
-    if (!withinSlice(point.xyz, v)) {
+    const xyz = point.trail?.find((q) => withinSlice(q, v) &&
+      (v.level == null ? q[2] <= v.ceiling : Math.abs(q[2] - v.level) <= band + 1.3)) || point.xyz;
+    if (!withinSlice(xyz, v)) {
       node.hidden = true;
       continue;
     }
@@ -574,12 +686,12 @@ function drawPins(v) {
       node.hidden = true;
       continue;
     }
-    const xy = project(point.xyz, v);
+    const xy = project(xyz, v);
     if (
       !xy ||
       (v.level !== null
-        ? Math.abs(point.xyz[2] - v.level) > band + 1.3 && point !== selected
-        : point.xyz[2] > v.ceiling) ||
+        ? Math.abs(xyz[2] - v.level) > band + 1.3 && point !== selected
+        : xyz[2] > v.ceiling) ||
       xy[0] < 0 ||
       xy[0] > w ||
       xy[1] < 0 ||
@@ -691,7 +803,13 @@ function pivot(px, py) {
 }
 function setView(mode) {
   if (!ready) return;
-  if (planner.active) return planner.focus('route', mode);
+  if (walking?.track) stopWalk(true);
+  if (planner.active) {
+    planner.stop();
+    camera.orient(defaultAngle(), mode === 'top' ? 0 : 53 * degrees);
+    request();
+    return;
+  }
   if (walking) stopWalk(mode !== 'fly');
   stopMotion();
   if (mode === 'fly') {
@@ -715,8 +833,11 @@ function setView(mode) {
   request();
 }
 function travel(strafe, forward, up, step) {
-  if (walking && up) stopWalk(false);
   if (walking) {
+    if (!(strafe || forward)) return;
+    autoWalk(false);
+    // Manual movement leaves the rail. Do not snap back across geometry.
+    if (walking.track) follow.hidden = true;
     const { foot, yaw } = walking,
       c = Math.cos(yaw),
       s = Math.sin(yaw);
@@ -922,7 +1043,7 @@ function filter() {
     ? layers.filter(zone)
     : zone.points.filter((p) =>
         q
-          ? [p.name, p.en, p.near, types[p.kind][0]].some((s) => s?.toLowerCase().includes(q))
+          ? matches(p, q, types)
           : (!region || region.includes(p)) && enabled.has(p.kind)
       );
   visible.sort((a, b) => kinds.indexOf(a.kind) - kinds.indexOf(b.kind));
@@ -1311,6 +1432,7 @@ let stickId,
   motion = 0,
   lastTime = 0;
 function stopMotion() {
+  autoWalk(false);
   held.clear();
   lifts.clear();
   stopStick();
@@ -1324,17 +1446,30 @@ function startMotion() {
 }
 function advance(now) {
   motion = 0;
-  if (!ready || !camera.distance || (!held.size && !lifts.size && !joystick.some(Boolean))) return;
-  const dt = clamp((now - lastTime) / 1000, 0, 0.09);
+  if (!ready || !camera.distance || (!walking?.auto && !held.size && !lifts.size && !joystick.some(Boolean))) return;
+  const dt = clamp((now - lastTime) / 1000, 0, 0.25);
   lastTime = now;
   const key = (k) => Number(held.has(k));
-  const dx = key('KeyD') - key('KeyA') + joystick[0];
-  const dy = key('KeyW') - key('KeyS') + joystick[1];
-  const dz = key('KeyE') - key('KeyQ') + [...lifts.values()].reduce((a, b) => a + b, 0);
+  const dx = key('KeyD') - key('KeyA') + key('ArrowRight') - key('ArrowLeft') + joystick[0];
+  const dy = key('KeyW') - key('KeyS') + key('ArrowUp') - key('ArrowDown') + joystick[1];
+  const dz = walking ? 0 : key('KeyE') - key('KeyQ') + [...lifts.values()].reduce((a, b) => a + b, 0);
   const speed =
-    (walking ? 3.8 : clamp(camera.distance * 0.92, 6, 280)) *
-    (key('ShiftLeft') || key('ShiftRight') ? (walking ? 1.8 : 3) : 1);
+    (walking ? 8 : clamp(camera.distance * 0.92, 10, 280)) *
+    (key('ShiftLeft') || key('ShiftRight') || (walking && sprinting()) ? (walking ? 2 : 3) : 1);
   if (dx || dy || dz) travel(dx, dy, dz, (dt * speed) / Math.max(1, Math.hypot(dx, dy, dz)));
+  else if (walking?.auto) {
+    const { track } = walking;
+    walking.at = Math.min(track.length, walking.at + dt * speed);
+    walking.foot = track.sample(walking.at);
+    const diff = track.heading(walking.at) - walking.yaw;
+    walking.yaw += Math.atan2(Math.sin(diff), Math.cos(diff)) * (1 - Math.exp(-10 * dt));
+    if (walking.at === track.length) {
+      autoWalk(false);
+      follow.disabled = true;
+    }
+    walkLook();
+    requestFast();
+  }
   motion = requestAnimationFrame(advance);
 }
 function steer(e) {
@@ -1388,7 +1523,7 @@ window.addEventListener('keyup', (e) => held.delete(e.code));
 document.addEventListener('keydown', (e) => {
   if (!ready || !camera.distance || e.ctrlKey || e.metaKey || e.altKey || !e.target.closest('.atlas-map'))
     return;
-  if (['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight'].includes(e.code)) {
+  if (e.code.startsWith('Arrow') || ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'KeyQ', 'KeyE', 'ShiftLeft', 'ShiftRight'].includes(e.code)) {
     if (!e.code.startsWith('Shift')) e.preventDefault();
     held.add(e.code);
     startMotion();
@@ -1445,10 +1580,11 @@ plane.addEventListener('pointermove', (e) => {
       view();
       pan(next.x - cx, next.y - cy);
     } else pan(dx, dy);
-  } else if (camera.top || e.buttons & 6 || (e.shiftKey && !camera.distance)) pan(dx, dy);
+  } else if (camera.top || (!walking && e.buttons & 6) || (e.shiftKey && !camera.distance)) pan(dx, dy);
   else {
     const sensitivity = ((camera.distance ? -1 : 1) * Math.PI) / Math.max(280, Math.min(w, h) * 0.84);
     if (walking) {
+      autoWalk(false);
       walking.yaw += dx * sensitivity;
       walking.tilt = clamp(walking.tilt + dy * sensitivity, 0.15, Math.PI - 0.15);
       walkLook();
@@ -1528,7 +1664,7 @@ function action(name) {
   if (name === 'out') changeZoom(1 / 1.35);
   if (name === 'reset') {
     if (model.active) return model.reset();
-    if (planner.active) return planner.focus('route', '3d');
+    if (planner.active) return planner.focus('route', zone.access ? 'top' : '3d');
     leaveRegion(false);
     show(null);
     reset();
@@ -1540,7 +1676,10 @@ function action(name) {
 plane.addEventListener('keydown', (e) => {
   if (!ready || e.ctrlKey || e.metaKey || e.altKey) return;
   if ((simple || planner.active) && ['PageUp', 'PageDown'].includes(e.key)) {
-    if (simple) {
+    if (planner.active) {
+      e.preventDefault();
+      planner.shiftDeck(e.key === 'PageUp' ? 1 : -1);
+    } else if (simple) {
       e.preventDefault();
       model.step(e.key === 'PageUp' ? 1 : -1);
     }
@@ -1560,7 +1699,7 @@ plane.addEventListener('keydown', (e) => {
     '=': () => action('in'),
     '-': () => action('out'),
   };
-  if (camera.distance && ['KeyQ', 'KeyE'].includes(e.code)) return;
+  if (camera.distance && (e.code.startsWith('Arrow') || ['KeyQ', 'KeyE'].includes(e.code))) return;
   if (Object.hasOwn(keys, e.key)) {
     e.preventDefault();
     keys[e.key]();
@@ -1592,6 +1731,7 @@ document.addEventListener('keydown', (e) => {
   )
     stepRegion(e.key === ']' ? 1 : -1);
   if (e.key !== 'Escape' || !zone) return;
+  if (walking) return stopWalk(true);
   if (planner.active) {
     if ($('.atlas').classList.contains('route-settings')) planner.hideSettings();
     else exitRoutes();
@@ -1605,7 +1745,6 @@ document.addEventListener('keydown', (e) => {
     return;
   }
   if ($('.atlas-index').classList.contains('open')) drawer(false);
-  else if (walking) stopWalk(true);
   else if (landing) {
     landing = null;
     walkPending = false;
@@ -1720,6 +1859,7 @@ async function init() {
   assetVersions = data.assets;
   assetFiles = data.files;
   zones = data.zones;
+  for (const zone of zones) zone.points.push(...accessPoints(zone));
   $('.atlas-source span').textContent = data.build;
   $('.map-scale').replaceChildren(document.createTextNode(''), el('span', undefined, 'scale-line'));
   for (const { slug, name } of zones) {
