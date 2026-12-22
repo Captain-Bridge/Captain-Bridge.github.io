@@ -3,7 +3,6 @@ import path from 'node:path';
 import { buildLore } from './build-lore.mjs';
 import { buildNewsIndex } from './build-news-index.mjs';
 import { buildSearch } from './build-search.mjs';
-import { writeCommsIndex } from './build-assets.mjs';
 import { catalogRows } from '../source/js/archive-store.mjs';
 import { escapeHtml as esc } from '../source/js/archive-markdown.mjs';
 
@@ -151,7 +150,6 @@ export async function buildEnglish(root) {
     await write(path.join(output, file), text.body ?? text);
   }
   await fs.cp(path.join(root, 'locales/en/contracts'), path.join(output, 'contracts'), { recursive: true });
-  await writeCommsIndex(output, dir);
   await buildLore(root, true);
   await buildNewsIndex(root, true);
   await buildSearch(output, translate);

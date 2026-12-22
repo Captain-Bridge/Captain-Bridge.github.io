@@ -162,6 +162,28 @@ test('English transmissions use their own timed audio and share the video files'
   }
 });
 
+test('either contract page can play every other-language track with its own cue times', async () => {
+  const editions = await paired('contracts/comms.json');
+  for (const [i, page] of editions.entries()) {
+    const other = editions[1 - i];
+    const check = (scene, dub) => {
+      assert.equal(scene.id, dub.id);
+      assert.deepEqual(scene.cues.map(cue => cue[1]), dub.cues.map(cue => cue[1]));
+      assert.deepEqual(scene.alternate, {
+        file: other.files[dub.id + '.m4a'],
+        duration: dub.duration,
+        starts: dub.cues.map(cue => cue[0]),
+      });
+      const starts = [...scene.alternate.starts, scene.alternate.duration];
+      assert.ok(starts.every((ms, j) => ms > (starts[j - 1] ?? -1)), scene.id);
+    };
+    for (const [faction, scene] of Object.entries(page.intro)) check(scene, other.intro[faction]);
+    for (const [id, phases] of Object.entries(page.contracts)) {
+      for (const [phase, scene] of Object.entries(phases)) check(scene, other.contracts[id][phase]);
+    }
+  }
+});
+
 test('classic terminals have English text at each original level, state and page', async () => {
   const paths = async prefix => (await fs.readdir(path.join(dir, prefix, 'Classic-marathon'), { recursive: true }))
     .filter(file => file.endsWith('.txt')).sort();

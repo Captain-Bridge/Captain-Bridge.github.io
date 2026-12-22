@@ -58,14 +58,35 @@ export async function writeAtlasIndex(dir, atlas) {
   await fs.writeFile(path.join(folder, 'zones.json'), JSON.stringify({ ...atlas, zones, assets, files }));
 }
 
-export async function writeCommsIndex(dir, videos = dir) {
-  const index = path.join(dir, 'contracts/comms.json');
-  const comms = JSON.parse(await fs.readFile(index, 'utf8'));
-  comms.files = {
-    ...await fingerprints(path.join(videos, 'contracts/comms'), /\.mp4$/),
-    ...await fingerprints(path.join(dir, 'contracts/comms'), /\.m4a$/),
-  };
-  await fs.writeFile(index, JSON.stringify(comms));
+export async function writeCommsIndex(dir) {
+  const videos = await fingerprints(path.join(dir, 'contracts/comms'), /\.mp4$/);
+  const editions = await Promise.all(['', 'en'].map(async prefix => {
+    const folder = path.join(dir, prefix, 'contracts');
+    const index = path.join(folder, 'comms.json');
+    const data = JSON.parse(await fs.readFile(index, 'utf8'));
+    data.files = { ...videos, ...await fingerprints(path.join(folder, 'comms'), /\.m4a$/) };
+    const scenes = new Map(Object.entries(data.intro));
+    for (const [contract, phases] of Object.entries(data.contracts)) {
+      for (const [phase, scene] of Object.entries(phases)) scenes.set(contract + '/' + phase, scene);
+    }
+    return { index, data, scenes };
+  }));
+  // Keep the page's captions. Only ship the other recording's clock and
+  // fingerprint, so switching never needs a second manifest or a second video.
+  for (const [i, { data, scenes }] of editions.entries()) {
+    const other = editions[1 - i];
+    if (data.build !== other.data.build) throw new Error('Contract voice builds do not match');
+    for (const [key, scene] of scenes) {
+      const dub = other.scenes.get(key);
+      const file = other.data.files[scene.id + '.m4a'];
+      if (!file || dub?.id !== scene.id || dub.cues.length !== scene.cues.length ||
+          dub.cues.some(([, speaker], j) => speaker !== scene.cues[j][1])) {
+        throw new Error('Mismatched contract voice: ' + key);
+      }
+      scene.alternate = { file, duration: dub.duration, starts: dub.cues.map(([ms]) => ms) };
+    }
+  }
+  for (const { index, data } of editions) await fs.writeFile(index, JSON.stringify(data));
 }
 
 export async function buildAssets(dir, files) {

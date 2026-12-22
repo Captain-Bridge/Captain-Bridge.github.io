@@ -15,7 +15,7 @@
       <details class="ct-about">
         <summary id="ct-build">数据说明</summary>
         <p>目录按游戏内合约池整理，已排除空白记录和发放条件恒为零的合约。具体可接取的任务受前置进度、VIP 和当期轮换影响。</p>
-        <p>通讯回放沿用游戏内的讲话视频、中文配音与字幕，按台词顺序同步播放。仅列出能对应到合约的阶段。阵营首次联络单列在该阵营第一份优先合约下。</p>
+        <p>通讯回放使用游戏内的讲话视频和中英文配音。切换语音会保留当前对白，字幕和全文仍使用页面语言。阵营首次联络列在该阵营第一份优先合约下。</p>
         <p>声望合计只计入已标明的数值。摇篮经验值单独列出，游戏文件没有提供可核实的固定点数。</p>
         <p>攻略根据目标、游戏提示和场景中的物件整理。位置来自游戏场景，地图中的候选点不保证每局出现。勾选进度仅保存在当前浏览器。</p>
       </details>
@@ -50,6 +50,11 @@
       <div class="ct-film">
         <div class="ct-filmbar">
           <span id="ct-phase"></span><strong id="ct-playing"></strong>
+          <div class="ct-voice" role="group" aria-label="通讯语音">
+            <span aria-hidden="true">通讯语音</span>
+            <button type="button" data-voice="zh" aria-label="中文语音" title="中文语音">中文</button>
+            <button type="button" data-voice="en" aria-label="英文语音" title="英文语音">EN</button>
+          </div>
           <button id="ct-close" type="button" aria-label="关闭通讯" autofocus>×</button>
         </div>
         <button class="ct-screen" type="button" tabindex="-1" aria-label="播放或暂停">

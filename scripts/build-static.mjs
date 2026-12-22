@@ -87,7 +87,6 @@ await fs.cp(sourceDir, publicDir, {
 });
 await fs.copyFile(path.join(root, 'LICENSE'), path.join(publicDir, 'LICENSE.txt'));
 await writeAtlasIndex(publicDir, atlas);
-await writeCommsIndex(publicDir);
 await buildNewsIndex(root);
 await buildLore(root);
 await buildSearch(publicDir);
@@ -109,6 +108,7 @@ async function listFiles(dir, result = []) {
   return result;
 }
 await buildEnglish(root);
+await writeCommsIndex(publicDir);
 const files = await listFiles(publicDir);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
 const preparePage = await buildAssets(publicDir, files);

@@ -1125,6 +1125,49 @@ try {
               return fits && jumped && !dialog.open && !el('.ct-player [src]') && el('.ct-player audio').paused;
             })()`);
             if (!result) errors.push('Contract player layout, transcript seeking or closing failed');
+            // The same line starts at 27.004s in Chinese and 27.925s in English.
+            await client.send('Runtime.evaluate', { userGesture: true, expression: `
+              history.replaceState(null, '', '#24126DC2');
+              dispatchEvent(new PopStateEvent('popstate'));
+              document.querySelector('.ct-transmissions [data-voice=en]').click();
+              document.querySelector('[data-replay=accept]').click();
+            ` });
+            if (!await waitFor(`document.querySelector('.ct-player audio[lang=en]')?.currentTime > 0 &&
+                document.querySelector('#ct-end').textContent === '0:38'`)) errors.push('English briefing failed');
+            await evaluate(`(() => {
+              const audio = document.querySelector('.ct-player audio');
+              audio.pause();
+              audio.currentTime = 29;
+              document.querySelector('.ct-player [data-voice=zh]').click();
+            })()`);
+            if (!await waitFor(`(() => {
+              const el = s => document.querySelector(s);
+              const audio = el('.ct-player audio');
+              return audio.lang === 'zh' && audio.paused && !audio.seeking && !el('#ct-seek').disabled &&
+                Math.abs(audio.currentTime - 28.032) < .1 && el('.ct-caption').textContent.includes('可食用植物') &&
+                el('.ct-script button:last-child b').textContent.startsWith('0:33') &&
+                el('[data-replay=accept] time').textContent === '0:37';
+            })()`)) errors.push('Voice change lost the paused line or transcript clock');
+            await client.send('Runtime.evaluate', { userGesture: true, expression: `
+              document.querySelector('#ct-close').click();
+              history.replaceState(null, '', '#3D0BF738');
+              dispatchEvent(new PopStateEvent('popstate'));
+              document.querySelector('[data-replay=complete]').click();
+            ` });
+            if (!await waitFor(`document.querySelector('.ct-player audio[lang=zh]')?.currentTime > 0`))
+              errors.push('Chinese debrief failed');
+            await evaluate(`(() => {
+              document.querySelector('.ct-player audio').currentTime = 8;
+              document.querySelector('.ct-player [data-voice=en]').click();
+            })()`);
+            if (!await waitFor(`(() => {
+              const el = s => document.querySelector(s);
+              const audio = el('.ct-player audio');
+              return audio.lang === 'en' && !audio.paused && audio.currentTime > 8 &&
+                el('.ct-player video').currentSrc.includes('/contracts/comms/uesc.mp4') &&
+                el('.ct-caption').textContent.includes('严禁进入');
+            })()`)) errors.push('English debrief lost the UESC speaker or Chinese captions');
+            await evaluate(`document.querySelector('#ct-close').click(); document.querySelector('.ct-transmissions [data-voice=zh]').click()`);
           }
         }
         if (ready && name === 'factions') {
