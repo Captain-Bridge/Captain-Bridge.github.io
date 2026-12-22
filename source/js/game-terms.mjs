@@ -4,7 +4,7 @@ import { attributeTerms } from './attribute-terms.mjs';
 // Item and shell descriptions summarize the 27320986 inventory and ability strings.
 export const term = (type, names, description, links = [], image) => ({ type, names, description, links, image });
 export const entry = (path, title = ['查看百科', '查看百科', 'Read archive']) =>
-  ({ href: '/marathon-lore/entry/' + path + '/', title });
+  ({ href: '/marathon-lore/#marathon-lore/' + path, title });
 const supplies = 'loot/combat_tools/consumables/';
 const tools = 'loot/combat_tools/equipment/';
 const item = (names, text, destination, image) => term('item', names, text, destination ? [entry(destination)] : [],

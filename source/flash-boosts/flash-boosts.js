@@ -1,6 +1,7 @@
 import { createGlossary } from '/js/term-cards.mjs';
 import { gameTerms } from '/js/game-terms.mjs';
 import { effectValues } from '/js/effect-values.mjs';
+import { MAX_BOOSTS, buildValue, parseBuild, statValue } from './boost-data.mjs';
 
 const glossary = createGlossary(gameTerms);
 const closeTerm = glossary.bind(document.getElementById('boost-workspace'));
@@ -95,7 +96,6 @@ const EFFECT_TARGETS = {
   explosives: { cn: '爆炸装备', tw: '爆炸裝備', en: 'Explosive equipment' },
 };
 
-const MAX_BOOSTS = 6;
 const RARITIES = ['1', '2', '6'];
 const filters = ['focus', 'rarity', 'shell'];
 const get = (id) => document.getElementById(`boost-${id}`);
@@ -139,14 +139,7 @@ function readLocation() {
     if (state.build.size) writeLocation();
     return;
   }
-  state.build.clear();
-  for (const value of (params.get('build') || '').split(',')) {
-    const [slug, rawCopies] = value.split(':');
-    const boost = bySlug.get(slug);
-    if (!boost || state.build.has(slug) || state.build.size === MAX_BOOSTS) continue;
-    const copies = /^\d+$/.test(rawCopies) ? Number(rawCopies) : 1;
-    state.build.set(slug, Math.max(1, Math.min(copies, boost.tiers.length)));
-  }
+  state.build = parseBuild(params.get('build'), bySlug);
 }
 
 function writeLocation() {
@@ -159,7 +152,7 @@ function writeLocation() {
     if (state[field] !== 'all') params.set(field, state[field]);
   }
   if (state.build.size) {
-    params.set('build', [...state.build].map(([slug, copies]) => copies === 1 ? slug : `${slug}:${copies}`).join(','));
+    params.set('build', buildValue(state.build));
   }
   url.hash = params.toString().replaceAll('%2C', ',').replaceAll('%3A', ':');
   window.history.replaceState(null, '', url);
@@ -186,14 +179,6 @@ function renderChrome() {
     select.replaceChildren(...[['all', copy.all], ...options[field]].map(([value, label]) => new Option(label, value)));
     select.value = state[field];
   }
-}
-
-function statValue(stat, index, language) {
-  const value = stat.values[index];
-  if (value == null) return '—';
-  const suffix = stat.suffix[language];
-  const separator = language === 'en' && suffix ? ' ' : '';
-  return `${stat.valuePrefix?.[language] ?? stat.prefix}${value}${stat.unit[language]}${separator}${suffix}`;
 }
 
 function boostRequirements(boost, copy) {
@@ -312,6 +297,10 @@ function renderBuild() {
   get('clear').disabled = get('share').disabled = size === 0;
   get('share').textContent = copy.share;
   get('share-fallback').hidden = true;
+  const transfer = get('transfer');
+  transfer.hidden = !size;
+  transfer.textContent = { en: 'Use in loadout ↗', cn: '带入装备配装 ↗', tw: '帶入裝備配裝 ↗' }[state.lang];
+  transfer.href = (state.lang === 'en' ? '/en' : '') + '/equipment/#loadout&build=' + buildValue(state.build);
 
   const entries = [...state.build].map(([slug, copies]) => {
     const boost = bySlug.get(slug);

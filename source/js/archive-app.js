@@ -1,4 +1,5 @@
-import { getEntryDisplayIconImage, normalizeTagList, getTagKey, getSectionItems, getNodeChildren, isDetailNode, hasVariantAData, hasVariantBData, normalizeEntryRecord, getLogs, getPreviewBodyFile, loreEntryUrl, unpackTagIndex } from './archive-data.mjs';
+import { getEntryDisplayIconImage, normalizeTagList, getTagKey, getSectionItems, getNodeChildren, isDetailNode, hasVariantAData, hasVariantBData, normalizeEntryRecord, getLogs, getPreviewBodyFile, unpackTagIndex } from './archive-data.mjs';
+import { openLoreShare } from './lore-share.mjs';
 import { escapeHtml, stripHtmlTags, markdownToHtml, markdownToParagraphs, getPreviewAccent } from './archive-markdown.mjs';
 import { setupAudioControls } from './lore-audio.mjs';
 const archiveVersion = new URL(import.meta.url).search;
@@ -442,18 +443,9 @@ function setHash() {
   if (state.view === 'detail') {
     const section = getSection(getCategory(state.categoryId), state.sectionId);
     const entry = getEntryRecord(section, state.nodePath);
-    const logs = getLogs(entry);
     const activeVariant = resolveEntryVariant(entry, state.entryVariant);
-    const hasLogRail = activeVariant === 'a' && logs.length > 1;
-
-    if (hasLogRail && state.logId) {
-      if (activeVariant) {
-        parts.push(`__variant_${activeVariant}`);
-      }
-      parts.push(encodeURIComponent(state.logId));
-    } else if (activeVariant) {
-      parts.push(`__variant_${activeVariant}`);
-    }
+    if (activeVariant) parts.push(`__variant_${activeVariant}`);
+    if (activeVariant === 'a' && state.logId) parts.push(encodeURIComponent(state.logId));
   }
 
   const nextHash = parts.join('/');
@@ -1538,7 +1530,7 @@ async function detailView(generation) {
       `
     : '';
   const headCopy = hasLogRail
-    ? `<p>${entry.title} / ${activeLog?.status || ''}</p>`
+    ? `<p>${entry.title} · ${logs.indexOf(activeLog) + 1}/${logs.length}${activeLog?.status ? ' · ' + activeLog.status : ''}</p>`
     : ((isVariantB ? (entry.variantB?.status || entry.status) : (activeLog?.status || entry.variantA?.status || entry.status))
       ? `<p>${isVariantB ? (entry.variantB?.status || entry.status) : (activeLog?.status || entry.variantA?.status || entry.status)}</p>`
       : '');
@@ -1549,7 +1541,6 @@ async function detailView(generation) {
   appView.innerHTML = `
     <div class="view">
       ${buildDeepViewTabs(category, section.id)}
-      <a class="entry-permalink" href="${escapeHtml(loreEntryUrl(category.id, section.id, state.nodePath))}">独立阅读 / 分享条目</a>
       <div class="${layoutClass}">
         ${railMarkup}
 	        <section class="detail-stage${isVariantB ? '' : ' detail-stage-terminal'}" data-debug-name="detail-stage">
@@ -1561,6 +1552,11 @@ async function detailView(generation) {
                   ${!isVariantB && !hasLogRail && summaryText ? `<p>${summaryText}</p>` : ''}
                   ${isVariantB ? '' : metaList(activeLog?.meta || [])}
 	            </div>
+                <button class="lore-share" type="button" aria-haspopup="dialog" aria-label="分享图片" title="分享图片">
+                  <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/>
+                  </svg>
+                </button>
 		          </div>
             ${topTicker}
 	          <div class="detail-stage-body ${isVariantB ? 'variant-b' : 'variant-a'}">
@@ -1573,6 +1569,16 @@ async function detailView(generation) {
   `;
 
   audioControlCleanup = setupAudioControls(appView);
+  const stage = appView.querySelector('.detail-stage');
+  stage.querySelector('.lore-share').onclick = () => openLoreShare(stage, {
+    title: visualSource.title,
+    path: [category.title, section.title, ...folderChain.map(item => item.title),
+      entry.title !== visualSource.title ? entry.title : ''].filter(Boolean),
+    image: visualSource.image || visualSource.iconImage,
+    banner: visualSource.bannerImage,
+    log: !isVariantB,
+    sequence: hasLogRail ? [logs.indexOf(activeLog) + 1, logs.length] : null,
+  });
 }
 
 function bind() {
@@ -1701,7 +1707,7 @@ function bind() {
   }
 }
 
-async function renderView(generation) {
+async function renderView(generation, fromLink) {
   hidePreviewTooltip();
   syncFrameViewMeta('');
   syncFrameViewSearch('');
@@ -1736,7 +1742,18 @@ async function renderView(generation) {
   refreshDetailTickers(appView);
   setTimeout(() => refreshDetailTickers(appView), 120);
   setTimeout(() => refreshDetailTickers(appView), 500);
-  setHash();
+  // Reveal deep-linked tabs on narrow screens without moving the page sideways.
+  const rail = appView.querySelector('.detail-rail-list');
+  const active = rail?.querySelector('.is-active');
+  if (active && rail.scrollWidth > rail.clientWidth) {
+    rail.scrollLeft = Math.max(0, active.getBoundingClientRect().right - rail.getBoundingClientRect().right + 8);
+  }
+  if (!fromLink) setHash();
+  else if (state.view === 'detail') {
+    const detail = appView.querySelector('.detail-layout');
+    const top = detail?.getBoundingClientRect().top;
+    if (top < 0 || top > innerHeight * .4) detail.scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
 }
 
 function back() {
@@ -1779,6 +1796,7 @@ if (backButton) {
 
 window.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
+    if (document.querySelector('dialog[open]')) return;
     if (event.target.matches?.('.shop-search input')) return;
     hidePreviewTooltip();
     back();
@@ -1790,8 +1808,8 @@ window.addEventListener('hashchange', async () => {
 
   try {
     await syncStateFromHash();
-    await render();
-  } catch (error) { showLoadError(error, async () => { await syncStateFromHash(); await render(); }); }
+    await render(true);
+  } catch (error) { showLoadError(error, async () => { await syncStateFromHash(); await render(true); }); }
 });
 
 window.addEventListener('resize', () => {
@@ -1813,7 +1831,7 @@ async function bootstrap() {
   tagIndex = [];
   tagIndexRequest = null;
   await syncStateFromHash();
-  await render();
+  await render(true);
 }
 
 bootstrap().catch(error => showLoadError(error, bootstrap));
@@ -1841,13 +1859,13 @@ function showLoadError(error, retry) {
   });
 }
 
-async function render() {
+async function render(fromLink = false) {
   audioControlCleanup?.();
   audioControlCleanup = null;
   const generation = ++renderGeneration;
   appView.setAttribute('aria-busy', 'true');
   try {
-    await renderView(generation);
+    await renderView(generation, fromLink);
     if (generation !== renderGeneration) return;
     appView.setAttribute('aria-busy', 'false');
   } catch (error) {

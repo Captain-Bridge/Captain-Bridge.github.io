@@ -15,15 +15,18 @@ const data = async file => JSON.parse(await read(file));
 const paired = file => Promise.all([data(file), data('en/' + file)]);
 const noHan = value => assert.doesNotMatch(value, /\p{Script=Han}/u);
 
-test('every page has reversible language links, its own canonical URL and navigation in its locale', async () => {
+test('language links open the matching content, with interactive destinations for legacy lore pages', async () => {
   const tree = new Set((await fs.readdir(dir, { recursive: true })).map(name => name.replaceAll('\\', '/')));
   const pages = [...tree].filter(file => file.endsWith('index.html') && !file.startsWith('en/'));
   assert.equal(pages.length, [...tree].filter(file => file.endsWith('index.html') && file.startsWith('en/')).length);
   for (const file of pages) {
     const page = '/' + encodeURI(file.slice(0, -10));
     const [zh, en] = (await Promise.all([read(file), read('en/' + file)])).map(page => page.replaceAll('&#39;', "'"));
-    assert.ok(zh.includes('class="site-language" href="/en' + page + '"'), file);
-    assert.ok(en.includes('class="site-language" href="' + page + '"'), file);
+    const destination = page.startsWith('/marathon-lore/entry/')
+      ? page.replace('/marathon-lore/entry/', '/marathon-lore/#marathon-lore/').replace(/\/$/, '')
+      : page;
+    assert.ok(zh.includes('class="site-language" href="/en' + destination + '"'), file);
+    assert.ok(en.includes('class="site-language" href="' + destination + '"'), file);
     assert.match(en, /<html lang="en"/);
     assert.ok(en.includes('rel="canonical" href="https://marathon.uesc.top/en' + page + '"'), file);
     for (const html of [zh, en]) {
@@ -77,9 +80,13 @@ test('Codex and store documents retain their identities, images and log associat
     }
   }
   const [zhShop, enShop] = await paired('store/content/modules/store.json');
-  const directory = shop => catalogRows(shop).map(row => [row.item.id, row.group, row.item.image]);
+  const directory = shop => catalogRows(shop).map(({ item, group }) =>
+    [item.id, item.code, group, item.detailImage, item.iconImage, item.shell, item.frame]);
   assert.deepEqual(directory(enShop), directory(zhShop));
-  for (const item of enShop.items) if (item.bodyFile) noHan(await read(item.bodyFile));
+  for (const item of enShop.items) {
+    noHan([item.title, item.origin, item.challenge, item.category].join(' '));
+    noHan(item.bodyFile ? await read(item.bodyFile) : item.description);
+  }
 });
 
 test('Codex recordings offer the same verified voice pair in both editions and article views', async () => {

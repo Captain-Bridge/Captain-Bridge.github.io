@@ -132,7 +132,36 @@ test('every encyclopedia directory jump reaches a section with the advertised en
   assert.ok(jumps.length > 1);
   assert.equal(new Set(jumps.map(j => j[1])).size, jumps.length);
   assert.deepEqual(jumps.map(j => [j[1], Number(j[2])]), sections.map(section =>
-    [section[1], (section[2].match(/<li><a href="\/marathon-lore\/entry\//g) || []).length]));
+    [section[1], (section[2].match(/<li><a href="\/marathon-lore\/#marathon-lore\//g) || []).length]));
+});
+
+test('search leads to every individual log and the correct item panel in both editions', async () => {
+  for (const prefix of ['', '/en']) {
+    const rows = await json('public' + prefix + '/site-search.json');
+    const targets = new Map(rows.map(([name, group, url]) => [url, { name, group }]));
+    assert.ok(!rows.some(row => row[2].includes('/marathon-lore/entry/')));
+    for (const category of await json('public' + prefix + '/marathon-lore/content/index.json')) {
+      for (const { entry, section, nodePath } of collectLoreEntries(await json('public' + category.module))) {
+        const path = [category.id, section.id, ...nodePath].map(encodeURIComponent).join('/');
+        const base = prefix + '/marathon-lore/#marathon-lore/' + path;
+        const mixed = entry.logs?.length && (entry.image || entry.iconImage || entry.bodyFile);
+        assert.equal(targets.get(base + (mixed ? '/__variant_b' : ''))?.name, entry.title, base);
+        for (const [i, log] of (entry.logs || []).entries()) {
+          const result = targets.get(base + '/__variant_a/' + encodeURIComponent(log.id));
+          assert.equal(result?.name, log.title, log.id);
+          assert.ok(result.group.includes(entry.title), result.group);
+          if (entry.logs.length > 1) assert.ok(result.group.endsWith(`${i + 1}/${entry.logs.length}`));
+        }
+      }
+    }
+    const contracts = await json('public' + prefix + '/contracts/data.json');
+    for (const f of contracts.factions) {
+      const contracts = ['priority', 'standard', 'target', 'vip'].flatMap(type => f[type].flat());
+      for (const link of [f.contact, ...contracts.map(c => c.log).filter(Boolean)]) {
+        assert.ok(link.includes('/__variant_a/') && targets.has(link), link);
+      }
+    }
+  }
 });
 
 test('lazy title search has unique internal destinations and a small index', async () => {
@@ -250,13 +279,13 @@ test('the third home plate and recent news point to the same original bilingual 
     for (const lang of ['zh', 'en']) {
       assert.ok(html.includes(`href="#${lang}-codex"`));
       const codex = html.split(`id="${lang}-codex"`)[1].split(`id="${lang}-02"`)[0];
-      for (const target of ['/contracts/#3D0BF73B', '/marathon-lore/entry/career/mastery/welcome-center/welcome_to_tau_ceti_2/',
-        '/contracts/#24126DC2', '/marathon-lore/entry/force/nv/contract/data_reconstruct_1/']) {
+      for (const target of ['/contracts/#3D0BF73B', '/marathon-lore/#marathon-lore/career/mastery/welcome-center/welcome_to_tau_ceti_2',
+        '/contracts/#24126DC2', '/marathon-lore/#marathon-lore/force/nv/contract/data_reconstruct_1/__variant_a/agricultural_inspection']) {
         assert.ok(codex.includes(`href="${prefix}${target}"`), target);
       }
       const cargo = codex.split('class="rg-cargo"')[1].split('</details>')[0];
-      for (const { id, iconImage } of collectibles.children) {
-        assert.ok(cargo.includes(`href="${prefix}/marathon-lore/entry/world/perimeter/perimeter_collection/${id}/"`), id);
+      for (const { id, iconImage, logs } of collectibles.children) {
+        assert.ok(cargo.includes(`href="${prefix}/marathon-lore/#marathon-lore/world/perimeter/perimeter_collection/${id}/__variant_a/${logs[0].id}"`), id);
         assert.ok(cargo.includes(`src="${iconImage}"`), iconImage);
       }
     }
@@ -272,11 +301,11 @@ test('built lore pages include full readable content, links and sitemap entries'
   const directory = await fs.readFile(path.join(root, 'public/marathon-lore/entries/index.html'), 'utf8');
   let count = 0;
   for (const category of await Promise.all(index.map(category => json('source' + category.module)))) {
-    for (const { url, entry } of collectLoreEntries(category)) {
+    for (const { url, viewUrl, entry } of collectLoreEntries(category)) {
       const html = await fs.readFile(path.join(root, 'public', decodeURIComponent(url), 'index.html'), 'utf8');
       assert.ok(html.includes(escapeHtml(entry.title)));
       assert.ok(html.includes('<article>') && html.includes('rel="canonical"'));
-      assert.ok(directory.includes(escapeHtml(url)));
+      assert.ok(directory.includes(escapeHtml(viewUrl)));
       assert.ok(sitemap.includes(url.replaceAll("'", '&apos;')) || sitemap.includes(url));
       count++;
     }

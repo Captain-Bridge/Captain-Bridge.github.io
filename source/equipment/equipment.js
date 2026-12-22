@@ -4,6 +4,8 @@ import { itemModels } from './item-models.mjs';
 import { createGlossary } from '/js/term-cards.mjs';
 import { equipmentTerms } from './gear-terms.mjs';
 import { effectValues } from '/js/effect-values.mjs';
+import { setupLoadout } from './loadout.mjs';
+import { weaponSlot } from './loadout-data.mjs';
 
 const byId = id => document.getElementById(id);
 const app = byId('gear-app');
@@ -18,7 +20,7 @@ const grades = ['基础型', '独特武器', '弹药受限', '标准', '强化',
 const icons = '/marathon-lore/assets/images/icons/';
 const previewVersion = new URL(import.meta.url).search;
 const language = document.documentElement.lang === 'en' ? 'en' : 'cn';
-let glossary, closeTerm;
+let glossary, closeTerm, planner;
 const explain = (text, lang = language) => glossary.annotate(text, lang);
 function modelImage(item, small = false) {
   const frame = catalog.frames[item.frame];
@@ -259,6 +261,7 @@ function renderDetail(item, compareId) {
     <div class="gear-tools gear-pair">
       <button class="gear-text gear-back" data-back>← 返回目录</button>
       <span class="gear-number">${prefix} / ${item.id}</span>
+      ${item.kind !== 'weapon' || weaponSlot(item) ? '<button class="gear-text" data-equip>＋ 加入配装</button>' : ''}
       <button class="gear-text" data-share>复制链接 ↗</button>
     </div>
     <div class="gear-stage${art ? ' has-photo' : ''}">
@@ -371,6 +374,7 @@ function readLink() {
 }
 
 function restore() {
+  if (planner.sync()) return;
   linkedFilter = readLink();
   const item = requested();
   if (!item && location.hash) history.replaceState(null, '', address());
@@ -401,11 +405,11 @@ function start(data) {
   directory = equipmentDirectory(data.items);
   const baseWeapons = [...directory.weapons.values()].map(([base]) => ({ ...base, image: modelImage(base, true) }));
   glossary = createGlossary(equipmentTerms(baseWeapons));
-  closeTerm = glossary.bind(detail);
+  closeTerm = glossary.bind(app.closest('.gear'));
   byId('build-number').textContent = data.build;
   byId('gear-checked').textContent = data.checked;
   for (const [name, color] of Object.entries(data.colors)) {
-    app.style.setProperty('--color-' + name, color);
+    app.closest('.gear').style.setProperty('--color-' + name, color);
   }
   for (const item of data.items) {
     index.set(item.id, item);
@@ -438,6 +442,7 @@ function start(data) {
   options(controls.model, '全部关联型号', data.items.filter(item => item.pools).map(item => item.name));
   message.hidden = true;
   app.hidden = false;
+  planner = setupLoadout({ catalog, directory, app, modelImage, symbol, grade, unit, explain, closeTerm, language });
   restore();
   for (const [key, control] of Object.entries(controls)) control.addEventListener(key === 'query' ? 'input' : 'change', refresh);
   detail.addEventListener('change', event => {
@@ -476,7 +481,8 @@ function start(data) {
       byId('gear-view-title').textContent = frame ? [frame.name, frame.skin].filter(Boolean).join(' · ') : current.name;
       viewer.querySelector('img').src = modelImage(current);
       viewer.showModal();
-    } else if ('share' in data) share(target);
+    } else if ('equip' in data) planner.add(current);
+    else if ('share' in data) share(target);
   });
   window.addEventListener('popstate', restore);
   mobile.addEventListener('change', () => display(current, true));

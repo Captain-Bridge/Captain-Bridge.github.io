@@ -1,0 +1,65 @@
+.site-design.marathon-lore-page .detail-stage-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px }
+.site-design.marathon-lore-page .detail-stage-head .entry-header-copy { min-width: 0; overflow-wrap: anywhere }
+.site-design .detail-stage-head .lore-share {
+  display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 auto; padding: 0;
+  background: var(--print); color: var(--lime); border: 1px solid var(--rule); border-radius: 0; cursor: pointer;
+}
+.site-design .detail-stage-head .lore-share:is(:hover,:focus-visible) { color: var(--print); background: var(--lime) }
+body:has(.lore-export[open]) { overflow: hidden }
+.lore-export {
+  position: fixed; inset: 0; margin: auto; padding: 0; width: min(550px, 94vw); max-width: none;
+  max-height: 90vh; max-height: 90dvh; overflow: hidden; color: var(--stock); background: var(--panel-dark);
+  border: 1px solid var(--rule); border-top: 3px solid var(--lime); border-radius: 0; font: 16px/1.5 var(--ui);
+}
+.lore-export[open] { display: flex; flex-direction: column }
+.lore-export::backdrop { background: #050418d9 }
+.le-heading, .le-actions:not([hidden]) { flex: none; display: flex; align-items: center; gap: 8px; padding: 12px }
+.le-heading { justify-content: space-between; padding: 6px 10px 6px 18px }
+.le-heading strong { display: flex; gap: 12px; align-items: center }
+.le-heading strong::before { content: ''; height: 13px; width: 36px; background: repeating-linear-gradient(115deg,var(--lime) 0 3px, transparent 3px 6px) }
+.lore-export :is(button,a) {
+  flex: 1; text-align: center; white-space: nowrap; border: 0; border-radius: 0; padding: 10px 4px;
+  background: var(--print); color: var(--stock); text-decoration: none; font: 700 14px/24px var(--ui); cursor: pointer;
+}
+.lore-export [hidden] { display: none }
+.le-heading button { flex: none; font-size: 24px; width: 40px; padding: 8px 0 }
+.le-actions a { background: var(--lime); color: var(--print) }
+.lore-export :is(button,a):hover { background: var(--cyan); color: var(--print) }
+.le-preview { min-height: 0; overflow: auto; overscroll-behavior: contain }
+.le-preview img { display: block; width: 100%; height: auto; user-select: auto; -webkit-touch-callout: default }
+.le-status { padding: 12px 12px 0; color: var(--cyan); font-size: 14px; text-align: center }
+.le-status:empty { display: none }
+.le-status:has(+ [hidden]) { padding-block: 30px }
+
+/* This inert copy is measured off-screen, independent of the reader's scroll position. */
+.lore-sheet {
+  position: fixed; top: 0; left: -3000px; width: 680px; visibility: hidden; pointer-events: none;
+  color: #eeedff; font: 20px/1.65 var(--ui); overflow-wrap: anywhere; text-align: left;
+  -webkit-text-size-adjust: none; text-size-adjust: none;
+}
+.lore-sheet, .lore-sheet * { box-sizing: border-box }
+.ls-top, .ls-bottom { display: flex; align-items: center; justify-content: space-between; padding: 0 34px; white-space: pre }
+.ls-top { height: 54px; color: #090819; font: 700 16px var(--technical) }
+.ls-brand { font: 28px "Archive Display", var(--ui) }
+.ls-bottom { height: 58px; color: #c6bfef; font: 700 15px var(--technical) }
+.ls-head { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 28px 34px }
+.ls-caption { min-width: 0; white-space: pre-wrap }
+.ls-title { margin: 8px 0; font: 850 34px/1.24 var(--ui) }
+.ls-path { color: #5aefff; font: 700 16px/1.5 var(--ui) }
+.ls-tags { color: #cdc8eb; font: 15px/1.6 var(--ui) }
+.ls-art { flex: none; width: 182px }
+.ls-art:empty { display: none }
+.ls-art img { display: block; width: 100%; height: 170px; object-fit: contain }
+.ls-art img + img { height: 48px; margin-top: 6px }
+.ls-body { padding: 26px 36px; display: flow-root; tab-size: 4 }
+.lore-sheet.is-log .ls-body { color: #76efa2 }
+.ls-body :is(h1,h2,h3,h4,h5,h6) { font: 800 23px/1.45 var(--ui); margin: 12px 0 }
+.ls-body :is(p,pre) { margin: 0 0 14px; white-space: pre-wrap }
+.ls-body :is(pre,.plain-text-doc) { font: 16px/1.45 var(--technical); white-space: break-spaces }
+.ls-body .ls-drawing { font-family: var(--technical); white-space: break-spaces; margin: 0; line-height: 1.4 }
+.ls-body .manifest-inline-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font: 16px/1.6 var(--technical) }
+.ls-body .manifest-line { display: block; white-space: pre-wrap; max-width: 100% }
+.ls-body hr { margin: 22px 0; height: 1px; border: 0 }
+.ls-body blockquote { margin: 4px 0 20px; padding: 0 0 0 15px; color: #8bf4ff }
+.ls-body a { color: #c8ff00 }
+.ls-body > :last-child { margin-bottom: 0 }

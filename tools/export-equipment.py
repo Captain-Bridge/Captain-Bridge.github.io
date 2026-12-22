@@ -12,6 +12,7 @@ from PIL import Image
 
 from equipment_models import Models
 from equipment_panel import Panel
+from faction_materials import MaterialRenderer
 
 SOURCE = Path(__file__).resolve().parents[1] / 'source'
 KINDS = {8: 'weapon', 69: 'weapon', 57: 'implant', 63: 'core', 68: 'mod'}
@@ -105,6 +106,18 @@ class Dump:
 
     def read(self, key):
         return (self.raw / key).read_bytes()
+
+    def inventory_row(self, index):
+        return self.items[index]
+
+    def inventory_art(self, index):
+        code, label, config = self.inventory_row(index)
+        field, art = pointer(label, 136), pointer(config, 128)
+        if not (tag(config, 248) == code and field and art and tag(label, field-4) == '808030B9'
+                and tag(config, art-4) == '808091D3'):
+            raise ValueError(f'物品预览索引不匹配 {code}')
+        return (code, label, u16(label, field+2), u16(label, field),
+                u16(config, art+104), u16(config, art+106))
 
     def equipment_entity(self, index):
         # 同一型号的面板与默认外观部件来自同一实体。变体可以共用基础型号的资源索引。
@@ -488,13 +501,16 @@ def compact(value):
 
 
 def main():
+    # The showroom also imports the inventory readers through export-factions.
+    import store_materials
+
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('dump', type=Path)
     parser.add_argument('--build', required=True)
     parser.add_argument('--out', type=Path, default=SOURCE / 'equipment')
     args = parser.parse_args()
     client = Dump(args.dump)
-    models = Models(client)
+    models = MaterialRenderer(client)
     data = export(client, args.build, models)
     entries = data.pop('items')
     lines = [compact(key) + ':' + compact(value) for key, value in data.items()]
@@ -507,7 +523,11 @@ def main():
     previews.mkdir(parents=True, exist_ok=True)
     for frame in data['frames'].values():
         key = frame['model']
-        image = models.render(key)
+        # Defaults appear next to selectable skins in the loadout picker.
+        # Use the actual style index for its material, not just the shared mesh.
+        style, parent = models.default_styles[key]
+        _, _, category, _, asset, _ = client.inventory_art(style)
+        image = store_materials.render(models, style, models.style_entity(asset), category, parent)
         image.save(previews / (key + '.webp'), quality=93, method=5)
         image.thumbnail((208, 120), Image.Resampling.LANCZOS)
         image.save(previews / (key + '-small.webp'), quality=91, method=5)

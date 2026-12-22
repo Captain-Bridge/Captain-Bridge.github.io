@@ -78,7 +78,10 @@ test('card translations, file references and localized filter destinations resol
         const url = new URL(path, 'https://example.org');
         assert.ok(files.has((lang === 'en' ? 'en/' : '') + url.pathname.slice(1) + 'index.html'), path);
         const items = gear[lang === 'tw' ? 'cn' : lang].items;
-        if (url.hash) assert.ok(items.some(it => it.id === url.hash.slice(1)), path);
+        if (url.pathname === '/marathon-lore/') {
+          assert.ok(url.hash.startsWith('#marathon-lore/'), path);
+          assert.ok(files.has(url.hash.slice(1).replace('marathon-lore/', 'marathon-lore/entry/') + '/index.html'), path);
+        } else if (url.hash) assert.ok(items.some(it => it.id === url.hash.slice(1)), path);
         for (const [key, value] of url.searchParams) {
           const found = items.some(item => key === 'stat' ? ['mod', 'implant'].includes(item.kind)
             && Object.hasOwn(item.stats || {}, value) : item.kind === 'weapon' && item[key] === value);

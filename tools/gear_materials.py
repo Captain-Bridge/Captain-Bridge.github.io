@@ -68,17 +68,17 @@ def geometry(renderer, entity, slots):
     return xyz, normals, uv, batches
 
 
-def material(renderer, key):
+def material(renderer, key, layouts=LAYOUTS):
     dump = renderer.dump
     data = dump.read(key)
     shader = tag(data, 632)
-    mode, count, formats = LAYOUTS[shader]
+    mode, count, formats = layouts[shader]
     textures = [dump.hashes[data[p+16:p+24][::-1].hex().upper()]
                 for p in typed_rows(data, 640, 24, 0x808086C6)]
     if tuple(ushort(dump.read(t), 4) for t in textures) != formats:
         raise ValueError(f'装备贴图布局已变更 {key}')
     external = tag(data, 740)
-    if mode == INSERT:
+    if shader == '80A86FC3':
         # The inline four numbers are not colours. PS 86FC3 reads register 3
         # from a separate constant buffer for each of the two solid surfaces.
         raw = dump.read(dump.buffers[external])

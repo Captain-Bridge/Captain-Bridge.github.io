@@ -21,7 +21,7 @@
   <symbol id="flash-boosts" viewBox="0 0 32 32">
     <path d="M0 3h10l9 13-9 13H0l9-13zm14 0h9l9 13-9 13h-9l9-13z"/>
   </symbol>
-  <symbol id="store" viewBox="0 0 32 32">
+  <symbol id="cosmetics" viewBox="0 0 32 32">
     <path d="M1 8 16 1l15 7-15 7zm0 3 13 6v14L1 24zm30 0-13 6v14l13-7z"/>
   </symbol>
   <symbol id="terminals" viewBox="0 0 32 32">

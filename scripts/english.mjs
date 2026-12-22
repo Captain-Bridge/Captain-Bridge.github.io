@@ -3,6 +3,7 @@ import path from 'node:path';
 import { buildLore } from './build-lore.mjs';
 import { buildNewsIndex } from './build-news-index.mjs';
 import { buildSearch } from './build-search.mjs';
+import { interactiveLoreUrl } from '../source/js/archive-data.mjs';
 import { catalogRows } from '../source/js/archive-store.mjs';
 import { escapeHtml as esc } from '../source/js/archive-markdown.mjs';
 
@@ -69,7 +70,7 @@ export async function buildEnglish(root) {
     if (Array.isArray(value)) return value.map(item => translateData(item, field));
     if (value === null || typeof value !== 'object') {
       if (typeof value !== 'string' || field === 'id') return value;
-      if (/^\/marathon-lore\/entry\//.test(value)) return '/en' + value;
+      if (value.startsWith('/marathon-lore/#marathon-lore/')) return '/en' + value;
       if (value.startsWith('/') || !/\p{Script=Han}/u.test(value)) return value;
       if (field === 'meta' && tags[value]) return tags[value];
       if (Object.hasOwn(catalog, value)) return catalog[value];
@@ -101,7 +102,12 @@ export async function buildEnglish(root) {
   const modules = index.map(category => category.module.slice(1));
   for (const file of [...localizedData, ...modules]) {
     const input = await json(path.join(dir, file));
-    const data = translateData(input);
+    // Labels may be shared by several different styles. Match the in-game
+    // English descriptions by item, keeping the original for category lookup.
+    const appearances = file === 'store/content/modules/store.json' ? await locale('appearances') : null;
+    const data = translateData(appearances ? {
+      ...input, items: input.items.map(item => ({ ...item, ...appearances[item.id] }))
+    } : input);
     if (file === 'equipment/equipment.json') {
       for (const [i, item] of data.items.entries()) {
         item.alias = input.items[i].name;
@@ -254,7 +260,8 @@ export function localizePage(html, route, english) {
   }
   const label = english ? '切换到简体中文' : 'Switch to English';
   const lang = english ? 'zh-CN' : 'en';
-  const control = `<a class="site-language" href="${english ? href : '/en' + href}" lang="${lang}" hreflang="${lang}" aria-label="${label}" title="${label}">
+  const destination = route.startsWith('/marathon-lore/entry/') ? interactiveLoreUrl(href) : href;
+  const control = `<a class="site-language" href="${english ? destination : '/en' + destination}" lang="${lang}" hreflang="${lang}" aria-label="${label}" title="${label}">
     <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>${english ? '中文' : 'EN'}</a>`;
   return html.replace('<!-- language-switch -->', control).replace('</head>', `<link rel="alternate" hreflang="zh-CN" href="${base}${href}">
 <link rel="alternate" hreflang="en" href="${base}/en${href}">

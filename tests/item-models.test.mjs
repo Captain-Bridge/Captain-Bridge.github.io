@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import test from 'node:test';
 import { itemModels } from '../source/equipment/item-models.mjs';
+import { guideShellThumbnails } from '../editorial/beginner-guide.mjs';
 import { escapeHtml } from '../source/js/archive-markdown.mjs';
 
 const read = async file => JSON.parse(await readFile(new URL('../' + file, import.meta.url), 'utf8'));
@@ -24,18 +25,20 @@ function* entries(node, parent = '') {
 
 const records = new Map(entries([...lore, store]));
 
-test('showroom uses renders only and keeps reference captures out of the published site', async () => {
-  const captures = [...records].filter(([, item]) => item.showroom);
+test('showroom uses game art or renders and keeps reference captures out of the published site', async () => {
+  const captures = [...records].filter(([, item]) => item.showroom || (item.shellArt && item.bodyFile));
   assert.equal(captures.filter(([path]) => !path.startsWith('store/')).length, 74);
   assert.equal(captures.length, 200);
   assert.equal(Object.keys(manifest.references).length, 168);
-  assert.equal(store.items.filter(i => i.showroom && i.category.includes('疾行者外壳')).length, 41);
+  assert.equal(store.items.filter(i => i.showroom && i.category.includes('疾行者外壳')).length, 2);
+  assert.equal(store.items.filter(i => i.shellArt && i.origin === '商店').length, 39);
   assert.equal(store.items.filter(i => i.showroom && i.category.includes('武器风格')).length, 85);
   assert.equal(manifest.entries['activities/year_1/crew_up/successful_Robbery'], '3F2009C1');
   assert.equal(manifest.entries['store/Alatavectus_Recon'], 'D34B20FA');
   assert.equal(manifest.entries['store/Cyber_Red_Blade_retaliator_LMG'], '15E22ADB');
   for (const [path, item] of captures) {
-    assert.equal(item.detailImage || item.image, `/item-models/${manifest.entries[path]}.webp`, path);
+    assert.equal(item.detailImage || item.image, item.shellArt ? `/store/assets/shells/${item.shellArt}.webp`
+      : `/item-models/${manifest.entries[path]}.webp`, path);
     const src = manifest.references[manifest.entries[path]];
     if (path.startsWith('store/cosmetic_')) {
       assert.equal(item.id, 'cosmetic_' + manifest.entries[path]);
@@ -125,6 +128,10 @@ test('archive, store and equipment reference complete pairs of published renders
   for (const key of Object.keys(manifest.entries)) {
     const item = records.get(key);
     assert.ok(item, key);
+    if (item.shellArt) {
+      assert.equal(item.code, manifest.entries[key]);
+      continue;
+    }
     const detail = item.detailImage || item.image;
     assert.match(detail, /^\/item-models\/[0-9A-F]{8}\.webp$/, key);
     assert.equal(item.iconImage, detail.replace('.webp', '-small.webp'), key);
@@ -132,17 +139,80 @@ test('archive, store and equipment reference complete pairs of published renders
     models.add(detail.split('/').pop().slice(0, 8));
   }
   for (const item of store.items) {
-    if (/挂件|武器风格|疾行者外壳|背包外观/.test(item.category)) assert.ok(manifest.entries['store/' + item.id], item.id);
+    if (item.bodyFile && /挂件|武器风格|疾行者外壳|背包外观/.test(item.category)) {
+      assert.equal(item.code, manifest.entries['store/' + item.id], item.id);
+    }
+    if (item.detailImage.startsWith('/item-models/')) models.add(item.code);
   }
   const published = new Set(await readdir(new URL('../public/item-models/', import.meta.url)));
-  assert.deepEqual(published, new Set([...models].flatMap(id => [id + '.webp', id + '-small.webp'])));
+  const expected = new Set([...models].flatMap(id => [id + '.webp', id + '-small.webp']));
+  for (const url of guideShellThumbnails) expected.add(url.split('/').pop());
+  assert.deepEqual(published, expected);
+});
+
+test('matching weapon meshes keep the shop framing in the Codex, gallery and loadout', async () => {
+  const weapons = new Map(store.items.filter(item => item.frame).map(item => [item.code, item]));
+  const aspect = async url => {
+    const data = await readFile(new URL('../public' + url, import.meta.url));
+    assert.equal(data.toString('ascii', 8, 16), 'WEBPVP8X', url);
+    return (1 + data.readUIntLE(24, 3)) / (1 + data.readUIntLE(27, 3));
+  };
+  // Only compare matching silhouettes. Some skins have their own body or barrel.
+  for (const [ref, code] of [
+    ['EE39D6F6', '82FE2BC6'], ['AEA8DE76', 'FFC5B246'], ['D7FD9049', '9566FB61'],
+    ['635D22A6', '9B17F636'], ['2027255D', '6534FFCB'], ['5730D153', '6A8F3AFD'],
+  ]) {
+    const shop = weapons.get(ref);
+    const skin = weapons.get(code);
+    assert.ok(shop.showroom && shop.frame === skin.frame, code);
+    const model = catalog.frames[shop.frame].model;
+    const target = await aspect(shop.detailImage);
+    for (const url of [skin.detailImage, skin.iconImage, '/equipment/models/' + model + '.webp',
+      '/equipment/models/' + model + '-small.webp']) {
+      assert.ok(Math.abs(await aspect(url) - target) < 0.04, url);
+    }
+  }
+});
+
+test('shell plates use a unique, full-resolution texture and all other styles resolve to their own inventory previews', async () => {
+  const plates = new Set();
+  const published = { shells: new Set(), looks: new Set() };
+  for (const item of store.items) {
+    if (item.shellArt) {
+      assert.ok(item.shell && !item.showroom && !plates.has(item.shellArt), item.id);
+      plates.add(item.shellArt);
+      assert.equal(item.detailImage, '/store/assets/shells/' + item.shellArt + '.webp');
+      assert.equal(item.coverImage, item.iconImage);
+      assert.equal(item.iconImage, item.detailImage.replace('.webp', '-small.webp'));
+      for (const url of [item.detailImage, item.iconImage]) {
+        const bytes = await readFile(new URL('../public' + url, import.meta.url));
+        const size = bytes.toString('ascii', 12, 16) === 'VP8X'
+          ? [bytes.readUIntLE(24, 3) + 1, bytes.readUIntLE(27, 3) + 1]
+          : [bytes.readUInt16LE(26), bytes.readUInt16LE(28)];
+        assert.deepEqual(size, url === item.detailImage ? [2856, 1896] : [672, 446], url);
+      }
+    } else if (!item.bodyFile) {
+      assert.equal(item.detailImage.split('/').pop(), item.code + '.webp', item.id);
+      assert.equal(item.iconImage, item.category === '武器贴纸' ? item.detailImage :
+        item.detailImage.replace('.webp', '-small.webp'));
+    }
+    for (const path of [item.iconImage, item.detailImage]) {
+      if (path.startsWith('/store/assets/')) published[path.split('/')[3]].add(path.split('/').pop());
+    }
+  }
+  assert.equal(plates.size, 55);
+  assert.equal(store.items.find(i => i.code === '0B9256A5').shellArt, '80A84BA2');
+  assert.equal(store.items.find(i => i.code === '863AEB93').detailImage, '/item-models/863AEB93.webp');
+  for (const [folder, expected] of Object.entries(published)) {
+    assert.deepEqual(new Set(await readdir(new URL('../public/store/assets/' + folder, import.meta.url))), expected);
+  }
 });
 
 test('store models keep separate transparent previews and matching thumbnails', async () => {
   const images = new Map();
   for (const item of store.items) {
     const code = manifest.entries['store/' + item.id];
-    if (!code) continue;
+    if (!code || item.shellArt) continue;
     assert.equal(item.detailImage, `/item-models/${code}.webp`, item.id);
     const dimensions = [];
     for (const url of [item.detailImage, item.iconImage]) {
@@ -160,7 +230,7 @@ test('store models keep separate transparent previews and matching thumbnails', 
     assert.ok(Math.abs(tw - w * scale) <= 1 && Math.abs(th - h * scale) <= 1, item.id);
     if (item.showroom) assert.ok(Math.max(w, h) >= 1024, item.id);
   }
-  assert.equal(images.size, 164 * 2);
+  assert.equal(images.size, (164 - 39) * 2);
 });
 
 test('profile art and sticker exports preserve the inventory mapping on all archive and store surfaces', async () => {
@@ -176,6 +246,7 @@ test('profile art and sticker exports preserve the inventory mapping on all arch
   const categories = { '档案背景': 'background', '档案徽标': 'emblem', '武器贴纸': 'sticker' };
   for (const [key, node] of records) {
     const shop = key.startsWith('store/');
+    if (shop && !node.bodyFile) continue; // New styles are checked by inventory code below.
     const type = shop ? categories[node.category] : node.cosmeticType;
     if (!type) continue;
     const group = shop ? counts.store : counts.archive;
@@ -221,10 +292,14 @@ test('store publishes individual cosmetics, their own renders and only the refer
   const { storeGroup, storeDescription, shopMarkup, catalogRows } = await import('../source/js/archive-store.mjs');
   const byId = new Map(store.items.map(item => [item.id, item]));
   const active = store.items.filter(i => i.availability !== 'archive');
-  assert.equal(active.length, 234);
-  assert.equal(byId.size, 235);
+  assert.equal(active.length, 652);
+  assert.equal(byId.size, 653);
+  assert.equal(new Set(store.items.map(i => i.code)).size, byId.size);
+  assert.equal(new Set(store.items.map(i => i.detailImage)).size, byId.size);
+  assert.equal(active.filter(i => i.origin === '商店').length, 234);
+  assert.ok(active.every(i => i.origin && /^[A-F0-9]{8}$/.test(i.code)));
   assert.equal(store.items.length, byId.size);
-  assert.equal(active.filter(i => i.id.startsWith('cosmetic_')).length, 64);
+  assert.equal(active.filter(i => i.bodyFile && i.id.startsWith('cosmetic_')).length, 64);
   assert.ok(active.every(i => i.title && storeGroup(i) !== 'other' && i.detailImage && i.iconImage && i.coverImage));
   assert.ok(byId.has('white_rabbit_recon_bundle_Unrestrained'));
   assert.deepEqual(await read('public/store/content/modules/store.json'), store);
@@ -238,11 +313,12 @@ test('store publishes individual cosmetics, their own renders and only the refer
   assert.doesNotMatch(html + main + shopMarkup(catalogRows(store)), /组合包|参考价|售价|laxury_coin|store-price/);
   const root = new URL('../public/store/content/docs/', import.meta.url);
   const published = (await readdir(root, { recursive: true })).filter(name => name.endsWith('.md'));
-  assert.equal(published.length, byId.size);
+  assert.equal(published.length, store.items.filter(i => i.bodyFile).length);
   await Promise.all(store.items.map(async item => {
     assert.ok(html.includes(`<strong>${escapeHtml(item.title)}</strong> — ${escapeHtml(item.category)} · ${item.rarity}`), item.id);
-    assert.match(item.detailImage, /^\/(?:item-models|cosmetics)\//);
-    const source = await readFile(new URL('../public' + item.bodyFile, import.meta.url), 'utf8');
+    assert.match(item.detailImage, /^\/(?:item-models|cosmetics|store\/assets\/(?:shells|looks))\//);
+    if (!item.bodyFile) assert.equal(item.id, 'cosmetic_' + item.code);
+    const source = item.description || await readFile(new URL('../public' + item.bodyFile, import.meta.url), 'utf8');
     const prose = storeDescription(source);
     assert.ok(prose.trim(), item.id);
     assert.doesNotMatch(prose, /<h[12]>|组合包|参考价|售价/);
@@ -255,11 +331,15 @@ test('store filters combine type, model, rarity, favorites and normalized search
   const archive = rows.find(r => r.item.availability === 'archive');
   const saved = new Set([archive.item.id, 'cosmetic_863AEB93']);
   const list = filters => filterRows(rows, { group: 'all', query: '', ...filters }, saved);
-  assert.equal(list({}).length, 234);
-  assert.equal(list({ group: 'weapon' }).length, 84);
-  assert.equal(list({ group: 'weapon', model: 'V75 SCAR' }).length, 2);
-  assert.equal(list({ group: 'shell', model: '暴徒' }).length, 6);
-  assert.equal(list({ group: 'sticker' }).length, 29);
+  assert.equal(list({}).length, 652);
+  assert.equal(list({ group: 'weapon' }).length, 277);
+  assert.equal(list({ group: 'weapon', model: 'V75 SCAR' }).length, 7);
+  assert.equal(list({ group: 'shell' }).length, 145);
+  assert.equal(list({ group: 'shell', model: '暴徒' }).length, 20);
+  assert.equal(list({ group: 'shell', model: '暴徒', origin: '商店' }).length, 6);
+  assert.equal(list({ group: 'sticker' }).length, 109);
+  assert.equal(list({ group: 'charm', query: '挂坠' }).length, 78);
+  assert.equal(list({ group: 'shell', query: '斯费特杀手', origin: '百科' })[0].item.code, 'E1A1B051');
   assert.deepEqual(list({ query: 'Ｍ１Ｔ 酸蚀' }), [archive]);
   assert.deepEqual(list({ query: '白兔 v-2', group: 'shell', model: '暴徒', rarity: '卓越' }).map(r => r.item.id), ['cosmetic_863AEB93']);
   assert.equal(list({ query: '白兔v2', rarity: '尊享' }).length, 0);

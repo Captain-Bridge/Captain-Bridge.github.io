@@ -21,6 +21,9 @@
 .site-store .feature-copy strong { font-size: clamp(24px, 4.4cqw, 74px); text-wrap: balance; }
 .site-store .shop-filters button { min-width: 0; }
 @media (max-width: 740px) {
+  .site-store .shop-heading h1 { font-size: clamp(18px, 5.2vw, 26px); white-space: nowrap; }
+  .site-store .shop-heading .shop-result { font-size: clamp(10px, 3vw, 12px); }
+  .site-store .shop-feature.has-art .feature-copy strong { font-size: clamp(19px, 6cqw, 32px); }
   .site-store .feature-copy strong { font-size: clamp(21px, 6cqw, 32px); margin-block: .36em; }
   .site-store .feature-info { font-size: 11px; }
   .site-store .feature-action { margin-top: 14px; }

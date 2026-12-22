@@ -238,8 +238,8 @@ test('all equipment icons, shell marks and series illustrations exist with exact
 });
 
 test('long model previews and thumbnails retain the assembled silhouette', async () => {
-  // 只渲染主体时这三组的宽高比分别约为 2.67、3.86 和 2.17，文件仍是合法 WebP。
-  for (const [id, ratio] of [[52, 3.05], [81, 4.22], [82, 3.69]]) {
+  // 商店视角下带完整默认枪管的 BR33、远征和边界。漏装部件时 WebP 仍能正常解码。
+  for (const [id, ratio] of [[52, 2.51], [81, 2.98], [82, 2.85]]) {
     const { name, model } = frames[id];
     for (const suffix of ['.webp', '-small.webp']) {
       const image = await readFile(new URL(`equipment/models/${model}${suffix}`, source));

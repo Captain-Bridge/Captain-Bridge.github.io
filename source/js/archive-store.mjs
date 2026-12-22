@@ -4,6 +4,7 @@ const groups = {
   shell: '疾行者外壳', weapon: '武器风格', charm: '武器挂件', sticker: '武器贴纸',
   emblem: '档案徽标', background: '档案背景', pack: '背包外观'
 };
+const labels = { ...groups, shell: '外壳外观', weapon: '武器外观', charm: '武器挂坠' };
 
 export function storeGroup(item) {
   return item.group || Object.keys(groups).find(key => item.category.endsWith(groups[key])) || 'other';
@@ -18,17 +19,18 @@ export function catalogRows(shop) {
   return [...shop.items].sort((a, b) => rank(a) - rank(b)).map(item => {
     const group = storeGroup(item);
     const model = item.model ?? (group === 'shell' || group === 'weapon' ? item.category.slice(0, -groups[group].length) : '');
-    const text = normalize([item.title, item.category, item.rarity].join(' '));
+    const text = normalize([item.title, item.category, labels[group], item.rarity, item.origin, item.challenge].join(' '));
     return { item, group, model, text };
   });
 }
 
-export function filterRows(rows, { group, model, rarity, query, saved }, favorites) {
+export function filterRows(rows, { group, model, rarity, origin, query, saved }, favorites) {
   const terms = query.trim().split(/\s+/).map(normalize).filter(Boolean);
   return rows.filter(row =>
     (group === 'all' || group === row.group) &&
     (!model || model === row.model) &&
     (!rarity || rarity === row.item.rarity) &&
+    (!origin || origin === row.item.origin) &&
     (!saved || favorites.has(row.item.id)) &&
     (row.item.availability !== 'archive' || saved || terms.length) &&
     terms.every(term => row.text.includes(term)));
@@ -54,14 +56,14 @@ const paths = {
 export const icon = name => `<svg aria-hidden="true" class="shop-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="${paths[name]}"/></svg>`;
 const num = n => String(n).padStart(2, '0');
 const title = ({item, model}) => esc(model ? `${item.title} · ${model}` : `${item.title} · ${item.category}`);
-const category = ({group, model, item}) => esc(model ? `${model} · ${groups[group]}` : item.category);
+const category = ({group, model, item}) => esc(model ? `${model} · ${labels[group]}` : labels[group] || item.category);
 const rarity = item => `<span class="shop-rarity">${esc(item.rarity)}</span>`;
 const image = (src, alt = '', load = '') => `<img class="store-image" src="${esc(src)}" alt="${esc(alt)}" decoding="async" ${load}>`;
 const target = row => `type="button" data-store-id="${esc(row.item.id)}" aria-label="查看${title(row)}" aria-haspopup="dialog"`;
 
 export function heroMarkup(row, index, length) {
   const { item, group } = row;
-  return `<button class="shop-feature" ${target(row)} data-group="${group}">
+  return `<button class="shop-feature${item.shellArt ? ' has-art' : ''}" ${target(row)} data-group="${group}">
     <span class="feature-graphic" aria-hidden="true">
       <span class="feature-orbit">08　/　${group === 'weapon' ? 'WEAPON' : 'SHELL'}</span>
       <span class="feature-type">${num(index + 1)}</span>
@@ -81,12 +83,13 @@ export function heroMarkup(row, index, length) {
 
 function card(row) {
   const { item, group, model } = row;
-  return `<article class="shop-product" data-group="${group}" data-rarity="${esc(item.rarity)}">
+  return `<article class="shop-product${item.shellArt ? ' has-art' : ''}" data-group="${group}" data-rarity="${esc(item.rarity)}">
     <button class="store-card" ${target(row)}>
       <span class="store-card-media">${image(item.bannerImage || item.coverImage, '', 'loading="lazy"')}</span>
       <span class="store-card-copy">
         <strong>${esc(item.title)}</strong>
-        <span>${rarity(item)}${esc(model || item.category)}${item.availability === 'archive' ? ' · 历史收录' : ''}</span>
+        <span>${rarity(item)}${esc(model || labels[group] || item.category)}${item.availability === 'archive' ? ' · 历史收录' : ''}</span>
+        ${item.origin ? `<small class="shop-source">${esc(item.origin)}</small>` : ''}
       </span>
     </button>
     <button type="button" class="shop-save" data-save="${esc(item.id)}" aria-label="收藏${title(row)}" title="收藏" aria-pressed="false">${icon('save')}</button>
@@ -95,9 +98,11 @@ function card(row) {
 
 export function shopMarkup(rows) {
   const counts = { all: 0 };
+  const origins = new Set();
   for (const { item, group } of rows) {
     if (item.availability === 'archive') continue;
     counts.all++;
+    if (item.origin) origins.add(item.origin);
     counts[group] = (counts[group] || 0) + 1;
   }
   return `<section class="shop-hero" aria-label="精选外观">
@@ -109,13 +114,19 @@ export function shopMarkup(rows) {
   </section>
   <div class="shop-tools">
     <div class="shop-heading">
-      <h1><svg class="section-mark" aria-hidden="true"><use href="/images/sections.svg#store"/></svg>商店</h1>
+      <h1><svg class="section-mark" aria-hidden="true"><use href="/images/sections.svg#cosmetics"/></svg>外观</h1>
       <span class="shop-result" role="status"></span>
       <label class="shop-search">
-        ${icon('search')}<input type="search" aria-label="搜索商店" autocomplete="off" placeholder="搜索名称或型号">
+        ${icon('search')}<input type="search" aria-label="搜索外观" autocomplete="off" placeholder="搜索名称、型号或来源">
       </label>
       <label class="shop-select shop-model" hidden>
         <select aria-label="按型号筛选"></select>${icon('down')}
+      </label>
+      <label class="shop-select shop-origin">
+        <select aria-label="按获取来源筛选">
+          <option value="">全部来源</option>
+          ${[...origins].map(origin => `<option>${esc(origin)}</option>`).join('')}
+        </select>${icon('down')}
       </label>
       <label class="shop-select shop-quality">
         <select aria-label="按稀有度筛选">
@@ -126,10 +137,11 @@ export function shopMarkup(rows) {
       <button type="button" class="shop-saved" aria-pressed="false" title="查看当前浏览器保存的外观">${icon('save')}我的收藏</button>
     </div>
     <div class="shop-filters" role="group" aria-label="外观类别">
-      ${Object.entries({ all: '全部', ...groups }).filter(([key]) => counts[key]).map(([key, label]) =>
+      ${Object.entries({ all: '全部', ...labels }).filter(([key]) => counts[key]).map(([key, label]) =>
         `<button type="button" data-shop-group="${key}">${icon(key)}${label}<small>${counts[key]}</small></button>`).join('')}
     </div>
   </div>
+  <p class="shop-note">含往季和限时奖励，标注的来源不代表当前仍可获取。</p>
   <div class="store-grid">${rows.map(card).join('')}</div>
   <div class="shop-empty" hidden><strong></strong><p></p><button type="button">清除筛选</button></div>
   <dialog class="shop-dialog" aria-labelledby="detail-name">
@@ -161,7 +173,8 @@ export function detailMarkup(row) {
     visual: `<span class="store-detail-image">${image(item.detailImage, item.title)}</span>
       ${item.bannerImage ? `<span class="store-detail-banner">${image(item.bannerImage, '横版档案背景')}</span>` : ''}`,
     heading: `<div>${rarity(item)}${category(row)}${item.availability === 'archive' ? ' · 历史收录' : ''}</div>
-      <h2 id="detail-name">${esc(item.title)}</h2>`
+      <h2 id="detail-name">${esc(item.title)}</h2>
+      ${item.origin ? `<p class="detail-origin">获取来源 <b>${esc([item.origin, item.challenge].filter(Boolean).join(' · '))}</b></p>` : ''}`
   };
 }
 

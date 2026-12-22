@@ -1,10 +1,10 @@
 [
   {
     "id": "store",
-    "title": "商店",
-    "count": "234 件商店藏品",
+    "title": "外观",
+    "count": "652 件外观",
     "icon": "/store/assets/images/icons/store.svg",
-    "summary": "收录游戏内的商店外观，可按类别、型号和稀有度浏览，查看单品大图和背景故事。",
+    "summary": "按型号和获取来源浏览外壳、武器、挂坠、贴纸与档案外观。",
     "module": "/store/content/modules/store.json",
     "view": "store"
   }

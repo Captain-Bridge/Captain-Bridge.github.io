@@ -6,6 +6,7 @@
   <meta name="description" content="按名称、品质、外壳和属性检索《失落星船：马拉松》武器、植入物、核心与武器配件，查阅游戏内武器面板、各级加成和效果原文。">
   <title>装备图鉴 - 《失落星船：马拉松》中文站</title>
   <link rel="stylesheet" href="/equipment/equipment.css">
+  <link rel="stylesheet" href="/equipment/loadout.css">
   <link rel="stylesheet" href="/css/term-cards.css">
   <link rel="stylesheet" href="/css/effect-values.css">
   <script type="module" src="/equipment/equipment.js"></script>
@@ -17,6 +18,7 @@
         <!-- node-label -->
         <h1>装备图鉴</h1>
       </div>
+      <button class="gear-text" id="gear-mode" type="button" aria-controls="gear-loadout" hidden>配装模拟</button>
       <button class="gear-text" id="gear-guide" type="button" aria-haspopup="dialog">数据说明 <span aria-hidden="true">↗</span></button>
     </header>
     <dialog id="gear-info" aria-labelledby="info-title">
@@ -48,6 +50,8 @@
     </dialog>
     <p id="gear-message" role="status">正在加载装备数据…</p>
     <noscript>请启用 JavaScript 来浏览装备图鉴。</noscript>
+    <section id="gear-loadout" aria-label="配装模拟" hidden></section>
+    <dialog id="gear-picker" aria-labelledby="picker-heading"></dialog>
     <div id="gear-app" hidden>
       <div class="gear-catalog">
         <div class="gear-tabs" role="group" aria-label="装备分类" id="gear-tabs"></div>

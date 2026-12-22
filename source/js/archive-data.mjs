@@ -213,14 +213,24 @@ function loreEntryUrl(categoryId, sectionId, nodePath) {
   return '/marathon-lore/entry/' + [categoryId, sectionId, ...nodePath].map(encodeURIComponent).join('/') + '/';
 }
 
+// Static URLs remain the stable keys used by the data exports and sitemap.
+export function interactiveLoreUrl(url, logId, variant) {
+  const base = url.replace('/marathon-lore/entry/', '/marathon-lore/#marathon-lore/').replace(/\/$/, '');
+  if (logId) return base + '/__variant_a/' + encodeURIComponent(logId);
+  return variant ? base + '/__variant_' + variant : base;
+}
+
 function collectLoreEntries(category) {
   const result = [];
   for (const section of category.sections || []) {
     function visit(nodes, parents = []) {
       for (const entry of nodes) {
         const nodePath = [...parents, entry.id];
-        if (isDetailNode(entry)) result.push({ category, section, entry, nodePath, url: loreEntryUrl(category.id, section.id, nodePath) });
-        else visit(getNodeChildren(entry), nodePath);
+        if (isDetailNode(entry)) {
+          const url = loreEntryUrl(category.id, section.id, nodePath);
+          const viewUrl = interactiveLoreUrl(url, null, hasVariantBData(entry) && hasVariantAData(entry) ? 'b' : null);
+          result.push({ category, section, entry, nodePath, url, viewUrl });
+        } else visit(getNodeChildren(entry), nodePath);
       }
     }
     visit(getSectionItems(section));

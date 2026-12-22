@@ -1,4 +1,4 @@
-"""从物品引用追踪到默认外观，使用模型、UV 和颜色贴图离线生成图鉴预览。"""
+"""从物品引用追踪到默认外观、模型、UV 和装配部件。"""
 import math
 import re
 import struct
@@ -7,7 +7,6 @@ from functools import lru_cache
 import numpy as np
 import texture2ddecoder
 from numba import njit
-from PIL import Image
 
 from equipment_panel import rows, uint, ushort
 
@@ -75,6 +74,7 @@ class Models:
         self.rewards = dump.read('80A8424C')
         self.links = dump.read('80A8412B')
         self.assemblies = {}
+        self.default_styles = {}
         with (dump.raw.parent / 'catalog.tsv').open() as f:
             self.models = {line[:8] for line in f if line[9:17] == '8080881C'}
 
@@ -102,8 +102,7 @@ class Models:
 
     @lru_cache(None)
     def model(self, style):
-        _, ui, config = self.dump.items[style]
-        index = ushort(config, 128 + uint(config, 128) + 104)
+        _, ui, _, _, index, _ = self.dump.inventory_art(style)
         return self.mesh_key(self.style_entity(index)), self.dump.text(ui, 196)
 
     def style_entity(self, index):
@@ -150,8 +149,9 @@ class Models:
         if style not in members:
             raise ValueError(f'{i} 默认外观不在对应外观槽内')
         key, name = self.model(style)
-        config = self.dump.items[i][2]
-        index = ushort(config, 128 + uint(config, 128) + 104)
+        if self.default_styles.setdefault(key, (style, i))[0] != style:
+            raise ValueError(f'同一模型有多个默认外观 {key}')
+        index = self.dump.inventory_art(i)[4]
         parts = self.attachments(self.dump.equipment_entity(index))
         previous = self.assemblies.setdefault(key, parts)
         if len(previous) != len(parts) or any(
@@ -234,20 +234,6 @@ class Models:
         normals = coords[:, 4:7].astype(np.float32) / 32767
         return points, normals, uv, batches
 
-    def render(self, key):
-        parts = self.assemblies[key]
-        points, normals, uv, batches = self.mesh(key, model_space=bool(parts))
-        for child, placement in parts:
-            vertices, directions, texcoords, materials = self.mesh(child)
-            linear = placement[:3, :3]
-            for texture, groups in materials.items():
-                # 合并后顶点数可能超过单个网格的 16 位索引范围。
-                batches.setdefault(texture, []).extend(g.astype(np.int32) + len(points) for g in groups)
-            points = np.vstack((points, vertices @ linear.T + placement[:3, 3]))
-            normals = np.vstack((normals, directions @ linear.T))
-            uv = np.vstack((uv, texcoords))
-        return preview(points, normals, uv, batches, self.pixels)
-
 
 @njit(cache=True)
 def raster(points, normals, faces, uv, pixels, depth, normal_map, albedo):
@@ -307,28 +293,3 @@ def shade(depth, normals, albedo, offsets):
                 colors[j, i, k] = min(255., ((albedo[j, i, k]+11)*(.70+.98*key)+specular)*ao)
             colors[j, i, 3] = 255
     return colors
-
-
-def preview(points, normals, uv, batches, pixels):
-    if np.ptp(points[:, 2]) > 2 * np.ptp(points[:, 0]):
-        # 近战外观以竖轴为长轴。
-        points = points[:, [2, 1, 0]] * [-1, 1, 1]
-        normals = normals[:, [2, 1, 0]] * [-1, 1, 1]
-    yaw, elevation = .23, .16
-    a, b, c, d = math.cos(yaw), math.sin(yaw), math.cos(elevation), math.sin(elevation)
-    basis = np.array([[a, b, 0], [b*d, -a*d, -c], [b*c, -a*c, d]], np.float32).T
-    view = points @ basis
-    low, high = view.min(axis=0), view.max(axis=0)
-    scale = min(2100/(high[0]-low[0]), 1080/(high[1]-low[1]))
-    w, h = [2*math.ceil(v*scale/2)+16 for v in (high-low)[:2]]
-    view = ((view-low)*scale+8).astype(np.float32)
-    depth = np.full((h, w), -1e6, np.float32)
-    lighting = np.zeros((h, w, 3), np.float32)
-    albedo = np.zeros((h, w, 3), np.uint8)
-    view_normals = (normals @ basis).astype(np.float32)
-    for key, groups in batches.items():
-        raster(view, view_normals, np.vstack(groups), uv, pixels(key), depth, lighting, albedo)
-    offsets = np.array([(round(math.cos(i*2.4)*r), round(math.sin(i*2.4)*r))
-                        for i in range(48) for r in (2+54*(i/48)**2,)], np.int32)
-    output = Image.fromarray(shade(depth, lighting, albedo, offsets))
-    return output.resize((w//2, h//2), Image.Resampling.LANCZOS)

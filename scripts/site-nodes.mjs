@@ -37,7 +37,7 @@ export const nodes = [
     hint: '查询加成效果，预览和分享远征配装。',
   },
   {
-    href: '/store/', title: '商店', code: 'STORE',
+    href: '/store/', title: '外观', code: 'COSMETICS',
     quote: '我的灵魂是什么颜色？',
     hint: '浏览外壳、武器风格与档案外观。',
   },

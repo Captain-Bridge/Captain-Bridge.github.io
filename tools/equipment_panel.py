@@ -73,10 +73,10 @@ class Panel:
         entity = self.dump.read(self.dump.equipment_entity(index))
         found = []
         for pos in range(192, 192 + 12 * uint(entity, 8), 12):
-            path = self.dump.raw / f'{uint(entity, pos):08X}'
-            if not path.is_file():
+            try:
+                data = self.dump.read(f'{uint(entity, pos):08X}')
+            except FileNotFoundError:
                 continue
-            data = path.read_bytes()
             header = struct.pack('<IQII', 0x8080BFCD, 1, 0x80803F8A, 0)
             offset = data.find(header)
             if offset != -1:
@@ -123,22 +123,29 @@ class Panel:
         b = read(lower + 1)
         return [float32(v + (w - v) * (x - lower)) for v, w in zip(a, b)]
 
-    def values(self, config, points):
+    def values(self, config, points, dependencies=None):
         index = ushort(config, 128 + uint(config, 128) + 104)
         layout = self.layout(uint(config, 112 + uint(config, 112)))
         needed = {dest for _, _, inputs, _, _ in layout for dest in inputs}
         data, root = self.translator(index)
-        sampled = [self.sample(data, pos, points) for pos in rows(data, root, 56)]
+        curves = rows(data, root, 56)
+        sampled = [self.sample(data, pos, points) for pos in curves]
         bound = {}
+        sources = {}
 
         def argument(pos):
             ref, constant = uint(data, pos+16), number(data, pos+20)
             if 0x3C00 <= ref < 0x4000:
                 line, column = divmod(ref - 0x3C00, 32)
+                if dependencies is not None:
+                    used.add(self.indices[uint(data, curves[line] + 32)])
                 return sampled[line][column]
             if ref == 0 and constant < 3e38:
                 return constant
-            return bound.get((uint(data, pos)+1, uint(data, pos+4)))
+            key = (uint(data, pos)+1, uint(data, pos+4))
+            if dependencies is not None:
+                used.update(sources.get(key, ()))
+            return bound.get(key)
 
         # 依照表内顺序执行静态写入。高位条件修正依赖运行时状态。
         for pos in rows(data, root + 16, 96):
@@ -146,7 +153,10 @@ class Panel:
             op = ushort(data, pos + 16)
             if dest not in needed or op & 0x100:
                 continue
-            a, b = argument(pos+20), argument(pos+44)
+            if dependencies is not None:
+                used = set()
+            a = argument(pos+20)
+            b = argument(pos+44) if op in (1, 2, 3) else None
             if a is None or (op in (1, 2, 3) and b is None):
                 bound.pop(dest, None)
                 continue
@@ -161,6 +171,8 @@ class Panel:
             else:
                 raise ValueError(f'未解析的面板写入操作 {op}')
             bound[dest] = float32(value)
+            if dependencies is not None:
+                sources[dest] = used
 
         result, missing = {}, []
         for name, decimals, inputs, code, constants in layout:
@@ -171,4 +183,6 @@ class Panel:
             if not math.isfinite(value) or abs(value) > 1e6:
                 raise ValueError(f'面板值超出范围 {name} {value}')
             result[name] = f'{value:.{decimals}f}'
+            if dependencies is not None:
+                dependencies[name] = set().union(*(sources[key] for key in inputs))
         return result, missing

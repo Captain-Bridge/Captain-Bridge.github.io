@@ -8,25 +8,18 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
+import chip_materials
 import collectibles
 import gear_materials
 import showroom
 import store_materials
 import yokai_pack
-from equipment_models import Models, tag, raster, shade
+from equipment_models import tag, raster, shade
 from faction_materials import MaterialRenderer, view_basis, OFFSETS
 
 F = import_module('export-factions')
 SOURCE = F.equipment.SOURCE
 NONE = 0xffff
-
-
-def weapon(reader, models, index, parent):
-    _, _, _, _, style, _ = reader.inventory_art(index)
-    mesh = models.mesh_key(models.style_entity(style))
-    _, _, _, _, base_style, _ = reader.inventory_art(parent)
-    models.assemblies[mesh] = models.attachments(reader.equipment_entity(base_style))
-    return models.render(mesh)
 
 
 def subroutine(renderer, entity):
@@ -112,6 +105,8 @@ def link_images(entries, images):
                 continue
             F.check(key not in seen, key)
             seen.add(key)
+            if node.get('shellArt'):
+                continue  # The shell selector has dedicated artwork for this exact style.
             stem = images[entries[key]]
             for field in ('image', 'detailImage', 'coverImage', 'iconImage'):
                 if not node.get(field):
@@ -149,7 +144,7 @@ def save_art(folder, code, image, by_pixels):
 
 
 def export(folder, showroom_only=False, backpack_only=False, collections_only=False, gear_only=False,
-           store_only=False):
+           store_only=False, chips_only=False, codex_weapons_only=False):
     manifest = json.loads(Path(__file__).with_name('item-models.json').read_bytes())
     catalog = json.loads((SOURCE / 'equipment/equipment.json').read_bytes())
     F.check(catalog['build'] == manifest['build'], '装备与物品图片版本')
@@ -158,12 +153,15 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
                    if path.startswith('world/') and '_collection/' in path}
     collectible_codes = set(collections.values())
     gear = {} if backpack_only or collections_only else {item['id']: item for item in catalog['items']}
+    chips = {code for code, item in gear.items() if item['kind'] == 'mod' and item['type'] == '芯片'}
     if gear_only:
         gear = {k: v for k, v in gear.items() if v['kind'] in ('core', 'implant')}
+    elif chips_only:
+        gear = {code: gear[code] for code in chips}
     reader = F.Factions(folder)
-    renderer, models = MaterialRenderer(reader), Models(reader)
+    renderer = MaterialRenderer(reader)
     indices = {tag(reader.labels, 48+32*i): i for i in range(F.u32(reader.labels, 8))}
-    if not collections_only and not gear_only:
+    if not (collections_only or gear_only or chips_only):
         reader.slots = reader.read('80A84204')
     parents = {}
     for code, item in gear.items():
@@ -182,16 +180,17 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
     equipment = {k for k, v in gear.items() if v['kind'] != 'weapon'}
     images, by_pixels, cache = {}, {}, {}
     # A partial run still resolves parents from the same inventory tables.
-    # Keep non-store archive equipment on its existing preview pipeline.
     shop = {code for path, code in entries.items() if path.startswith('store/')}
-    if gear_only:
+    if gear_only or chips_only:
         # Validate the existing sharing scheme before writing any partial export.
         module = (SOURCE / 'equipment/item-models.mjs').read_text(encoding='utf8')
         current = json.loads(module.split('export const itemModels = ', 1)[1].strip().removesuffix(';'))
         owners = {}
         for code in sorted(equipment):
             key, _, category, ui, style, pickup = reader.inventory_art(indices[code])
-            owner = owners.setdefault((category, ui), code)
+            # Several chip UI indices point to the same inventory model.
+            asset = reader.equipment_entity(ui) if chips_only else ui
+            owner = owners.setdefault((category, asset), code)
             F.check(key == code and current.get(code) == owner, '装备图片索引变更，请执行完整导出')
         F.check(owners and not set(owners.values()).intersection(
             v for k, v in current.items() if k not in equipment), '装备图片与其他类别共用，请执行完整导出')
@@ -205,6 +204,9 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
     elif store_only:
         F.check(shop and yokai_pack.ITEM in shop, '请检查商店模型索引')
         selected = shop
+    elif codex_weapons_only:
+        selected = {code for code in entries.values() if code not in shop and indices[code] in parents}
+        F.check(selected, '请检查百科武器外观索引')
     elif showroom_only:
         store = json.loads((SOURCE / 'store/content/modules/store.json').read_bytes())
         selected = set(manifest['references']) | {
@@ -231,18 +233,22 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
                 continue
             entity = reader.equipment_entity(ui)
             image = gear_materials.render(renderer, entity, reader.reward_slots(renderer, entity, ui))
+        elif code in chips:
+            F.check(category == 68 and ui != NONE, code)
+            entity = reader.equipment_entity(ui)
+            image = chip_materials.render(renderer, entity, reader.reward_slots(renderer, entity, ui))
         elif code in collectible_codes:
             F.check(category == 66 and ui in collectibles.VIEWS, f'请检查收藏品资源 {code}')
             image = collectibles.render(renderer, ui, reader.equipment_entity(ui))
         elif code == yokai_pack.ITEM:
             F.check(category == 41 and style != NONE, '妖怪之担外观索引')
             image = yokai_pack.render(renderer, i, renderer.style_entity(style))
-        elif code in shop:
+        elif code in shop or i in parents:
+            # The same skin can appear in the Codex, gallery and loadout.
+            # Always use the shop's material passes and assembled preview.
             F.check(style != NONE and (i in parents or category in (*range(7), 39, 43, 49)),
                     f'请检查商店外观类型 {code}')
             image = store_materials.render(renderer, i, renderer.style_entity(style), category, parents.get(i))
-        elif i in parents:
-            image = weapon(reader, models, i, parents[i])
         elif ui in range(1033, 1039):
             image = subroutine(renderer, reader.equipment_entity(ui))
         elif category in (*range(7), 43, 49):
@@ -269,15 +275,16 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
         images[code] = save_art(dest, code, image, by_pixels)
         if signature is not None:
             cache[signature] = images[code]
-    if gear_only:
+    if gear_only or chips_only:
         F.check(all(current[k] == v for k, v in images.items()), '装备图片索引变更，请执行完整导出')
-        print(f'{len(images)} 条核心与植入物记录，{len(by_pixels)} 组图片')
+        kind = '武器芯片' if chips_only else '核心与植入物'
+        print(f'{len(images)} 条{kind}记录，{len(by_pixels)} 组图片')
         return
     if collections_only:
         link_images(collections, images)
         print(f'{len(collections)} 个世界收藏品，{len(by_pixels)} 组图片')
         return
-    if showroom_only or backpack_only or store_only:
+    if showroom_only or backpack_only or store_only or codex_weapons_only:
         F.check(all(images[k] == k for k in selected), '预览图重复，请执行完整导出')
         print(f'{len(images)} 组外观预览')
         return
@@ -295,8 +302,11 @@ if __name__ == '__main__':
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument('--showroom', action='store_true', help='只重新导出展示用外壳与商店武器风格')
     mode.add_argument('--store', action='store_true', help='只导出商店外壳、武器风格、挂件和背包')
+    mode.add_argument('--codex-weapons', action='store_true', help='只导出百科与外观目录共用的非商店武器风格')
     mode.add_argument('--backpack', action='store_true', help='只重新导出商店背包「妖怪之担」')
     mode.add_argument('--collections', action='store_true', help='只重新导出百科世界收藏品')
     mode.add_argument('--cores-implants', action='store_true', help='只重新导出装备图鉴的核心与植入物')
+    mode.add_argument('--chips', action='store_true', help='只重新导出武器芯片正视图')
     args = parser.parse_args()
-    export(args.dump, args.showroom, args.backpack, args.collections, args.cores_implants, args.store)
+    export(args.dump, args.showroom, args.backpack, args.collections, args.cores_implants,
+           args.store, args.chips, args.codex_weapons)

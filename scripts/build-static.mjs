@@ -11,6 +11,7 @@ import { applySiteShell } from './site-shell.mjs';
 import { buildEnglish, localizePage } from './english.mjs';
 import { buildWebApp, webAppHead } from './web-app.mjs';
 import { itemModels } from '../source/equipment/item-models.mjs';
+import { guideShellThumbnails } from '../editorial/beginner-guide.mjs';
 
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const sourceDir = path.join(root, 'source');
@@ -31,7 +32,7 @@ const factionData = JSON.parse(await fs.readFile(path.join(sourceDir, 'factions/
 const factionArt = new Set([...Object.values(factionData.materials), ...Object.values(factionData.rewardImages)]);
 // Keep the original screenshots available in source, but only ship the artwork
 // referenced by live archive modules, including nested logs.
-const archiveArt = new Set();
+const archiveArt = new Set(guideShellThumbnails);
 const storeDocs = new Set();
 for (const model of Object.values(itemModels)) {
   archiveArt.add('/item-models/' + model + '.webp');
@@ -80,7 +81,7 @@ await fs.cp(sourceDir, publicDir, {
     if (relative.startsWith('map/') && !/^map\/(?:index\.html$|(?:atlas|intros|views)(?:\/|$))/.test(relative)) return false;
     // Only publish cost and reward thumbnails used by the current upgrade tree.
     if (/^factions\/(data|rewards)\//.test(relative) && !factionArt.has('/' + relative)) return false;
-    if (/^((marathon-lore|store)\/content\/docs|item-models|cosmetics)\/.*\.webp$/i.test(relative) && !archiveArt.has('/' + relative)) return false;
+    if (/^((marathon-lore|store)\/content\/docs|store\/assets\/(shells|looks)|item-models|cosmetics)\/.*\.webp$/i.test(relative) && !archiveArt.has('/' + relative)) return false;
     if (/\.bmp$/i.test(name) && await fs.stat(file.replace(/\.bmp$/i, '.webp')).then(() => true, () => false)) return false;
     return !(/^README(?:\.|$)/i.test(name) || name.endsWith('.sync-report.json') || name === '_data' || name === 'templete.json');
   },
@@ -108,6 +109,16 @@ async function listFiles(dir, result = []) {
   return result;
 }
 await buildEnglish(root);
+// The loadout only needs compatible styles and previews, without the gallery's story text.
+const [looks, englishLooks] = await Promise.all(['', 'en'].map(async locale =>
+  JSON.parse(await fs.readFile(path.join(publicDir, locale, 'store/content/modules/store.json'), 'utf8'))));
+const englishByCode = new Map(englishLooks.items.map(item => [item.code, item]));
+const styles = looks.items.filter(item => (item.shell || item.frame != null) && item.availability !== 'archive')
+  .map(({ code, shell, frame, title, origin, iconImage, detailImage, shellArt }) => {
+    const en = englishByCode.get(code);
+    return { code, shell, frame, title: [title, en.title], origin: [origin, en.origin], iconImage, detailImage, shellArt };
+  });
+await fs.writeFile(path.join(publicDir, 'equipment/appearances.json'), JSON.stringify({ build: looks.build, styles }));
 await writeCommsIndex(publicDir);
 const files = await listFiles(publicDir);
 const htmlFiles = files.filter(file => file.endsWith('.html'));

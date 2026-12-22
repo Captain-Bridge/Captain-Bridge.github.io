@@ -111,16 +111,12 @@ class Factions(equipment.Dump):
         check(name, index)
         return dict(name=name, tier=ITEM_TIERS[tier])
 
-    def inventory_art(self, index):
+    def inventory_row(self, index):
         pos = 48 + 32 * index
         code = tag(self.labels, pos)
         label = self.read(tag(self.labels, pos+16))
         config = self.read(tag(self.config, pos+32))
-        field, art = equipment.pointer(label, 136), equipment.pointer(config, 128)
-        check(tag(config, 248) == code and field and art and tag(label, field-4) == '808030B9'
-              and tag(config, art-4) == '808091D3', code)
-        return (code, label, u16(label, field+2), u16(label, field),
-                u16(config, art+104), u16(config, art+106))
+        return code, label, config
 
     def material_icons(self, destination, renderer):
         destination.mkdir(parents=True, exist_ok=True)

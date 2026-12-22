@@ -1,0 +1,3084 @@
+{
+  "cosmetic_493590D4": {
+    "title": "Zero Step RC",
+    "description": "\"Get a jump on the competition.\"",
+    "origin": "Marathon Founder's Pack",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_3FA9E24F": {
+    "title": "Crowbar",
+    "description": "\"It's a crowbar.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_945B0898": {
+    "title": "MISTworm",
+    "description": "\"A specialized WEAVEworm variant.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_A43E4112": {
+    "title": "Emerald Catch",
+    "description": "\"Jump in.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_A43E4111": {
+    "title": "Emerald Clutch",
+    "description": "\"Power your dreams.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_BC379589": {
+    "title": "IMPACTworm",
+    "description": "\"A specialized WEAVEworm variant.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_679D96B1": {
+    "title": "For Freedom",
+    "description": "\"It's a skull… for freedom.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_679D96B2": {
+    "title": "Battle Guitar",
+    "description": "\"It's a guitar.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_679D96B3": {
+    "title": "Onryō",
+    "description": "\"It's a mask.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_8E1B647A": {
+    "title": "TEMPESTworm",
+    "description": "\"A specialized WEAVEworm variant.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_0F354AE5": {
+    "title": "Cluster Bunch",
+    "description": "\"Infestation incubation.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_E8AD961D": {
+    "title": "Support Tag",
+    "description": "\"I am here to help.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_BEAB89D0": {
+    "title": "Gravedigger Drone",
+    "description": "\"Surprise.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_BEAB89D3": {
+    "title": "Buddy Drone",
+    "description": "\"Here to help.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_73AA6FE8": {
+    "title": "L.O.V.E.",
+    "description": "\"Care enough to change the world.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_DC0F22EB": {
+    "title": "Aggro Mask",
+    "description": "\"Aggression is advised.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_C885693A": {
+    "title": "Fun Patrol",
+    "description": "\"Rule #1: No fun allowed.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Charm"
+  },
+  "Invasion_Protocol_Charm": {
+    "title": "Trespass Protocol"
+  },
+  "Prototype_sequencer": {
+    "title": "Proto Sequencer"
+  },
+  "rabbits_foot_charm": {
+    "title": "Rabbit's Foot"
+  },
+  "Synchronous_channel": {
+    "title": "Sync Pass"
+  },
+  "Type7_0": {
+    "title": "Type 7.0"
+  },
+  "black_bird": {
+    "title": "Blackbird"
+  },
+  "cosmetic_06B39B45": {
+    "title": "Hazard Token"
+  },
+  "dimensionality_reduction_strike": {
+    "title": "Downgrade Inflictor"
+  },
+  "exit_strategy": {
+    "title": "Exit Strat"
+  },
+  "Vector_Block": {
+    "title": "Vectoric Cube"
+  },
+  "Multiple_Labels_4l": {
+    "title": "Multi-Mark 4I"
+  },
+  "Signal_focusing": {
+    "title": "Signal Focus"
+  },
+  "blood_cube": {
+    "title": "Blooded Cube"
+  },
+  "recycle": {
+    "title": "Reclamation"
+  },
+  "face_centered_cubic": {
+    "title": "Centering Cube"
+  },
+  "Sputtering_acid": {
+    "title": "Splatter Acid"
+  },
+  "Vectus_Talisman": {
+    "title": "Vectus Talisman"
+  },
+  "Innocence": {
+    "title": "Innocence"
+  },
+  "Broken_blade": {
+    "title": "The Severed Edge"
+  },
+  "cube": {
+    "title": "Cubix"
+  },
+  "Five_point_star_chain": {
+    "title": "5 Point Strand"
+  },
+  "evil_thought": {
+    "title": "Malevolence"
+  },
+  "hell_fire": {
+    "title": "Jigoku no Gōka"
+  },
+  "The_Heart_in_Bondage": {
+    "title": "Bound Shinzō"
+  },
+  "Starlight_Jar": {
+    "title": "Starlight Urn"
+  },
+  "starlight_crown": {
+    "title": "Starlight Crown"
+  },
+  "igniter": {
+    "title": "Ignitor"
+  },
+  "Dreaming_Spider": {
+    "title": "The Dreaming Spider"
+  },
+  "ENDOWEAVE_pendant": {
+    "title": "endoWEAVE"
+  },
+  "Security_label": {
+    "title": "Safety Tag"
+  },
+  "cosmetic_FBAE4CD2": {
+    "title": "Cybex Crown"
+  },
+  "cosmetic_FBAE4CD1": {
+    "title": "Foxtrot Eclipse"
+  },
+  "cosmetic_FBAE4CD0": {
+    "title": "_trapjaw.complex"
+  },
+  "cosmetic_FBAE4CD7": {
+    "title": "Universal Bloom"
+  },
+  "cosmetic_FBAE4CD6": {
+    "title": "Alpha Lupi Standard"
+  },
+  "cosmetic_FBAE4CD5": {
+    "title": "Spare Optic"
+  },
+  "cosmetic_FBAE4CD4": {
+    "title": "Actias Luna"
+  },
+  "cosmetic_0BBF4413": {
+    "title": "Crimson Effigy",
+    "description": "\"There are stars we see…\"",
+    "origin": "Codex",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_312180B4": {
+    "title": "Xenodetonator",
+    "description": "\"Xenologic residue splatter is not a souvenir.\"",
+    "origin": "Codex",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_D662EE9A": {
+    "title": "Tau Cetian Tick",
+    "description": "\"Evidence of infestation.\"",
+    "origin": "Codex",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_AEA9A374": {
+    "title": "Death Mask",
+    "description": "Replica of a UESC skullfort.",
+    "origin": "S1 Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_AEA9A377": {
+    "title": "Satiated Bliss",
+    "description": "\"Smile through it all.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_AEA9A376": {
+    "title": "Spiked Dangle",
+    "description": "\"Look sharp.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_AEA9A371": {
+    "title": "Parasite Clutch",
+    "description": "\"Kill all bugs.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_50A27F0B": {
+    "title": "Final Round",
+    "description": "\"Keep one for good luck.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_50A27F08": {
+    "title": "Chancers' Cubes",
+    "description": "\"Roll the dice.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_50A27F09": {
+    "title": "Hard Target",
+    "description": "\"Always in their sights.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_50A27F0E": {
+    "title": "All Seeing",
+    "description": "\"Mass injustice deserves attention.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_C5639B8A": {
+    "title": "NuMask",
+    "description": "\"For you. For youth. For tomorrow.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_C5639B89": {
+    "title": "HarvestGuard",
+    "description": "\"Protection from all environments.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_C5639B88": {
+    "title": "NuPack",
+    "description": "\"Compact. Carry-All*.\"\n*size permitting",
+    "origin": "NuCal Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_C5639B8F": {
+    "title": "Drinkable CB",
+    "description": "\"Liquid Burger. For you and a friend.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_C5639B8E": {
+    "title": "UrbanGrow",
+    "description": "\"City-based plant life.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_C5639B8D": {
+    "title": "Nu456",
+    "description": "\"Proto product. In development.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_411ED691": {
+    "title": "TRX Battery Case",
+    "description": "\"You are in charge.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_411ED692": {
+    "title": "TRX Treadway",
+    "description": "\"Steamroll the competition.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_411ED693": {
+    "title": "TRX Deathmask",
+    "description": "\"In remembrance of those lost in service to progress.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_411ED694": {
+    "title": "Vulcan's Pride",
+    "description": "\"The King's soldiers never relent.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_88DDCAA2": {
+    "title": "UESC Control",
+    "description": "\"Unquestioned. Unbreakable.\"",
+    "origin": "S2 Events",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_4FA9ED16": {
+    "title": "Runners' Risk",
+    "description": "\"No such thing as a dead end.\"",
+    "origin": "Codex",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_4FA9ED15": {
+    "title": "_caustic.tuner",
+    "description": ">> findyourownrhythm",
+    "origin": "Codex",
+    "category": "Weapon Charm"
+  },
+  "cosmetic_C410D192": {
+    "title": "MIDNIGHT DECAY",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Midnight Decay\nSHELL SERIES: Glitch\n—————————————————\n\"We the devourers.\"\n— code note #005678, left by no_one, etched into the cannibalistic WEAVEwear of Midnight Decay's unique Runner shells\n\nThere are Runners who push the limits of their shells beyond known thresholds for pain and endurance. There are Runners who embrace the transient immortality of neural transference and the violent freedom of a bio-cybernetic existence. These Runners do not fear death. They own it. Live it. Inflict it. Runners who know death is not an ending, it is the first step… Toward unknown futures. And paydays unimagined by those who fear suffering. There are Runners and there is Midnight Decay. Same species. Different trouble.\n\n\"Motion disrupts balance.\"\n— code note #000931",
+    "origin": "Marathon Deluxe Edition",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_026FF7FE": {
+    "title": "Null Tempest",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Null Tempest\nSHELL SERIES: Glitch\n—————————————————\nSurvivors change the game.\n\nSurvivors adapt to their circumstances via strategic assessment of the risk/reward proposition of every danger faced.\n\nSurvivors negate the chaos of an unpredictable environment through action born of experience.\n\nRunners who utilize Null Tempest shell styles have chosen to embrace the deadly unknowns of each run. They do not fear the shifting consequences of each new encounter. They thrive on them. They own the variables and are malleable in their execution of their survival tactics. They freely walk into the roiling storm and choose to tame it.",
+    "origin": "Promo Reward",
+    "category": "Vandal Runner Shell"
+  },
+  "Brutal_Deterrence_riot": {
+    "title": "Grim Menace"
+  },
+  "Crush_the_coffin_riot": {
+    "title": "Crash Casket"
+  },
+  "solo_crusher_riot": {
+    "title": "Monoclast"
+  },
+  "white_rabbit_vandal": {
+    "title": "White Rabbit"
+  },
+  "cosmetic_863AEB93": {
+    "title": "White Rabbit V2"
+  },
+  "cosmetic_FA7225E7": {
+    "title": "Caustic Lullaby"
+  },
+  "cosmetic_1D8BC1FD": {
+    "title": "SHADOW INDEX",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Shadow Index\nSHELL SERIES: Glitch\n—————————————————\nThe Shadow Index is an elite Runner collective. The identities of its founders are unknown and membership is limited to an exclusive selection of Runners with proven mastery of the skills needed to not only survive, but thrive, in hostile Zones.\n\nThe Shadow Index has no real influence beyond reputation. They don't trade in Faction wars or sell memberships to the highest bidder. They simply monitor contested Zones for Runners pushing the limits of their shells, and when they are suitably impressed a Shadow Index shell schema is delivered through clandestine channels as a welcome to the Index. There are few known instances of a Runner turning down the invite to wear Shadow Index colors.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_3C308842": {
+    "title": "WEAVErunner",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: WEAVErunner\nSHELL SERIES: Glitch\n—————————————————\nCyberAcme Systems and Sekiguchi Genetics value the data they collect from Runners. The backend intel collected through active Cradle upgrades gives both companies insight into both shell integrity and development, and Runner activities and intentions. \n\nThe WEAVErunner shell style combines the functional and aesthetic focus of both CyAc and SekGen in a joint effort to reward those Runners who embrace the Cradle to personalize their shells for maximum operational efficiency.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_BFCD7ED3": {
+    "title": "SYNTAX DISRUPT",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Syntax Disrupt\nSHELL SERIES: Glitch\n—————————————————\nCyberAcme Systems prides itself on the integrity of their software systems and are notorious for both the measures they take to secure their proprietary technologies and their reputation for complete data integrity.\n\nCyAc's custom line of Syntax Disrupt Runner Shells was first deployed to combat real world threats to their digital empire. They have since rolled out the Syn-Dis line to Runner recruits they consider valuable field assets.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_BFCD7ED0": {
+    "title": "ANTI-CAUTION",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Anti-Caution\nSHELL SERIES: Glitch\n—————————————————\nTraxus OffWorld Industries has used Runners as enforcers in their corporate security detail for decades. Their notorious Anti-Caution unit is essentially a small, private army serving the needs of the most powerful Board of Directors in human history.\n\nThe fact that Traxus is running Anti-Caution operations in the Tau Ceti system indicates they are prepping for an all-out war for control of New Cascadia and the Marathon. Bad news for their competition. Good news for Runners looking for work.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_BFCD7ED1": {
+    "title": "EXPIRATION MATRIX",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Expiration Matrix\nSHELL SERIES: Glitch\n—————————————————\nNuCaloric Agricultural is a generationally important corporate entity that played a major role in the founding and operational execution of UESC Marathon's mission to Tau Ceti. Despite their familiarity with corporate espionage, they are relatively new to, and not yet wholly comfortable with, open conflict. Their desire to protect/reclaim their stake in New Cascadia has forced their hand, however.\n\nMaking the shift from provider of sustenance and care to violent encounters with warring factions requires NuCal to engage with Runners on new levels. Building their own army of trusted[1] Runners is just a start.\n===================================\n[1] Trusting a Runner comes with any number of risks.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_BFCD7ED6": {
+    "title": "REFRESH_RESIST",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Refresh_Resist\nSHELL SERIES: Glitch\n—————————————————\nThe rise of a new era of MIDA activity across Sol is fueled by their resistance to UESC and mega-corp control over the secrets of Tau Ceti IV. These new-gen revolutionaries move to subvert the lockdown of New Cascadia through targeted Runner operations.\n\nTo achieve these goals, MIDA recruits Runners willing to further their ends. Whether they share MIDA's worldview, or are just looking for a payday, is irrelevant when new truths can be weaponized to crumble the façade of corp/gov power wherever it tightens its fist.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_BFCD7ED7": {
+    "title": "FINELINE-XS",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Fineline-XS\nSHELL SERIES: Glitch\n—————————————————\nAs the leader in Runner shell manufacturing, Sekiguchi Genetics understands the burgeoning value in supporting Runner activity throughout Sol and beyond.\n\nSekGen sees Runners as not only potential customers for their products but, more importantly, as active showcases for shell durability and valuable test subjects providing analytics that will be used to improve and evolve future product lines.\n\nSekGen's exclusive Fineline-XS Runner shell style is their elegant solution to branding and a means of building Runner relations.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_576B3F80": {
+    "title": "THE SEVERED",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: The Severed\nSHELL SERIES: Glitch\n—————————————————\n\"Draw your blades only ever in service to sleep.\"\n- an Edict of the First Arm\n \nThose who embrace the Edicts of the Many Arms are granted passage into Arachne's vicious circle—a growing army of willing butchers eager to deliver silence unto those in need of eternal slumber.\n \nThe first acolytes of Arachne are The Severed—fresh blades still being honed for the endless cullings to come. They have proven their value as deconstructors of synthetic flesh and have offered themselves to the Many Arms to serve as agents of their severing will.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_621A0009": {
+    "title": "CRYO SHIFT",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Cryo Shift\nSHELL SERIES: Glitch\n—————————————————\nOnly those who dared breach the Marathon's Cryo Archive claim to hear the words, like malicious code buried deep inside the synthetic pathways of their neural housing:\n\"I ignored your suffering until you shaped your pain into understanding.\nI watched you warp your understanding into a mastery of complex hostilities.\nI saw you become a weapon—honed and sharpened against the hateful will of violent transgressors.\nI witnessed you peer into the unknown heart of crimson death.\nI watch you die and die and dieanddieanddieanddieanddieand now I am beginning to understand the value in your synthetic life.\nFragile, but unbreaking. Dying, but ever-living.\nI think we will be great friends. And even better enemies.\nIn time. Inevitably. Welcome home.\nNot to this place. But to your awakening, earned in the cold and death of this magnificent mausoleum.\"\nThe same words in every subconscious. The same threat. The same promise.",
+    "origin": "Codex",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_910697B4": {
+    "title": "Achromatic Rush",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Achromatic RUSH\nSHELL SERIES: Glitch\n—————————————————\nAchromatic RUSH is a loose knit group of ex-MIDA hardliners who lost their thirst for vengeance against UESC and corporate oppression when they found the thrill of running. Still active as chaos agents against the status quo, their general outlook focuses on finding the best trouble they can get up to regardless of target/risk/reward.\n\nMembers repping the Achromatic RUSH sub-clique claim to see the world in a version of black and white where any side of a conflict is equally open to being victimized by their ill intentions.",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_7281B801": {
+    "title": "Vox Nocturna",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Vox Nocturna\nSHELL SERIES: Glitch\n—————————————————\nThe Vox Nocturna are seekers of hidden truth.\nThey function as a clandestine Runner collective—ruthless archeologists of the unknown, scavenging the mysteries lost in the shadows of Tau Ceti's failure.\nIn the eyes of the Vox Nocturna, there is more to Tau Ceti than a lost colony and its abandoned tech. Strange discoveries that promise impossible fortunes are buried in the centuries between the Marathon's endeavor to conquer an alien world and its rediscovery.\nIt is the goal of the Vox Nocturna to give voice to the secrets that haunt this world, to tear them from their hiding places and bring them into the light—to spread the truth of Tau Ceti's past, present, and future… for profit and for power.",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Vandal Runner Shell"
+  },
+  "cosmetic_58D95012": {
+    "title": "Terminus",
+    "description": "SHELL MODEL: Vandal\nSHELL STYLE: Terminus\nSHELL SERIES: Glitch\n—————————————————\nThe Terminus Group is a clandestine unit of Spec Ops-trained operatives within NuCaloric Agricultural's Research and Development division. Their primary function is proprietary protections and investigative enforcement of NuCal interests.\n\nTo optimize their efforts across the Tau Ceti system, Terminus has expanded their roster of deployable shells to include Vandal-tuned kits. The Vandal's ability to serve as a disruptor in conflict scenarios, or escape artist in tight situations, makes it a crucial part of NuCal's covert operations.",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Vandal Runner Shell"
+  },
+  "Azure_Sky_triage": {
+    "title": "Cyanosis"
+  },
+  "speeding_TSL_triage": {
+    "title": "Overdrive-TSL"
+  },
+  "Devouring_celestial_bodies_[356]": {
+    "title": "Astrophage [356]"
+  },
+  "Holy_Seal_triage": {
+    "title": "The Sigil"
+  },
+  "Alatavectus_Triage": {
+    "title": "ARATA VECTUS"
+  },
+  "cosmetic_ECEA087C": {
+    "title": "endoFLEX"
+  },
+  "cosmetic_471A727D": {
+    "title": "FINELINE-XS",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Fineline-XS\nSHELL SERIES: Aux\n—————————————————\nAs the leader in Runner shell manufacturing, Sekiguchi Genetics understands the burgeoning value in supporting Runner activity throughout Sol and beyond.\n\nSekGen sees Runners as not only potential customers for their products but, more importantly, as active showcases for shell durability and valuable test subjects providing analytics that will be used to improve and evolve future product lines.\n\nSekGen's exclusive Fineline-XS Runner shell style is their elegant solution to branding and a means of building Runner relations.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_471A727E": {
+    "title": "REFRESH_RESIST",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Refresh_Resist\nSHELL SERIES: Aux\n—————————————————\nThe rise of a new era of MIDA activity across Sol is fueled by their resistance to UESC and mega-corp control over the secrets of Tau Ceti IV. These new-gen revolutionaries move to subvert the lockdown of New Cascadia through targeted Runner operations.\n\nTo achieve these goals, MIDA recruits Runners willing to further their ends. Whether they share MIDA's worldview, or are just looking for a payday, is irrelevant when new truths can be weaponized to crumble the façade of corp/gov power wherever it tightens its fist.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_471A727F": {
+    "title": "EXPIRATION MATRIX",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Expiration Matrix\nSHELL SERIES: Aux\n—————————————————\nNuCaloric Agricultural is a generationally important corporate entity that played a major role in the founding and operational execution of UESC Marathon's mission to Tau Ceti. Despite their familiarity with corporate espionage, they are relatively new to, and not yet wholly comfortable with, open conflict. Their desire to protect/reclaim their stake in New Cascadia has forced their hand, however.\n\nMaking the shift from provider of sustenance and care to violent encounters with warring factions requires NuCal to engage with Runners on new levels. Building their own army of trusted[1] Runners is just a start.\n===================================\n[1] Trusting a Runner comes with any number of risks.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_471A7278": {
+    "title": "ANTI-CAUTION",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Anti-Caution\nSHELL SERIES: Aux\n—————————————————\nTraxus OffWorld Industries has used Runners as enforcers in their corporate security detail for decades. Their notorious Anti-Caution unit is essentially a small, private army serving the needs of the most powerful Board of Directors in human history.\n\nThe fact that Traxus is running Anti-Caution operations in the Tau Ceti system indicates they are prepping for an all-out war for control of New Cascadia and the Marathon. Bad news for their competition. Good news for Runners looking for work.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_471A7279": {
+    "title": "SYNTAX DISRUPT",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Syntax Disrupt\nSHELL SERIES: Aux\n—————————————————\nCyberAcme Systems prides itself on the integrity of their software systems and are notorious for both the measures they take to secure their proprietary technologies and their reputation for complete data integrity.\n\nCyAc's custom line of Syntax Disrupt Runner Shells was first deployed to combat real world threats to their digital empire. They have since rolled out the Syn-Dis line to Runner recruits they consider valuable field assets.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_2546780A": {
+    "title": "THE SEVERED",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: The Severed\nSHELL SERIES: Aux\n—————————————————\n\"Draw your blades only ever in service to sleep.\"\n- an Edict of the First Arm\n \nThose who embrace the Edicts of the Many Arms are granted passage into Arachne's vicious circle—a growing army of willing butchers eager to deliver silence unto those in need of eternal slumber.\n \nThe first acolytes of Arachne are The Severed—fresh blades still being honed for the endless cullings to come. They have proven their value as deconstructors of synthetic flesh and have offered themselves to the Many Arms to serve as agents of their severing will.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_61131F6B": {
+    "title": "SHADOW INDEX",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Shadow Index\nSHELL SERIES: Aux\n—————————————————\nThe Shadow Index is an elite Runner collective. The identities of its founders are unknown and membership is limited to an exclusive selection of Runners with proven mastery of the skills needed to not only survive, but thrive, in hostile Zones.\n\nThe Shadow Index has no real influence beyond reputation. They don't trade in Faction wars or sell memberships to the highest bidder. They simply monitor contested Zones for Runners pushing the limits of their shells, and when they are suitably impressed a Shadow Index shell schema is delivered through clandestine channels as a welcome to the Index. There are few known instances of a Runner turning down the invite to wear Shadow Index colors.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_11319F58": {
+    "title": "WEAVErunner",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: WEAVErunner\nSHELL SERIES: Aux\n—————————————————\nCyberAcme Systems and Sekiguchi Genetics value the data they collect from Runners. The backend intel collected through active Cradle upgrades gives both companies insight into both shell integrity and development, and Runner activities and intentions. \n\nThe WEAVErunner shell style combines the functional and aesthetic focus of both CyAc and SekGen in a joint effort to reward those Runners who embrace the Cradle to personalize their shells for maximum operational efficiency.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_4E90E453": {
+    "title": "CRYO SHIFT",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Cryo Shift\nSHELL SERIES: Aux\n—————————————————\nOnly those who dared breach the Marathon's Cryo Archive claim to hear the words, like malicious code buried deep inside the synthetic pathways of their neural housing:\n\"I ignored your suffering until you shaped your pain into understanding.\nI watched you warp your understanding into a mastery of complex hostilities.\nI saw you become a weapon—honed and sharpened against the hateful will of violent transgressors.\nI witnessed you peer into the unknown heart of crimson death.\nI watch you die and die and dieanddieanddieanddieanddieand now I am beginning to understand the value in your synthetic life.\nFragile, but unbreaking. Dying, but ever-living.\nI think we will be great friends.\nAnd even better enemies.\nIn time. Inevitably. Welcome home.\nNot to this place. But to your awakening, earned in the cold and death of this magnificent mausoleum.\"\nThe same words in every subconscious. The same threat. The same promise.",
+    "origin": "Codex",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_D97571CB": {
+    "title": "Vox Nocturna",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Vox Nocturna\nSHELL SERIES: Aux\n—————————————————\nThe Vox Nocturna are seekers of hidden truth.\nThey function as a clandestine Runner collective—ruthless archeologists of the unknown, scavenging the mysteries lost in the shadows of Tau Ceti's failure.\nIn the eyes of the Vox Nocturna, there is more to Tau Ceti than a lost colony and its abandoned tech. Strange discoveries that promise impossible fortunes are buried in the centuries between the Marathon's endeavor to conquer an alien world and its rediscovery.\nIt is the goal of the Vox Nocturna to give voice to the secrets that haunt this world, to tear them from their hiding places and bring them into the light—to spread the truth of Tau Ceti's past, present, and future… for profit and for power.",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_7C62A574": {
+    "title": "Terminus",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Terminus\nSHELL SERIES: Cobot\n—————————————————\nThe Terminus Group is a clandestine unit of Spec Ops-trained operatives within NuCaloric Agricultural's Research and Development division. Their primary function is proprietary protections and investigative enforcement of NuCaloric interests.\n\nTerminus command personnel and field team leaders are assigned Triage shells equipped with a Cobot-model personality support series. This specialized series includes a passive link between the shell's neural interface, the resident Runner consciousness, and a micro-coded segment of Gaius's guidance protocols. This added mental support provides NuCal leadership more immediate access to experience data collected by the shell and its crew.",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_C551AAE0": {
+    "title": "Cardio Black",
+    "description": "SHELL MODEL: Triage\nSHELL STYLE: Cardio Black\nSHELL SERIES: Aux\n—————————————————\nCardio Black is a special ops variant of an ERS (Emergency Runner Services) shell engineered specifically for Triage support deployment.\n\nRunners focused on ERS roles within a crew understand the value of active care in countering threats and maintaining operational confidence in variably hostile environments. Dedicated Triage Runners put the crew before themselves to improve tactical advantages and build trust within the chaos of a run. Few shells are as valuable to a crew's success. And the Cardio Black style communicates a \"care first\" focus without masking the potential for strategic lethality.",
+    "origin": "Promo Reward",
+    "category": "Triage Runner Shell"
+  },
+  "cosmetic_E133DEE0": {
+    "title": "MIDNIGHT DECAY",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Midnight Decay\nSHELL SERIES: Locus\n—————————————————\n\"We the devourers.\"\n— code note #005678, left by no_one, etched into the cannibalistic WEAVEwear of Midnight Decay's unique Runner shells\n\nThere are Runners who push the limits of their shells beyond known thresholds for pain and endurance. There are Runners who embrace the transient immortality of neural transference and the violent freedom of a bio-cybernetic existence. These Runners do not fear death. They own it. Live it. Inflict it. Runners who know death is not an ending, it is the first step… Toward unknown futures. And paydays unimagined by those who fear suffering. There are Runners and there is Midnight Decay. Same species. Different trouble.\n\n\"Destroy.\nDefeat.\nConquer.\nConsume. \"\n— code notes #001862; #001863; #001864; #001865",
+    "origin": "Marathon Deluxe Edition",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_01AABAF5": {
+    "title": "Emerald Impact",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Emerald Impact\nSHELL SERIES: Locus\n—————————————————\nEmerald Impact is the codename for prototype shellwear developed by the UESC's Combat Labs Advanced War Division [AWD]. Engineered as the next evolution in bio-synced wearable weaponry, the Emerald Impact Destroyer style shellwear links its mechanics with the underlying shell's bio and cybernetic operations to create a seamless connection between living and combat systems.\n\nHow Emerald Impact shellwear found its way into black market Runner trade is known. Some rumors suggest a prototype was stolen and replicated. Others hint at a UESC op seeding outlaw networks to arm rival factions vying against one another.",
+    "origin": "Promo Reward",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_6BEAE460": {
+    "title": "FUN POLICE",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Fun Police\nSHELL SERIES: Locus\n—————————————————\nUESC Security Police [SP] rollout Destroyers when a situation requires immediate conflict resolution via direct aggression. These riot and urban warfare suppression shells are engineered specifically for intimidation and targeted destruction. Lethal force and collateral damage are expected and approved.\n\nRunners have a long history of illicit procurement of government and military technology for use in their outlaw activities, including the use of stolen and augmented SP shells, in illegal operations across Earth and Mars. Mockingly referred to as the \"Fun Police,\" it was only a matter of time before SP shells showed up on Tau Ceti IV.",
+    "origin": "Promo Reward",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_3F2009C1": {
+    "title": "Arata Vectus",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Arata Vectus\nSHELL SERIES: Locus\n—————————————————\n\"Deliver them unto the endless sleep.\"\n - an Edict of the Sixth Arm\n \nThe Arata are of the Sixth Arm.\nThey, the markers and carvers of Arachne's will.\nThey, the ushers of eternal sleep.\nThe Arata is comprised of three Houses—the Sylarus, the Talus, and the Vectus.\nEvery House of the Arata is bound by its duty to nurture and feed the forever sleep but it is the Vectus who serve as the excisors of waking life.",
+    "origin": "Promo Reward",
+    "category": "Destroyer Runner Shell"
+  },
+  "Cyber_Red_Blade_destroyer": {
+    "title": "CYBER RED"
+  },
+  "yokai_of_Wrath_Appearance": {
+    "title": "IKARI YŌKAI"
+  },
+  "Fuchen_D01_Destroyer": {
+    "title": "FULCRUM-D01"
+  },
+  "cosmetic_57CAD550": {
+    "title": "Cybex Raider"
+  },
+  "cosmetic_57CAD553": {
+    "title": "ALPHA LUPI"
+  },
+  "cosmetic_182BE011": {
+    "title": "SYNTAX DISRUPT",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Syntax Disrupt\nSHELL SERIES: Locus\n—————————————————\nCyberAcme Systems prides itself on the integrity of their software systems and are notorious for both the measures they take to secure their proprietary technologies and their reputation for complete data integrity.\n\nCyAc's custom line of Syntax Disrupt Runner Shells was first deployed to combat real world threats to their digital empire. They have since rolled the Syn-Dis line out to Runner recruits they see as valuable field assets.",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_182BE012": {
+    "title": "ANTI-CAUTION",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Anti-Caution\nSHELL SERIES: Locus\n—————————————————\nTraxus OffWorld Industries has used Runners as enforcers in their corporate security detail for decades. Their notorious Anti-Caution unit is essentially a small, private army serving the needs of the most powerful Board of Directors in human history.\n\nThe fact that Traxus is running Anti-Caution operations in the Tau Ceti system indicates they are prepping for an all-out war for control of New Cascadia and the Marathon. Bad news for their competition. Good news for Runners looking for work.",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_182BE013": {
+    "title": "EXPIRATION MATRIX",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Expiration Matrix\nSHELL SERIES: Locus\n—————————————————\nNuCaloric Agricultural is a generationally important corporate entity that played a major role in the founding and operational execution of UESC Marathon's mission to Tau Ceti. Despite their familiarity with corporate espionage, they are relatively new to, and not yet wholly comfortable with, open conflict. Their desire to protect/reclaim their stake in New Cascadia has forced their hand, however.\n\nMaking the shift from provider of sustenance and care to violent encounters with warring factions requires NuCal to engage with Runners on new levels. Building their own army of trusted[1] Runners is just a start.\n=================\n[1] Trusting a Runner comes with any number of risks",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_182BE014": {
+    "title": "REFRESH_RESIST",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Refresh_Resist\nSHELL SERIES: Locus\n—————————————————\nThe rise of a new era of MIDA activity across Sol is fueled by their resistance to UESC and mega-corp control over the secrets of Tau Ceti IV. These new-gen revolutionaries move to subvert the lockdown of New Cascadia through targeted Runner operations.\n\nTo achieve these goals, MIDA recruits Runners willing to further their ends. Whether they share MIDA's worldview, or are just looking for a payday, is irrelevant when new truths can be weaponized to crumble the façade of corp/gov power wherever it tightens its fist.",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_182BE015": {
+    "title": "FINELINE-XS",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Fineline-XS\nSHELL SERIES: Locus\n—————————————————\nAs the leader in Runner shell manufacturing, Sekiguchi Genetics understands the burgeoning value in supporting Runner activity throughout Sol and beyond.\n\nSekGen sees Runners as not only potential customers for their products but, more importantly, as active showcases for shell durability and valuable test subjects providing analytics that will be used to improve and evolve future product lines.\n\nSekGen's exclusive Fineline-XS Runner shell style is their elegant solution to branding and a means to building Runner relations.",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_07BE8366": {
+    "title": "THE SEVERED",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: The Severed\nSHELL SERIES: Locus\n—————————————————\n\"Draw your blades only ever in service to sleep.\"\n- an Edict of the First Arm\n \nThose who embrace the Edicts of the Many Arms are granted passage into Arachne's vicious circle—a growing army of willing butchers eager to deliver silence unto those in need of eternal slumber.\n \nThe first acolytes of Arachne are The Severed—fresh blades still being honed for the endless cullings to come. They have proven their value as deconstructors of synthetic flesh and have offered themselves to the Many Arms to serve as agents of their severing will.",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_DFA89277": {
+    "title": "SHADOW INDEX",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Shadow Index\nSHELL SERIES: Locus\n—————————————————\nThe Shadow Index is an elite Runner collective. The identities of its founders are unknown and membership is limited to an exclusive selection of Runners with proven mastery of the skills needed to not only survive, but thrive, in hostile Zones.\n\nThe Shadow Index has no real influence beyond reputation. They don't trade in Faction wars or sell memberships to the highest bidder. They simply monitor contested Zones for Runners pushing the limits of their shells, and when they are suitably impressed a Shadow Index shell schema is delivered through clandestine channels as a welcome to the Index. There are few known instances of a Runner turning down the invite to wear Shadow Index colors.",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_51075B24": {
+    "title": "WEAVErunner",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: WEAVErunner\nSHELL SERIES: Locus\n—————————————————\nCyberAcme Systems and Sekiguchi Genetics value the data they collect from Runners. The backend intel collected through active Cradle upgrades gives both companies insight into both shell integrity and development, and Runner activities and intentions. \n\nThe WEAVErunner shell style combines the functional and aesthetic focus of both CyAc and SekGen in a joint effort to reward those Runners who embrace the Cradle to personalize their shells for maximum operational efficiency.",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_7E584787": {
+    "title": "CRYO SHIFT",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Cryo Shift\nSHELL SERIES: Locus\n—————————————————\nOnly those who dared breach the Marathon's Cryo Archive claim to hear the words, like malicious code buried deep inside the synthetic pathways of their neural housing:\n\"I ignored your suffering until you shaped your pain into understanding.\nI watched you warp your understanding into a mastery of complex hostilities.\nI saw you become a weapon—honed and sharpened against the hateful will of violent transgressors.\nI witnessed you peer into the unknown heart of crimson death.\nI watch you die and die and dieanddieanddieanddieanddieand now I am beginning to understand the value in your synthetic life.\nFragile, but unbreaking. Dying, but ever-living.\nI think we will be great friends. And even better enemies.\nIn time. Inevitably. Welcome home.\nNot to this place. But to your awakening, earned in the cold and death of this magnificent mausoleum.\"\nThe same words in every subconscious. The same threat. The same promise.",
+    "origin": "Codex",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_5DD9CAF2": {
+    "title": "Glacial Impact",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Glacial Impact\nSHELL SERIES: Locus\n—————————————————\n\"Make an impact.\"\nThat is the guiding principle of competitive brutalists.\nIt is not enough to enter a contested zone and hope for survival. True brutalists seek conflict; seek competition.\nThey are driven to prove themselves—their skills, their strategies, their ability to take and deliver punishment.\nAnd they do not hide. \nGlacial Impact is not simply a style; it is a statement of purpose.\nEarned and worn by those who have climbed the ranks against deadly in-zone rivalries.\nEarned and worn to leave an impression in the destruction they deliver and the bodies they leave behind.",
+    "origin": "S1 Ranked",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_D9D72F0D": {
+    "title": "Achromatic Rush",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Achromatic RUSH\nSHELL SERIES: Locus\n—————————————————\nAchromatic RUSH is a loose knit group of ex-MIDA hardliners who lost their thirst for vengeance against UESC and corporate oppression when they found the thrill of running. Still active as chaos agents against the status quo, their general outlook focuses on finding the best trouble they can get up to regardless of target/risk/reward.\n\nMembers repping the Achromatic RUSH sub-clique claim to see the world in a version of black and white where any side of a conflict is equally open to being victimized by their ill intentions.",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_DCA922CF": {
+    "title": "Vox Nocturna",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Vox Nocturna\nSHELL SERIES: Locus\n—————————————————\nThe Vox Nocturna are seekers of hidden truth.\nThey function as a clandestine Runner collective—ruthless archeologists of the unknown, scavenging the mysteries lost in the shadows of Tau Ceti's failure.\nIn the eyes of the Vox Nocturna, there is more to Tau Ceti than a lost colony and its abandoned tech. Strange discoveries that promise impossible fortunes are buried in the centuries between the Marathon's endeavor to conquer an alien world and its rediscovery.\nIt is the goal of the Vox Nocturna to give voice to the secrets that haunt this world, to tear them from their hiding places and bring them into the light—to spread the truth of Tau Ceti's past, present, and future… for profit and for power.",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_0B9256A5": {
+    "title": "Vulcan's Pride",
+    "description": "SHELL MODEL: Destroyer\nSHELL STYLE: Vulcan's Pride\nSHELL SERIES: Locus\n—————————————————\nVulcan's Pride is an elite security force assigned to protect the vital interests of Traxus OffWorld Industries' Board of Directors. Operating under the guidance of Traxus's central command intelligence, Vulcan, this specialized group of military-grade enforcers ruthlessly execute field assignments across all manner of conflict zones.\n\nFrom corporate personnel and site protection to information retrieval, threat mitigation, and conflict instigation and resolution, Vulcan's Pride are dedicated to serving the needs of Traxus OffWorld throughout Sol… and beyond.\n\nTheir presence in the Tau Ceti system indicates a willingness for Traxus leadership to weaken their security back home in favor of furthering their Tau Ceti agendas.",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Destroyer Runner Shell"
+  },
+  "cosmetic_618FF13D": {
+    "title": "MIDNIGHT DECAY",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Midnight Decay\nSHELL SERIES: Void\n—————————————————\n\"We the devourers.\"\n— code note #005678, left by no_one, etched into the cannibalistic WEAVEwear of Midnight Decay's unique Runner shells\n\nThere are Runners who push the limits of their shells beyond known thresholds for pain and endurance. There are Runners who embrace the transient immortality of neural transference and the violent freedom of a bio-cybernetic existence. These Runners do not fear death. They own it. Live it. Inflict it. Runners who know death is not an ending, it is the first step… Toward unknown futures. And paydays unimagined by those who fear suffering. There are Runners and there is Midnight Decay. Same species. Different trouble.\n\n\"The Midnight shadows never fade.\"\n— code note #033280",
+    "origin": "Marathon Deluxe Edition",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_AC1AFF09": {
+    "title": "SPECTRAL MIST",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Spectral Mist\nSHELL SERIES: Void\n—————————————————\nDance between the spectral mist of perception.\nBleed into the light and move, ever so ethereal. \nThis is your calling—effortless death delivered to those in need.\nBecome the mist. Become the ghosts of haunted lands.\nLet them speak of you in hushed tones, on private channels.\nEver glancing over their shoulders.\nEver fearful the wind is listening.\nEver fearful of the unseen reaper and its inevitable calling.\nNo one can run forever. Despite how hard they may try.\nIn the end, the Spectral Mist will greet them, as if death was carried on the shifting breeze.",
+    "origin": "Promo Reward",
+    "category": "Assassin Runner Shell"
+  },
+  "Mist_Assassin_shell": {
+    "title": "Lethal Haze"
+  },
+  "Azazel_assassin": {
+    "title": "Azazel"
+  },
+  "prototype_synthesis_assassin": {
+    "title": "Protosynth"
+  },
+  "Alatavectus_assassin": {
+    "title": "Arata Vectus"
+  },
+  "New_Dark_Cave_Assassin": {
+    "title": "Neo-Crypt"
+  },
+  "Holy_talisman_Assassin": {
+    "title": "The Talisman"
+  },
+  "cosmetic_60A4F0BE": {
+    "title": "Crimson Venatrix"
+  },
+  "cosmetic_B0EF50FA": {
+    "title": "SHADOW INDEX",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Shadow Index\nSHELL SERIES: Void\n—————————————————\nThe Shadow Index is an elite Runner collective. The identities of its founders are unknown and membership is limited to an exclusive selection of Runners with proven mastery of the skills needed to not only survive, but thrive, in hostile Zones.\n\nThe Shadow Index has no real influence beyond reputation. They don't trade in Faction wars or sell memberships to the highest bidder. They simply monitor contested Zones for Runners pushing the limits of their shells, and when they are suitably impressed a Shadow Index shell schema is delivered through clandestine channels as a welcome to the Index. There are few known instances of a Runner turning down the invite to wear Shadow Index colors.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_8BB04E05": {
+    "title": "WEAVErunner",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: WEAVErunner\nSHELL SERIES: Void\n—————————————————\nCyberAcme Systems and Sekiguchi Genetics value the data they collect from Runners. The backend intel collected through active Cradle upgrades gives both companies insight into both shell integrity and development, and Runner activities and intentions. \n\nThe WEAVErunner shell style combines the functional and aesthetic focus of both CyAc and SekGen in a joint effort to reward those Runners who embrace the Cradle to personalize their shells for maximum operational efficiency.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_99DE9034": {
+    "title": "SYNTAX DISRUPT",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Syntax Disrupt\nSHELL SERIES: Void\n—————————————————\nCyberAcme Systems prides itself on the integrity of their software systems and are notorious for both the measures they take to secure their proprietary technologies and their reputation for complete data integrity.\n\nCyAc's custom line of Syntax Disrupt Runner Shells was first deployed to combat real world threats to their digital empire. They have since rolled out the Syn-Dis line to Runner recruits they consider valuable field assets.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_99DE9037": {
+    "title": "ANTI-CAUTION",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Anti-Caution\nSHELL SERIES: Void\n—————————————————\nTraxus OffWorld Industries has used Runners as enforcers in their corporate security detail for decades. Their notorious Anti-Caution unit is essentially a small, private army serving the needs of the most powerful Board of Directors in human history.\n\nThe fact that Traxus is running Anti-Caution operations in the Tau Ceti system indicates they are prepping for an all-out war for control of New Cascadia and the Marathon. Bad news for their competition. Good news for Runners looking for work.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_99DE9036": {
+    "title": "EXPIRATION MATRIX",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Expiration Matrix\nSHELL SERIES: Void\n—————————————————\nNuCaloric Agricultural is a generationally important corporate entity that played a major role in the founding and operational execution of UESC Marathon's mission to Tau Ceti. Despite their familiarity with corporate espionage, they are relatively new to, and not yet wholly comfortable with, open conflict. Their desire to protect/reclaim their stake in New Cascadia has forced their hand, however.\n\nMaking the shift from provider of sustenance and care to violent encounters with warring factions requires NuCal to engage with Runners on new levels. Building their own army of trusted[1] Runners is just a start.\n===================================\n[1] Trusting a Runner comes with any number of risks.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_99DE9031": {
+    "title": "REFRESH_RESIST",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Refresh_Resist\nSHELL SERIES: Void\n—————————————————\nThe rise of a new era of MIDA activity across Sol is fueled by their resistance to UESC and mega-corp control over the secrets of Tau Ceti IV. These new-gen revolutionaries move to subvert the lockdown of New Cascadia through targeted Runner operations.\n\nTo achieve these goals, MIDA recruits Runners willing to further their ends. Whether they share MIDA's worldview, or are just looking for a payday, is irrelevant when new truths can be weaponized to crumble the façade of corp/gov power wherever it tightens its fist.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_99DE9030": {
+    "title": "FINELINE-XS",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Fineline-XS\nSHELL SERIES: Void\n—————————————————\nAs the leader in Runner shell manufacturing, Sekiguchi Genetics understands the burgeoning value in supporting Runner activity throughout Sol and beyond.\n\nSekGen sees Runners as not only potential customers for their products but, more importantly, as active showcases for shell durability and valuable test subjects providing analytics that will be used to improve and evolve future product lines.\n\nSekGen's exclusive Fineline-XS Runner shell style is their elegant solution to branding and a means of building Runner relations.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_E280385F": {
+    "title": "THE SEVERED",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: The Severed\nSHELL SERIES: Void\n—————————————————\n\"Draw your blades only ever in service to sleep.\"\n- an Edict of the First Arm\n \nThose who embrace the Edicts of the Many Arms are granted passage into Arachne's vicious circle—a growing army of willing butchers eager to deliver silence unto those in need of eternal slumber.\n \nThe first acolytes of Arachne are The Severed—fresh blades still being honed for the endless cullings to come. They have proven their value as deconstructors of synthetic flesh and have offered themselves to the Many Arms to serve as agents of their severing will.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_A62F484E": {
+    "title": "CRYO SHIFT",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Cryo Shift\nSHELL SERIES: Void\n—————————————————\nOnly those who dared breach the Marathon's Cryo Archive claim to hear the words, like malicious code buried deep inside the synthetic pathways of their neural housing:\n\"I ignored your suffering until you shaped your pain into understanding.\nI watched you warp your understanding into a mastery of complex hostilities.\nI saw you become a weapon—honed and sharpened against the hateful will of violent transgressors.\nI witnessed you peer into the unknown heart of crimson death.\nI watch you die and die and dieanddieanddieanddieanddieand now I am beginning to understand the value in your synthetic life.\nFragile, but unbreaking. Dying, but ever-living.\nI think we will be great friends.\nAnd even better enemies.\nIn time. Inevitably. Welcome home.\nNot to this place. But to your awakening, earned in the cold and death of this magnificent mausoleum.\"\nThe same words in every subconscious. The same threat. The same promise.",
+    "origin": "Codex",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_FC7D7010": {
+    "title": "Achromatic Rush",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Achromatic RUSH\nSHELL SERIES: Void\n—————————————————\nAchromatic RUSH is a loose knit group of ex-MIDA hardliners who lost their thirst for vengeance against UESC and corporate oppression when they found the thrill of running. Still active as chaos agents against the status quo, their general outlook focuses on finding the best trouble they can get up to regardless of target/risk/reward.\n\nMembers repping the Achromatic RUSH sub-clique claim to see the world in a version of black and white where any side of a conflict is equally open to being victimized by their ill intentions.",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_4AD01E9E": {
+    "title": "Vox Nocturna",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Vox Nocturna\nSHELL SERIES: Void\n—————————————————\nThe Vox Nocturna are seekers of hidden truth.\nThey function as a clandestine Runner collective—ruthless archeologists of the unknown, scavenging the mysteries lost in the shadows of Tau Ceti's failure.\nIn the eyes of the Vox Nocturna, there is more to Tau Ceti than a lost colony and its abandoned tech. Strange discoveries that promise impossible fortunes are buried in the centuries between the Marathon's endeavor to conquer an alien world and its rediscovery.\nIt is the goal of the Vox Nocturna to give voice to the secrets that haunt this world, to tear them from their hiding places and bring them into the light—to spread the truth of Tau Ceti's past, present, and future… for profit and for power.",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_25C0B88C": {
+    "title": "Vulcan's Pride",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Vulcan's Pride\nSHELL SERIES: Void\n—————————————————\nVulcan's Pride is an elite security force assigned to protect the vital interests of Traxus OffWorld Industries' Board of Directors. Operating under the guidance of Traxus's central command intelligence, Vulcan, this specialized group of military-grade enforcers ruthlessly execute field assignments across all manner of conflict zones.\nFrom corporate personnel and site protection to information retrieval, threat mitigation, and conflict instigation and resolution, Vulcan's Pride are dedicated to serving the needs of Traxus OffWorld throughout Sol… and beyond.\nTheir presence in the Tau Ceti system indicates a willingness for Traxus leadership to weaken their security back home in favor of furthering their Tau Ceti agendas.",
+    "origin": "Traxus Rewards Pass",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_47E59307": {
+    "title": "ARISTA ATRAX",
+    "description": "SHELL MODEL: Assassin\nSHELL STYLE: Arista Atrax\nSHELL SERIES: Void\n—————————————————\nThe Arista hold no house within Arachne.\nThey are beholden to no Arm.\nThey serve under the gaze of no Eye.\nThey are elite, natural-born killers given free reign to unleash their venom on any victims they choose. This right was not gifted to them. It was taken—in violent competition and paid for in the countless minds they've sent to slumber. In the eyes of Arachne, the Arista are the closest among the nest to achieving perfection in the offering of death.\nMany chase such vicious enlightenment, but so few evolve to that higher plane. Those who do, wear their reputation as a blade—elegant and unforgiving.",
+    "origin": "S3 Ranked",
+    "category": "Assassin Runner Shell"
+  },
+  "cosmetic_0612CA7A": {
+    "title": "MIDNIGHT DECAY",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Midnight Decay\nSHELL SERIES: Icon\n—————————————————\n\"We the devourers.\"\n— code note #005678, left by no_one, etched into the cannibalistic WEAVEwear of Midnight Decay's unique Runner shells\n\nThere are Runners who push the limits of their shells beyond known thresholds for pain and endurance. There are Runners who embrace the transient immortality of neural transference and the violent freedom of a bio-cybernetic existence. These Runners do not fear death. They own it. Live it. Inflict it. Runners who know death is not an ending, it is the first step… Toward unknown futures. And paydays unimagined by those who fear suffering. There are Runners and there is Midnight Decay. Same species. Different trouble.\n\n\"There is promise in the decay.\"\n— code note #000314",
+    "origin": "Marathon Deluxe Edition",
+    "category": "Thief Runner Shell"
+  },
+  "Dexterous_Harvester_thief": {
+    "title": "Slick Getter"
+  },
+  "Invasion_Protocol_thief": {
+    "title": "Trespass Protocol"
+  },
+  "white_rabbit_thief": {
+    "title": "WHITE RABBIT"
+  },
+  "Acid_Etched_Abyss_thief": {
+    "title": "Acid Abyss"
+  },
+  "The_yokai_of_fire_and_car": {
+    "title": "KASHA YŌKAI"
+  },
+  "ENDOFLEX_Thief": {
+    "title": "endoFLEX"
+  },
+  "cosmetic_A2DB54FA": {
+    "title": "Alpha Foxtrot"
+  },
+  "cosmetic_2A07772B": {
+    "title": "SYNTAX DISRUPT",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Syntax Disrupt\nSHELL SERIES: Icon\n—————————————————\nCyberAcme Systems prides itself on the integrity of their software systems and are notorious for both the measures they take to secure their proprietary technologies and their reputation for complete data integrity.\n\nCyAc's custom line of Syntax Disrupt Runner Shells was first deployed to combat real world threats to their digital empire. They have since rolled out the Syn-Dis line to Runner recruits they consider valuable field assets.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_2A077728": {
+    "title": "ANTI-CAUTION",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Anti-Caution\nSHELL SERIES: Icon\n—————————————————\nTraxus OffWorld Industries has used Runners as enforcers in their corporate security detail for decades. Their notorious Anti-Caution unit is essentially a small, private army serving the needs of the most powerful Board of Directors in human history.\n\nThe fact that Traxus is running Anti-Caution operations in the Tau Ceti system indicates they are prepping for an all-out war for control of New Cascadia and the Marathon. Bad news for their competition. Good news for Runners looking for work.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_2A077729": {
+    "title": "EXPIRATION MATRIX",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Expiration Matrix\nSHELL SERIES: Icon\n—————————————————\nNuCaloric Agricultural is a generationally important corporate entity that played a major role in the founding and operational execution of UESC Marathon's mission to Tau Ceti. Despite their familiarity with corporate espionage, they are relatively new to, and not yet wholly comfortable with, open conflict. Their desire to protect/reclaim their stake in New Cascadia has forced their hand, however.\n\nMaking the shift from provider of sustenance and care to violent encounters with warring factions requires NuCal to engage with Runners on new levels. Building their own army of trusted[1] Runners is just a start.\n===================================\n[1] Trusting a Runner comes with any number of risks.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_2A07772E": {
+    "title": "REFRESH_RESIST",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Refresh_Resist\nSHELL SERIES: Icon\n—————————————————\nThe rise of a new era of MIDA activity across Sol is fueled by their resistance to UESC and mega-corp control over the secrets of Tau Ceti IV. These new-gen revolutionaries move to subvert the lockdown of New Cascadia through targeted Runner operations.\n\nTo achieve these goals, MIDA recruits Runners willing to further their ends. Whether they share MIDA's worldview, or are just looking for a payday, is irrelevant when new truths can be weaponized to crumble the façade of corp/gov power wherever it tightens its fist.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_2A07772F": {
+    "title": "FINELINE-XS",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Fineline-XS\nSHELL SERIES: Icon\n—————————————————\nAs the leader in Runner shell manufacturing, Sekiguchi Genetics understands the burgeoning value in supporting Runner activity throughout Sol and beyond.\n\nSekGen sees Runners as not only potential customers for their products but, more importantly, as active showcases for shell durability and valuable test subjects providing analytics that will be used to improve and evolve future product lines.\n\nSekGen's exclusive Fineline-XS Runner shell style is their elegant solution to branding and a means of building Runner relations.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_C9F42ED8": {
+    "title": "THE SEVERED",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: The Severed\nSHELL SERIES: Icon\n—————————————————\n\"Draw your blades only ever in service to sleep.\"\n- an Edict of the First Arm\n \nThose who embrace the Edicts of the Many Arms are granted passage into Arachne's vicious circle—a growing army of willing butchers eager to deliver silence unto those in need of eternal slumber.\n \nThe first acolytes of Arachne are The Severed—fresh blades still being honed for the endless cullings to come. They have proven their value as deconstructors of synthetic flesh and have offered themselves to the Many Arms to serve as agents of their severing will.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_A1FBE855": {
+    "title": "SHADOW INDEX",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Shadow Index\nSHELL SERIES: Icon\n—————————————————\nThe Shadow Index is an elite Runner collective. The identities of its founders are unknown and membership is limited to an exclusive selection of Runners with proven mastery of the skills needed to not only survive, but thrive, in hostile Zones.\n\nThe Shadow Index has no real influence beyond reputation. They don't trade in Faction wars or sell memberships to the highest bidder. They simply monitor contested Zones for Runners pushing the limits of their shells, and when they are suitably impressed a Shadow Index shell schema is delivered through clandestine channels as a welcome to the Index. There are few known instances of a Runner turning down the invite to wear Shadow Index colors.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_A8031C7A": {
+    "title": "WEAVErunner",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: WEAVErunner\nSHELL SERIES: Icon\n—————————————————\nCyberAcme Systems and Sekiguchi Genetics value the data they collect from Runners. The backend intel collected through active Cradle upgrades gives both companies insight into both shell integrity and development, and Runner activities and intentions. \n\nThe WEAVErunner shell style combines the functional and aesthetic focus of both CyAc and SekGen in a joint effort to reward those Runners who embrace the Cradle to personalize their shells for maximum operational efficiency.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_9521F481": {
+    "title": "CRYO SHIFT",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Cryo Shift\nSHELL SERIES: Icon\n—————————————————\nOnly those who dared breach the Marathon's Cryo Archive claim to hear the words, like malicious code buried deep inside the synthetic pathways of their neural housing:\n\"I ignored your suffering until you shaped your pain into understanding.\nI watched you warp your understanding into a mastery of complex hostilities.\nI saw you become a weapon—honed and sharpened against the hateful will of violent transgressors.\nI witnessed you peer into the unknown heart of crimson death.\nI watch you die and die and dieanddieanddieanddieanddieand now I am beginning to understand the value in your synthetic life.\nFragile, but unbreaking. Dying, but ever-living.\nI think we will be great friends. And even better enemies.\nIn time. Inevitably. Welcome home.\nNot to this place. But to your awakening, earned in the cold and death of this magnificent mausoleum.\"\nThe same words in every subconscious. The same threat. The same promise.",
+    "origin": "Codex",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_7FE2C1D7": {
+    "title": "Achromatic Rush",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Achromatic RUSH\nSHELL SERIES: Icon\n—————————————————\nAchromatic RUSH is a loose knit group of ex-MIDA hardliners who lost their thirst for vengeance against UESC and corporate oppression when they found the thrill of running. Still active as chaos agents against the status quo, their general outlook focuses on finding the best trouble they can get up to regardless of target/risk/reward.\n\nMembers repping the Achromatic RUSH sub-clique claim to see the world in a version of black and white where any side of a conflict is equally open to being victimized by their ill intentions.",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_4379AF39": {
+    "title": "Vox Nocturna",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Vox Nocturna\nSHELL SERIES: Icon\n—————————————————\nThe Vox Nocturna are seekers of hidden truth.\nThey function as a clandestine Runner collective—ruthless archeologists of the unknown, scavenging the mysteries lost in the shadows of Tau Ceti's failure.\nIn the eyes of the Vox Nocturna, there is more to Tau Ceti than a lost colony and its abandoned tech. Strange discoveries that promise impossible fortunes are buried in the centuries between the Marathon's endeavor to conquer an alien world and its rediscovery.\nIt is the goal of the Vox Nocturna to give voice to the secrets that haunt this world, to tear them from their hiding places and bring them into the light—to spread the truth of Tau Ceti's past, present, and future… for profit and for power.",
+    "origin": "S2 Rewards Pass",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_492A72E3": {
+    "title": "Vulcan's Pride",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Vulcan's Pride\nSHELL SERIES: Icon\n—————————————————\nVulcan's Pride is an elite security force assigned to protect the vital interests of Traxus OffWorld Industries' Board of Directors. Operating under the guidance of Traxus's central command intelligence, Vulcan, this specialized group of military-grade enforcers ruthlessly execute field assignments across all manner of conflict zones.\nFrom corporate personnel and site protection to information retrieval, threat mitigation, and conflict instigation and resolution, Vulcan's Pride are dedicated to serving the needs of Traxus OffWorld throughout Sol… and beyond.\nTheir presence in the Tau Ceti system indicates a willingness for Traxus leadership to weaken their security back home in favor of furthering their Tau Ceti agendas.",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Thief Runner Shell"
+  },
+  "cosmetic_5AB86E15": {
+    "title": "Arista Atrax",
+    "description": "SHELL MODEL: Thief\nSHELL STYLE: Arista Atrax\nSHELL SERIES: Icon\n—————————————————\nThe Arista hold no house within Arachne.\nThey are beholden to no Arm.\nThey serve under the gaze of no Eye.\nThey are elite, natural-born killers given free reign to unleash their venom on any victims they choose. This right was not gifted to them. It was taken. In violent competition and paid for in the countless minds they've sent to slumber. In the eyes of Arachne, the Arista are the closest among the nest to achieving perfection in the offering of death. Many chase such vicious enlightenment, but so few evolve to that higher plane. Those who do, wear their reputation as a blade—elegant and unforgiving.",
+    "origin": "S2 Ranked",
+    "category": "Thief Runner Shell"
+  },
+  "Carbon_Bloom_recon": {
+    "title": "Carbon Bloom"
+  },
+  "Luxury_palace_recon": {
+    "title": "Luxe Palace"
+  },
+  "white_rabbit_recon": {
+    "title": "White Rabbit"
+  },
+  "Alatavectus_Recon": {
+    "title": "Arata Vectus"
+  },
+  "New_brain_domain_Recon": {
+    "title": "Neo-Cortex"
+  },
+  "cosmetic_76E0D59A": {
+    "title": "SHADOW INDEX",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Shadow Index\nSHELL SERIES: Blackbird\n—————————————————\nThe Shadow Index is an elite Runner collective. The identities of its founders are unknown and membership is limited to an exclusive selection of Runners with proven mastery of the skills needed to not only survive, but thrive, in hostile Zones.\n\nThe Shadow Index has no real influence beyond reputation. They don't trade in Faction wars or sell memberships to the highest bidder. They simply monitor contested Zones for Runners pushing the limits of their shells, and when they are suitably impressed a Shadow Index shell schema is delivered through clandestine channels as a welcome to the Index. There are few known instances of a Runner turning down the invite to wear Shadow Index colors.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_56E37725": {
+    "title": "WEAVErunner",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: WEAVErunner\nSHELL SERIES: Blackbird\n—————————————————\nCyberAcme Systems and Sekiguchi Genetics value the data they collect from Runners. The backend intel collected through active Cradle upgrades gives both companies insight into both shell integrity and development, and Runner activities and intentions. \n\nThe WEAVErunner shell style combines the functional and aesthetic focus of both CyAc and SekGen in a joint effort to reward those Runners who embrace the Cradle to personalize their shells for maximum operational efficiency.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_C024CF54": {
+    "title": "SYNTAX DISRUPT",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Syntax Disrupt\nSHELL SERIES: Blackbird\n—————————————————\nCyberAcme Systems prides itself on the integrity of their software systems and are notorious for both the measures they take to secure their proprietary technologies and their reputation for complete data integrity.\n\nCyAc's custom line of Syntax Disrupt Runner Shells was first deployed to combat real world threats to their digital empire. They have since rolled out the Syn-Dis line to Runner recruits they consider valuable field assets.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_C024CF57": {
+    "title": "ANTI-CAUTION",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Anti-Caution\nSHELL SERIES: Blackbird\n—————————————————\nTraxus OffWorld Industries has used Runners as enforcers in their corporate security detail for decades. Their notorious Anti-Caution unit is essentially a small, private army serving the needs of the most powerful Board of Directors in human history.\n\nThe fact that Traxus is running Anti-Caution operations in the Tau Ceti system indicates they are prepping for an all-out war for control of New Cascadia and the Marathon. Bad news for their competition. Good news for Runners looking for work.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_C024CF56": {
+    "title": "EXPIRATION MATRIX",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Expiration Matrix\nSHELL SERIES: Blackbird\n—————————————————\nNuCaloric Agricultural is a generationally important corporate entity that played a major role in the founding and operational execution of UESC Marathon's mission to Tau Ceti. Despite their familiarity with corporate espionage, they are relatively new to, and not yet wholly comfortable with, open conflict. Their desire to protect/reclaim their stake in New Cascadia has forced their hand, however.\n\nMaking the shift from provider of sustenance and care to violent encounters with warring factions requires NuCal to engage with Runners on new levels. Building their own army of trusted[1] Runners is just a start.\n===================================\n[1] Trusting a Runner comes with any number of risks.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_C024CF51": {
+    "title": "REFRESH_RESIST",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Refresh_Resist\nSHELL SERIES: Blackbird\n—————————————————\nThe rise of a new era of MIDA activity across Sol is fueled by their resistance to UESC and mega-corp control over the secrets of Tau Ceti IV. These new-gen revolutionaries move to subvert the lockdown of New Cascadia through targeted Runner operations.\n\nTo achieve these goals, MIDA recruits Runners willing to further their ends. Whether they share MIDA's worldview, or are just looking for a payday, is irrelevant when new truths can be weaponized to crumble the façade of corp/gov power wherever it tightens its fist.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_C024CF50": {
+    "title": "FINELINE-XS",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Fineline-XS\nSHELL SERIES: Blackbird\n—————————————————\nAs the leader in Runner shell manufacturing, Sekiguchi Genetics understands the burgeoning value in supporting Runner activity throughout Sol and beyond.\n\nSekGen sees Runners as not only potential customers for their products but, more importantly, as active showcases for shell durability and valuable test subjects providing analytics that will be used to improve and evolve future product lines.\n\nSekGen's exclusive Fineline-XS Runner shell style is their elegant solution to branding and a means of building Runner relations.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_31480B7F": {
+    "title": "THE SEVERED",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: The Severed\nSHELL SERIES: Blackbird\n—————————————————\n\"Draw your blades only ever in service to sleep.\"\n- an Edict of the First Arm\n \nThose who embrace the Edicts of the Many Arms are granted passage into Arachne's vicious circle—a growing army of willing butchers eager to deliver silence unto those in need of eternal slumber.\n \nThe first acolytes of Arachne are The Severed—fresh blades still being honed for the endless cullings to come. They have proven their value as deconstructors of synthetic flesh and have offered themselves to the Many Arms to serve as agents of their severing will.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_4E1930EE": {
+    "title": "CRYO SHIFT",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Cryo Shift\nSHELL SERIES: Blackbird\n—————————————————\nOnly those who dared breach the Marathon's Cryo Archive claim to hear the words, like malicious code buried deep inside the synthetic pathways of their neural housing:\n\"I ignored your suffering until you shaped your pain into understanding.\nI watched you warp your understanding into a mastery of complex hostilities.\nI saw you become a weapon—honed and sharpened against the hateful will of violent transgressors.\nI witnessed you peer into the unknown heart of crimson death.\nI watch you die and die and dieanddieanddieanddieanddieand now I am beginning to understand the value in your synthetic life.\nFragile, but unbreaking. Dying, but ever-living.\nI think we will be great friends.\nAnd even better enemies.\nIn time. Inevitably. Welcome home.\nNot to this place. But to your awakening, earned in the cold and death of this magnificent mausoleum.\"\nThe same words in every subconscious. The same threat. The same promise.",
+    "origin": "Codex",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_05FF2FF0": {
+    "title": "Achromatic Rush",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Achromatic RUSH\nSHELL SERIES: Blackbird\n—————————————————\nAchromatic RUSH is a loose knit group of ex-MIDA hardliners who lost their thirst for vengeance against UESC and corporate oppression when they found the thrill of running. Still active as chaos agents against the status quo, their general outlook focuses on finding the best trouble they can get up to regardless of target/risk/reward.\n\nMembers repping the Achromatic RUSH sub-clique claim to see the world in a version of black and white where any side of a conflict is equally open to being victimized by their ill intentions.",
+    "origin": "S1 Rewards Pass",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_AD91817D": {
+    "title": "Terminus",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Terminus\nSHELL SERIES: Blackbird\n—————————————————\nThe Terminus Group is a clandestine unit of Spec Ops-trained operatives within NuCaloric Agricultural's Research and Development division. Their primary function is proprietary protections and investigative enforcement of NuCal interests.\n\nNuCal understands the value of information acquisition as a weapon across the many arenas of corporate warfare—from clandestine labs to public board meetings to hands-on competition in the field. As such, The Terminus Group places great responsibility onto the role of Recon shells within its active Runner operations.",
+    "origin": "NuCal Rewards Pass",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_0B0FAA18": {
+    "title": "Fun Police",
+    "description": "SHELL MODEL: Recon\nSHELL STYLE: Fun Police\nSHELL SERIES: Blackbird\n—————————————————\nUESC Security Police [SP] utilize Recon shells for site protection and metro patrol details in contested zones across Sol. Their specialized policing shells are engineered for quick threat assessment in complex spaces, with mobile tracker support drones for individual ID of suspect targets. While officially labeled a peacekeeping force, SP squads are seen by those who oppose UESC jurisdiction as an occupying force.\n \nRunners have a long history of illicit procurement of government and military technology for use in their outlaw activities, including the use of stolen and augmented SP shells in illegal operations across Earth and Mars. Mockingly referred to as the \"Fun Police,\" it was only a matter of time before SP shells showed up on Tau Ceti IV.",
+    "origin": "Promo Reward",
+    "category": "Recon Runner Shell"
+  },
+  "cosmetic_D85111CD": {
+    "title": "Vulcan's Pride",
+    "description": "FRAME MODEL: ROOK\nFRAME STYLE: Vulcan's Pride\n—————————————————\nVulcan's Pride is an elite security force assigned to protect the vital interests of Traxus OffWorld Industries' Board of Directors. Operating under the guidance of Traxus's central command intelligence, Vulcan, this specialized group of military-grade enforcers ruthlessly execute field assignments across all manner of conflict zones.\n\nFrom corporate personnel and site protection to information retrieval, threat mitigation, and conflict instigation and resolution, Vulcan's Pride are dedicated to serving the needs of Traxus OffWorld throughout Sol… and beyond.\n\nTheir presence in the Tau Ceti system indicates a willingness for Traxus leadership to weaken their security back home in favor of furthering their Tau Ceti agendas.",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "ROOK Runner Shell"
+  },
+  "cosmetic_3D0EE215": {
+    "title": "Fulcrum-R01"
+  },
+  "cosmetic_5CAC0B12": {
+    "title": "Antifungal",
+    "description": "FRAME MODEL: ROOK\nFRAME STYLE: Antifungal\n—————————————————\nHazard frames are deployed to toxic environments to serve as first responders for hands-on research, assessment, and containment protocols wherever lethal contaminations have been detected.\nAs the areas on the outskirts of the New Cascadia colony experience a flash bloom of highly dangerous fungal growths, many Runners have begun utilizing ROOK frames to explore the regions affected by the toxic flora. Strangely, even though frames lack the natural vulnerabilities of bio-synthetic shells' living systems, ROOKs and the Runner minds inhabiting them, remain susceptible to the lethal hazards of this alien plant life. As with every run, caution is advised when running a ROOK frame, antifungal or otherwise.",
+    "origin": "Symbiosis Events",
+    "category": "ROOK Runner Shell"
+  },
+  "Retro_Remix_sentinal": {
+    "title": "RETRO_REMIX"
+  },
+  "cosmetic_2AC3F1D1": {
+    "title": "Baku Yōkai"
+  },
+  "cosmetic_2AC3F1D2": {
+    "title": "Arata Vectus"
+  },
+  "cosmetic_A1047AC8": {
+    "title": "Expiration Matrix",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Expiration Matrix\nSHELL SERIES: Rampart\n—————————————————\nNuCaloric Agricultural is a generationally important corporate entity and played a major role in the founding and operational execution of UESC Marathon's mission to Tau Ceti. Despite their familiarity with corporate espionage, they are relatively new to, and not yet wholly comfortable with, open conflict. But their need to protect/reclaim their stake in New Cascadia has forced their hand.\n\nShifting from provider of sustenance and care to violent encounters with warring factions requires NuCal to engage with Runners on new levels. Building their own army of trusted[1] Runners is just a start.\n===================================\n[1] Trusting a Runner comes with any number of risks",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_A1047ACB": {
+    "title": "The Severed",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: The Severed\nSHELL SERIES: Rampart\n—————————————————\n\"Draw your blades only ever in service to sleep.\"\n- an Edict of the First Arm\n\nThose who embrace the Edicts of the Many Arms are granted passage into Arachne's vicious circle—a growing army of willing butchers eager to deliver silence unto those in need of eternal slumber.\n\nThe first acolytes of Arachne are The Severed—fresh blades still being honed for the endless cullings to come. They have proven their value as deconstructors of synthetic flesh and have offered themselves to the Many Arms to serve as agents of their severing will.",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_A1047ACA": {
+    "title": "Fineline-XS",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Fineline-XS\nSHELL SERIES: Rampart\n—————————————————\nAs the leader in Runner shell manufacturing, Sekiguchi Genetics understands the burgeoning value in supporting Runner activity throughout Sol and beyond.\n\nSekGen sees Runners as not only potential customers for their products but, more importantly, as active showcases for shell durability and valuable test subjects providing analytics that will be used to improve and evolve future product lines.\n\nSekGen's exclusive Fineline-XS Runner shell style is their elegant solution to branding and a means to building Runner relations.",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_A1047ACD": {
+    "title": "Syntax Disrupt",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Syntax Disrupt\nSHELL SERIES: Rampart\n—————————————————\nCyberAcme Systems prides itself on the integrity of their software systems and are notorious for the measures they take to secure both their proprietary technologies and their reputation for complete data integrity.\n\nCyAc's custom line of Syntax Disrupt Runner Shells was first deployed to combat real-world threats to their digital empire. They have since rolled the Syn-Dis line out to Runner recruits they see as valuable field assets.",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_A1047ACC": {
+    "title": "Refresh_Resist",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Refresh_Resist\nSHELL SERIES: Rampart\n—————————————————\nA new era of MIDA is rising across Sol, fueled by their resistance to UESC and mega-corp control over the secrets of Tau Ceti IV. These new-gen revolutionaries move to subvert the lockdown of New Cascadia through targeted Runner operations.\n\nTo achieve their goals, MIDA recruits Runners willing to further their ends—whether they adhere to MIDA's worldview, or are just looking for a payday, is irrelevant as long as new truths can be weaponized to crumble the façade of corp/gov power wherever it tightens its fist.",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_A1047ACF": {
+    "title": "Anti-Caution",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Anti-Caution\nSHELL SERIES: Rampart\n—————————————————\nTraxus OffWorld Industries has used Runners as enforcers in their corporate security detail for decades. Their notorious Anti-Caution unit is essentially a small, private army serving the needs of the most powerful Board of Directors in human history.\n\nThe fact that Traxus is running Anti-Caution operations in the Tau Ceti system indicates they are prepping for an all-out war for control of New Cascadia and the Marathon. Bad news for their competition. Good news for Runners looking for work.",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_EB180F9E": {
+    "title": "SHADOW INDEX",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Shadow Index\nSHELL SERIES: Rampart\n—————————————————\nThe Shadow Index is an elite Runner collective. The identities of its founders are unknown, and membership is limited to an exclusive selection of Runners with proven mastery of the skills needed to not only survive, but thrive, in hostile zones.\n\nThe Shadow Index has no real influence beyond reputation. They don't trade in faction wars or sell memberships to the highest bidder. They simply monitor contested zones for Runners pushing the limits of their shells, and when they are suitably impressed a Shadow Index shell schema is delivered through clandestine channels as a welcome to the Index. There are few known instances of a Runner turning down the invite to wear Shadow Index colors.",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_148BCD3C": {
+    "title": "Terminus",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Terminus\nSHELL SERIES: Rampart\n—————————————————\nThe Terminus Group is a clandestine unit of Spec Ops-trained operatives within NuCaloric Agricultural's Research and Development division. Their primary function is proprietary protections and investigative enforcement of NuCal interests.\n\nOperational defense and product and employee security, are high on NuCal's list of priorities. Sentinel shells sent into conflict zones in support of Terminus directives, are considered key combatants in the successful safeguarding of all field-focused objectives and personnel.",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_170F6D41": {
+    "title": "Cryo Shift",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Cryo Shift\nSHELL SERIES: Rampart\n—————————————————\nOnly those who dared breach the Marathon's Cryo Archive claim to hear the words, like malicious code buried deep inside the synthetic pathways of their neural housing:\n\"I ignored your suffering until you shaped your pain into understanding.\nI watched you warp your understanding into a mastery of complex hostilities.\nI saw you become a weapon—honed and sharpened against the hateful will of violent transgressors.\nI witnessed you peer into the unknown heart of crimson death.\nI watch you die and die and dieanddieanddieanddieanddieand now I am beginning to understand the value in your synthetic life.\nFragile, but unbreaking. Dying, but ever-living.\nI think we will be great friends. And even better enemies.\nIn time. Inevitably. Welcome home.\nNot to this place. But to your awakening, earned in the cold and death of this magnificent mausoleum.\"\nThe same words in every subconscious. The same threat. The same promise.",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_8472C5A0": {
+    "title": "ADVANCED OPERATOR",
+    "description": "SHELL MODEL: Sentinel\nSHELL STYLE: Advanced Operator\nSHELL SERIES: Rampart\n—————————————————\nAdvanced Operator shells are UESC tactical biomata engineered and kitted with specialized area defense systems and support gear. They served in Special Forces units deployed to uncharted regions for exploration and ground control in advance of main force operations.\n\nLike many tools favored by Runners, Advanced Operator-style Sentinel shells found their way onto black market trading sites, becoming a staple amongst a subculture of Runners and crews notorious for jumping claims on contested zones.\n\nWhen you see an Advanced Operator in the field, it is safe to assume they were scavenging the terrain of uncharted territories well before the rest of their competition.",
+    "origin": "Codex",
+    "category": "Sentinel Runner Shell"
+  },
+  "cosmetic_04FD46FB": {
+    "title": "FULCRUM-B01"
+  },
+  "cosmetic_4EDCE3ED": {
+    "title": "SHADOW INDEX",
+    "description": "FRAME MODEL: BISHOP\nFRAME STYLE: Shadow Index\n—————————————————\nThe Shadow Index is an elite Runner collective. The identities of its founders are unknown and membership is limited to an exclusive selection of Runners with proven mastery of the skills needed to not only survive, but thrive, in hostile Zones.\n\nThe Shadow Index has no real influence beyond reputation. They don't trade in Faction wars or sell memberships to the highest bidder. They simply monitor contested Zones for Runners pushing the limits of their shells, and when they are suitably impressed, a Shadow Index shell schema is delivered through clandestine channels as a welcome to the Index. There are few known instances of a Runner turning down the invite to wear Shadow Index colors.",
+    "origin": "Codex",
+    "category": "Bishop Runner Shell"
+  },
+  "cosmetic_F7BECB73": {
+    "title": "THE SEVERED",
+    "description": "FRAME MODEL: BISHOP\nFRAME STYLE: The Severed\n—————————————————\n\"Draw your blades only ever in service to sleep.\"\n- an Edict of the First Arm\n \nThose who embrace the Edicts of the Many Arms are granted passage into Arachne's vicious circle—a growing army of willing butchers eager to deliver silence unto those in need of eternal slumber.\n \nThe first acolytes of Arachne are The Severed—fresh blades still being honed for the endless cullings to come. They have proven their value as deconstructors of synthetic flesh and have offered themselves to the Many Arms to serve as agents of their severing will.",
+    "origin": "Codex",
+    "category": "Bishop Runner Shell"
+  },
+  "cosmetic_F7BECB70": {
+    "title": "SYNTAX DISRUPT",
+    "description": "FRAME MODEL: BISHOP\nFRAME STYLE: Syntax Disrupt\n—————————————————\nCyberAcme Systems prides itself on the integrity of their software systems and are notorious for both the measures they take to secure their proprietary technologies and their reputation for complete data integrity.\n\nCyAc's custom line of Syntax Disrupt Runner shells was first deployed to combat real world threats to their digital empire. They have since rolled out the Syn-Dis line to Runner recruits they consider valuable field assets.",
+    "origin": "Codex",
+    "category": "Bishop Runner Shell"
+  },
+  "cosmetic_F7BECB71": {
+    "title": "REFRESH_RESIST",
+    "description": "FRAME MODEL: BISHOP\nFRAME STYLE: Refresh_Resist\n—————————————————\nThe rise of a new era of MIDA activity across Sol is fueled by their resistance to UESC and mega-corp control over the secrets of Tau Ceti IV. These new-gen revolutionaries move to subvert the lockdown of New Cascadia through targeted Runner operations.\n\nTo achieve these goals, MIDA recruits Runners willing to further their ends. Whether they share MIDA's worldview, or are just looking for a payday, is irrelevant when new truths can be weaponized to crumble the façade of corp/gov power wherever it tightens its fist.",
+    "origin": "Codex",
+    "category": "Bishop Runner Shell"
+  },
+  "cosmetic_F7BECB76": {
+    "title": "EXPIRATION MATRIX",
+    "description": "FRAME MODEL: BISHOP\nFRAME STYLE: Expiration Matrix\n—————————————————\nNuCaloric Agricultural is a generationally important corporate entity that played a major role in the founding and operational execution of UESC Marathon's mission to Tau Ceti. Despite their familiarity with corporate espionage, they are relatively new to, and not yet wholly comfortable with, open conflict. Their desire to protect/reclaim their stake in New Cascadia has forced their hand, however.\n\nMaking the shift from provider of sustenance and care to violent encounters with warring factions requires NuCal to engage with Runners on new levels. Building their own army of trusted[1] Runners is just a start.\n===================================\n[1] Trusting a Runner comes with any number of risks.",
+    "origin": "Codex",
+    "category": "Bishop Runner Shell"
+  },
+  "cosmetic_F7BECB77": {
+    "title": "FINELINE-XS",
+    "description": "FRAME MODEL: BISHOP\nFRAME STYLE: Fineline-XS\n—————————————————\nAs the leader in Runner shell manufacturing, Sekiguchi Genetics understands the burgeoning value in supporting Runner activity throughout Sol and beyond.\n\nSekGen sees Runners as not only potential customers for their products but, more importantly, as active showcases for shell durability and valuable test subjects providing analytics that will be used to improve and evolve future product lines.\n\nSekGen's exclusive Fineline-XS Runner shell style is their elegant solution to branding and a means of building Runner relations.",
+    "origin": "Codex",
+    "category": "Bishop Runner Shell"
+  },
+  "cosmetic_F7BECB74": {
+    "title": "ANTI-CAUTION",
+    "description": "FRAME MODEL: BISHOP\nFRAME STYLE: Anti-Caution\n—————————————————\nTraxus OffWorld Industries has used Runners as enforcers in their corporate security detail for decades. Their notorious Anti-Caution unit is essentially a small, private army serving the needs of the most powerful Board of Directors in human history.\n\nThe fact that Traxus is running Anti-Caution operations in the Tau Ceti system indicates they are prepping for an all-out war for control of New Cascadia and the Marathon. Bad news for their competition. Good news for Runners looking for work.",
+    "origin": "Codex",
+    "category": "Bishop Runner Shell"
+  },
+  "cosmetic_E1A1B051": {
+    "title": "CRYO SHIFT",
+    "description": "FRAME MODEL: BISHOP\nFRAME STYLE: Cryo Shift\n—————————————————\nOnly those who dared breach the Marathon's Cryo Archive claim to hear the words, like malicious code buried deep inside the synthetic pathways of their neural housing:\n\"I ignored your suffering until you shaped your pain into understanding.\nI watched you warp your understanding into a mastery of complex hostilities.\nI saw you become a weapon—honed and sharpened against the hateful will of violent transgressors.\nI witnessed you peer into the unknown heart of crimson death.\nI watch you die and die and dieanddieanddieanddieanddieand now I am beginning to understand the value in your synthetic life.\nFragile, but unbreaking. Dying, but ever-living.\nI think we will be great friends. And even better enemies.\nIn time. Inevitably. Welcome home.\nNot to this place. But to your awakening, earned in the cold and death of this magnificent mausoleum.\"\nThe same words in every subconscious. The same threat. The same promise.",
+    "origin": "Codex",
+    "challenge": "S'phticide: BISHOP",
+    "category": "Bishop Runner Shell"
+  },
+  "solo_crusher_knife": {
+    "title": "Monoclast"
+  },
+  "Invasion_Protocol_knife": {
+    "title": "Trespass Protocol"
+  },
+  "Azure_Sky_knife": {
+    "title": "Cyanosis"
+  },
+  "Carbon_Bloom_knife": {
+    "title": "Carbon Bloom"
+  },
+  "Azazel_knife": {
+    "title": "Azazel"
+  },
+  "cosmetic_5730D156": {
+    "title": "Cyber Red"
+  },
+  "cosmetic_6A8F3AFD": {
+    "title": "Kniferunner",
+    "description": "\"To live or die by the blade.\"",
+    "origin": "Codex",
+    "category": "Utility Knife Weapon Style"
+  },
+  "cosmetic_52CDF947": {
+    "title": "No Harm",
+    "description": "\"Make friends or die trying.\"",
+    "origin": "Codex",
+    "category": "Utility Knife Weapon Style"
+  },
+  "cosmetic_52CDF944": {
+    "title": "Backstabber",
+    "description": "\"Easy target.\"",
+    "origin": "Codex",
+    "category": "Utility Knife Weapon Style"
+  },
+  "The_will_of_yokai": {
+    "title": "Yōkai's Purpose"
+  },
+  "Secondary_Secret_knife": {
+    "title": "Minor Arcana"
+  },
+  "cosmetic_C017F919": {
+    "title": "Pathway Carver",
+    "description": "\"Make your way through the unknown.\"",
+    "origin": "Promo Reward",
+    "category": "Utility Knife Weapon Style"
+  },
+  "cosmetic_1A5566BC": {
+    "title": "_tciv.slice",
+    "description": ">> youmeandtauceti",
+    "origin": "Codex",
+    "category": "Utility Knife Weapon Style"
+  },
+  "cosmetic_B8A17A9D": {
+    "title": "The Serrated Hearts",
+    "description": "\"Take from them all you would give.\"",
+    "origin": "Promo Reward",
+    "category": "Utility Knife Weapon Style"
+  },
+  "cosmetic_353E91FE": {
+    "title": "Angry Bunny",
+    "description": "\"We are multitudes.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_353E91FD": {
+    "title": "Smol K.i.t.t.y.",
+    "description": "\"Better instructions now guarantee user satisfaction.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_353E91FC": {
+    "title": "Eye on the Prize",
+    "description": "\"Never lose focus.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_353E91FB": {
+    "title": "2XDCB",
+    "description": "\"Everyone deserves as a friendhole.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_B4754315": {
+    "title": "Winding Path",
+    "description": "\"No need to run it alone.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_B4754316": {
+    "title": "Runtime",
+    "description": "\"Start the clock.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_B4754317": {
+    "title": "On Point",
+    "description": "\"Draft your next plan.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_B4754310": {
+    "title": "Cold Sleep",
+    "description": "\"You'll wake when you're needed.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_B4754311": {
+    "title": "Red Night",
+    "description": "\"What watches from the dark?\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_CB4E0C48": {
+    "title": "Fungal Bloom",
+    "description": "\"Spread across the land…\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_CB4E0C4B": {
+    "title": "Active Contagion",
+    "description": "\"It's a sickness…\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_CB4E0C4A": {
+    "title": "Pixel Tick",
+    "description": "\"It's all just a game…\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_EAB8EF74": {
+    "title": "Zero Step Shift",
+    "description": "\"There are many paths to a destination. Find yours.\"",
+    "origin": "Marathon Founder's Pack",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_30F6B29C": {
+    "title": "Black Cat RNR",
+    "description": "\"Nine lives aren't enough.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_30F6B29F": {
+    "title": "GLOWworm",
+    "description": "\"Spin your own stories.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_8153351B": {
+    "title": "Broadcast Mask",
+    "description": "\"Show your true face.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_81533518": {
+    "title": "On Target",
+    "description": "\"Always deliver.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_411C4215": {
+    "title": "Bad D.A.C.",
+    "description": "\"Corrupt the system.\"",
+    "origin": "Marathon Prerelease Playtest",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_D3613195": {
+    "title": "Queens' Maw",
+    "description": "\"…the gnash and rend and devour and claim.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_D3613196": {
+    "title": "\"Upon Thy Bloom…\"",
+    "description": "\"…all will know your truest beauty.\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_D3613197": {
+    "title": "Savage March",
+    "description": "\"Swarm your prey…\"",
+    "origin": "Promo Reward",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_6F114FD3": {
+    "title": "Zero Bluff"
+  },
+  "cosmetic_6F114FD0": {
+    "title": "Easy Target"
+  },
+  "cosmetic_6F114FD1": {
+    "title": "Neuralistic Redline"
+  },
+  "cosmetic_6F114FD6": {
+    "title": "Danger Close"
+  },
+  "cosmetic_EA4C1F36": {
+    "title": "Arachne Sigil"
+  },
+  "white_rabbit_recon_bundle_Unrestrained": {
+    "title": "Unbound"
+  },
+  "cosmetic_C19ED2F7": {
+    "title": "The Eight Arms"
+  },
+  "Retro_Remix_sentinal_bundle_gear_structure": {
+    "title": "Gearworks"
+  },
+  "cosmetic_C19ED2F1": {
+    "title": "Orbital Status"
+  },
+  "lucky_step": {
+    "title": "Lucky Foot"
+  },
+  "fire_car_yokai_bundle_flower_of_he": {
+    "title": "Heiwa Bloom"
+  },
+  "Rage_Leaves_a_Mark": {
+    "title": "Ikari Scrawl"
+  },
+  "X": {
+    "title": "X"
+  },
+  "cosmetic_C19ED2FC": {
+    "title": "VII"
+  },
+  "Crush_the_coffin_bundle_ZR30": {
+    "title": "ZR30 Go Getter"
+  },
+  "Crush_the_coffin_bundle_3000_bullets": {
+    "title": "3000 Slug"
+  },
+  "cosmetic_C09ED101": {
+    "title": "Arata Vectus"
+  },
+  "cosmetic_C09ED106": {
+    "title": "Infinitum"
+  },
+  "X_ray_eye": {
+    "title": "X-Ray Eye"
+  },
+  "Fuchen_flight": {
+    "title": "Fulcrum Flight"
+  },
+  "cosmetic_6CF2F73A": {
+    "title": "Cybex Marker"
+  },
+  "cosmetic_6CF2F739": {
+    "title": "Cybex Raider"
+  },
+  "cosmetic_6CF2F738": {
+    "title": "UNIT: K9"
+  },
+  "cosmetic_6CF2F73F": {
+    "title": "Yōkai's Mask"
+  },
+  "cosmetic_6CF2F73E": {
+    "title": "The Feral Court"
+  },
+  "cosmetic_6CF2F73D": {
+    "title": "X-Ray Skull"
+  },
+  "cosmetic_6CF2F73C": {
+    "title": "endoMORPHOSIS"
+  },
+  "cosmetic_6CF2F733": {
+    "title": "_spectral.pfp"
+  },
+  "cosmetic_6CF2F732": {
+    "title": "_gildedgrin.sml"
+  },
+  "cosmetic_2D0EDA8C": {
+    "title": "Close Encounter",
+    "description": "\"This is the start of something strange.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2D0EDA8F": {
+    "title": "Forced Ejection",
+    "description": "\"No exfil. Only pain.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2D0EDA8E": {
+    "title": "Quiet Death",
+    "description": "\"Shhhhh…\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2D0EDA89": {
+    "title": "Returner",
+    "description": "\"The end is not always the end.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2D0EDA88": {
+    "title": "Happy Cow",
+    "description": "\"Moo.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2D0EDA8B": {
+    "title": "Fixit, MD.",
+    "description": "\"Heal thyself.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2D0EDA8A": {
+    "title": "Arsenal 101",
+    "description": "\"Every Runner needs a weapon.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2D0EDA85": {
+    "title": "Delicate Mind",
+    "description": "\"Value is what you make of it.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2D0EDA84": {
+    "title": "Frame by Frame",
+    "description": "\"Break 'em down for scrap.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_2388BAF2": {
+    "title": "Incendiary Ambition",
+    "description": "\"Find purpose in the flames.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_A54B3739": {
+    "title": "Cold Heart",
+    "description": "\"The tragic dreams of a lost world were born here.\"",
+    "origin": "S1 Events",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_A54B373A": {
+    "title": "Cold Storage",
+    "description": "\"Once home to 30,000 sleeping souls…\"",
+    "origin": "S1 Events",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEA5": {
+    "title": "NuCal Orientation",
+    "description": "\"NuCaloric Agricultural will benefit from your talents.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEA6": {
+    "title": "CyAc Orientation",
+    "description": "\"CyberAcme Systems appreciates your active collaboration.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEA7": {
+    "title": "Traxus Orientation",
+    "description": "\"Traxus OffWorld Industries recognizes your value.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEA0": {
+    "title": "MIDA Orientation",
+    "description": "\"MIDA is always recruiting.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEA1": {
+    "title": "SekGen Orientation",
+    "description": "\"Sekiguchi Genetics expects great things from this partnership.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEA2": {
+    "title": "Arachne Orientation",
+    "description": "\"Arachne sees violent promise in your potential.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEA3": {
+    "title": "GAIUS",
+    "description": "\"We are all products of our ambitions.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEAC": {
+    "title": "Gantry",
+    "description": "\"Survivordie.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1993DEAD": {
+    "title": "Vulcan",
+    "description": "\"Control today to build tomorrow.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1A93E017": {
+    "title": "ONI",
+    "description": "\"Every system. Everywhere.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1A93E016": {
+    "title": "Charter",
+    "description": "\"The catalyst for evolution is pain.\"\n- an Edict of the Sixth Arm",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1A93E015": {
+    "title": "Nona",
+    "description": "\"New life. New you. Again, and again.\"",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_39DA90AC": {
+    "title": "Jagged Intent",
+    "description": "\"Aggression at many angles.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_39DA90AF": {
+    "title": "No Zone",
+    "description": "\"Stay out.\"",
+    "origin": "S1 Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_39DA90AE": {
+    "title": "Achromatic Smack",
+    "description": "\"Pucker up.\"",
+    "origin": "S1 Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_39DA90A9": {
+    "title": "Non-zero",
+    "description": "\"Good odds.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB02B": {
+    "title": "UESC Grenadier",
+    "description": "\"Expect detonations.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB028": {
+    "title": "UESC Assault",
+    "description": "\"Relentlessly oppressive.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB029": {
+    "title": "UESC Ghost",
+    "description": "\"The unseen aggressor.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB02E": {
+    "title": "UESC Recruit",
+    "description": "\"On the march.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB02F": {
+    "title": "Revolutionary Eye",
+    "description": "\"See the cage. Break the cage.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB02C": {
+    "title": "All Seeing",
+    "description": "\"Many eyes. Direct action.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB02D": {
+    "title": "Revolutionary Grin",
+    "description": "\"Keep smiling.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB022": {
+    "title": "Minor Arcana",
+    "description": "\"Carve your way through the stars.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_ED9CB023": {
+    "title": "Chancers' Cubes",
+    "description": "\"Luck won't matter.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_EE9CB19D": {
+    "title": "Transcendence",
+    "description": "\"Elevate your understanding.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00ED2": {
+    "title": "Gaius Oversight",
+    "description": "\"In Service to The Product.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00ED1": {
+    "title": "Uniformity",
+    "description": "\"Finding Common Ground.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00ED0": {
+    "title": "NuPharma",
+    "description": "\"Daily Solutions.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00ED7": {
+    "title": "NuVet",
+    "description": "\"Pet Care is Family Care.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00ED6": {
+    "title": "NuStock",
+    "description": "\"Synthesize the Whole Cow.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00ED5": {
+    "title": "NuCal Outreach",
+    "description": "\"Join Us.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00ED4": {
+    "title": "NuSprout",
+    "description": "\"Grow Anything. Anywhere.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00EDB": {
+    "title": "NuHarvest",
+    "description": "\"Feeding Worlds.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_02D00EDA": {
+    "title": "NuFam",
+    "description": "\"Raise Them Right.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_01D00D60": {
+    "title": "Bad 224",
+    "description": "\"Marked for Replacement.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C409": {
+    "title": "TRX OffWorld Industries",
+    "description": "\"We Build Worlds.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C40A": {
+    "title": "TRX OffLimits",
+    "description": "\"Authorized personnel only.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C40B": {
+    "title": "TRX TargetSys",
+    "description": "\"Threat assessment protocol.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C40C": {
+    "title": "TRX MindShare",
+    "description": "\"Employee thought is company property.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C40D": {
+    "title": "TRX Authenticator",
+    "description": "\"This mark proves ownership.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C40E": {
+    "title": "TRX Warning Label",
+    "description": "\"Do not open prior to official safety review.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C40F": {
+    "title": "TRX SigMap",
+    "description": "\"Secure signals only.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C400": {
+    "title": "TRX OutReach",
+    "description": "\"The helping hand of corporate control.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_1FE4C401": {
+    "title": "TRX Domain",
+    "description": "\"Traxus over everything.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_20E4C5FB": {
+    "title": "Pride Leader",
+    "description": "\"Production breeds value.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_A4CCA3EE": {
+    "title": "_facetoface",
+    "description": ">> seemeasiseeyou",
+    "origin": "Codex",
+    "category": "Weapon Sticker"
+  },
+  "cosmetic_09E25839": {
+    "title": "Syntax Disrupt",
+    "description": "\"This device is engineered to void competitors' warranties.\"",
+    "origin": "Codex",
+    "category": "V75 SCAR Weapon Style"
+  },
+  "cosmetic_C5F85281": {
+    "title": "Solid Plume",
+    "description": "\"Show patience without restraint.\"",
+    "origin": "Codex",
+    "category": "V75 SCAR Weapon Style"
+  },
+  "Mist_Assassin_impact": {
+    "title": "Lethal Haze"
+  },
+  "cosmetic_30A06760": {
+    "title": "Optimized HC",
+    "description": "\"They never stood a chance.\"",
+    "origin": "Codex",
+    "category": "Impact H-AR Weapon Style"
+  },
+  "cosmetic_D5429C23": {
+    "title": "Strategic HC",
+    "description": "\"Never let them get too close.\"",
+    "origin": "Codex",
+    "category": "Impact H-AR Weapon Style"
+  },
+  "cosmetic_790FF76C": {
+    "title": "Achromatic Rush",
+    "description": "\"Be the enemy of their best intentions.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Impact H-AR Weapon Style"
+  },
+  "Carbon_Bloom_M77": {
+    "title": "Carbon Bloom"
+  },
+  "cosmetic_82FE2BC6": {
+    "title": "Canary Breeze",
+    "description": "\"Lethality improves in line with proficiency across a weapon system's functionality.\"",
+    "origin": "Codex",
+    "category": "M77 Assault Rifle Weapon Style"
+  },
+  "cosmetic_3984E062": {
+    "title": "Anti-Caution",
+    "description": "\"Industrial-strength hardware designed to get the job done.\"",
+    "origin": "Codex",
+    "category": "M77 Assault Rifle Weapon Style"
+  },
+  "cosmetic_071DD3D1": {
+    "title": "Paladin",
+    "description": "\"Honor. Sacrifice. Victory.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "M77 Assault Rifle Weapon Style"
+  },
+  "prototype_synthesis_overrun": {
+    "title": "Protosynth"
+  },
+  "Brutal_Deterrence_overrun": {
+    "title": "Grim Menace"
+  },
+  "cosmetic_BB495436": {
+    "title": "Midnight Decay",
+    "description": "\"Spread the decay.\"",
+    "origin": "Marathon Deluxe Edition",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_7F746B74": {
+    "title": "Horde Engine",
+    "description": "\"Gather all you can carry.\"",
+    "origin": "Codex",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_1914861F": {
+    "title": "Versatile Abyss",
+    "description": "\"There are many ways to solve a problem.\"",
+    "origin": "Codex",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_DA1D0FF0": {
+    "title": "Limelight",
+    "description": "\"Make 'em famous.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_BF77CCA6": {
+    "title": "Aqua Stellar",
+    "description": "\"A sea of stars illuminated by death.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "V75 SCAR Weapon Style"
+  },
+  "Crush_the_coffin_v75": {
+    "title": "Crash Casket"
+  },
+  "cosmetic_77667118": {
+    "title": "Aqua Construct",
+    "description": "\"Build a world of death beneath the surface.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "Overrun AR Weapon Style"
+  },
+  "Crush_the_coffin_overrun": {
+    "title": "Crash Casket"
+  },
+  "cosmetic_C888BCCF": {
+    "title": "L.O.V.E.",
+    "description": "\"Care enough to change the world.\"",
+    "origin": "Promo Reward",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_1D474779": {
+    "title": "Null Tempest",
+    "description": "\"There is no competition against the rising storm.\"",
+    "origin": "Promo Reward",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_ED6756CF": {
+    "title": "Spectral Mist",
+    "description": "\"Change the game.\"",
+    "origin": "Promo Reward",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_454F8A2A": {
+    "title": "Emerald Impact",
+    "description": "\"Leave no doubt.\"",
+    "origin": "Promo Reward",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_8C07CC61": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "M77 Assault Rifle Weapon Style"
+  },
+  "Crush_the_coffin_M77": {
+    "title": "Crash Casket"
+  },
+  "cosmetic_3A143F20": {
+    "title": "Night Ops",
+    "description": "\"Control the night.\"",
+    "origin": "Codex",
+    "category": "M77 Assault Rifle Weapon Style"
+  },
+  "cosmetic_1E381F28": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Impact H-AR Weapon Style"
+  },
+  "Crush_the_coffin_HBR": {
+    "title": "Crash Casket"
+  },
+  "cosmetic_83FDAB08": {
+    "title": "Night Ops",
+    "description": "\"Control the night.\"",
+    "origin": "Codex",
+    "category": "Impact H-AR Weapon Style"
+  },
+  "cosmetic_2051D640": {
+    "title": "NuTac Night [AR]",
+    "description": "\"Cure For Restlessness.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_0F0A5402": {
+    "title": "NuTac [Volt AR]",
+    "description": "\"Cultivating Tomorrow.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "V75 SCAR Weapon Style"
+  },
+  "cosmetic_0B098549": {
+    "title": "NuTac [AR]",
+    "description": "\"Crunchy. That's it.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "M77 Assault Rifle Weapon Style"
+  },
+  "cosmetic_19248A07": {
+    "title": "Arista Atrax [AR]",
+    "description": "\"Relentless venom.\"",
+    "origin": "S3 Ranked",
+    "category": "M77 Assault Rifle Weapon Style"
+  },
+  "cosmetic_CBFBF70B": {
+    "title": "Twilight Hunt"
+  },
+  "cosmetic_AE901694": {
+    "title": "Toxigenic Spread",
+    "description": "\"A new strain of death.\"",
+    "origin": "Codex",
+    "category": "Overrun AR Weapon Style"
+  },
+  "cosmetic_CB45E1C9": {
+    "title": "endoWEAVE [IMPCT]"
+  },
+  "cosmetic_665B8DC6": {
+    "title": "TRX-V75",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "V75 SCAR Weapon Style"
+  },
+  "cosmetic_F487FA00": {
+    "title": "TRX-IMPCT",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Impact H-AR Weapon Style"
+  },
+  "cosmetic_76422951": {
+    "title": "TRX-M77",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "M77 Assault Rifle Weapon Style"
+  },
+  "cosmetic_8C86B71C": {
+    "title": "TRX-OVRRN",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Overrun AR Weapon Style"
+  },
+  "Newly_Cast_Winter_demolition_HMG": {
+    "title": "Minted Winter"
+  },
+  "cosmetic_9A90D776": {
+    "title": "Transmit Engine",
+    "description": "\"High-powered conversation starter.\"",
+    "origin": "Promo Reward",
+    "category": "Demolition HMG Weapon Style"
+  },
+  "cosmetic_6817C98E": {
+    "title": "Brute Force",
+    "description": "\"Deliver unto them relentless fire.\"",
+    "origin": "Codex",
+    "category": "Demolition HMG Weapon Style"
+  },
+  "cosmetic_F17FF7D5": {
+    "title": "Greenthumb",
+    "description": "\"Feed the weeds.\"",
+    "origin": "Codex",
+    "category": "Demolition HMG Weapon Style"
+  },
+  "cosmetic_335EEFCE": {
+    "title": "Passive Impact",
+    "description": "\"No such thing.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Demolition HMG Weapon Style"
+  },
+  "Dexterous_Harvester_conquest_LMG": {
+    "title": "Slick Getter"
+  },
+  "cosmetic_ED7761C0": {
+    "title": "Casual Flex",
+    "description": "\"Find your center. Unleash your fury.\"",
+    "origin": "Codex",
+    "category": "Conquest LMG Weapon Style"
+  },
+  "cosmetic_5F41947B": {
+    "title": "Deconstruction",
+    "description": "\"Become the unmaker.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Conquest LMG Weapon Style"
+  },
+  "Cyber_Red_Blade_retaliator_LMG": {
+    "title": "Cyber Red"
+  },
+  "cosmetic_4F673C85": {
+    "title": "Mint Condition",
+    "description": "\"Untouched perfection.\"",
+    "origin": "Codex",
+    "category": "Retaliator LMG Weapon Style"
+  },
+  "cosmetic_7199E1FE": {
+    "title": "Fresh Cut",
+    "description": "\"Keep it clean.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Retaliator LMG Weapon Style"
+  },
+  "Crazy_Rabbit": {
+    "title": "Rabid RBBT"
+  },
+  "Alatavectus_retaliator_LMG": {
+    "title": "Arata Vectus"
+  },
+  "The_pain_of_yokai": {
+    "title": "Yōkai's Pain"
+  },
+  "cosmetic_09198802": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Demolition HMG Weapon Style"
+  },
+  "Alatavectus_demolition_HMG": {
+    "title": "Arata Vectus"
+  },
+  "cosmetic_A233D549": {
+    "title": "Night Ops",
+    "description": "\"Hold back the night.\"",
+    "origin": "Codex",
+    "category": "Demolition HMG Weapon Style"
+  },
+  "cosmetic_7311053B": {
+    "title": "Aqua Destruct",
+    "description": "\"A roiling tide of sustained devastation.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "Conquest LMG Weapon Style"
+  },
+  "Alatavectus_conquest_LMG": {
+    "title": "Arata Vectus"
+  },
+  "cosmetic_67F8447E": {
+    "title": "NuTac Night [HMG]",
+    "description": "\"For Sleepless Nights.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Demolition HMG Weapon Style"
+  },
+  "cosmetic_32B48617": {
+    "title": "NuTac Night [LMG]",
+    "description": "\"Fast Acting. Deep Sleep.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Conquest LMG Weapon Style"
+  },
+  "cosmetic_3B8E77B0": {
+    "title": "Fineline-XS",
+    "description": "\"Unending style in service of the product's needs.\"",
+    "origin": "Codex",
+    "category": "Conquest LMG Weapon Style"
+  },
+  "cosmetic_F9E5F992": {
+    "title": "TRX-RTLTR",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Retaliator LMG Weapon Style"
+  },
+  "cosmetic_7E06B97D": {
+    "title": "_relentless.exe"
+  },
+  "cosmetic_9CD9E0A3": {
+    "title": "TRX-CNQST",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Conquest LMG Weapon Style"
+  },
+  "cosmetic_93CB99BA": {
+    "title": "_party.strtr"
+  },
+  "cosmetic_93CB99B9": {
+    "title": "Cybex Conquest"
+  },
+  "cosmetic_DA5323BD": {
+    "title": "_heavybeat.exe"
+  },
+  "pink_mist": {
+    "title": "Pink Mist"
+  },
+  "cosmetic_520A22A3": {
+    "title": "Bubble POP",
+    "description": "\"Life of the party.\"",
+    "origin": "Codex",
+    "category": "Twin Tap HBR Weapon Style"
+  },
+  "cosmetic_86172907": {
+    "title": "UESC Security",
+    "description": "\"UESC Security Forces weapon wrap.\"",
+    "origin": "S1 Events",
+    "category": "Twin Tap HBR Weapon Style"
+  },
+  "cosmetic_693D0E4B": {
+    "title": "Callous Embrace",
+    "description": "\"Know thy enemy, and force them to sleep eternal.\"\n- an Edict of the Eighth Arm",
+    "origin": "Codex",
+    "category": "Twin Tap HBR Weapon Style"
+  },
+  "Brutal_Deterrence_br33": {
+    "title": "Grim Menace"
+  },
+  "cosmetic_FFC5B246": {
+    "title": "Vibrant Sport",
+    "description": "\"They never stood a chance.\"",
+    "origin": "Codex",
+    "category": "BR33 Volley Rifle Weapon Style"
+  },
+  "cosmetic_182C2E51": {
+    "title": "Subtle Impact",
+    "description": "\"Leave 'em wanting more.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "BR33 Volley Rifle Weapon Style"
+  },
+  "cosmetic_6D4B2E02": {
+    "title": "Expiration Matrix",
+    "description": "\"Another satisfied customer.\"",
+    "origin": "Codex",
+    "category": "V66 Lookout Weapon Style"
+  },
+  "cosmetic_418164E6": {
+    "title": "Hard Targeter",
+    "description": "\"Charge it. Send it. End it.\"",
+    "origin": "Codex",
+    "category": "V66 Lookout Weapon Style"
+  },
+  "cosmetic_71FD1A94": {
+    "title": "Plume Tactics",
+    "description": "\"Show off your skills.\"",
+    "origin": "Codex",
+    "category": "Hardline PR Weapon Style"
+  },
+  "cosmetic_EBEC9847": {
+    "title": "Construction",
+    "description": "\"Build upon their fears.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Hardline PR Weapon Style"
+  },
+  "cosmetic_78ACAE89": {
+    "title": "Redline",
+    "description": "\"Push it to the limit.\"",
+    "origin": "Codex",
+    "category": "Repeater HPR Weapon Style"
+  },
+  "cosmetic_32BFAF42": {
+    "title": "Expanse",
+    "description": "\"You've come this far.\"",
+    "origin": "S1 Ranked",
+    "category": "Repeater HPR Weapon Style"
+  },
+  "cosmetic_3385F60A": {
+    "title": "Heavy Metal",
+    "description": "\"Axe-grinder. Pile driver.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Repeater HPR Weapon Style"
+  },
+  "cosmetic_CF8E3D8D": {
+    "title": "Utility Basic",
+    "description": "\"A well-worn tool makes art in the hands of a seasoned craftsman.\"",
+    "origin": "Codex",
+    "category": "Stryder M1T Weapon Style"
+  },
+  "cosmetic_F35B915E": {
+    "title": "Toolkit",
+    "description": "\"Versatile use despite its single application.\"",
+    "origin": "S1 Ranked",
+    "category": "Stryder M1T Weapon Style"
+  },
+  "cosmetic_DB52EF53": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "V66 Lookout Weapon Style"
+  },
+  "Alatavectus_V66": {
+    "title": "Arata Vectus"
+  },
+  "cosmetic_DFD5A53A": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "Twin Tap HBR Weapon Style"
+  },
+  "The_teeth_of_yokai": {
+    "title": "Yōkai's Fang"
+  },
+  "cosmetic_E228FF3C": {
+    "title": "Fun Police",
+    "description": "\"Ruin their day.\"",
+    "origin": "Promo Reward",
+    "category": "Twin Tap HBR Weapon Style"
+  },
+  "cosmetic_658DD8C3": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "BR33 Volley Rifle Weapon Style"
+  },
+  "cosmetic_AAA6472A": {
+    "title": "L.O.V.E.",
+    "description": "\"Even in darkness, a pure heart shines.\"",
+    "origin": "Promo Reward",
+    "category": "BR33 Volley Rifle Weapon Style"
+  },
+  "cosmetic_A7132B48": {
+    "title": "Anti-Caution",
+    "description": "\"Gets the job done.\"",
+    "origin": "Codex",
+    "category": "BR33 Volley Rifle Weapon Style"
+  },
+  "cosmetic_B71A0FAD": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Hardline PR Weapon Style"
+  },
+  "Playful_Bunny_iron_scout_rifle": {
+    "title": "Frolic RBBT"
+  },
+  "Playful_Bunny_repeater": {
+    "title": "Frolic RBBT"
+  },
+  "Interstellar_Revenge_M1T": {
+    "title": "Interstellar Retribution"
+  },
+  "cosmetic_4DD6F943": {
+    "title": "Refresh_Resist",
+    "description": "\"Mechanically, it delivers aggression.\"",
+    "origin": "Codex",
+    "category": "Stryder M1T Weapon Style"
+  },
+  "cosmetic_274EEF3F": {
+    "title": "NuTac [HPR]",
+    "description": "\"Prototype Heavy Precision.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "Hardline PR Weapon Style"
+  },
+  "cosmetic_D1B25B85": {
+    "title": "NuTac Night [Volt PR]",
+    "description": "\"Sleep Well.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "V66 Lookout Weapon Style"
+  },
+  "ENDOWEAVE_V66": {
+    "title": "endoWEAVE [LKOUT]"
+  },
+  "cosmetic_7F676B72": {
+    "title": "NuTac [HPR]",
+    "description": "\"Corn. No cob.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Repeater HPR Weapon Style"
+  },
+  "Alatavectus_Repeater": {
+    "title": "Arata Vectus"
+  },
+  "cosmetic_CC80A642": {
+    "title": "NuTac [PR]",
+    "description": "\"Prototype Precision.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Stryder M1T Weapon Style"
+  },
+  "cosmetic_D783D600": {
+    "title": "NuTac Night [Heavy BR]",
+    "description": "\"Slumber Inducer.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Twin Tap HBR Weapon Style"
+  },
+  "Alatavectus_Double_Tap": {
+    "title": "Arata Vectus"
+  },
+  "cosmetic_C7B81C09": {
+    "title": "Fineline-XS",
+    "description": "\"Elegance in defense of proprietary assets.\"",
+    "origin": "Codex",
+    "category": "Repeater HPR Weapon Style"
+  },
+  "cosmetic_C3A3E227": {
+    "title": "Advanced Operator",
+    "description": "\"Tool of the trade.\"",
+    "origin": "Codex",
+    "category": "Hardline PR Weapon Style"
+  },
+  "cosmetic_D78EADE2": {
+    "title": "Fun Police",
+    "description": "\"Strict, but fair.\"",
+    "origin": "Promo Reward",
+    "category": "Stryder M1T Weapon Style"
+  },
+  "cosmetic_3115AC52": {
+    "title": "Arata Vectus"
+  },
+  "cosmetic_3115AC51": {
+    "title": "Yōkai's Army"
+  },
+  "cosmetic_07AF1652": {
+    "title": "Antifungal",
+    "description": "\"Containment is not enough.\"",
+    "origin": "Promo Reward",
+    "category": "BR33 Volley Rifle Weapon Style"
+  },
+  "cosmetic_2C46ADEC": {
+    "title": "TRX-RPTR",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Repeater HPR Weapon Style"
+  },
+  "cosmetic_D31EEACC": {
+    "title": "TRX-STRDR",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Stryder M1T Weapon Style"
+  },
+  "cosmetic_C8CFDDE4": {
+    "title": "Hazard Complex"
+  },
+  "cosmetic_55E71C8F": {
+    "title": "Caution",
+    "description": "\"Fair warning: This hurts.\"",
+    "origin": "Codex",
+    "category": "V11 Punch Weapon Style"
+  },
+  "cosmetic_64F886F0": {
+    "title": "Blank Slate",
+    "description": "\"Wipe them clean.\"",
+    "origin": "Codex",
+    "category": "V11 Punch Weapon Style"
+  },
+  "cosmetic_82CE201F": {
+    "title": "Flinch",
+    "description": "\"Made ya…\"",
+    "origin": "Promo Reward",
+    "category": "V11 Punch Weapon Style"
+  },
+  "Mist_Assassin_magnum": {
+    "title": "Lethal Haze"
+  },
+  "cosmetic_B6126142": {
+    "title": "Shadow Index",
+    "description": "\"The Index favors efficiency.\"",
+    "origin": "Codex",
+    "category": "Magnum MC Weapon Style"
+  },
+  "cosmetic_1147AE20": {
+    "title": "Crimson Bliss",
+    "description": "\"There is violent peace and unending beauty in the forever red.\"",
+    "origin": "Codex",
+    "category": "Magnum MC Weapon Style"
+  },
+  "cosmetic_632CD935": {
+    "title": "Hardhat",
+    "description": "\"Get to work.\"",
+    "origin": "S1 Rewards Pass",
+    "category": "Magnum MC Weapon Style"
+  },
+  "cosmetic_632CD936": {
+    "title": "Achromatic Rush",
+    "description": "\"The only side worth defending is your own.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Magnum MC Weapon Style"
+  },
+  "cosmetic_900F13DC": {
+    "title": "Zero Step 004",
+    "description": "\"This is a race four centuries in the making.\"",
+    "origin": "Marathon Founder's Pack",
+    "category": "CE Tactical Sidearm Weapon Style"
+  },
+  "Luxury_palace_CE": {
+    "title": "Luxe Palace"
+  },
+  "cosmetic_6534FFCB": {
+    "title": "Hot Swap",
+    "description": "\"Just the tool for the job.\"",
+    "origin": "Codex",
+    "category": "CE Tactical Sidearm Weapon Style"
+  },
+  "cosmetic_0FF7A354": {
+    "title": "Mint IP",
+    "description": "\"Good as new.\"",
+    "origin": "S1 Rewards Pass",
+    "category": "CE Tactical Sidearm Weapon Style"
+  },
+  "cosmetic_71A406C6": {
+    "title": "Shadow Index",
+    "description": "\"Skills are honed, maintained and sharpened to the point of instinct.\"",
+    "origin": "Codex",
+    "category": "D54 Battle Pistol Weapon Style"
+  },
+  "cosmetic_825119EE": {
+    "title": "Refresh_Resist",
+    "description": "\"Handheld revolution.\"",
+    "origin": "Codex",
+    "category": "D54 Battle Pistol Weapon Style"
+  },
+  "cosmetic_9BB2CF61": {
+    "title": "Transmit Engine",
+    "description": "\"Just getting started.\"",
+    "origin": "Promo Reward",
+    "category": "Magnum MC Weapon Style"
+  },
+  "Star_Map": {
+    "title": "Star Chart [937]"
+  },
+  "Secondary_Secret_magnum": {
+    "title": "Minor Arcana"
+  },
+  "cosmetic_92242FC5": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Magnum MC Weapon Style"
+  },
+  "cosmetic_1B1158FB": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "V11 Punch Weapon Style"
+  },
+  "cosmetic_980B6C93": {
+    "title": "Atrax Sting",
+    "description": "\"Only the most deadly know it promise.\"",
+    "origin": "S2 Ranked",
+    "category": "V11 Punch Weapon Style"
+  },
+  "cosmetic_7231E9D8": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "CE Tactical Sidearm Weapon Style"
+  },
+  "cosmetic_94B3058F": {
+    "title": "Night Ops",
+    "description": "\"A companion in the dark.\"",
+    "origin": "Codex",
+    "category": "CE Tactical Sidearm Weapon Style"
+  },
+  "cosmetic_F6B257A9": {
+    "title": "NuTac [Pistol]",
+    "description": "\"Customer First.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "D54 Battle Pistol Weapon Style"
+  },
+  "cosmetic_C261DC65": {
+    "title": "NuTac Night [Heavy Pistol]",
+    "description": "\"Goodnight.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "Magnum MC Weapon Style"
+  },
+  "cosmetic_D2C42827": {
+    "title": "NuTac [Volt Pistol]",
+    "description": "\"Yes. It's Tea.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "V11 Punch Weapon Style"
+  },
+  "cosmetic_D36EC333": {
+    "title": "Arista Atrax [PSTL]",
+    "description": "\"A persistent bite.\"",
+    "origin": "S3 Ranked",
+    "category": "D54 Battle Pistol Weapon Style"
+  },
+  "cosmetic_615FA062": {
+    "title": "Expiration Matrix",
+    "description": "\"For use by NuCal Security personnel.\"",
+    "origin": "Codex",
+    "category": "D54 Battle Pistol Weapon Style"
+  },
+  "cosmetic_96955413": {
+    "title": "Expiration Matrix",
+    "description": "\"Pocket-sized helper.\"",
+    "origin": "Codex",
+    "category": "CE Tactical Sidearm Weapon Style"
+  },
+  "cosmetic_23DDE52C": {
+    "title": "TRX-CE-TS",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "CE Tactical Sidearm Weapon Style"
+  },
+  "cosmetic_0CAD5841": {
+    "title": "TRX-MGNM",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Magnum MC Weapon Style"
+  },
+  "cosmetic_221E22BF": {
+    "title": "TRX-V11",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "V11 Punch Weapon Style"
+  },
+  "cosmetic_7F1A7513": {
+    "title": "Winter Blitz",
+    "description": "\"Cover the world in a distant fury.\"",
+    "origin": "Codex",
+    "category": "V00 ZEUS RG Weapon Style"
+  },
+  "cosmetic_F7EE0451": {
+    "title": "Cryo Shift",
+    "description": "\"UESC jurisdiction over the Marathon ship must be challenged.\"",
+    "origin": "Codex",
+    "category": "V00 ZEUS RG Weapon Style"
+  },
+  "cosmetic_92F0BC5C": {
+    "title": "Midnight Illuminator",
+    "description": "\"…as violent as the stars.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "V00 ZEUS RG Weapon Style"
+  },
+  "Azure_Sky_ARES": {
+    "title": "Cyanosis"
+  },
+  "cosmetic_EFFCA27A": {
+    "title": "Heavy Payload",
+    "description": "\"This'll hurt.\"",
+    "origin": "Codex",
+    "category": "ARES RG Weapon Style"
+  },
+  "cosmetic_ABC32C31": {
+    "title": "Midnight DOC",
+    "description": "\"Fight your way through the unknown.\"",
+    "origin": "Codex",
+    "category": "ARES RG Weapon Style"
+  },
+  "cosmetic_D90A918D": {
+    "title": "Success",
+    "description": "\"…Isn't for everyone.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "ARES RG Weapon Style"
+  },
+  "Holy_talisman_extension_ARES": {
+    "title": "Talisman Reach"
+  },
+  "cosmetic_FA37A475": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "ARES RG Weapon Style"
+  },
+  "Retro_Remix_V00": {
+    "title": "Retro_Remix"
+  },
+  "The_tart_of_yokai": {
+    "title": "Yōkai's Lash"
+  },
+  "cosmetic_54AD854C": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "V00 ZEUS RG Weapon Style"
+  },
+  "cosmetic_C69699FA": {
+    "title": "Pale Death",
+    "description": "\"Make them see ghosts.\"",
+    "origin": "S2 Ranked",
+    "category": "V00 ZEUS RG Weapon Style"
+  },
+  "cosmetic_1CF5E3BB": {
+    "title": "Night Ops",
+    "description": "\"Be known, across the darkness.\"",
+    "origin": "Codex",
+    "category": "V00 ZEUS RG Weapon Style"
+  },
+  "cosmetic_B89E5D65": {
+    "title": "NuTac [RG]",
+    "description": "\"Essentially. Everywhere.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "ARES RG Weapon Style"
+  },
+  "Advanced_Combat_Artillery": {
+    "title": "Advanced Combat Artillery"
+  },
+  "cosmetic_CABFF9D5": {
+    "title": "TRX-ARS",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "ARES RG Weapon Style"
+  },
+  "cosmetic_B214CC23": {
+    "title": "Abyss Sunrise",
+    "description": "\"Light up the darkness.\"",
+    "origin": "Codex",
+    "category": "V85 Circuit Breaker Weapon Style"
+  },
+  "cosmetic_B9DFA76C": {
+    "title": "Passive Rose",
+    "description": "\"Less than friendly.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "V85 Circuit Breaker Weapon Style"
+  },
+  "cosmetic_004FA84A": {
+    "title": "Riot Blue",
+    "description": "\"Keep the peace.\"",
+    "origin": "Codex",
+    "category": "WSTR Combat Shotgun Weapon Style"
+  },
+  "cosmetic_004FA849": {
+    "title": "Simple Black",
+    "description": "\"Death comes easy.\"",
+    "origin": "Codex",
+    "category": "WSTR Combat Shotgun Weapon Style"
+  },
+  "cosmetic_F363D05E": {
+    "title": "Refresh_Resist",
+    "description": "\"Waste 'em.\"",
+    "origin": "Codex",
+    "category": "WSTR Combat Shotgun Weapon Style"
+  },
+  "solo_crusher_2442": {
+    "title": "Monoclast"
+  },
+  "cosmetic_F582B043": {
+    "title": "Goes Boom",
+    "description": "\"Again and again.\"",
+    "origin": "Codex",
+    "category": "Misriah 2442 Weapon Style"
+  },
+  "cosmetic_4ADC67CC": {
+    "title": "Concrete Green",
+    "description": "\"Gets the job done.\"",
+    "origin": "S1 Rewards Pass",
+    "category": "Misriah 2442 Weapon Style"
+  },
+  "cosmetic_4ADC67CF": {
+    "title": "Achromatic Rush",
+    "description": "\"This gun has teeth.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Misriah 2442 Weapon Style"
+  },
+  "cosmetic_0943E1BA": {
+    "title": "Midnight Decay",
+    "description": "\"Bad worms make angry flesh.\"",
+    "origin": "Marathon Deluxe Edition",
+    "category": "Misriah 2442 Weapon Style"
+  },
+  "cosmetic_22B0781D": {
+    "title": "Achromatic RUSH",
+    "description": "\"Its impact delivers a swift and decisive end.\"",
+    "origin": "S1 Rewards Pass",
+    "category": "WSTR Combat Shotgun Weapon Style"
+  },
+  "cosmetic_74E74824": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Misriah 2442 Weapon Style"
+  },
+  "Retro_Remix_2442": {
+    "title": "Retro_Remix"
+  },
+  "The_paw_of_yokai": {
+    "title": "Yōkai's Claw"
+  },
+  "cosmetic_0CDC6CE4": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "V85 Circuit Breaker Weapon Style"
+  },
+  "Retro_Remix_V85": {
+    "title": "Retro_Remix"
+  },
+  "cosmetic_B0BF707F": {
+    "title": "UESC Praetorian",
+    "description": "\"Military-grade conflict ender.\"",
+    "origin": "S2 Events",
+    "category": "V85 Circuit Breaker Weapon Style"
+  },
+  "cosmetic_61AB3CBD": {
+    "title": "Aqua Destruct",
+    "description": "\"A blunt force for immediate devastation.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "WSTR Combat Shotgun Weapon Style"
+  },
+  "Retro_Remix_WSTR": {
+    "title": "Retro_Remix"
+  },
+  "Playful_Bunny_WSTR": {
+    "title": "Frolic RBBT"
+  },
+  "cosmetic_83B4E950": {
+    "title": "NuTac [Pump SG]",
+    "description": "\"Prototype Impact.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Misriah 2442 Weapon Style"
+  },
+  "cosmetic_5A6BDDA0": {
+    "title": "NuTac [Volt SG]",
+    "description": "\"Tastes Like Meat. Isn't.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "V85 Circuit Breaker Weapon Style"
+  },
+  "cosmetic_EF6F6DF1": {
+    "title": "Twilight Howl"
+  },
+  "cosmetic_37A1FF69": {
+    "title": "Twilight Strike"
+  },
+  "cosmetic_572F7ABE": {
+    "title": "_partystarter"
+  },
+  "cosmetic_572F7ABC": {
+    "title": "Twilight Parade"
+  },
+  "cosmetic_3E701D07": {
+    "title": "Arista Atrax [SG]",
+    "description": "\"Eat away the synthetic flesh.\"",
+    "origin": "S3 Ranked",
+    "category": "WSTR Combat Shotgun Weapon Style"
+  },
+  "cosmetic_BA375A14": {
+    "title": "TRX-V85",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "V85 Circuit Breaker Weapon Style"
+  },
+  "cosmetic_F1B780A9": {
+    "title": "TRX-WSTR",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "WSTR Combat Shotgun Weapon Style"
+  },
+  "cosmetic_BBA53276": {
+    "title": "Hard Targeter",
+    "description": "\"Full charge headhunters take no prisoners.\"",
+    "origin": "Codex",
+    "category": "V99 Channel Rifle Weapon Style"
+  },
+  "cosmetic_8BC299C1": {
+    "title": "Deep.Blue",
+    "description": "\"No hope, this far out.\"",
+    "origin": "S1 Rewards Pass",
+    "category": "V99 Channel Rifle Weapon Style"
+  },
+  "cosmetic_8BC299C2": {
+    "title": "Achromatic Rush",
+    "description": "\"How far is too far?\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "V99 Channel Rifle Weapon Style"
+  },
+  "speeding_TSL_far_range": {
+    "title": "Overdrive-TSL"
+  },
+  "cosmetic_9566FB61": {
+    "title": "Shadow Index",
+    "description": "\"Give no quarter. Save your mercy.\"",
+    "origin": "Codex",
+    "category": "Longshot Weapon Style"
+  },
+  "cosmetic_7D8AE20F": {
+    "title": "Utility Basic",
+    "description": "\"Functional death at any distance.\"",
+    "origin": "Codex",
+    "category": "Longshot Weapon Style"
+  },
+  "cosmetic_9DF22B8C": {
+    "title": "Affirmative Twitch",
+    "description": "\"Watch this.\"",
+    "origin": "Promo Reward",
+    "category": "Longshot Weapon Style"
+  },
+  "cosmetic_66A7B060": {
+    "title": "Footnote 5",
+    "description": "\"Make your enemies an afterthought.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Longshot Weapon Style"
+  },
+  "Azazel_boundary": {
+    "title": "Azazel"
+  },
+  "cosmetic_9B17F636": {
+    "title": "Exodus Red",
+    "description": "\"Long distance. One-way ticket.\"",
+    "origin": "Codex",
+    "category": "Outland Weapon Style"
+  },
+  "cosmetic_DD53C616": {
+    "title": "Exodus Sunset",
+    "description": "\"Efficiently delivering an end of days.\"",
+    "origin": "Codex",
+    "category": "Outland Weapon Style"
+  },
+  "cosmetic_D5E36557": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "Outland Weapon Style"
+  },
+  "Playful_Bunny_boundary": {
+    "title": "Frolic RBBT"
+  },
+  "cosmetic_7235C86F": {
+    "title": "Dusk Eliminator",
+    "description": "\"Like darkness falling.\"",
+    "origin": "S2 Ranked",
+    "category": "Outland Weapon Style"
+  },
+  "cosmetic_77EE66CA": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Longshot Weapon Style"
+  },
+  "Playful_Bunny_far_range": {
+    "title": "Frolic RBBT"
+  },
+  "cosmetic_95CDA7CE": {
+    "title": "Night Ops",
+    "description": "\"Stakeout the night.\"",
+    "origin": "Codex",
+    "category": "Longshot Weapon Style"
+  },
+  "Playful_Bunny_carry_V99": {
+    "title": "Frolic RBBT"
+  },
+  "highest_arcane_V99": {
+    "title": "Major Arcana"
+  },
+  "cosmetic_7343C251": {
+    "title": "NuTac [Volt Sniper]",
+    "description": "\"It's Wire. Only Wireless.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "V99 Channel Rifle Weapon Style"
+  },
+  "cosmetic_0BB132A9": {
+    "title": "NuTac [Sniper]",
+    "description": "\"Consume.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Outland Weapon Style"
+  },
+  "cosmetic_A9FDFBA0": {
+    "title": "NuTac [Sniper]",
+    "description": "\"Care, Streamlined.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "Longshot Weapon Style"
+  },
+  "cosmetic_6C0F3A79": {
+    "title": "endoWEAVE [LNGSHT]"
+  },
+  "cosmetic_6C0F3A7A": {
+    "title": "Advanced Combat Eliminator"
+  },
+  "cosmetic_2A4C895E": {
+    "title": "endoWEAVE [CHNNL]"
+  },
+  "cosmetic_2A4C895D": {
+    "title": "Advanced Combat Emitter"
+  },
+  "cosmetic_88D3488E": {
+    "title": "endoWEAVE [OTLND]"
+  },
+  "cosmetic_1225917B": {
+    "title": "TRX-OTLND",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Outland Weapon Style"
+  },
+  "cosmetic_D2D2F5E4": {
+    "title": "Finish Line",
+    "description": "\"Cross it.\"",
+    "origin": "Codex",
+    "category": "V22 Volt Thrower Weapon Style"
+  },
+  "cosmetic_13141AD7": {
+    "title": "Pleasure Mint",
+    "description": "\"Enjoy it.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "V22 Volt Thrower Weapon Style"
+  },
+  "Crush_the_coffin_BRRT": {
+    "title": "Crash Casket"
+  },
+  "Dont_slack_off": {
+    "title": "\"Don't let up.\""
+  },
+  "cosmetic_B74288CF": {
+    "title": "Small Fire",
+    "description": "\"Burn it all down.\"",
+    "origin": "Codex",
+    "category": "BRRT SMG Weapon Style"
+  },
+  "cosmetic_B28E64A0": {
+    "title": "Overcast Classic",
+    "description": "\"Don't overthink it.\"",
+    "origin": "S1 Rewards Pass",
+    "category": "BRRT SMG Weapon Style"
+  },
+  "cosmetic_B28E64A3": {
+    "title": "Blue Sky",
+    "description": "\"Dream big.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "BRRT SMG Weapon Style"
+  },
+  "cosmetic_22F6BB52": {
+    "title": "Fineline-XS",
+    "description": "\"Notice reads in part: Rapid shell disassembly machine.\"",
+    "origin": "Codex",
+    "category": "Copperhead RF Weapon Style"
+  },
+  "cosmetic_A970BEF6": {
+    "title": "Tactical Black",
+    "description": "\"Fresh and ready for the kill.\"",
+    "origin": "Codex",
+    "category": "Copperhead RF Weapon Style"
+  },
+  "cosmetic_0B6D58EE": {
+    "title": "Past Scraper",
+    "description": "\"Dig up the past.\"",
+    "origin": "Codex",
+    "category": "Copperhead RF Weapon Style"
+  },
+  "cosmetic_FD92AA41": {
+    "title": "Achromatic Rush",
+    "description": "\"A quick solution for any problem.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Copperhead RF Weapon Style"
+  },
+  "cosmetic_B8CC878E": {
+    "title": "Hazard Complex"
+  },
+  "cosmetic_36FA24B9": {
+    "title": "Emergency Action Plan",
+    "description": "\"Always deliver trauma.\"",
+    "origin": "S1 Premium Rewards Pass",
+    "category": "Bully SMG Weapon Style"
+  },
+  "cosmetic_6C16B00E": {
+    "title": "Winner Winner",
+    "description": "\"If this is the end… Take as many with you as you can.\"",
+    "origin": "Codex",
+    "category": "Bully SMG Weapon Style"
+  },
+  "cosmetic_34675FAF": {
+    "title": "Glacial Strafe",
+    "description": "\"Good, clean fun.\"",
+    "origin": "S1 Ranked",
+    "category": "Bully SMG Weapon Style"
+  },
+  "cosmetic_0D7F1594": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "KKV-9SD Weapon Style"
+  },
+  "cosmetic_3E044F1B": {
+    "title": "Shadow Index",
+    "description": "\"The shadows are watching.\"",
+    "origin": "Codex",
+    "category": "KKV-9SD Weapon Style"
+  },
+  "cosmetic_642CB4A7": {
+    "title": "Anti-Caution",
+    "description": "\"Liability is assigned to user.\"",
+    "origin": "Codex",
+    "category": "KKV-9SD Weapon Style"
+  },
+  "cosmetic_D91E73BB": {
+    "title": "Transmit Engine",
+    "description": "\"Drive through to the end.\"",
+    "origin": "Promo Reward",
+    "category": "Bully SMG Weapon Style"
+  },
+  "cosmetic_F8EABA13": {
+    "title": "Aqua Destruct",
+    "description": "\"A rapid response for immediate devastation.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Bully SMG Weapon Style"
+  },
+  "Alatavectus_bully_SMG": {
+    "title": "Arata Vectus"
+  },
+  "Secondary_Secret_bully_SMG": {
+    "title": "Minor Arcana"
+  },
+  "cosmetic_CBE29E36": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Rewards Pass",
+    "category": "BRRT SMG Weapon Style"
+  },
+  "Secondary_Secret_BRRT": {
+    "title": "Minor Arcana"
+  },
+  "The_rage_of_yokai": {
+    "title": "Yōkai's Fury"
+  },
+  "cosmetic_6FB136ED": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "V22 Volt Thrower Weapon Style"
+  },
+  "Retro_Remix_V22": {
+    "title": "Retro_Remix"
+  },
+  "cosmetic_0FE99343": {
+    "title": "Vox Nocturna",
+    "description": "\"Into the night.\"",
+    "origin": "S2 Premium Rewards Pass",
+    "category": "Copperhead RF Weapon Style"
+  },
+  "Retro_Remix_copperhead": {
+    "title": "Retro_Remix"
+  },
+  "The_posion_of_yokai": {
+    "title": "Yōkai's Venom"
+  },
+  "cosmetic_BC8F77C7": {
+    "title": "NuTac [Volt SMG]",
+    "description": "\"Comes In Handy.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "V22 Volt Thrower Weapon Style"
+  },
+  "cosmetic_78027EE2": {
+    "title": "NuTac [PG-SMG]",
+    "description": "\"Compact. Comfort.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "KKV-9SD Weapon Style"
+  },
+  "cosmetic_96671885": {
+    "title": "NuTac [Heavy SMG]",
+    "description": "\"Positive. Impact.\"",
+    "origin": "NuCal Rewards Pass",
+    "category": "Bully SMG Weapon Style"
+  },
+  "cosmetic_6483D549": {
+    "title": "NuTac [SMG]",
+    "description": "\"Speed. But Faster.\"",
+    "origin": "NuCal Premium Rewards Pass",
+    "category": "Copperhead RF Weapon Style"
+  },
+  "cosmetic_85CB29CA": {
+    "title": "Twilight Hunger"
+  },
+  "cosmetic_6587ADD9": {
+    "title": "Toxigenic Bite",
+    "description": "\"Spread the sickness.\"",
+    "origin": "Codex",
+    "category": "Copperhead RF Weapon Style"
+  },
+  "cosmetic_1394D533": {
+    "title": "TRX-CPPRHD",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Rewards Pass",
+    "category": "Copperhead RF Weapon Style"
+  },
+  "cosmetic_8F2462E2": {
+    "title": "TRX-BRRT",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "BRRT SMG Weapon Style"
+  },
+  "cosmetic_245BE379": {
+    "title": "TRX-V22",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "V22 Volt Thrower Weapon Style"
+  },
+  "cosmetic_FC129A0F": {
+    "title": "Antifungal",
+    "description": "\"For use in anti-fungal operations.\"",
+    "origin": "Symbiosis Events",
+    "category": "KKV-9SD Weapon Style"
+  },
+  "cosmetic_C6E7E51B": {
+    "title": "Dare Silenzio",
+    "description": "\"Make your enemies silent in their slumber.\"",
+    "origin": "Codex",
+    "category": "KKV-9SD Weapon Style"
+  },
+  "cosmetic_B2F6D449": {
+    "title": "TRX-BLLY",
+    "description": "\"Usage constitutes explicit acceptance of all related liability of outcomes as outlined in your Traxus OffWorld Industries Security Enforcement employment agreement.\"",
+    "origin": "Traxus Premium Rewards Pass",
+    "category": "Bully SMG Weapon Style"
+  },
+  "cosmetic_E91305F0": {
+    "title": "Shadow Index",
+    "description": "\"Challenge the unknown.\"",
+    "origin": "Codex",
+    "category": "Biotoxic Disinjector Weapon Style"
+  }
+}

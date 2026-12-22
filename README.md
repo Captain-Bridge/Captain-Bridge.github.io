@@ -63,7 +63,7 @@ npm run check:pages-size
 | 站点构建与浏览器测试 | [开发、部署与缓存](docs/maintenance.md) · [构建脚本](scripts/) · [测试](tests/) |
 | 页面与语言 | [公共导航](scripts/site-shell.mjs) · [栏目清单](scripts/site-nodes.mjs) · [双语内容](locales/README.md) |
 | 地图与阵营 | [互动地图](source/map/README.md) · [阵营升级](source/factions/README.md) · [合约与攻略](source/contracts/README.md) |
-| 物品与效果 | [装备与模型](source/equipment/README.md) · [闪刷](source/flash-boosts/README.md) · [商店](source/store/README.md) |
+| 物品与效果 | [装备与模型](source/equipment/README.md) · [闪刷](source/flash-boosts/README.md) · [外观](source/store/README.md) |
 | 内容归档与移动端 | [百科数据](source/marathon-lore/content/) · [新闻归档](source/news/README.md) · [Android 与离线速查](android/README.md) |
 
 ## 许可范围

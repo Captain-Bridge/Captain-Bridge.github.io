@@ -214,6 +214,7 @@
 .boost-effect-summary small { display: block; margin-top: 5px; color: var(--tier-color); font-size: 12px; }
 .boost-build-actions { flex-wrap: wrap; padding-top: 0; }
 .boost-build-actions .boost-primary { flex: 1; }
+#boost-transfer { flex-basis: 100%; text-align: center; padding: 8px; color: var(--acid); font-weight: 700; }
 .boost-share-fallback { flex-basis: 100%; }
 .boost-conflict { padding: 8px; margin-bottom: 12px !important; border: 1px solid #83653f; color: #ffd39d; font-size: 13px; }
 

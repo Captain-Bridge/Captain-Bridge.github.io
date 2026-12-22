@@ -52,6 +52,7 @@ function mount(shop) {
   const tools = find('.shop-tools');
   const search = find('.shop-search input');
   const model = find('.shop-model select');
+  const origin = find('.shop-origin select');
   const rarity = find('.shop-quality select');
   const saved = find('.shop-saved');
   const groupsBar = find('.shop-filters');
@@ -61,7 +62,7 @@ function mount(shop) {
 
   function filter(restart = true) {
     const pinned = tools.getBoundingClientRect().top <= 0;
-    visible = filterRows(rows, { ...active, query: search.value, model: model.value, rarity: rarity.value }, favorites);
+    visible = filterRows(rows, { ...active, query: search.value, model: model.value, origin: origin.value, rarity: rarity.value }, favorites);
     const matches = new Set(visible);
     cards.forEach((card, index) => { card.hidden = !matches.has(rows[index]); });
     find('.shop-result').textContent = `${visible.length} 件外观`;
@@ -70,7 +71,7 @@ function mount(shop) {
     if (!visible.length) {
       const firstSave = active.saved && favorites.size === 0;
       empty.querySelector('strong').textContent = firstSave ? '还没有收藏外观' : '没有匹配的外观';
-      empty.querySelector('p').textContent = firstSave ? '点击单品右上角的书签，即可在此浏览本机收藏。' : '试试其他名称、型号或稀有度。';
+      empty.querySelector('p').textContent = firstSave ? '点击单品右上角的书签，即可在此浏览本机收藏。' : '试试其他名称、型号、来源或稀有度。';
       empty.querySelector('button').textContent = firstSave ? '浏览全部外观' : '清除筛选';
     }
     // A sticky toolbar may be many rows below the first match.
@@ -99,9 +100,10 @@ function mount(shop) {
   });
   search.addEventListener('input', () => filter());
   model.addEventListener('change', () => filter());
+  origin.addEventListener('change', () => filter());
   rarity.addEventListener('change', () => filter());
   empty.querySelector('button').addEventListener('click', () => {
-    search.value = rarity.value = '';
+    search.value = rarity.value = origin.value = '';
     active.saved = false;
     selectGroup('all');
     groupsBar.scrollLeft = 0;
@@ -152,6 +154,10 @@ function mount(shop) {
 
   async function describe(item) {
     request?.abort();
+    if (item.description) {
+      prose.innerHTML = storeDescription(item.description);
+      return;
+    }
     request = new AbortController();
     const { signal } = request;
     prose.textContent = '正在读取…';
@@ -176,6 +182,7 @@ function mount(shop) {
     const { visual, heading } = detailMarkup(row);
     viewer.dataset.group = group;
     viewer.classList.toggle('showroom', Boolean(item.showroom));
+    viewer.classList.toggle('has-art', Boolean(item.shellArt));
     viewer.innerHTML = visual;
     dialog.dataset.rarity = item.rarity;
     find('.detail-heading').innerHTML = heading;
@@ -266,7 +273,7 @@ function mount(shop) {
 }
 
 async function load() {
-  root.innerHTML = '<p class="shop-loading" role="status">正在打开商店…</p>';
+  root.innerHTML = '<p class="shop-loading" role="status">正在读取外观…</p>';
   try {
     const version = new URL(import.meta.url).search;
     const response = await fetch('/store/content/modules/store.json' + version);
@@ -274,7 +281,7 @@ async function load() {
     mount(await response.json());
   } catch (error) {
     console.error(error);
-    root.innerHTML = '<p class="shop-loading">商店加载失败。<button type="button">重新加载</button></p>';
+    root.innerHTML = '<p class="shop-loading">外观加载失败。<button type="button">重新加载</button></p>';
     find('button').addEventListener('click', load, { once: true });
   }
 }

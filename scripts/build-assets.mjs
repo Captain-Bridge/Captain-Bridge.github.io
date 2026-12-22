@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
+import { itemModels } from '../source/equipment/item-models.mjs';
 
 // Each entry uses its own script query for these requests. Include the data
 // in the version even on releases where only the JSON changes.
@@ -99,6 +100,13 @@ export async function buildAssets(dir, files) {
 
   const paths = files.map(file => '/' + path.relative(dir, file).replaceAll(path.sep, '/')).sort();
   const lazyData = {
+    // A new camera angle changes the WebPs without changing their inventory IDs.
+    '/equipment/item-models.mjs': [
+      ...paths.filter(url => url.startsWith('/equipment/models/') && url.endsWith('.webp')),
+      ...[...new Set(Object.values(itemModels))].sort().flatMap(key =>
+        [`/item-models/${key}.webp`, `/item-models/${key}-small.webp`]),
+    ],
+    '/equipment/loadout.mjs': ['/equipment/loadout.json', '/flash-boosts/boosts.json', '/equipment/appearances.json'],
     '/js/site-ui.js': ['/site-search.json'],
     '/js/archive-app.js': paths.filter(url => /^\/marathon-lore\/content\/(modules\/.*|tag-index)\.json$/.test(url)),
     '/map/atlas/atlas.js': ['/contracts/data.json', '/map/atlas/mesh-worker.js', '/map/atlas/intros.json'],

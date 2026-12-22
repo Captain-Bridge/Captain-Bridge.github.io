@@ -1,14 +1,20 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { collectLoreEntries } from '../source/js/archive-data.mjs';
+import { collectLoreEntries, interactiveLoreUrl, normalizeTagList } from '../source/js/archive-data.mjs';
 
 // Only index titles with a direct destination. The client loads these records on demand.
 export async function buildSearch(publicDir, translate) {
   const read = async file => JSON.parse(await fs.readFile(path.join(publicDir, file), 'utf8'));
   const rows = [['浏览全部百科条目', '百科', '/marathon-lore/entries/']];
   for (const category of await read('marathon-lore/content/index.json')) {
-    for (const { entry, section, url } of collectLoreEntries(await read(category.module))) {
-      rows.push([entry.title, `百科 · ${category.title} / ${section.title}`, url]);
+    for (const { entry, section, url, viewUrl } of collectLoreEntries(await read(category.module))) {
+      rows.push([entry.title, `百科 · ${category.title} / ${section.title}`, viewUrl]);
+      for (const [i, log] of (entry.logs || []).entries()) {
+        const order = entry.logs.length > 1 ? ` · ${i + 1}/${entry.logs.length}` : '';
+        const group = translate ? 'Codex log' : '百科日志';
+        rows.push([log.title, `${group} · ${section.title} / ${entry.title}${order}`,
+          interactiveLoreUrl(url, log.id), normalizeTagList(log.meta).join(' ')]);
+      }
     }
   }
   for (const item of (await read('news/data/news-index.json')).items) {
@@ -39,7 +45,9 @@ export async function buildSearch(publicDir, translate) {
   }
   for (const item of (await read('store/content/modules/store.json')).items) {
     if (item.availability !== 'archive') {
-      rows.push([item.title, '商店 · ' + item.category, '/store/#catalog/' + encodeURIComponent(item.id)]);
+      const label = item.category.replace('武器挂件', '武器挂坠');
+      const keywords = [item.origin, label !== item.category && item.category].filter(Boolean).join(' ');
+      rows.push([item.title, '外观 · ' + label, '/store/#catalog/' + encodeURIComponent(item.id), keywords]);
     }
   }
   if (translate) {
@@ -50,7 +58,8 @@ export async function buildSearch(publicDir, translate) {
       const url = row[2].replace(/^\/en\//, '/');
       if (!names.has(url)) throw new Error('Unpaired search link: ' + url);
       row[2] = '/en' + url;
-      row[3] = names.get(url);
+      row[3] = url.includes('/__variant_a/') || url.startsWith('/store/')
+        ? [names.get(url), row[3]].filter(Boolean).join(' ') : names.get(url);
     }
     rows[0][0] = translate(rows[0][0]);
   }

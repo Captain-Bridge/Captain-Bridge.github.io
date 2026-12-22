@@ -5,7 +5,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: rgba(193,254,0
 img, video { max-width: 100%; }
 .load-error { padding: 24px; gap: 16px; }
 .load-error a { color: #c1fe00; }
-.lore-directory-link, .entry-permalink { color: #c1fe00; display: inline-flex; align-items: center; min-height: 44px; }
+.lore-directory-link { color: #c1fe00; display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 900px) {
   html { scroll-padding-top: 12px; }
   body { overflow-x: clip; }

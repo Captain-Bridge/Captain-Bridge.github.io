@@ -72,7 +72,7 @@
 .site-design.marathon-lore-page .section-header { display: flex; justify-content: space-between; padding: 18px 0; border-top: 1px solid #383a42; background: transparent; margin: 0; }
 .site-design.marathon-lore-page .section-header-copy { display: flex; align-items: baseline; justify-content: space-between; width: 100%; gap: 20px; }
 .site-design.marathon-lore-page .section-header-copy h2 { margin: 0; font-size: 20px; color: #f0f3ed; text-shadow: none; }
-.site-design .lore-directory-link, .site-design .entry-permalink { min-height: 36px; color: #b6b8c0; font-size: 12px; }
+.site-design .lore-directory-link { min-height: 36px; color: #b6b8c0; font-size: 12px; }
 .site-design.marathon-lore-page .top-grid {
   display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); padding: 0; gap: 2px; overflow: visible;
 }
@@ -162,7 +162,7 @@
 .site-design.marathon-lore-page .entry-card { min-height: 190px; padding: 22px; background: #0c0d10; border: 1px solid #383a42; box-shadow: none; color: #f0f3ed; }
 .site-design.marathon-lore-page .entry-card:hover { background: #16171b; }
 .site-design.marathon-lore-page .entry-card h3 { color: #f0f3ed; font-size: 20px; }.site-design.marathon-lore-page .entry-card p { color: #b6b8c0; }
-.site-design.marathon-lore-page .detail-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; overflow: visible; }
+.site-design.marathon-lore-page .detail-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; overflow: visible; scroll-margin-top: 12px; }
 .site-design.marathon-lore-page .detail-layout-a { grid-template-columns: 220px minmax(0, 1fr); }
 .site-design.marathon-lore-page .detail-stage-body { max-height: none; min-height: 0; overflow: visible; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 .site-design.marathon-lore-page .detail-copy, .site-design.marathon-lore-page .detail-copy.terminal { max-height: none; padding: 28px; overflow-wrap: anywhere; background: #101813; color: #f0f3ed; font-size: 16px; line-height: 1.9; }
@@ -490,7 +490,7 @@ html:has(.site-header--news-article) {
 .site-design.marathon-lore-page .lore-shell:has(.top-grid) .hud-bottom { align-self: flex-start; margin-bottom: -36px; z-index: 1; }
 .site-design.marathon-lore-page .view:has(> .top-grid) > .section-header { border-top: 0; padding-top: 0; }
 .site-design.marathon-lore-page .view:has(> .top-grid) > .section-header .section-header-copy { justify-content: flex-end; }
-.site-design .lore-directory-link, .site-design .entry-permalink { color: #c1fe00; }
+.site-design .lore-directory-link { color: #c1fe00; }
 .site-design.marathon-lore-page .tab-btn.is-active, .site-design.marathon-lore-page .tab-btn:hover,
 .site-design.site-map .map-tab.is-active { background: #c1fe00; color: #080b09; border-color: #c1fe00; }
 .site-design.site-map .map-filter-button.is-active { background: #1c2c14; border-color: #6b813f; }
@@ -514,9 +514,9 @@ html:has(.site-header--news-article) {
 .marathon-lore-page.site-design .lore-shell :is(.tag-result,.entry-card) .card-head h3 { font-size: 21px; }
 .marathon-lore-page.site-design .lore-shell .tag-item.is-active { color: var(--print); background: var(--signal); }
 .marathon-lore-page.site-design .lore-shell .entry-rail, .marathon-lore-page.site-design .lore-shell .detail-rail { background: #121028; border-color: var(--rule); }
-.site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link) { width: fit-content; max-width: 100%; align-self: flex-start; padding: 0 12px; background: var(--signal); color: var(--print); text-decoration: none; font-weight: 700; font-size: 14px; }
-.site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link)::after { content: "↗"; margin-left: 12px; }
-.site-design.marathon-lore-page :is(.entry-permalink,.lore-directory-link):hover { background: white; }
+.site-design.marathon-lore-page .lore-directory-link { width: fit-content; max-width: 100%; align-self: flex-start; padding: 0 12px; background: var(--signal); color: var(--print); text-decoration: none; font-weight: 700; font-size: 14px; }
+.site-design.marathon-lore-page .lore-directory-link::after { content: "↗"; margin-left: 12px; }
+.site-design.marathon-lore-page .lore-directory-link:hover { background: white; }
 @media(max-width:1100px) {
   .site-design.marathon-lore-page .top-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
 }

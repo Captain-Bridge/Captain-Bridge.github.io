@@ -12,7 +12,7 @@
   const language = header?.querySelector('.site-language');
   // Details, loadouts and the 3D viewer can change the URL without reloading.
   // Re-read it at activation as pushState/replaceState do not fire hashchange.
-  if (language) {
+  if (language && !language.hash.startsWith('#marathon-lore/')) {
     const toEnglish = language.hreflang === 'en';
     function pairPage() {
       const url = new URL(location.href);
@@ -75,7 +75,7 @@
     dialog.className = 'site-search';
     dialog.setAttribute('aria-label', '站内搜索');
     dialog.innerHTML = `<form method="dialog">
-      <input type="search" autocomplete="off" autofocus placeholder="搜索栏目或条目名称" aria-label="搜索栏目或条目名称">
+      <input type="search" autocomplete="off" autofocus placeholder="搜索栏目、条目或日志标题" aria-label="搜索栏目、条目或日志标题">
       <button type="button" aria-label="关闭搜索">×</button>
       </form><p role="status"></p><div class="site-results"></div>`;
     const input = dialog.querySelector('input');
@@ -91,7 +91,10 @@
         return words.every(word => haystack.includes(word));
       }) : shortcuts;
       if (term) {
-        const rank = ([name]) => normalize(name) === term ? 0 : normalize(name).startsWith(term) ? 1 : 2;
+        const rank = ([name]) => {
+          const title = normalize(name);
+          return title === term ? 0 : title.startsWith(term) ? 1 : words.every(word => title.includes(word)) ? 2 : 3;
+        };
         matches.sort((a, b) => rank(a) - rank(b));
       }
       const limit = 32;

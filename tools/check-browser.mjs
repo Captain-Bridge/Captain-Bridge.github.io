@@ -64,7 +64,7 @@ const routes = [
   ['beginner-guide', '/news/articles/symbiosis-beginner-guide/', '.run-guide'],
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
   ['lore-artwork', '/marathon-lore/#marathon-lore/force/cyac/sponsor_kit/cyac_randal/__variant_b', '.visual-media.showroom img[src="/item-models/BFCD7ED3.webp"]'],
-  ['store-artwork', '/store/#catalog/Alatavectus_Recon', '.store-detail-visual.showroom img[src="/item-models/D34B20FA.webp"]'],
+  ['store-artwork', '/store/#catalog/Alatavectus_Recon', '.store-detail-visual.has-art img[src="/store/assets/shells/80ACC026.webp"]'],
   ['store-backpack', '/store/#catalog/cosmetic_233D2C9E', '.store-detail-visual[data-group="pack"] img[src="/item-models/233D2C9E.webp"]'],
   ['lore-profile', '/marathon-lore/#marathon-lore/runner/rook/welcome_center/mainly_rook/__variant_b', '.profile-art.background img[src="/cosmetics/3A077DA0-wide.webp"]'],
   ['store-sticker', '/store/#catalog/white_rabbit_recon_bundle_Unrestrained', '.store-detail-visual[data-group="sticker"] img'],
@@ -78,6 +78,7 @@ const routes = [
   ['tags', '/marathon-lore/#marathon-lore/tags', '.tag-item'],
   ['flash-boosts', '/flash-boosts/', '.boost-card'],
   ['equipment', '/equipment/', '.gear-row'],
+  ['equipment-looks', '/equipment/#loadout=destroyer&w1=DF4263CA&w2=6F95AD10,600C4B83', '[data-look="shell"]'],
   ['atlas', '/map/', '.map-plane[data-renderer]'],
   ['intros', '/map/intros/?group=perimeter#80BACAB4', '.tx-line[aria-current]'],
   ['factions', '/factions/', '.fac-node[aria-pressed="true"]'],
@@ -316,7 +317,7 @@ try {
         }
         if (ready && ['lore-artwork', 'store-artwork', 'store-style'].includes(name)) {
           const fits = await evaluate(`(async () => {
-            const frame = document.querySelector('.showroom');
+            const frame = document.querySelector('.showroom, .store-detail-visual.has-art');
             const image = frame.querySelector('img');
             await image.decode();
             const box = frame.getBoundingClientRect();
@@ -350,6 +351,26 @@ try {
         }
         if (width < 1000 && (layout.video || requests.some(url => /\.mp4(?:$|[?])/.test(url)))) errors.push('Mobile requested a background video');
         if (name === 'lore' && requests.some(url => /content\/modules\//.test(url))) errors.push('Lore home eagerly fetched category modules');
+        if (ready && name === 'lore' && [390, 1440].includes(width)) {
+          await evaluate(`document.querySelector('.site-find').click()`);
+          await client.send('Input.insertText', { text: '夜间巡逻笔记' });
+          const result = '.site-results a[href$="/__variant_a/B_Anomaly_log4"]';
+          if (!await waitFor(`document.querySelector('${result}')?.textContent.includes('4/4')`)) {
+            errors.push('Missing individual log in search');
+          } else {
+            await evaluate(`document.querySelector('${result}').click()`);
+            if (!await waitFor(`document.querySelector('.detail-rail-list .is-active')?.dataset.logId === 'B_Anomaly_log4'`)) {
+              errors.push('Log search opened a different document');
+            } else {
+              await evaluate(`document.querySelector('.detail-copy').scrollTop = 500; document.querySelector('.lore-share').click()`);
+              if (!await waitFor(`document.querySelector('.le-preview img')?.naturalHeight > 1200 &&
+                document.querySelector('.le-actions a')?.download === '夜间巡逻笔记.png'`)) errors.push('Full log PNG not generated');
+              await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
+              if (!await waitFor(`!document.querySelector('.lore-export, .lore-sheet') &&
+                document.querySelector('.detail-stage-head h2')?.textContent === '夜间巡逻笔记'`)) errors.push('Closing share lost the active log');
+            }
+          }
+        }
         if (ready && name === 'beginner-guide') {
           const issue = await evaluate(`(async () => {
             const el = selector => document.querySelector(selector);
@@ -431,7 +452,7 @@ try {
               menu.children[[...control.options].findIndex(o => o.value === value)].click();
               if (control.value !== value || menu.isConnected) throw Error('Selection failed for ' + cls);
             };
-            if (cards().length !== 234 || /组合包|售价|参考价/.test(document.body.innerText)) return 'Unexpected shop content';
+            if (cards().length !== 652 || /组合包|售价|参考价/.test(document.body.innerText)) return 'Unexpected shop content';
             const hero = () => el('.shop-feature').dataset.storeId;
             const first = hero();
             el('[data-slide="1"]').click();
@@ -440,12 +461,16 @@ try {
             if (hero() !== first) return 'Shop poster did not return';
             el('[data-shop-group="shell"]').click();
             select('.shop-model', '暴徒');
+            if (cards().length !== 20) return 'Expanded shell styles missing';
+            select('.shop-origin', '商店');
             if (cards().length !== 6) return 'Model filter failed';
             select('.shop-quality', '尊享');
             if (!cards().length || cards().some(card => card.parentElement.dataset.rarity !== '尊享')) return 'Rarity filter failed';
             select('.shop-quality', '');
             el('[data-shop-group="sticker"]').click();
             if (cards().length !== 29 || cards().some(c => c.parentElement.dataset.group !== 'sticker')) return 'Sticker filter failed';
+            select('.shop-origin', '');
+            if (cards().length !== 109) return 'Expanded sticker sources missing';
             type('软柿子');
             if (cards().length !== 1) return 'Sticker search failed';
             cards()[0].parentElement.querySelector('.shop-save').click();
@@ -1305,6 +1330,38 @@ try {
           })()`);
           if (issue) errors.push(issue);
         }
+        if (ready && name === 'equipment-looks') {
+          const failure = await evaluate(`(async () => {
+            const el = selector => document.querySelector(selector);
+            const stats = el('.kit-stats').innerText;
+            for (const [slot, style] of [['shell', '0B9256A5'], ['0', '227879B0'], ['1', 'EE39D6F6']]) {
+              el('[data-look="' + slot + '"]').click();
+              const first = el('.kit-style'), next = el('.kit-style:nth-child(4)');
+              if (first.querySelector('small').getBoundingClientRect().bottom > next.getBoundingClientRect().top) {
+                return 'Overlapping appearance labels';
+              }
+              if (slot === 'shell') {
+                const search = el('.kit-search input');
+                search.value = '伏尔甘';
+                search.dispatchEvent(new Event('input', { bubbles: true }));
+                if (document.querySelectorAll('.kit-style:not([hidden])').length !== 1) return 'Shell search failed';
+              }
+              el('[data-style="' + style + '"]').click();
+            }
+            await Promise.all([...document.querySelectorAll('.kit-body, .kit-gun > .kit-slot img')].map(i => i.decode()));
+            if (!location.hash.endsWith('&styles=0B9256A5,227879B0,EE39D6F6') ||
+                !el('.kit-body').src.endsWith('80A84BA2.webp') || !el('[data-slot="weapon-1"] img').src.endsWith('EE39D6F6.webp') ||
+                !el('.kit-gun [data-preset]') || el('.kit-stats').innerText !== stats) return 'Appearance selection mismatch';
+            el('[data-swap]').click();
+            if (!location.hash.endsWith('&styles=0B9256A5,EE39D6F6,227879B0')) return 'Gun swap lost styles';
+            el('[data-shell="triage"]').click();
+            if (!location.hash.endsWith('&styles=,EE39D6F6,227879B0')) return 'Incompatible shell style retained';
+            el('[data-look="0"]').click();
+            el('[data-style=""]').click();
+            if (!location.hash.endsWith('&styles=,,227879B0')) return 'Default style did not reset';
+          })()`);
+          if (failure) errors.push(failure);
+        }
         if (ready && name === 'equipment') {
           const problem = await evaluate(`(() => {
             const el = selector => document.querySelector(selector);
@@ -1471,7 +1528,8 @@ try {
             const toxin = [...document.querySelectorAll('.gear-effect .term-trigger')].find(t => t.textContent === '毒素');
             toxin?.click();
             if (!toxin || el('#term-card').hidden || !el('#term-description').textContent.includes('护盾') ||
-                !el('.term-actions a')?.pathname.endsWith('/mechanical_package/') || location.hash !== '#7ED391CE') return 'Incorrect implant term card';
+                el('.term-actions a')?.getAttribute('href') !== '/marathon-lore/#marathon-lore/loot/combat_tools/consumables/mechanical_package' ||
+                location.hash !== '#7ED391CE') return 'Incorrect implant term card';
             el('.term-head button').click();
             if (!el('#term-card').hidden || document.activeElement !== toxin) return 'Closing a term lost focus';
             if (!el('.gear-photo').src.includes('/item-models/')) return 'Implant model missing';
@@ -1517,6 +1575,47 @@ try {
             return '';
           })()`);
           if (problem) errors.push(problem);
+          if (width === 390 || width === 1440) {
+            await evaluate(`history.pushState(null, '', '#loadout=vandal&w1=6F95AD10,,244177BC,02C8A91C&w2=DF4263CA&cores=EEA159B8,D124CDAD&build=thermal-energizer,stimpak:2');
+              dispatchEvent(new PopStateEvent('popstate'))`);
+            if (!await waitFor("document.querySelectorAll('.kit-stats dl > div').length === 13")) {
+              errors.push('Loadout did not restore its shell attributes');
+            } else {
+              const issue = await evaluate(`(() => {
+                const el = selector => document.querySelector(selector);
+                const count = selector => document.querySelectorAll(selector).length;
+                if (count('.kit-shells button') !== 8 || count('.kit-gun .kit-part[data-slot]') !== 3 ||
+                  count('.kit-gun [data-preset]') !== 3 || count('.kit-flash .filled') !== 2 ||
+                  !el('.kit-inspect dl').textContent.includes('60.0')) return 'Loadout weapons or boosts incorrect';
+                const hash = location.hash;
+                el('.kit-gun [data-preset="8E4C08BC"]').click();
+                if (el('#gear-picker[open] .kit-preset h3')?.textContent !== '间隔弹匣' ||
+                  !el('.kit-preset').textContent.includes('间隔联结') || !el('.kit-preset .gear-stats').textContent.includes('+60') ||
+                  el('#gear-picker [data-remove]')) return 'Missing read-only preset details';
+                el('#gear-picker [data-preset="9F62D6DB"]').click();
+                if (el('.kit-preset h3').textContent !== '群体指令' || el('.kit-preset .gear-stats')) return 'Incorrect preset chip';
+                el('#gear-picker [data-close]').click();
+                if (location.hash !== hash || el('#gear-loadout').hidden) return 'Inspecting preset left loadout';
+                el('[data-slot="implant-3"]').click();
+                el('.kit-choice').click();
+                if (!location.hash.includes('A0F202E5') || !el('.kit-stats dd').textContent.includes('-5')) return 'Shield failed to update shell stats';
+                el('[data-slot="implant-0"]').click();
+                if (count('.kit-choice') !== 18) return 'Implant variants not grouped in loadout';
+                el('.kit-ranks button:last-child').click();
+                const name = el('.kit-choice strong').textContent, rank = el('.kit-choice').dataset.tier;
+                el('.kit-choice').click();
+                const head = el('[data-slot="implant-0"]');
+                if (!head.textContent.includes(name) || head.dataset.tier !== rank) return 'Loadout quality lost on equip';
+                el('[data-shell="sentinel"]').click();
+                el('#gear-picker [data-action]').click();
+                if (count('.kit-cores .filled') !== 1 || count('.kit-flash .filled') !== 1 ||
+                  !location.hash.includes('stimpak:2') || !location.hash.includes('D124CDAD') ||
+                  !location.hash.includes('w2=DF4263CA')) return 'Shell change removed compatible gear';
+                return '';
+              })()`);
+              if (issue) errors.push(issue);
+            }
+          }
         }
         if (ready && name === 'flash-boosts') {
           const search = (value) => evaluate(`(() => {
@@ -1546,7 +1645,8 @@ try {
             const battery = el('.boost-effect .term-trigger');
             if (battery?.textContent !== '护盾电池') return 'Shield Charge term missing';
             battery.dispatchEvent(new PointerEvent('pointermove', { bubbles: true, pointerType: 'mouse' }));
-            if (el('#term-card').hidden || !el('.term-actions a')?.pathname.endsWith('/shield_battery/')) return 'Incorrect Shield Charge destination';
+            if (el('#term-card').hidden || el('.term-actions a')?.getAttribute('href') !==
+                '/marathon-lore/#marathon-lore/loot/combat_tools/consumables/shield_battery') return 'Incorrect Shield Charge destination';
             battery.click();
             if (el('#term-card').hidden || el('#boost-build-count').textContent !== '0 / 6') return 'Term click changed the build';
             document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
@@ -1559,6 +1659,9 @@ try {
             errors.push('Flash Boosts search omitted the original translation alias');
           }
           await evaluate("document.querySelector('.boost-tier-button[data-add=shredder-rounds][data-tier=\"3\"]').click()");
+          if (!await evaluate("document.querySelector('#boost-transfer').hash === '#loadout&build=shredder-rounds:3'")) {
+            errors.push('Flash Boost transfer lost the chosen tier');
+          }
           if (!await evaluate("document.querySelector('#boost-build-count').textContent === '1 / 6' && location.hash.includes('build=shredder-rounds:3') && document.querySelector('.boost-effect-summary dd').textContent === '11%'")) {
             errors.push('Clicking a tier did not add a boost at that tier');
           }

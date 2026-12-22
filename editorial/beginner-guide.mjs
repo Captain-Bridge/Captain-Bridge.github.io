@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { escapeHtml as esc } from '../source/js/archive-markdown.mjs';
+import { interactiveLoreUrl } from '../source/js/archive-data.mjs';
 
 // A community story is maintained separately from the replaceable Bungie feed.
 const slug = 'symbiosis-beginner-guide';
@@ -41,6 +42,7 @@ const shells = [
   ['bishop', '毕肖', '4EDCE3ED', '先练近身、出手和撤出，再尝试连续追击。', 'Practice closing the gap, striking and escaping before chaining attacks.'],
   ['rook', '鲁克', '3D0EE215', '保险库见底时去拾荒，先弄清哪些物品能保住。', 'Scavenge when your Vault is low. Know what you can keep if you fall.'],
 ];
+export const guideShellThumbnails = shells.map(([, , id]) => '/item-models/' + id + '-small.webp');
 
 const sections = [
   [0, '为什么要疾行', 'Why run?'],
@@ -62,7 +64,7 @@ const sectionMark = id => id === 'codex' ? '＋' : number(id);
 function renderBody(lang, prefix) {
   const en = lang === 'en';
   const t = (cn, english) => en ? english : cn;
-  const url = href => prefix + href;
+  const url = href => prefix + (href.startsWith('/marathon-lore/entry/') ? interactiveLoreUrl(href) : href);
   const link = (href, text) => `<a href="${url(href)}">${text} ↗</a>`;
   const anchor = n => lang + '-' + number(n);
   const heading = (id, label) => `<h2 id="${anchor(id)}"><span>${sectionMark(id)}</span>${label}</h2>`;
@@ -157,14 +159,14 @@ function renderBody(lang, prefix) {
           <small>02　/　${t('货品 · 外围区域', 'VALUABLES · PERIMETER')}</small>
           <h3>${t('这件货品原来是谁的？', 'Who left this behind?')}</h3>
           <p>${t('在「世界 → 外围区域 → 收藏品」里找刚才记下的物品。部分货品能解锁一组日志。比如这罐「可饮用芝士汉堡」有两个吸嘴，听听《殖民者欢迎包》，你会听到纽卡洛里的创始人亲自介绍这款分享装。', 'Go to World → Perimeter → Collectibles and look up your item. Some Valuables have a whole series of logs. Notice the two spouts on the Drinkable Cheeseburger? In Colonist Welcome Package, NuCaloric’s founder introduces the size meant for sharing.')}</p>
-          ${link(collectiblePath('cheese_burger'), t('听《殖民者欢迎包》', 'Listen to Colonist Welcome Package'))}
+          ${link(interactiveLoreUrl(collectiblePath('cheese_burger'), 'cheese_burger_log1'), t('听《殖民者欢迎包》', 'Listen to Colonist Welcome Package'))}
         </figcaption>
       </figure>
     </div>
     <details class="rg-cargo" id="${anchor('cargo')}">
       <summary>${t('查找外围区域的货品', 'Look up Perimeter Valuables')} (${collection.children.length})</summary>
       <p>${t('这里收录了整个外围区域的收藏品，保险箱的实际掉落以当局为准。按名称或外形点开档案，就能读到完整日志。想自己探索剧情，可以先回游戏看解锁条件。', 'This list covers all of Perimeter. Check the safe for your actual loot and match it by name or appearance. Links open full logs, so if you prefer to avoid spoilers, check the requirements in the game first.')}</p>
-      <div>${collection.children.map(item => `<a href="${url(collectiblePath(item.id))}">
+      <div>${collection.children.map(item => `<a href="${url(interactiveLoreUrl(collectiblePath(item.id), item.logs[0].id))}">
         ${img(item.iconImage)}<span>${esc(t(item.title, catalog[item.title]))} ↗</span></a>`).join('')}</div>
     </details>
     <h3>${t('下一趟，把合约和货品的故事接起来', 'Next run, connect a contract to a collectible')}</h3>

@@ -120,7 +120,7 @@ ${entry.logs?.some(log => log.audio) ? '<link rel="stylesheet" href="/css/lore-a
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${siteUrl}/images/share-card.webp">
 <script type="application/ld+json">${jsonLd}</script>
 </head><body class="lore-article-page">
-<nav class="community-nav" aria-label="站点导航"><a href="/">首页</a><a href="/news/">最近消息</a><a href="/store/">商店</a><a class="active" href="/marathon-lore/">百科</a><a href="/Classic-marathon/">经典终端</a></nav>
+<nav class="community-nav" aria-label="站点导航"><a href="/">首页</a><a href="/news/">最近消息</a><a href="/store/">外观</a><a class="active" href="/marathon-lore/">百科</a><a href="/Classic-marathon/">经典终端</a></nav>
 <main class="lore-article"><nav aria-label="面包屑"><a href="/marathon-lore/">百科</a> / <a href="${esc('/marathon-lore/#marathon-lore/' + encodeURIComponent(category.id))}">${esc(category.title)}</a> / ${esc(section.title)}</nav>
 <article><header><!-- node-label --><h1>${esc(entry.title)}</h1>${entry.summary ? `<p>${esc(entry.summary)}</p>` : ''}<a class="article-interactive-link" href="${esc(interactive)}">在百科中浏览</a></header>
 ${image(entry)}${await body(entry.bodyFile)}${entry.note ? `<p>${esc(entry.note)}</p>` : ''}${logs.join('\n')}
@@ -130,13 +130,14 @@ ${image(entry)}${await body(entry.bodyFile)}${entry.note ? `<p>${esc(entry.note)
     await fs.mkdir(dir, { recursive: true });
     await fs.writeFile(path.join(dir, 'index.html'), html);
   }
-  // A visible directory exposes real entry links to users and crawlers.
+  // The regular directory opens the interactive Codex. The sitemap and
+  // non-script fallback still expose the original stand-alone documents.
   const jumpLinks = modules.map(({ category, entries }) =>
     `<a href="#list-${esc(category.id)}">${esc(category.title)} <small>${entries.length}</small></a>`).join('');
   const catalog = `<nav class="directory-jumps" aria-label="跳至百科分类">${jumpLinks}</nav>` +
     modules.map(({ category, entries }) => `<section id="list-${esc(category.id)}">
       <h2>${esc(category.title)} <a href="#site-main">回到目录 ↑</a></h2>
-      <ol>${entries.map(({ url, entry }) => `<li><a href="${esc(url)}">${esc(entry.title)}</a></li>`).join('')}</ol>
+      <ol>${entries.map(({ viewUrl, entry }) => `<li><a href="${esc(viewUrl)}">${esc(entry.title)}</a></li>`).join('')}</ol>
     </section>`).join('');
   const dir = path.join(output, 'marathon-lore/entries');
   await fs.mkdir(dir, { recursive: true });

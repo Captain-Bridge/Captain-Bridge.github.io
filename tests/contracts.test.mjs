@@ -69,7 +69,11 @@ test('contract pools keep faction identities, assignments and standard levels se
   assert.deepEqual(factions.map(f => f.agent), ['ONI', '盖乌斯', '伏尔甘', '甘特里', '查特', '诺娜']);
   const logs = contracts.filter(c => c.log).map(c => c.log);
   assert.equal(logs.length, 53);
-  for (const link of [...logs, ...factions.map(f => f.contact)]) await fs.access(path('public' + link + 'index.html'));
+  const targets = new Set((await read('public/site-search.json')).map(row => row[2]));
+  for (const link of [...logs, ...factions.map(f => f.contact)]) {
+    assert.match(link, /^\/marathon-lore\/#marathon-lore\/force\/.+\/__variant_a\/[^/]+$/);
+    assert.ok(targets.has(link), link);
+  }
   assert.deepEqual(factions.map(f => kinds.map(k => f[k].flat().length)), [
     [8, 36, 14, 5], [13, 30, 5, 5], [15, 48, 19, 5], [18, 49, 19, 5], [11, 56, 0, 5], [11, 33, 5, 5],
   ]);

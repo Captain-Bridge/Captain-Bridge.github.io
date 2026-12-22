@@ -204,10 +204,13 @@ class Contracts:
                 if node["title"] not in ("通讯", "合约", "目标合约"):
                     continue
                 for child in node["children"]:
-                    url = f"/marathon-lore/entry/force/{section['id']}/{node['id']}/{child['id']}/"
+                    if not child.get("logs"):
+                        continue
+                    url = (f"/marathon-lore/#marathon-lore/force/{section['id']}/{node['id']}/{child['id']}"
+                           f"/__variant_a/{child['logs'][0]['id']}")
                     if node["title"] == "通讯":
                         fac["contact"] = url
-                    elif child.get("logs"):
+                    else:
                         links[child["title"]] = url
             for kind in ("priority", "target", "vip"):
                 for group in fac[kind]:

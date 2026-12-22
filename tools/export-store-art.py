@@ -59,7 +59,7 @@ def sticker(renderer, index):
             if key in reader.buffers:
                 header = reader.read(key)
                 # Exclude shared masks and the 256 px shader lookup table.
-                if F.u16(header, 4) in (72, 99) and F.u16(header, 34) >= 512:
+                if F.u16(header, 4) in (72, 99) and max(F.u16(header, 34), F.u16(header, 36)) >= 512:
                     colors.add(key)
     key, = colors
     bgra = renderer.pixels(key)
@@ -86,7 +86,7 @@ def verify_catalog(reader, registry, rows, catalog, manifest):
         if reader.text(reader.read(tag(reader.labels, offset+16)), 196).strip():
             listed.add(code)
     published = [entries['store/' + item['id']] for item in catalog['items']
-                 if item.get('availability') != 'archive']
+                 if item.get('availability') != 'archive' and item.get('origin', '商店') == '商店']
     F.check(len(published) == len(listed) and set(published) == listed, sorted(listed ^ set(published)))
     print(f'{len(listed)} 件有名称且来源为商店的外观已核对')
 
