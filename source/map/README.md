@@ -26,21 +26,21 @@
 
 `tools/export-run-intros.py` 从四个场景的 `solo_player_vo_exp.es` 核对六个播放事件。通用事件内的 32 组地图条件及 5 组挑战条件分别归类。共 294 组，其中通用 83 组、挑战 5 组、外围 55 组、恐怖沼泽 53 组、夜间 33 组、前哨 37 组、低温档案室 28 组。间域训练、团队死斗报时和合约联络另有触发事件，不计入普通疾行开场。
 
-按 `AA35` 随机选项、`AA38` 顺序片段、`AA3F` 语音引用解析。通用事件中有一组连播两段。外围和沼泽各有一组信号覆盖，ONI 报告「异常信号覆盖…」后，杜兰德尔会接着说四句中的一句。合计 303 个简中音源，ONI 295 段、杜兰德尔 8 段，同一索引配对简中与英文字幕。实际播放取决于当局条件。
+按 `AA35` 随机选项、`AA38` 顺序片段、`AA3F` 语音引用解析。通用事件中有一组连播两段。外围和沼泽各有一组信号覆盖，ONI 报告「异常信号覆盖…」后，杜兰德尔会接着说四句中的一句。中英文各 303 段原声，其中 ONI 295 段、杜兰德尔 8 段。语言包通过同一个音频标签配对，同一文本索引提供中英文字幕。实际播放取决于当局条件。
 
 说话人按 `AA3F` 记录起始处（类型标记之后）的偏移 +152 查角色名表 `80A5AF31`。ONI 为 `0EB114EC`，杜兰德尔为 `C76EAC72`，德莱厄斯为 `A9B9699B`。不要用 +148 的广播频道代替说话人。夜间沼泽的 `80BAC99F` 是 ONI 提到德莱厄斯发起连接。德莱厄斯在 `80B89C4D` 中的 75 段语音由沼泽环境的 `vo_pa_dlg_announcements.es`（`80B74684`）引用，未列入开局通讯。
 
-使用同版 `voice`、`voice2` 和 `geo` 的合约快照，运行 `python -B tools/export-run-intros.py artifacts/contracts --list-clips`。从 `sr_audio_01d6_cs` 离线副本导出所列音源到 `artifacts/contracts/intro/files/<标签>.bin`。准备 FFmpeg 和 vgmstream-cli，再运行以下命令。
+使用同版 `voice`、`voice2` 和 `geo` 的合约快照，运行 `python -B tools/export-run-intros.py artifacts/contracts --list-clips`。将所列标签分别从 `sr_audio_01d6_cs` 和 `sr_audio_01d6_en` 离线副本导出到 `artifacts/contracts/intro/files/<标签>.bin` 和 `artifacts/contracts/intro/english/files/<标签>.bin`。准备 FFmpeg 和 vgmstream-cli，再运行以下命令。单独更新时可用 `--voice zh` 或 `--voice en`。
 
 ```powershell
-python -B tools/export-run-intros.py artifacts/contracts --decoder artifacts/contracts/vgm/vgmstream-cli.exe
+python -B tools/export-run-intros.py artifacts/contracts --voice both --decoder artifacts/contracts/vgm/vgmstream-cli.exe
 ```
 
-台词文本和音源索引保存在 `artifacts/contracts/intro/`。网页按需加载 `atlas/intros.json`，点击对应台词时才读取 `atlas/intro/` 内的语音。
+台词文本和音源索引保存在 `artifacts/contracts/intro/`。网页按需加载 `atlas/intros.json`，点击对应台词时才读取 `atlas/intro/` 下的中文或 `atlas/intro/en/` 下的英文录音。地图弹窗和完整语音库共用 `marathon.intros.voice` 偏好，默认中文，独立于页面语言、百科语音和中英对照。切换时保留当前片段内的相对进度与暂停状态。单段下载使用当前音轨，文件名带语言后缀。
 
 地图的「开局通讯」可以进入[完整语音库](/map/intros/)。独立页面支持按分类、中英文角色名、台词、三位序号或音源标签查找，按八位标签分享定位链接，收听时可切换中英对照。连续两段的通讯自动衔接。[杜兰德尔的异常信号](/map/intros/?group=override)保留全部候选回复，可以分别试听。「连续播放」会依序播放筛选结果中的全部音源，包括每个候选分支。
 
-已有仓库内的音频和字幕时，运行 `python -B tools/package-run-intros.py` 即可生成离线版。`artifacts/contracts/intro/开局通讯.html` 可单独打开。`开局通讯.zip` 解压后包含相同播放器、按分类命名的原声、中英台词和 M3U8 播放列表。离线版本复用网站的界面和 M4A 文件，不再转码，打包产物不进入发布站点。
+已有仓库内的音频和字幕时，运行 `python -B tools/package-run-intros.py` 即可生成离线版。`artifacts/contracts/intro/开局通讯.html` 可单独打开。`开局通讯.zip` 解压后包含相同播放器、按语言和分类命名的原声、中英台词和中英文各一份 M3U8 播放列表。离线版本复用网站的界面和 M4A 文件，不再转码，打包产物不进入发布站点。
 
 ## 数据口径
 

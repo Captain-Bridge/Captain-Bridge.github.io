@@ -726,7 +726,7 @@ function extractPlainTextPreview(text) {
   };
 }
 
-async function loadDocLines(bodyFile) {
+async function loadDocLines(bodyFile, voiceCues) {
   if (!bodyFile) return [];
   if (docCache.has(bodyFile)) return docCache.get(bodyFile);
 
@@ -734,7 +734,7 @@ async function loadDocLines(bodyFile) {
     .then(text => (
       isPlainTextBodyFile(bodyFile)
         ? [plainTextToHtml(text, 'plain-text-doc-terminal')]
-        : markdownToParagraphs(text)
+        : markdownToParagraphs(text, voiceCues)
     ));
 
   docCache.set(bodyFile, request);
@@ -1462,7 +1462,7 @@ async function detailView(generation) {
     : audioMarkup(audioSource, activeLog?.title || entry.title);
   const bodyContent = isVariantB
     ? await loadMarkdownDoc(bodyFile)
-    : (await loadDocLines(bodyFile)).join('');
+    : (await loadDocLines(bodyFile, category.voiceCues?.[audioSource?.record])).join('');
   const summaryText = isVariantB
     ? (entry.variantB?.summary || entry.summary || '')
     : (activeLog?.summary || entry.variantA?.summary || entry.summary || '');

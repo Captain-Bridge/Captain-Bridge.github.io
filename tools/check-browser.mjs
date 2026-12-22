@@ -502,6 +502,30 @@ try {
             if (!await waitFor(englishVoice)) errors.push('Lost Codex voice preference');
             await evaluate(`document.querySelector('[data-voice=zh]').click()`);
             if (!await waitFor(`Boolean(document.querySelector('audio source')?.src.includes('vacuum_tree_log1.opus'))`)) errors.push('Recording audio did not return after switching');
+            if (width === 390 || width === 1440) {
+              await client.send('Runtime.evaluate', { userGesture: true, expression: `
+                document.querySelector('audio').muted = true;
+                document.querySelector('.voice-play').click();
+              ` });
+              if (!await waitFor(`document.querySelector('[data-voice-cue][aria-current]')`)) errors.push('No playing dialogue');
+              await evaluate(`(() => {
+                const cue = [...document.querySelectorAll('[data-voice-cue]')].findLast(span => {
+                  const [a,b,c,d] = span.dataset.voiceCue.split(',').map(Number);
+                  return b-a > 2500 && d-c > 2500;
+                });
+                cue.id = 'test-cue';
+                document.querySelector('audio').currentTime = Number(cue.dataset.voiceCue.split(',')[0])/1000 + .2;
+              })()`);
+              if (!await waitFor(`document.querySelector('#test-cue[aria-current]')?.getBoundingClientRect().bottom < innerHeight`)) errors.push('Dialogue did not scroll into view');
+              await evaluate(`document.querySelector('audio').pause(); document.querySelector('[data-voice=en]').click()`);
+              if (!await waitFor(`document.querySelector('audio').currentTime > 10 && document.querySelector('#test-cue[aria-current]')`)) errors.push('Lost the current line when changing voices');
+              await delay(350);
+              await evaluate(`(innerWidth > 1000 ? document.querySelector('.detail-copy') : window).scrollBy(0,-160)`);
+              if (!await waitFor(`document.querySelector('.voice-follow')?.ariaPressed === 'false'`)) errors.push('Manual scroll did not suspend following');
+              await evaluate(`document.querySelector('.voice-follow').click()`);
+              if (!await waitFor(`document.querySelector('.voice-follow')?.ariaPressed === 'true'`)) errors.push('Could not resume following');
+              await evaluate(`document.querySelector('[data-voice=zh]').click()`);
+            }
           }
           if (width === 390 && name === 'home') {
             await evaluate(`document.querySelector('.site-menu-toggle').click()`);
@@ -601,6 +625,11 @@ try {
             const count = selector => document.querySelectorAll(selector).length;
             if (count('.tx-line') !== 59 || el('.tx-line[aria-current]').dataset.clip !== '80BACAB4')
               return 'Missing run intro or wrong selected clip';
+              el('.intro-voice [data-voice=en]').click();
+              if (el('.tx-console audio').lang !== 'en' || !el('.tx-save').title.includes('英文') ||
+                  el('.tx-bilingual').checked || el('.tx-line[aria-current]').dataset.clip !== '80BACAB4')
+                return 'Switching run intro voices changed subtitles, selection or download language';
+              el('.intro-voice [data-voice=zh]').click();
             if (el('audio').currentSrc || performance.getEntriesByType('resource').some(r => r.name.includes('.m4a')))
               return 'Audio loaded before playback';
             el('.tx-bilingual').click();
@@ -647,6 +676,10 @@ try {
               group.value = 'override';
               group.dispatchEvent(new Event('change'));
               if (count('.intro-list section button') !== 8) return 'Missing alternate voices';
+              el('.intro-browser [data-voice=en]').click();
+              if (el('.intro-browser [data-voice=en]').ariaPressed !== 'true' || count('.intro-list section button') !== 8)
+                return 'Voice switch lost the signal overrides';
+              el('.intro-browser [data-voice=zh]').click();
               const library = el('.intro-browser footer a');
               if (library?.pathname !== '/map/intros/' || library.search !== '?group=override') return 'Lost audio library filter';
             } finally {

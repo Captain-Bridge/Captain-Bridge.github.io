@@ -80,6 +80,54 @@
   font-variant-numeric: tabular-nums;
 }
 .voice-transport { margin-top: 8px; gap: 8px; }
+.detail-copy.terminal [data-voice-cue].voice-current,
+.lore-log [data-voice-cue].voice-current {
+  color: #031509;
+  background-color: #79ff79;
+  box-shadow: 0 0 0 2px #79ff79;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+.detail-audio .voice-follow {
+  gap: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 8px;
+  color: var(--audio-accent);
+  background: #1d251a;
+  border: 1px solid #536433;
+  white-space: nowrap;
+  min-height: 38px;
+  flex-shrink: 0;
+}
+.voice-follow::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath stroke='black' fill='none' stroke-width='2' d='M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5M4 8h8'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.detail-audio .voice-follow[aria-pressed="false"],
+.detail-audio .voice-follow:hover {
+  color: #090819;
+  background: var(--audio-accent);
+}
+.detail-audio.voice-dock:not([hidden]) {
+  position: fixed;
+  z-index: 40;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  width: max-content;
+  padding: 6px;
+  background: #0e0f13;
+  border: 1px solid #3b4045;
+  box-shadow: 0 4px 18px #0008;
+  container-type: normal;
+}
 .detail-audio .voice-play {
   min-width: 38px;
   min-height: 38px;
@@ -132,11 +180,13 @@
   .voice-label i { display: none; }
   .voice-time { font-size: 11px; }
   .detail-audio button[data-voice] { min-width: 40px; padding: 0 6px; }
+  .voice-follow::before { display: none; }
 }
 @container (max-width: 222px) {
   .voice-bar { flex-wrap: wrap; }
 }
 @media (pointer: coarse) {
+  .detail-audio .voice-follow { min-height: 44px; }
   .detail-audio button[data-voice] { min-height: 40px; min-width: 44px; }
   .detail-audio .voice-play { min-width: 44px; min-height: 44px; }
   .detail-audio-track { height: 44px; }

@@ -1,0 +1,58 @@
+.intro-voice {
+  --voice-accent: var(--acid, var(--accent, #c8ff00));
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 2px;
+  white-space: nowrap;
+}
+.intro-voice > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: 8px;
+  color: var(--muted);
+  font: 700 12px/1 var(--ui, sans-serif);
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.intro-voice > span svg {
+  width: 16px;
+  height: 16px;
+  color: var(--voice-accent);
+  fill: none;
+}
+:is(.atlas, .transmissions) .intro-voice button {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  height: 36px;
+  min-width: 46px;
+  padding: 0 9px;
+  color: #d0cce8;
+  background: #302b51;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1;
+  touch-action: manipulation;
+}
+.intro-voice button[data-voice]:hover { color: white; background: #453c73; }
+.intro-voice button[data-voice]:focus-visible { outline: 2px solid #87e8ff; outline-offset: 2px; z-index: 1; }
+:is(.atlas, .transmissions) .intro-voice button[aria-pressed=true] {
+  color: #090819;
+  background: var(--voice-accent);
+}
+.intro-voice button[aria-pressed=true]::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  background: currentColor;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+@media (max-width: 600px) {
+  .intro-voice > span { margin-right: 4px; font-size: 0; gap: 0; }
+  :is(.atlas, .transmissions) .intro-voice button { height: 39px; min-width: 42px; padding-inline: 6px; }
+}

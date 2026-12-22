@@ -35,6 +35,7 @@ async function buildNodeMetadata(nodes, pathTags, readBody, english) {
 export async function buildLore(root, english = false) {
   const output = path.join(root, 'public', english ? 'en' : '');
   const source = english ? output : path.join(root, 'source');
+  const timings = JSON.parse(await fs.readFile(path.join(root, 'tools/lore-voice/cues.json'), 'utf8'));
   const bodies = new Map();
   function readBody(file) {
     if (!file) return '';
@@ -44,15 +45,24 @@ export async function buildLore(root, english = false) {
   const index = JSON.parse(await fs.readFile(path.join(source, 'marathon-lore/content/index.json'), 'utf8'));
   const modules = await Promise.all(index.map(async item => {
     const data = JSON.parse(await fs.readFile(path.join(source, item.module), 'utf8'));
-    const category = { ...item, ...data };
+    const voiceCues = {};
+    const category = { ...item, ...data, voiceCues };
     const entries = collectLoreEntries(category);
+    for (const { entry } of entries) {
+      for (const log of entry.logs || []) {
+        const cues = timings[log.audio?.record];
+        if (!cues) continue;
+        // Each edition needs only its own text offsets, but both dubs' times.
+        voiceCues[log.audio.record] = cues.map(([row, zh, en, ...times]) => [row, english ? en : zh, ...times]);
+      }
+    }
     const count = english ? String(entries.length) : `${entries.length} 条`;
     for (const section of category.sections || []) {
       const sectionEntries = entries.filter(record => record.section === section);
       section.count = english ? String(sectionEntries.length) : `${sectionEntries.length} 条`;
       await buildNodeMetadata(getSectionItems(section), [category.title, section.title], readBody, english);
     }
-    await fs.writeFile(path.join(output, item.module), JSON.stringify({ ...data, count }));
+    await fs.writeFile(path.join(output, item.module), JSON.stringify({ ...data, count, voiceCues }));
     return { indexItem: { ...item, count }, category, entries };
   }));
   const tags = buildTagIndex(modules.map(({ category }) => category));
@@ -61,11 +71,16 @@ export async function buildLore(root, english = false) {
   const entries = modules.flatMap(module => module.entries);
   for (const record of entries) {
     const { category, section, entry, nodePath, url } = record;
-    async function body(file, terminal = false) {
+    async function body(file, terminal = false, voiceCues) {
       if (!file) return '';
       const text = await readBody(file);
       if (/\.txt$/i.test(file)) return `<pre>${esc(text)}</pre>`;
-      return terminal ? markdownToParagraphs(text).join('\n') : markdownToHtml(text);
+      if (!terminal) return markdownToHtml(text);
+      const html = markdownToParagraphs(text, voiceCues).join('\n');
+      if (voiceCues && html.split('data-voice-cue=').length - 1 !== voiceCues.length) {
+        throw new Error(`Outdated voice cues for ${file}`);
+      }
+      return html;
     }
     function image(item) {
       if (!item.image) return '';
@@ -84,7 +99,10 @@ export async function buildLore(root, english = false) {
       }).filter(Boolean).join('');
       return tags ? `<div class="detail-audio" data-audio-control="true"><audio controls preload="none" data-audio-element="true" aria-label="${esc(item.title || entry.title)}" data-voice-en="${esc(media.en || '')}">${tags}</audio></div>` : '';
     }
-    const logs = await Promise.all((entry.logs || []).map(async log => `<section class="lore-log"><h2>${esc(log.title || entry.title)}</h2>${log.summary ? `<p>${esc(log.summary)}</p>` : ''}${image(log)}${audio(log)}${await body(log.bodyFile, true)}</section>`));
+    const logs = await Promise.all((entry.logs || []).map(async log => {
+      const transcript = await body(log.bodyFile, true, category.voiceCues[log.audio?.record]);
+      return `<section class="lore-log"><h2>${esc(log.title || entry.title)}</h2>${log.summary ? `<p>${esc(log.summary)}</p>` : ''}${image(log)}${audio(log)}${transcript}</section>`;
+    }));
     const description = stripHtmlTags(entry.summary || entry.note || `${category.title} / ${section.title} / ${entry.title}`).slice(0, 155);
     const interactive = '/marathon-lore/#marathon-lore/' + [category.id, section.id, ...nodePath].map(encodeURIComponent).join('/');
     const title = `${entry.title} - 马拉松中文百科`;

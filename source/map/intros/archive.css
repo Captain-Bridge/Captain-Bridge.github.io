@@ -105,9 +105,11 @@ body:not(.site-design) {
   .tx-total { display: none; }
   .tx-console { grid-template-columns: minmax(0, 1fr); }
   .tx-side { display: none; }
-  .tx-tools { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 12px 14px 0; }
+  .tx-tools { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; padding: 12px 14px 0; }
   .tx-tools select { display: block; padding: 6px; }
-  .tx-tools input[type=search] { grid-column: 1 / -1; grid-row: 2; font-size: 16px; padding: 8px; }
+  .tx-tools input[type=search] { grid-column: 1; grid-row: 2; font-size: 16px; padding: 8px; }
+  .tx-tools .intro-voice { grid-column: 2; grid-row: 2; justify-self: end; }
+  .tx-tools label { grid-column: 2; grid-row: 1; justify-self: end; }
   .tx-result { padding: 10px 14px; }
   .tx-track .tx-line { padding: 12px 6px 12px 14px; gap: 10px; }
   .tx-track .tx-save { margin-right: 4px; }

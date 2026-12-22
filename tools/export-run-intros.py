@@ -102,8 +102,7 @@ class Intros:
                     yield dict(group=group, lines=[line])
 
 
-def audio(root, player, output, clip):
-    work = root / 'intro'
+def audio(work, player, output, clip):
     source = work / 'files' / (clip+'.bin')
     dest = output / (clip+'.m4a')
     if dest.exists() and dest.stat().st_mtime > source.stat().st_mtime:
@@ -138,6 +137,7 @@ def main():
     parser.add_argument('root', type=Path)
     parser.add_argument('--list-clips', action='store_true')
     parser.add_argument('--decoder', default='vgmstream-cli')
+    parser.add_argument('--voice', choices=('zh', 'en', 'both'), default='zh')
     args = parser.parse_args()
     source = Intros(args.root)
     entries = list(source.catalogue())
@@ -150,15 +150,26 @@ def main():
         return
     work = args.root / 'intro'
     assets = SOURCE / 'map/atlas'
-    output = assets / 'intro'
-    output.mkdir(exist_ok=True)
+    # The same clip tag selects different recordings in the two voice packages.
+    # Keep their source files and decoder scratch files in separate directories.
+    jobs = []
+    for lang in ('zh', 'en'):
+        if args.voice not in (lang, 'both'):
+            continue
+        folder = work if lang == 'zh' else work / 'english'
+        output = assets / 'intro' if lang == 'zh' else assets / 'intro/en'
+        output.mkdir(exist_ok=True, parents=True)
+        for clip in source.sources:
+            file = folder / 'files' / (clip + '.bin')
+            check(file.is_file() and file.read_bytes()[:4] == b'RIFF', f'缺少游戏内语音 {lang} {clip}')
+            jobs.append((folder, args.decoder, output, clip))
     (work / 'sources.json').write_text(json.dumps(source.sources, indent=2), encoding='utf8')
     (work / '开局台词.md').write_text('\n'.join(transcript(entries)) + '\n', encoding='utf8')
     with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(lambda clip: audio(args.root, args.decoder, output, clip), source.sources))
+        list(pool.map(lambda job: audio(*job), jobs))
     (assets / 'intros.json').write_text(json.dumps(entries, ensure_ascii=False, indent=1) + '\n',
                                         encoding='utf8', newline='\n')
-    print(Counter(row['group'] for row in entries), len(source.sources))
+    print(Counter(row['group'] for row in entries), len(jobs), args.voice)
 
 
 if __name__ == '__main__':

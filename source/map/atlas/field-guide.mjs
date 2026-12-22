@@ -1,5 +1,6 @@
 import { escapeHtml as esc } from '/js/archive-markdown.mjs';
 import { filterIntros, introGroups, introSpeaker } from '/map/intros/catalog.mjs';
+import { setupIntroVoice } from '/map/intros/voice.mjs';
 
 const en = document.documentElement.lang.startsWith('en');
 const T = (zh, english) => en ? english : zh;
@@ -102,10 +103,12 @@ export function setupIntros(getZone, version) {
   box.insertAdjacentHTML('beforeend', `<div class="intro-tools">
     <select aria-label="${filter}">${Object.entries(groups).map(([key, label]) =>
       `<option value="${key}">${label}</option>`).join('')}</select>
-    <input aria-label="${search}" type="search" placeholder="${search}">
-    </div><p class="intro-count" aria-live="polite"></p>
+    <input aria-label="${search}" type="search" placeholder="${T('角色或台词', 'Speaker or line')}">
+    </div><div class="intro-summary">
+      <p class="intro-count" aria-live="polite"></p><div class="intro-voice"></div>
+    </div>
     <div class="intro-list"></div>
-    <footer>${T('简中原声，可用中英文角色名搜索。', 'Chinese audio. Search by speaker in either language.')}
+    <footer>${T('可用中英文角色名或台词搜索。', 'Search either language by speaker or line.')}
       <a href="${en ? '/en' : ''}/map/intros/">${T('完整语音库', 'Audio library')} ↗</a></footer>`);
   const select = box.querySelector('select');
   const query = box.querySelector('input');
@@ -113,8 +116,13 @@ export function setupIntros(getZone, version) {
   const list = box.querySelector('.intro-list');
   const library = box.querySelector('footer a');
   const audio = new Audio();
-  audio.preload = 'none';
   let rows, playing, queue = [];
+  const voice = setupIntroVoice(box.querySelector('.intro-voice'), audio, en, {
+    failed() {
+      clear();
+      status.textContent = T('音频未能加载，可重试。', 'Audio unavailable. Try again.');
+    },
+  });
 
   function state(button, active) {
     if (!button) return;
@@ -123,25 +131,17 @@ export function setupIntros(getZone, version) {
     button.setAttribute('aria-label', button.title + ' · ' + button.querySelector('span').textContent);
   }
   function clear() {
-    audio.pause();
+    voice.stop();
     state(playing, false);
     playing = null;
     queue = [];
-    audio.removeAttribute('src');
-    audio.load();
   }
   function next() {
     const clip = queue.shift();
     if (!clip) { clear(); return; }
-    const button = playing;
     library.hash = clip;
-    audio.src = '/map/atlas/intro/' + clip + '.m4a';
-    state(button, true);
-    audio.play().catch(error => {
-      if (button !== playing || error.name === 'AbortError') return;
-      clear();
-      status.textContent = T('音频未能加载，可重试。', 'Audio unavailable. Try again.');
-    });
+    state(playing, true);
+    voice.play(clip);
   }
   audio.onended = next;
   box.addEventListener('close', clear);
@@ -152,7 +152,8 @@ export function setupIntros(getZone, version) {
       audio.pause();
       state(button, false);
     } else if (playing === button) {
-      audio.play().then(() => state(button, true)).catch(clear);
+      state(button, true);
+      voice.play(voice.clip);
     } else {
       clear();
       playing = button;

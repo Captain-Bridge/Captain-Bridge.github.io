@@ -15,11 +15,11 @@ PUBLIC_DIR = REPO_ROOT / "public"
 
 class PreviewHandler(SimpleHTTPRequestHandler):
     def do_GET(self):
-        # Chromium needs byte ranges to read the final Ogg granule and seek
-        # to the same position when switching between Codex recordings.
+        # Chromium needs byte ranges to seek when switching dubs in the
+        # Codex (Opus) and run intros (M4A).
         path = Path(self.translate_path(self.path))
         match = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
-        if not match or path.suffix != ".opus" or not path.is_file():
+        if not match or path.suffix not in (".opus", ".m4a") or not path.is_file():
             return super().do_GET()
         size = path.stat().st_size
         start = int(match[1])
@@ -30,7 +30,7 @@ class PreviewHandler(SimpleHTTPRequestHandler):
             self.end_headers()
             return
         self.send_response(206)
-        self.send_header("Content-Type", "audio/ogg")
+        self.send_header("Content-Type", "audio/mp4" if path.suffix == ".m4a" else "audio/ogg")
         self.send_header("Accept-Ranges", "bytes")
         self.send_header("Content-Length", str(end - start + 1))
         self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
@@ -50,6 +50,7 @@ def main() -> None:
     # Windows registry MIME associations may otherwise serve ES modules as text/plain.
     mimetypes.add_type("application/javascript", ".mjs")
     mimetypes.add_type("audio/ogg", ".opus")
+    mimetypes.add_type("audio/mp4", ".m4a")
     parser = argparse.ArgumentParser(
         description="Serve the built static site from the repository public directory."
     )

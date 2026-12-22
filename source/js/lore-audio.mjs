@@ -1,3 +1,5 @@
+import { syncDialogue } from './lore-sync.mjs';
+
 // Both editions of the Codex share a listening preference. Only the
 // control labels use the page language.
 const key = 'marathon.lore.voice';
@@ -5,8 +7,10 @@ let preference = 'zh';
 const english = document.documentElement.lang.startsWith('en');
 const labels = english
   ? { voice: 'Voice', zh: 'Chinese audio', en: 'English audio', shared: 'Shared audio',
+      follow: 'Follow', stopFollow: 'Stop following dialogue', resume: 'Resume scroll',
       play: 'Play', pause: 'Pause', retry: 'Retry audio' }
   : { voice: '语音', zh: '中文语音', en: '英文语音', shared: '中英共用音轨',
+      follow: '跟随', stopFollow: '暂停跟随对白', resume: '恢复跟随',
       play: '播放', pause: '暂停', retry: '重新加载音频' };
 
 function readPreference() {
@@ -52,12 +56,14 @@ function player(host, choose, pauseOthers, signal) {
   audio.hidden = true;
   audio.controls = false;
   const eager = !host.closest('.lore-article');
-  let pending = 0;
+  let pending = null;
   let failed = false;
   let drag;
   const on = (el, event, handler) => el.addEventListener(event, handler, { signal });
   const duration = () => Number.isFinite(audio.duration) ? audio.duration : 0;
-  const ratio = () => pending || (duration() ? audio.currentTime / duration() : 0);
+  const ratio = () => pending?.fraction ?? (duration() ? audio.currentTime / duration() : 0);
+  const toggle = () => audio.paused || failed ? start() : audio.pause();
+  const dialogue = syncDialogue(host, audio, labels, toggle, signal);
 
   function update() {
     const percent = Math.min(100, Math.max(0, ratio() * 100));
@@ -71,6 +77,8 @@ function player(host, choose, pauseOthers, signal) {
     track.style.setProperty('--played', percent + '%');
     track.setAttribute('aria-valuenow', String(Math.round(percent)));
     track.setAttribute('aria-valuetext', value);
+    if (failed) dialogue?.clear();
+    else if (!pending) dialogue?.refresh();
   }
 
   function start() {
@@ -88,12 +96,15 @@ function player(host, choose, pauseOthers, signal) {
   function select(lang) {
     if (!choices.en) lang = 'zh';
     for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.voice === lang));
+    const previous = audio.lang || 'zh';
     audio.lang = shared ? 'zxx' : lang;
     if (source.getAttribute('src') === choices[lang]) return;
-    // Dubs differ in duration. Carry progress across even rapid switches
-    // before the previous loadedmetadata event has arrived.
+    // Keep the original anchor through rapid switches before metadata arrives.
     const playing = !audio.paused && !audio.ended;
-    pending = audio.ended ? 0 : ratio();
+    if (!pending && !audio.ended && audio.currentTime > 0) {
+      pending = { ms: audio.currentTime * 1000, lang: previous, fraction: ratio() };
+    }
+    dialogue?.suspend();
     audio.pause();
     failed = false;
     source.setAttribute('src', choices[lang]);
@@ -107,20 +118,21 @@ function player(host, choose, pauseOthers, signal) {
 
   on(audio, 'loadedmetadata', () => {
     if (pending && duration()) {
-      audio.currentTime = pending * duration();
-      pending = 0;
+      const ms = pending.lang === audio.lang ? pending.ms : dialogue?.translate(pending.ms, pending.lang);
+      audio.currentTime = Math.min(duration(), ms == null ? pending.fraction * duration() : ms / 1000);
+      pending = null;
     }
     update();
   });
   on(audio, 'play', () => pauseOthers(audio));
-  for (const event of ['play', 'pause', 'timeupdate', 'durationchange', 'ended', 'seeked']) on(audio, event, update);
+  on(audio, 'playing', () => dialogue?.activate());
+  for (const event of ['play', 'pause', 'timeupdate', 'durationchange', 'ended', 'seeking', 'seeked', 'ratechange']) on(audio, event, update);
   for (const node of [source, audio]) on(node, 'error', () => { failed = true; update(); });
   for (const button of buttons) on(button, 'click', () => choose(button.dataset.voice));
 
-  const toggle = () => audio.paused || failed ? start() : audio.pause();
   on(play, 'click', toggle);
   function seek(fraction) {
-    pending = 0;
+    pending = null;
     audio.currentTime = Math.max(0, Math.min(1, fraction)) * duration();
     update();
   }
@@ -154,7 +166,7 @@ function player(host, choose, pauseOthers, signal) {
   select(preference);
   if (eager) audio.preload = 'metadata';
   update();
-  return { audio, select };
+  return { audio, select, dialogue };
 }
 
 export function setupAudioControls(root) {
@@ -169,7 +181,11 @@ export function setupAudioControls(root) {
     for (const p of players) p.select(lang);
   }
   function pauseOthers(active) {
-    for (const p of players) if (p.audio !== active && !p.audio.paused) p.audio.pause();
+    for (const p of players) {
+      if (p.audio === active) continue;
+      if (!p.audio.paused) p.audio.pause();
+      p.dialogue?.clear();
+    }
   }
   const players = [...hosts].map(host => player(host, choose, pauseOthers, signal));
   window.addEventListener('pageshow', event => {

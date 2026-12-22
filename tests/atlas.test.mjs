@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import assert from 'node:assert/strict';
 import { readFile, readdir } from 'node:fs/promises';
 import { filterIntros, introGroups, introSpeaker } from '../source/map/intros/catalog.mjs';
+import { introSource } from '../source/map/intros/voice.mjs';
 
 const read = (path) => readFile(new URL('../' + path, import.meta.url));
 const atlas = 'public/map/atlas/';
@@ -116,8 +117,16 @@ test('entry dialogue keeps ordered lines, alternate signals and both subtitle tr
   assert.equal(lines.length, 303);
   assert.equal(new Set(lines.map(l => l.clip)).size, lines.length);
   assert.ok(lines.every(l => l.zh.trim() && l.en.trim() && /^[0-9A-F]{8}$/.test(l.clip)));
-  assert.deepEqual((await readdir(new URL('../public/map/atlas/intro/', import.meta.url))).sort(),
-    lines.map(l => l.clip + '.m4a').sort());
+  const names = lines.map(l => l.clip + '.m4a');
+  const clips = new URL('../public/map/atlas/intro/', import.meta.url);
+  assert.deepEqual((await readdir(clips)).sort(), [...names, 'en'].sort());
+  assert.deepEqual((await readdir(new URL('en/', clips))).sort(), names.sort());
+  for (const { clip } of lines) {
+    const [zh, en] = await Promise.all(['zh', 'en'].map(lang => read('public' + introSource(clip, lang))));
+    assert.equal(zh.toString('ascii', 4, 8), 'ftyp', clip);
+    assert.equal(en.toString('ascii', 4, 8), 'ftyp', clip);
+    assert.notDeepEqual(zh, en, clip);
+  }
 });
 
 test('the standalone intro player shares both subtitle languages and preserves the full event when searching', async () => {

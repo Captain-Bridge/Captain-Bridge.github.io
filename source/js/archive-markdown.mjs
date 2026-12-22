@@ -303,7 +303,7 @@ function markdownToHtml(markdown) {
   return html.join('');
 }
 
-function markdownToParagraphs(markdown) {
+function markdownToParagraphs(markdown, voiceCues) {
   const normalized = markdown.replace(/\r\n?/g, '\n').trim();
   if (!normalized) return [];
 
@@ -339,9 +339,31 @@ function markdownToParagraphs(markdown) {
     );
   };
 
+  // Count non-empty lines only between the two transcript dividers.
+  // Untimed rows (sound effects) still occupy a line in the recording.
+  let section = 0, row = 0, cue = 0;
+  const renderDialogue = line => {
+    const index = row++;
+    if (voiceCues[cue]?.[0] !== index) return renderInline(line);
+    const text = line.trim();
+    let start = 0, result = '';
+    while (voiceCues[cue]?.[0] === index) {
+      const [, end, ...times] = voiceCues[cue++];
+      if (end <= start || times.length !== 4 || !times.every(Number.isSafeInteger)) return renderInline(line);
+      result += `<span data-voice-cue="${times.join(',')}">${renderInline(text.slice(start, end))}</span>`;
+      start = end;
+    }
+    return start === text.length ? line.slice(0, line.length - text.length) + result : renderInline(line);
+  };
+
   const flushParagraph = () => {
     if (!paragraph.length) return;
 
+    if (voiceCues && section === 1) {
+      html.push(`<p>${paragraph.map(renderDialogue).join('<br>')}</p>`);
+      paragraph = [];
+      return;
+    }
     if (isAsciiArtBlock(paragraph)) {
       html.push(`<pre class="terminal-plain">${escapeHtml(paragraph.join('\n'))}</pre>`);
       paragraph = [];
@@ -385,8 +407,9 @@ function markdownToParagraphs(markdown) {
       continue;
     }
 
-    if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed)) {
+    if (/^---+$/.test(trimmed) || /^\*\*\*+$/.test(trimmed) || (voiceCues && /^={3,}$/.test(trimmed))) {
       flushParagraph();
+      section++;
       html.push('<hr>');
       continue;
     }

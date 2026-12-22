@@ -41,7 +41,8 @@
 }
 .intro-tools input {flex:1}
 .intro-tools select {max-width:51%}
-.atlas .intro-count {padding:3px 18px 12px;color:var(--muted);font:12px/1.5 var(--mono);border-bottom:1px solid var(--border)}
+.intro-summary {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 18px 10px;border-bottom:1px solid var(--border)}
+.atlas .intro-count {margin:0;color:var(--muted);font:12px/1.5 var(--mono)}
 .intro-list {overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1;padding:0 18px}
 .intro-list article {padding:16px 0 10px;border-bottom:1px solid var(--border)}
 .intro-list small {color:var(--acid);font:700 12px/1.35 var(--mono)}
@@ -72,6 +73,7 @@
 @media(max-width:760px) {
   .field-dialog :is(header,footer),.intro-tools {padding:9px 12px}
   .intro-list {padding:0 12px}
+  .intro-summary {padding:0 12px 8px}
   .intro-tools {gap:6px}
   .atlas .intro-tools :is(select,input) {padding:0 5px;font-size:14px}
   .atlas .intro-list button {font-size:14px;gap:6px;padding-inline:0}

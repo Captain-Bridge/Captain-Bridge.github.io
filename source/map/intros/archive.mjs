@@ -1,4 +1,5 @@
 import { filterIntros, introGroups, introSpeaker } from './catalog.mjs';
+import { setupIntroVoice } from './voice.mjs';
 
 const en = document.documentElement.lang.startsWith('en');
 const t = (zh, english) => en ? english : zh;
@@ -45,20 +46,21 @@ function mount({ rows, audioFiles }) {
       return track;
     });
   }
-  const url = track => audioFiles ? audioFiles[track.clip] : '/map/atlas/intro/' + track.clip + '.m4a';
   const filters = groupKeys.map(key => ({ key, count: filterIntros(rows, key, '').length }));
   const filterLabel = t('通讯分类', 'Categories');
   const search = t('搜索角色、台词或语音编号', 'Find a speaker, line or clip ID');
+  const hint = matchMedia('(max-width: 600px)').matches ? t('角色、台词、编号', 'Search clips') : search;
   total.textContent = summary(rows.length, tracks.length);
   panel.innerHTML = `<aside class="tx-side">
       <h2>${filterLabel}</h2>
       ${filters.map(({ key, count }) => `<button data-group="${key}">${groups[key]}<b>${count}</b></button>`).join('')}
-      <p>${t('游戏内简中语音，按开局事件归类。实际播出取决于当局条件。', 'Chinese recordings grouped by entry event. Actual playback depends on run conditions.')}</p>
+      <p>${t('中英文原声按开局事件归类。实际播出取决于当局条件。', 'Chinese and English recordings grouped by entry event. Actual playback depends on run conditions.')}</p>
     </aside>
     <section class="tx-main">
       <div class="tx-tools">
         <select aria-label="${filterLabel}">${filters.map(({ key, count }) => `<option value="${key}">${groups[key]} · ${count}</option>`).join('')}</select>
-        <input type="search" placeholder="${search}" aria-label="${search}">
+        <input type="search" placeholder="${hint}" aria-label="${search}">
+        <div class="intro-voice"></div>
         <label><input type="checkbox" class="tx-bilingual">${t('中英对照', 'Bilingual')}</label>
       </div>
       <div class="tx-result"><strong></strong><span aria-live="polite"></span></div>
@@ -85,7 +87,21 @@ function mount({ rows, audioFiles }) {
   const seek = el('input[type=range]');
   const status = el('.tx-result span');
   const locate = el('.tx-locate');
-  let visible = [], current, loaded, selectedButton;
+  let visible = [], current, selectedButton;
+
+  function labelDownload(button) {
+    const label = audio.lang === 'en' ? t('下载英文语音', 'Download English audio') : t('下载中文语音', 'Download Chinese audio');
+    button.title = label + ' · ' + button.dataset.save;
+    button.setAttribute('aria-label', button.title);
+  }
+  const voice = setupIntroVoice(el('.intro-voice'), audio, en, {
+    files: audioFiles,
+    changed() { list.querySelectorAll('.tx-save').forEach(labelDownload); },
+    failed() {
+      status.textContent = t('无法播放，请重试。', 'Playback failed. Try again.');
+      sync();
+    },
+  });
 
   function controls(button, active) {
     if (!button) return;
@@ -124,24 +140,17 @@ function mount({ rows, audioFiles }) {
     el('.tx-next').disabled = i < 0 || i + 1 === visible.length;
     el('.tx-toggle').disabled = locate.disabled = !track;
     locate.textContent = track ? `${track.no}　${track.speaker}　/　${track.text}` : '';
-    if (loaded && loaded !== track) {
-      audio.pause();
-      audio.removeAttribute('src');
-      audio.load();
-      loaded = null;
+    if (voice.clip && voice.clip !== track?.clip) {
+      voice.stop();
       progress();
     }
     if (reveal) center();
     sync();
   }
 
-  async function start(track, reveal = false) {
+  function start(track, reveal = false) {
     if (!track) return;
     choose(track, reveal);
-    if (loaded !== track || audio.error) {
-      loaded = track;
-      audio.src = url(track);
-    }
     if (!embedded) {
       const url = new URL(location.href);
       if (select.value === 'all') url.searchParams.delete('group');
@@ -149,13 +158,7 @@ function mount({ rows, audioFiles }) {
       url.hash = track.clip;
       history.replaceState(null, '', url);
     }
-    try {
-      await audio.play();
-    } catch (error) {
-      if (current !== track || error.name === 'AbortError') return;
-      status.textContent = t('无法播放，请重试。', 'Playback failed. Try again.');
-      sync();
-    }
+    voice.play(track.clip);
   }
 
   function toggle(track) {
@@ -193,12 +196,12 @@ function mount({ rows, audioFiles }) {
     row.querySelector('.tx-alt').textContent = en ? track.zh : track.en;
     row.querySelector('.tx-line').onclick = () => toggle(track);
     const save = row.querySelector('.tx-save');
-    save.title = t('下载简中语音', 'Download Chinese audio') + ' · ' + track.clip;
-    save.setAttribute('aria-label', save.title);
+    save.dataset.save = track.clip;
+    labelDownload(save);
     save.onclick = () => {
       const link = document.createElement('a');
-      link.href = url(track);
-      link.download = [track.no, groups[track.group], track.speaker, track.clip].join('-') + '.m4a';
+      link.href = voice.url(track.clip);
+      link.download = [track.no, groups[track.group], track.speaker, track.clip, audio.lang].join('-') + '.m4a';
       link.click();
     };
     return row;
