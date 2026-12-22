@@ -492,9 +492,15 @@ try {
         if (ready && (width === 390 || width === 1440)) {
           if (name === 'lore-recording') {
             if (!await evaluate(`Boolean(document.querySelector('[data-audio-track]') && document.querySelector('audio source')?.src.includes('vacuum_tree_log1.opus'))`)) errors.push('Recording audio control is missing');
+            await evaluate(`document.querySelector('[data-voice=en]').click()`);
+            const englishVoice = `document.querySelector('[data-voice=en]')?.ariaPressed === 'true' &&
+              document.querySelector('audio source')?.getAttribute('src') === '/marathon-lore/assets/audio/en/80BAAC2C.opus'`;
+            if (!await evaluate(`(${englishVoice}) && document.querySelector('audio').paused && !location.pathname.startsWith('/en/')`)) errors.push('Voice change disturbed playback or site language');
             await evaluate(`document.querySelector('[data-log-id="vacuum_tree_log2"]').click()`);
             if (!await waitFor(`document.querySelector('.detail-copy')?.getAttribute('aria-label')==='盆栽照料手册' && document.querySelector('.detail-copy').scrollTop===0 && !document.querySelector('audio')`)) errors.push('Recording switch failed to reset text and audio');
             await evaluate(`document.querySelector('[data-log-id="vacuum_tree_log1"]').click()`);
+            if (!await waitFor(englishVoice)) errors.push('Lost Codex voice preference');
+            await evaluate(`document.querySelector('[data-voice=zh]').click()`);
             if (!await waitFor(`Boolean(document.querySelector('audio source')?.src.includes('vacuum_tree_log1.opus'))`)) errors.push('Recording audio did not return after switching');
           }
           if (width === 390 && name === 'home') {

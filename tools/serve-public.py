@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import mimetypes
+import re
 import socket
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -10,6 +11,33 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 PUBLIC_DIR = REPO_ROOT / "public"
+
+
+class PreviewHandler(SimpleHTTPRequestHandler):
+    def do_GET(self):
+        # Chromium needs byte ranges to read the final Ogg granule and seek
+        # to the same position when switching between Codex recordings.
+        path = Path(self.translate_path(self.path))
+        match = re.fullmatch(r"bytes=(\d+)-(\d*)", self.headers.get("Range", ""))
+        if not match or path.suffix != ".opus" or not path.is_file():
+            return super().do_GET()
+        size = path.stat().st_size
+        start = int(match[1])
+        end = min(int(match[2] or size - 1), size - 1)
+        if start > end:
+            self.send_response(416)
+            self.send_header("Content-Range", f"bytes */{size}")
+            self.end_headers()
+            return
+        self.send_response(206)
+        self.send_header("Content-Type", "audio/ogg")
+        self.send_header("Accept-Ranges", "bytes")
+        self.send_header("Content-Length", str(end - start + 1))
+        self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+        self.end_headers()
+        with path.open("rb") as stream:
+            stream.seek(start)
+            self.wfile.write(stream.read(end - start + 1))
 
 
 def port_is_busy(host: str, port: int) -> bool:
@@ -21,6 +49,7 @@ def port_is_busy(host: str, port: int) -> bool:
 def main() -> None:
     # Windows registry MIME associations may otherwise serve ES modules as text/plain.
     mimetypes.add_type("application/javascript", ".mjs")
+    mimetypes.add_type("audio/ogg", ".opus")
     parser = argparse.ArgumentParser(
         description="Serve the built static site from the repository public directory."
     )
@@ -40,7 +69,7 @@ def main() -> None:
             "Stop the old preview process first, then try again."
         )
 
-    handler = partial(SimpleHTTPRequestHandler, directory=str(PUBLIC_DIR))
+    handler = partial(PreviewHandler, directory=str(PUBLIC_DIR))
     server = ThreadingHTTPServer((args.host, args.port), handler)
 
     print(f"Serving {PUBLIC_DIR}")

@@ -67,6 +67,7 @@ test('Codex and store documents retain their identities, images and log associat
         const other = translated[k];
         assert.equal(item.id, other.id);
         assert.equal(item.image, other.image);
+        assert.deepEqual(item.audio, other.audio, item.id);
         noHan(other.title || '');
         if (item.bodyFile) {
           assert.equal(other.bodyFile, '/en' + item.bodyFile);
@@ -79,6 +80,47 @@ test('Codex and store documents retain their identities, images and log associat
   const directory = shop => catalogRows(shop).map(row => [row.item.id, row.group, row.item.image]);
   assert.deepEqual(directory(enShop), directory(zhShop));
   for (const item of enShop.items) if (item.bodyFile) noHan(await read(item.bodyFile));
+});
+
+test('Codex recordings offer the same verified voice pair in both editions and article views', async () => {
+  const records = new Set(), englishClips = new Set(), shared = [];
+  for (const { module } of await data('marathon-lore/content/index.json')) {
+    for (const { entry, url } of collectLoreEntries(await data(module))) {
+      const logs = (entry.logs || []).filter(log => log.audio);
+      if (!logs.length) continue;
+      const file = decodeURIComponent(url) + 'index.html';
+      const articles = await Promise.all([read(file), read('/en' + file)]);
+      for (const html of articles) {
+        assert.match(html, /src="\/js\/lore-audio\.mjs\?v=/);
+        assert.match(html, /href="\/css\/lore-audio\.css\?v=/);
+        assert.equal((html.match(/<audio controls preload="none"/g) || []).length, logs.length);
+      }
+      for (const { id, audio } of logs) {
+        assert.match(audio.record, /^[A-F0-9]{8}$/);
+        assert.ok(!records.has(audio.record), id);
+        records.add(audio.record);
+        for (const html of articles) {
+          assert.ok(html.includes('data-voice-en="' + audio.en + '"'), id);
+          assert.ok(html.includes('<source src="' + audio.src + '"'), id);
+        }
+        if (audio.en === audio.src) shared.push(id);
+        else {
+          assert.match(audio.en, /^\/marathon-lore\/assets\/audio\/en\/[A-F0-9]{8}\.opus$/);
+          englishClips.add(path.basename(audio.en));
+        }
+      }
+    }
+  }
+  assert.equal(records.size, 111);
+  assert.deepEqual(shared.sort(), ['mycelial_fragments_05', 'soundscape']);
+  assert.equal(englishClips.size, 109);
+  const folder = path.join(dir, 'marathon-lore/assets/audio/en');
+  assert.deepEqual(new Set(await fs.readdir(folder)), englishClips);
+  for (const name of englishClips) {
+    const bytes = await fs.readFile(path.join(folder, name));
+    assert.equal(bytes.toString('ascii', 0, 4), 'OggS', name);
+    assert.ok(bytes.subarray(0, 64).includes('OpusHead'), name);
+  }
 });
 
 test('gear variants, map points, textures and contract targets remain aligned', async () => {

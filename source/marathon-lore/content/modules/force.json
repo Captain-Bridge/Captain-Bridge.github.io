@@ -252,6 +252,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/agricultural_inspection.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAFCE.opus",
+                    "record": "A99B0BF3",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -277,6 +279,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/seed_bank.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB01C.opus",
+                    "record": "611C9856",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -355,6 +359,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/laboratory_report_new_infectious_diseases.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB00D.opus",
+                    "record": "A7747922",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -379,6 +385,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/field_application_C_Song.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB026.opus",
+                    "record": "F7A0013B",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -413,6 +421,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/field_application_C_Song_1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB01E.opus",
+                    "record": "F7E03559",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -457,6 +467,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/broadcast_caruso.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB01B.opus",
+                    "record": "9DB57C07",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -500,6 +512,8 @@
                   "image": "/marathon-lore/content/docs/forces/nv/contract/nv_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/soundscape.opus",
+                    "en": "/marathon-lore/assets/audio/soundscape.opus",
+                    "record": "58D149A5",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -827,6 +841,8 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/UESC_communication_anomaly.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA468.opus",
+                    "record": "2D10CFEA",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -852,6 +868,8 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/recording_of_council_meeting.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA470.opus",
+                    "record": "D077FF3A",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -900,6 +918,8 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/oral_email.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA44F.opus",
+                    "record": "22E371C8",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -927,6 +947,8 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/UESC_communication_interference_from_runner.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA45F.opus",
+                    "record": "47BE904D",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -991,6 +1013,8 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/anomaly_record.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA466.opus",
+                    "record": "37496CD8",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1034,6 +1058,8 @@
                   "image": "/marathon-lore/content/docs/forces/terex/contract/terex_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/terex_UESC_communication.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA439.opus",
+                    "record": "622FBD9E",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1365,6 +1391,8 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/message_oren_1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA7A3.opus",
+                    "record": "C2A1B915",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1389,6 +1417,8 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/message_oren_2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA76A.opus",
+                    "record": "2FB5AA3C",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1431,6 +1461,8 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/monitoring_records.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA7AD.opus",
+                    "record": "FE4395C9",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1456,6 +1488,8 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/personal_diary_orien.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA783.opus",
+                    "record": "69D33B30",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1533,6 +1567,8 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/UESC_communication_combat_report.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA79B.opus",
+                    "record": "EB35F66F",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1558,6 +1594,8 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/UESC_communication_unstable_sample.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA799.opus",
+                    "record": "3DF50208",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1583,6 +1621,8 @@
                   "image": "/marathon-lore/content/docs/forces/mida/contract/mida_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/mida_annoucement.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA7B2.opus",
+                    "record": "432CC601",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2177,6 +2217,8 @@
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/death_and_strange_women.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA4A6.opus",
+                    "record": "E0E1B07A",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2239,6 +2281,8 @@
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/war_and_weaver.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA4A4.opus",
+                    "record": "82B8849C",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2292,6 +2336,8 @@
                   "image": "/marathon-lore/content/docs/forces/sekiguchi/contract/sekiguchi_contract.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/inter_enterprise_transmission.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA4AF.opus",
+                    "record": "1888C510",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [

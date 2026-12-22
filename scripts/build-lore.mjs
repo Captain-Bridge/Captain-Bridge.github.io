@@ -82,7 +82,7 @@ export async function buildLore(root, english = false) {
         const src = typeof value === 'string' ? value : value.src || value.url;
         return src && (/^https?:\/\//i.test(src) || src.startsWith('/')) ? `<source src="${esc(src)}">` : '';
       }).filter(Boolean).join('');
-      return tags ? `<audio controls preload="none" aria-label="${esc(item.title || entry.title)}">${tags}</audio>` : '';
+      return tags ? `<div class="detail-audio" data-audio-control="true"><audio controls preload="none" data-audio-element="true" aria-label="${esc(item.title || entry.title)}" data-voice-en="${esc(media.en || '')}">${tags}</audio></div>` : '';
     }
     const logs = await Promise.all((entry.logs || []).map(async log => `<section class="lore-log"><h2>${esc(log.title || entry.title)}</h2>${log.summary ? `<p>${esc(log.summary)}</p>` : ''}${image(log)}${audio(log)}${await body(log.bodyFile, true)}</section>`));
     const description = stripHtmlTags(entry.summary || entry.note || `${category.title} / ${section.title} / ${entry.title}`).slice(0, 155);
@@ -97,6 +97,7 @@ export async function buildLore(root, english = false) {
 <link rel="canonical" href="${esc(canonical)}">
 <link rel="icon" href="/marathon-lore/assets/images/icons/marathon-icon.jpg">
 <link rel="stylesheet" href="/css/community-theme.css"><link rel="stylesheet" href="/css/lore-article.css">
+${entry.logs?.some(log => log.audio) ? '<link rel="stylesheet" href="/css/lore-audio.css"><script type="module" src="/js/lore-audio.mjs"></script>' : ''}
 <meta property="og:type" content="article"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(description)}"><meta property="og:url" content="${esc(canonical)}"><meta property="og:image" content="${siteUrl}/images/share-card.webp">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="${esc(title)}"><meta name="twitter:description" content="${esc(description)}"><meta name="twitter:image" content="${siteUrl}/images/share-card.webp">
 <script type="application/ld+json">${jsonLd}</script>

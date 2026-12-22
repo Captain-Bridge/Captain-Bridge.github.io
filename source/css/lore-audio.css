@@ -1,0 +1,143 @@
+.detail-audio {
+  --audio-accent: var(--lime, #c8ff00);
+  --audio-type: var(--technical, Consolas, monospace);
+  width: 100%;
+  min-width: 0;
+  color: #e6ecf0;
+  container-type: inline-size;
+}
+.lore-article .detail-audio {
+  max-width: 560px;
+  margin: 20px auto 26px;
+  background: #0e0f13;
+  border: 1px solid #363942;
+  padding: 12px;
+}
+.detail-audio audio[hidden] { display: none; }
+.voice-bar, .voice-label, .voice-switch, .voice-transport {
+  display: flex;
+  align-items: center;
+}
+.voice-bar {
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid #3b4045;
+  line-height: 1;
+}
+.voice-label {
+  gap: 6px;
+  font: 700 12px/1 var(--ui, sans-serif);
+  color: #acb7ba;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.voice-label i {
+  width: 18px;
+  height: 18px;
+  background: var(--audio-accent);
+  mask: url('/marathon-lore/assets/images/audio_icon.svg') center / contain no-repeat;
+}
+.detail-audio button {
+  display: inline-grid;
+  place-items: center;
+  min-height: 34px;
+  min-width: 46px;
+  border: 0;
+  border-radius: 0;
+  color: #cbd4d7;
+  background: #242830;
+  padding: 0 10px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: .02em;
+  touch-action: manipulation;
+}
+.voice-switch { gap: 2px; }
+.voice-switch button { position: relative; }
+.voice-switch button:hover { background: #343e46; color: #fff; }
+.voice-switch button[aria-pressed="true"] {
+  background: var(--audio-accent);
+  color: var(--print, #090819);
+}
+.voice-switch button[aria-pressed="true"]::after {
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 5px;
+  height: 5px;
+  content: "";
+  background: currentColor;
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+.voice-time {
+  margin-left: auto;
+  white-space: nowrap;
+  font: 600 12px/1 var(--audio-type);
+  color: #b4c2c5;
+  font-variant-numeric: tabular-nums;
+}
+.voice-transport { margin-top: 8px; gap: 8px; }
+.detail-audio .voice-play {
+  min-width: 38px;
+  min-height: 38px;
+  color: var(--audio-accent);
+  border: 1px solid #536433;
+  background: #1d251a;
+}
+.detail-audio .voice-play:hover { color: var(--print, #090819); background: var(--audio-accent); }
+.voice-play i {
+  width: 13px;
+  height: 14px;
+  background: currentColor;
+  clip-path: polygon(8% 0, 100% 50%, 8% 100%);
+}
+.detail-audio[data-playing=true] .voice-play i {
+  clip-path: polygon(0 0, 36% 0, 36% 100%, 64% 100%, 64% 0, 100% 0, 100% 100%, 0 100%);
+}
+.detail-audio-track {
+  --played: 0%;
+  position: relative;
+  flex: 1;
+  height: 38px;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  background: #050505 url('/marathon-lore/assets/images/audio-progress.svg') center / 100% 100% no-repeat;
+}
+.detail-audio-track-fill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: url('/marathon-lore/assets/images/audio-progress-played.svg') center / 100% 100% no-repeat;
+  clip-path: inset(0 calc(100% - var(--played)) 0 0);
+}
+.detail-audio-track::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 clamp(0px, var(--played), calc(100% - 2px));
+  width: 2px;
+  background: var(--audio-accent);
+  pointer-events: none;
+}
+.detail-audio :is(button, .detail-audio-track):focus-visible {
+  outline: 2px solid var(--cyan, #5aefff);
+  outline-offset: 2px;
+  z-index: 1;
+}
+@container (max-width: 285px) {
+  .voice-bar { gap: 6px; }
+  .voice-label i { display: none; }
+  .voice-time { font-size: 11px; }
+  .detail-audio button[data-voice] { min-width: 40px; padding: 0 6px; }
+}
+@container (max-width: 222px) {
+  .voice-bar { flex-wrap: wrap; }
+}
+@media (pointer: coarse) {
+  .detail-audio button[data-voice] { min-height: 40px; min-width: 44px; }
+  .detail-audio .voice-play { min-width: 44px; min-height: 44px; }
+  .detail-audio-track { height: 44px; }
+}

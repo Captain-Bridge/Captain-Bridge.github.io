@@ -262,6 +262,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/vacuum_tree_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAC2C.opus",
+                    "record": "AC501A08",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -302,6 +304,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/vacuum_tree/vacuum_tree_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/vacuum_tree_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAC2F.opus",
+                    "record": "AC501A0D",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -434,6 +438,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/UAV_carrier/UAV_carrier_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/UAV_carrier_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAC3E.opus",
+                    "record": "BD0487CA",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -546,6 +552,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/cheese_burger_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/cheese_burger_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAC28.opus",
+                    "record": "8C0E7CB4",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -580,6 +588,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/cheese_burger/cheese_burger_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/cheese_burger_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAC3A.opus",
+                    "record": "8C0E7CB1",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -617,6 +627,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/evidence_files_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/evidence_files_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAABF9.opus",
+                    "record": "92290F2B",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -680,6 +692,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/evidence_files/evidence_files_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/evidence_files_log6.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAABE5.opus",
+                    "record": "92290F2C",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -771,6 +785,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/mycelial_fragments_01.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB1AC.opus",
+                    "record": "0D8E8EEB",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -799,6 +815,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/mycelial_fragments_03.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB171.opus",
+                    "record": "0D8E8EE9",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -826,6 +844,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/mycelial_fragments/mycelial_fragments_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/mycelial_fragments_05.opus",
+                    "en": "/marathon-lore/assets/audio/mycelial_fragments_05.opus",
+                    "record": "0D8E8EEF",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -897,6 +917,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/Fungal_Infiltration/Fungal_Infiltration_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/Fungal_Infiltration_05.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB1A9.opus",
+                    "record": "67EF228A",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -924,6 +946,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/project_beyond_01.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB189.opus",
+                    "record": "F5059E6D",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -957,6 +981,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/project_beyond_03.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB1B8.opus",
+                    "record": "F5059E6F",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -991,6 +1017,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/project_beyond/project_beyond_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/project_beyond_05.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB07B.opus",
+                    "record": "F5059E69",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1022,6 +1050,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/health_records_01.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB1A6.opus",
+                    "record": "10D343C8",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1040,6 +1070,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/health_records_02.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB12E.opus",
+                    "record": "10D343CB",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1057,6 +1089,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/health_records_03.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB1B5.opus",
+                    "record": "10D343CA",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1074,6 +1108,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/health_records_04.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB144.opus",
+                    "record": "10D343CD",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1089,6 +1125,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/health_records/health_records_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/health_records_05.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB11F.opus",
+                    "record": "10D343CC",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1118,6 +1156,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/tick_secrets_01.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB118.opus",
+                    "record": "21CB7F2F",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1145,6 +1185,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/tick_secrets_03.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB0A7.opus",
+                    "record": "21CB7F2D",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1175,6 +1217,8 @@
                   "image": "/marathon-lore/content/docs/world/perimeter/collection/tick_secrets/tick_secrets_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/tick_secrets_05.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAB181.opus",
+                    "record": "21CB7F2B",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1405,6 +1449,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/B_Anomaly_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/B_Anomaly_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA9F1.opus",
+                    "record": "6FEF142E",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1418,6 +1464,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/B_Anomaly/B_Anomaly_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/B_Anomaly_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA99F.opus",
+                    "record": "6FEF142F",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1482,6 +1530,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/louse_milk_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/louse_milk_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA962.opus",
+                    "record": "F2A66436",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1498,6 +1548,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/louse_milk/louse_milk_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/louse_milk_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAA08.opus",
+                    "record": "F2A66431",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1637,6 +1689,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/bio_pet_prototype/bio_pet_prototype_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/bio_pet_prototype_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA9E3.opus",
+                    "record": "C11F97D6",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1665,6 +1719,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/hermit_rations/hermit_rations_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/hermit_rations_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAA45.opus",
+                    "record": "181FC581",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1843,6 +1899,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/emo_support_toy_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA9E5.opus",
+                    "record": "C028F5EF",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1857,6 +1915,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/emo_support_toy_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA99C.opus",
+                    "record": "C028F5EC",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1871,6 +1931,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/emo_support_toy_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAA2E.opus",
+                    "record": "C028F5ED",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1884,6 +1946,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/emo_support_toy_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA9EF.opus",
+                    "record": "C028F5EA",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1898,6 +1962,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/emo_support_toy/emo_support_toy_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/emo_support_toy_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA9D4.opus",
+                    "record": "C028F5EB",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -1999,6 +2065,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/broken_ai_log_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA9C3.opus",
+                    "record": "832C9DB5",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2013,6 +2081,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/broken_ai_log_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA9C8.opus",
+                    "record": "832C9DB6",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2030,6 +2100,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/broken_ai_log_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAA5F.opus",
+                    "record": "832C9DB7",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2048,6 +2120,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/broken_ai_log_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA992.opus",
+                    "record": "832C9DB0",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2065,6 +2139,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh/collection/broken_ai_log/broken_ai_log_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/broken_ai_log_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAA68.opus",
+                    "record": "832C9DB1",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2291,6 +2367,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/sklk_research_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA867.opus",
+                    "record": "216162A0",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2318,6 +2396,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/sklk_research_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA8AC.opus",
+                    "record": "216162A6",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2334,6 +2414,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/sklk_research/sklk_research_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/sklk_research_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA89F.opus",
+                    "record": "216162A7",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2398,6 +2480,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/event_refactoring_guide/event_refactoring_guide_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/event_refactoring_guide_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA802.opus",
+                    "record": "806C2AC3",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2513,6 +2597,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/V_record_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA897.opus",
+                    "record": "1F7B2A60",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2527,6 +2613,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/V_record_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA84C.opus",
+                    "record": "1F7B2A63",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2541,6 +2629,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/V_record_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA896.opus",
+                    "record": "1F7B2A62",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2555,6 +2645,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/V_record_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA8A9.opus",
+                    "record": "1F7B2A65",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2569,6 +2661,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/V_record/V_record_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/V_record_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA80F.opus",
+                    "record": "1F7B2A64",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2673,6 +2767,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/cyac_runner_service_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA89B.opus",
+                    "record": "611FB70A",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2689,6 +2785,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/cyac_runner_service/cyac_runner_service_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/cyac_runner_service_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA855.opus",
+                    "record": "611FB709",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2771,6 +2869,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/UESC_service_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA803.opus",
+                    "record": "E50528FA",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2807,6 +2907,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/UESC_service_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA845.opus",
+                    "record": "E50528FC",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -2824,6 +2926,8 @@
                   "image": "/marathon-lore/content/docs/world/dire_marsh_night/collection/UESC_service/UESC_service_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/UESC_service_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA843.opus",
+                    "record": "E50528FD",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3247,6 +3351,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/record_general_reed_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA6FB.opus",
+                    "record": "084B0600",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3263,6 +3369,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/record_general_reed_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA74A.opus",
+                    "record": "084B0603",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3281,6 +3389,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/record_general_reed_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA651.opus",
+                    "record": "084B0602",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3299,6 +3409,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/record_general_reed_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA738.opus",
+                    "record": "084B0605",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3317,6 +3429,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/record_general_reed/record_general_reed_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/record_general_reed_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA5F9.opus",
+                    "record": "084B0604",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3390,6 +3504,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/cut_off_twins/cut_off_twins_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/cut_off_twins_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA6E7.opus",
+                    "record": "8D90889D",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3418,6 +3534,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/folk_stories/folk_stories_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/folk_stories_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA695.opus",
+                    "record": "64C7C12A",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3492,6 +3610,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/welcome_pack_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/welcome_pack_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA702.opus",
+                    "record": "CC866540",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3522,6 +3642,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/welcome_pack/welcome_pack_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/welcome_pack_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA710.opus",
+                    "record": "CC866546",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3613,6 +3735,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/col_security_report/col_security_report_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/col_security_report_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA679.opus",
+                    "record": "6D40FDC8",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3758,6 +3882,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/truth_worm_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/truth_worm_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA721.opus",
+                    "record": "47B86D65",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3787,6 +3913,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/truth_worm/truth_worm_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/truth_worm_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA67A.opus",
+                    "record": "47B86D63",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3844,6 +3972,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/monitor_device_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA5D9.opus",
+                    "record": "17D8DE9C",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3861,6 +3991,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/monitor_device_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA5BC.opus",
+                    "record": "17D8DE9D",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3876,6 +4008,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/monitor_device/monitor_device_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/monitor_device_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA6D1.opus",
+                    "record": "17D8DE9A",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3915,6 +4049,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/share_nightmare_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA587.opus",
+                    "record": "1715C2F8",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3934,6 +4070,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/share_nightmare_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA666.opus",
+                    "record": "1715C2FB",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3949,6 +4087,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/share_nightmare_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA643.opus",
+                    "record": "1715C2FA",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -3964,6 +4104,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/share_nightmare/share_nightmare_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/share_nightmare_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA5A1.opus",
+                    "record": "1715C2FD",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4005,6 +4147,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/archive_announcement_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA72E.opus",
+                    "record": "DBC79ABA",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4020,6 +4164,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/archive_announcement_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA6E4.opus",
+                    "record": "DBC79AB9",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4035,6 +4181,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/archive_announcement_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA706.opus",
+                    "record": "DBC79AB8",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4048,6 +4196,8 @@
                   "image": "/marathon-lore/content/docs/world/out_post/collection/archive_announcement/archive_announcement_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/archive_announcement_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAA6EF.opus",
+                    "record": "DBC79ABF",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4266,6 +4416,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/expedition_list_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAAB8.opus",
+                    "record": "B1B47680",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4282,6 +4434,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/expedition_list_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAB6A.opus",
+                    "record": "B1B47683",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4296,6 +4450,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/expedition_list_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAAEF.opus",
+                    "record": "B1B47682",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4309,6 +4465,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/expedition_list_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAABA8.opus",
+                    "record": "B1B47685",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4323,6 +4481,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/expedition_list_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAB0F.opus",
+                    "record": "B1B47684",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4336,6 +4496,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/expedition_list/expedition_list_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/expedition_list_log6.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAB84.opus",
+                    "record": "B1B47687",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4498,6 +4660,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/cryo_protection/cryo_protection_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/cryo_protection_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAAAE.opus",
+                    "record": "0E3131AF",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4712,6 +4876,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/B_stls_record_log2.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAB7B.opus",
+                    "record": "61A13566",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4742,6 +4908,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/B_stls_record/B_stls_record_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/B_stls_record_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAB02.opus",
+                    "record": "61A13560",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4889,6 +5057,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/encrypted_bulletin/encrypted_bulletin_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/encrypted_bulletin_log4.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAAED.opus",
+                    "record": "C1424F1A",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4934,6 +5104,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/U_pike_log1.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAB16.opus",
+                    "record": "C07F3378",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4959,6 +5131,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/U_pike_log3.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAB54.opus",
+                    "record": "C07F337A",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
@@ -4987,6 +5161,8 @@
                   "image": "/marathon-lore/content/docs/world/cryo_archive/collection/U_pike/U_pike_log.webp",
                   "audio": {
                     "src": "/marathon-lore/assets/audio/U_pike_log5.opus",
+                    "en": "/marathon-lore/assets/audio/en/80BAAB55.opus",
+                    "record": "C07F337C",
                     "type": "audio/ogg; codecs=opus"
                   },
                   "meta": [
