@@ -212,7 +212,8 @@ function englishPage(html, route) {
       (_, start, body, end) => start + protect(body.replaceAll('alt="横版档案背景"', 'alt="Profile banner"')) + end);
   }
   if (route.startsWith('/news/articles/')) {
-    html = html.replace(/<section class="story-header">[\s\S]*?<aside\b/, protect)
+    html = html.replace(/<article class="run-guide">[\s\S]*?<\/article>/, protect)
+      .replace(/<section class="story-header">[\s\S]*?<aside\b/, protect)
       .replace(/&#(\d+);/g, (entity, number) => Number(number) >= 0x3400 && Number(number) <= 0x9fff ? String.fromCodePoint(number) : entity);
   }
   if (route === '/Classic-marathon/') {

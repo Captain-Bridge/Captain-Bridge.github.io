@@ -90,13 +90,14 @@ test('the landing page uses local covers and only requests essential scripts and
   const news = await json('public/news/data/news-index.json');
   const covers = await json('source/news/assets/cover-index.json');
   const original = await json('source/news/data/marathon-news.json');
-  for (const [i, item] of original.items.entries()) {
+  const published = new Map(news.items.map(item => [item.localPath, item]));
+  for (const item of original.items) {
     const cover = covers[item.images?.primary?.url];
     if (!cover) continue;
-    assert.equal(news.items[i].image, cover.path);
-    if (i < 3) assert.ok(home.includes(`src="${cover.path}"`));
+    assert.equal(published.get(item.localPath).image, cover.path);
     await fs.access(path.join(root, 'public', cover.path));
   }
+  for (const item of news.items.slice(0, 3)) assert.ok(home.includes(`src="${item.image}"`));
 });
 
 test('data preloads match their entry version and leave on-demand content alone', async () => {
@@ -211,7 +212,10 @@ test('content validator rejects Windows-only case matches and missing assets', a
 test('built news list stays small and contains no complete article bodies', async () => {
   const source = await json('source/news/data/marathon-news.json');
   const index = await json('public/news/data/news-index.json');
-  assert.equal(index.items.length, source.items.length);
+  assert.equal(index.items.length, source.items.length + 1);
+  assert.equal(index.count, index.items.length);
+  assert.equal(new Set(index.items.map(item => item.localPath)).size, index.count);
+  assert.ok(index.items.every((item, i) => !i || Date.parse(item.publishedAt) <= Date.parse(index.items[i-1].publishedAt)));
   assert.ok(Buffer.byteLength(JSON.stringify(index)) < 120 * 1024);
   for (const item of index.items) {
     assert.ok(item.title && item.localPath);
@@ -219,6 +223,46 @@ test('built news list stays small and contains no complete article bodies', asyn
     assert.equal(item.bodyHtml, undefined);
     assert.equal(item.bodyText, undefined);
     assert.ok(item.preview.length <= 180);
+  }
+});
+
+test('the third home plate and recent news point to the same original bilingual starter guide', async () => {
+  for (const prefix of ['', '/en']) {
+    const base = 'public' + prefix;
+    const route = prefix + '/news/articles/symbiosis-beginner-guide/';
+    const home = await fs.readFile(path.join(root, base, 'index.html'), 'utf8');
+    const plates = [...home.matchAll(/<a class="plate" href="([^"]+)"/g)];
+    assert.equal(plates[2][1], route);
+    const news = await json(base + '/news/data/news-index.json');
+    const item = news.items.find(entry => entry.localPath === route);
+    assert.equal(item.author, '白枭');
+    assert.equal(item.articleUrl, undefined);
+    assert.ok(news.items.some(entry => entry.localPath === prefix + '/news/articles/marathon-starter-tips/'));
+    const listing = await fs.readFile(path.join(root, base, 'news/index.html'), 'utf8');
+    assert.ok(listing.includes(`href="${route}"`));
+    assert.ok((await json(base + '/site-search.json')).some(row => row[2] === route));
+    const html = await fs.readFile(path.join(root, 'public', route, 'index.html'), 'utf8');
+    assert.ok(html.includes('<meta name="author" content="白枭">'));
+    assert.equal(html.match(/class="rg-view"/g).length, 12);
+    assert.equal(html.match(/data-run="\d"/g).length, 10);
+    const world = await json(base + '/marathon-lore/content/modules/world.json');
+    const collectibles = world.sections.find(s => s.id === 'perimeter').nodes.find(n => n.id === 'perimeter_collection');
+    for (const lang of ['zh', 'en']) {
+      assert.ok(html.includes(`href="#${lang}-codex"`));
+      const codex = html.split(`id="${lang}-codex"`)[1].split(`id="${lang}-02"`)[0];
+      for (const target of ['/contracts/#3D0BF73B', '/marathon-lore/entry/career/mastery/welcome-center/welcome_to_tau_ceti_2/',
+        '/contracts/#24126DC2', '/marathon-lore/entry/force/nv/contract/data_reconstruct_1/']) {
+        assert.ok(codex.includes(`href="${prefix}${target}"`), target);
+      }
+      const cargo = codex.split('class="rg-cargo"')[1].split('</details>')[0];
+      for (const { id, iconImage } of collectibles.children) {
+        assert.ok(cargo.includes(`href="${prefix}/marathon-lore/entry/world/perimeter/perimeter_collection/${id}/"`), id);
+        assert.ok(cargo.includes(`src="${iconImage}"`), iconImage);
+      }
+    }
+    for (const [, anchor] of html.matchAll(/href="#((?:zh|en)-[^"]+)"/g)) {
+      assert.ok(html.includes(`id="${anchor}"`), anchor);
+    }
   }
 });
 

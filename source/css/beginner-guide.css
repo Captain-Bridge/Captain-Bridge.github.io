@@ -1,0 +1,268 @@
+.run-guide, .run-guide *, .run-guide *::before, .run-guide *::after { box-sizing: border-box }
+.run-guide {
+  width: min(1280px, 100% - 2 * var(--edge-space));
+  margin: 24px auto 70px;
+  color: var(--stock);
+  --stripe: repeating-linear-gradient(120deg, currentColor 0 2px, transparent 2px 5px);
+}
+.run-guide [hidden] { display: none !important }
+.run-guide :is(h1,h2,h3,p,figure,dl,dd,ol,ul) { margin: 0 }
+.run-guide :is(h2,h3) { scroll-margin-top: 16px; text-wrap: balance }
+.run-guide img { display: block; width: 100% }
+.run-guide a { color: var(--lime); text-decoration: none }
+.run-guide a:hover { color: var(--cyan); text-decoration: underline; text-underline-offset: 4px }
+.run-guide :focus-visible { outline: 3px solid var(--cyan); outline-offset: 3px }
+.rg-hero {
+  min-height: clamp(324px, 31vw, 398px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: var(--print);
+  border-top: 3px solid var(--pink);
+}
+.rg-hero > img, .rg-hero::before {
+  position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: 26% center; z-index: -2;
+}
+.rg-hero::before {
+  content: ""; z-index: -1;
+  background: linear-gradient(90deg, transparent 24%, #1008362e 36%, #100831cb 51%, #100831fc 82%, #1a0b4f);
+}
+.rg-hero > div { width: 51%; padding: 40px clamp(20px, 3.6vw, 56px) 40px 0 }
+.rg-series-label, .rg-meta, .rg-tools, .rg-tools > div, .rg-links {
+  display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center;
+}
+.rg-series-label, .rg-tools, .rg-meta, .rg-overview small, .rg-example small, .rg-shells small {
+  font: 700 13px/1.4 var(--technical); letter-spacing: .06em;
+}
+.rg-series-label { color: var(--pink); text-transform: uppercase }
+.rg-series-label span { display: inline-flex; gap: 12px; align-items: center; color: var(--lime) }
+.rg-series-label span::after { content: ""; width: 54px; height: 11px; background: var(--stripe) }
+.rg-hero h1 { margin: .4em 0; font: 900 clamp(32px, 3.65vw, 55px)/1.18 var(--ui); letter-spacing: -.035em; text-wrap: balance }
+html[lang=en] .rg-hero h1 { font-size: clamp(30px, 3.2vw, 48px) }
+.rg-hero p { font-size: clamp(15px, 1.4vw, 18px); text-wrap: pretty }
+.rg-meta { margin-top: 22px; color: #d3cee7; letter-spacing: 0 }
+.rg-meta a { font: 700 16px/1.3 var(--ui) }
+.rg-tools { min-height: 52px; padding: 6px 12px 6px 24px; background: var(--cobalt); justify-content: space-between }
+.rg-tools > div { gap: 2px }
+.rg-tools button {
+  background: #110f40; color: var(--stock); border: none; border-radius: 0; min-height: 36px; min-width: 54px;
+  cursor: pointer; font: 750 14px var(--ui);
+}
+.rg-tools button[aria-pressed=true] { background: var(--lime); color: var(--print) }
+.rg-layout {
+  display: grid; grid-template-columns: clamp(205px, 20vw, 252px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 68px); align-items: start; margin-top: 38px; padding-right: clamp(8px, 3vw, 44px);
+}
+.rg-index {
+  position: sticky; top: calc(var(--bar-height) + 20px); max-height: calc(100dvh - var(--bar-height) - 40px);
+  overflow: auto; border-top: 3px solid var(--lime);
+}
+.rg-index > b, .rg-index a {
+  display: flex; gap: 14px; align-items: center; padding: 11px 12px; color: var(--stock);
+  border-bottom: 1px solid var(--rule); font-weight: 700;
+}
+.rg-index > b { justify-content: space-between; background: var(--panel-dark); color: var(--lime) }
+.rg-index > b::after { content: ""; width: 36px; height: 10px; background: var(--stripe) }
+.rg-index a span { font: 700 13px var(--technical); color: var(--pink) }
+.rg-index a:hover, .rg-index a:focus-visible { background: #221b52; text-decoration: none; outline-offset: -3px }
+.rg-copy { font-size: clamp(16px, 1.2vw, 18px); line-height: 1.85; overflow-wrap: anywhere }
+.rg-copy p { margin-top: 14px; color: #d9d6ed; text-wrap: pretty }
+.rg-copy .rg-lead { font-size: 1.21em; font-weight: 650; margin-top: 0; color: var(--stock); line-height: 1.7; text-wrap: balance }
+.rg-copy h2 {
+  margin: 58px 0 18px; border-top: 1px solid var(--rule); display: flex; gap: 16px;
+  align-items: baseline; font: 850 clamp(24px, 2.15vw, 34px)/1.35 var(--ui);
+}
+.rg-copy h2 span {
+  display: block; padding: 12px 6px 0; border-top: 4px solid var(--lime); color: var(--lime);
+  font: 900 1.18em/1 var(--technical); letter-spacing: -.07em;
+}
+.rg-copy h2:first-child { margin-top: 0 }
+.rg-copy h2 b { font-weight: inherit; word-break: keep-all }
+.rg-copy h2[id$="-codex"] span, .rg-index a[href$="-codex"] span { color: var(--cyan); border-color: currentColor }
+.rg-copy h3 { margin: 30px 0 10px; color: var(--stock); font-size: 1.18em; line-height: 1.45 }
+.rg-copy h3 + p { margin-top: 6px }
+.rg-copy p b, .rg-copy li b { color: var(--stock) }
+.rg-copy ul { padding-left: 1.35em; color: #d9d6ed }
+.rg-copy ul li { margin-block: 10px }
+.rg-copy ul li::marker { color: var(--pink) }
+.rg-copy .rg-links { row-gap: 6px; margin-top: 18px; font-size: .93em; font-weight: 700 }
+.rg-copy .rg-note {
+  margin-top: 24px; padding: 15px 20px; border-left: 4px solid var(--pink);
+  background: linear-gradient(100deg, #311846, #1c1434); font-size: .95em;
+}
+.rg-note strong { color: var(--pink); margin-right: 1em }
+.rg-codex { margin-top: 22px; border-top: 2px solid var(--cyan) }
+.rg-codex figure {
+  display: grid; grid-template-columns: clamp(120px, 18%, 172px) 1fr; gap: clamp(18px, 3vw, 34px);
+  padding: 22px 0; align-items: center; border-bottom: 1px solid var(--rule);
+}
+.rg-codex img { aspect-ratio: 880 / 910; object-fit: contain }
+.rg-codex small { color: var(--cyan); font: bold 13px/1.5 var(--technical); letter-spacing: .045em }
+.rg-codex h3 { margin: 4px 0 0 }
+.rg-codex figcaption p { margin: 6px 0 10px }
+.rg-codex figcaption > a { font-weight: 700 }
+.rg-copy .rg-cargo { padding: 12px 16px; background: #171334; border-left: 3px solid var(--lime); scroll-margin-top: 16px }
+.rg-cargo summary { color: var(--lime) }
+.rg-cargo p { font-size: .9em }
+.rg-cargo > div { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); margin: 16px 0 4px }
+.rg-cargo a {
+  display: flex; align-items: center; gap: 10px; min-height: 62px; background: var(--panel-dark);
+  font-size: .88em; font-weight: 650; line-height: 1.4; padding: 6px 10px; color: var(--stock);
+}
+.rg-cargo a:hover { background: #252057 }
+.rg-cargo img { width: 52px; height: 52px; object-fit: contain }
+.rg-copy .rg-overview, .rg-copy .rg-cryo {
+  display: grid; grid-template-columns: 44% 1fr; align-items: center; gap: 22px;
+  margin-top: 24px; padding: 16px 26px 16px 14px; border: 1px solid var(--rule); background: #11102b;
+}
+.rg-overview > div {
+  position: relative; background-image: linear-gradient(#65619825 1px, transparent 1px),
+  linear-gradient(90deg, #65619825 1px, transparent 1px); background-size: 10% 10%;
+}
+.rg-overview img, .rg-cryo img { aspect-ratio: 1; object-fit: contain }
+.rg-overview > div a {
+  position: absolute; transform: translate(calc(-100% + 13px), -50%); display: flex; align-items: center; gap: 7px; white-space: nowrap;
+  background: var(--lime); color: var(--print); font: bold 13px var(--ui); padding: 7px 9px;
+  box-shadow: 0 1px 8px #03011488;
+}
+.rg-overview > div a::after { content: ""; width: 8px; height: 8px; background: currentColor; transform: rotate(45deg) }
+.rg-overview > div a:hover { color: var(--print); background: var(--cyan); text-decoration: none }
+.rg-copy figcaption { font-size: .94em; line-height: 1.72 }
+.rg-copy figcaption strong { display: block; margin-top: 8px; font-size: 1.28em }
+.rg-overview small, .rg-example small { color: var(--cyan) }
+.rg-overview figcaption p { margin: 6px 0 14px }
+.rg-copy .rg-steps, .rg-shells, .rg-costs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 }
+.rg-copy .rg-steps { list-style: none; margin-top: 15px }
+.rg-view { display: block }
+.rg-shot { position: relative; isolation: isolate }
+.rg-shot img { aspect-ratio: 1.52; object-fit: cover }
+.rg-shot small, .rg-shot span {
+  position: absolute; padding: 4px 7px; color: white; background: #0d0928e8; font-size: 12px; line-height: 1.5;
+}
+.rg-shot small { top: 0; left: 0 }
+.rg-shot span { bottom: 0; right: 0; color: var(--lime) }
+.rg-mark::after {
+  content: ""; position: absolute; inset: 0; margin: auto; width: 15%; aspect-ratio: 1;
+  border: 2px solid var(--lime); outline: 1px solid #0a0929cc;
+  clip-path: polygon(-5% -5%, 29% -5%, 29% 30%, 71% 30%, 71% -5%, 105% -5%, 105% 29%, 70% 29%, 70% 71%, 105% 71%, 105% 105%, 71% 105%, 71% 70%, 29% 70%, 29% 105%, -5% 105%, -5% 71%, 30% 71%, 30% 29%, -5% 29%);
+}
+.rg-view:hover .rg-shot { outline: 2px solid var(--cyan) }
+.rg-view strong { display: flex; gap: 8px; align-items: baseline; margin-top: 10px; font-size: 1em; line-height: 1.45 }
+.rg-view strong b { font: bold .85em var(--technical) }
+.rg-steps li p { font-size: .9em; line-height: 1.65; margin-top: 5px }
+.rg-choices, .rg-rows { border-top: 1px solid var(--rule) }
+.rg-choices > div, .rg-rows > div {
+  display: grid; grid-template-columns: 24% 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px solid var(--rule);
+}
+.rg-copy dt { color: var(--cyan); font-weight: bold }
+.rg-copy dd { color: #d9d6ed }
+.rg-copy .rg-rows { margin-top: 18px }
+.rg-shells, .rg-pair, .rg-costs { margin-top: 18px }
+.rg-shells a, .rg-copy .rg-gear {
+  display: flex; align-items: center; gap: 14px; padding: 12px;
+  background: var(--panel-dark); color: var(--stock); font-size: .89em; line-height: 1.55;
+}
+.rg-shells a {
+  flex-direction: column; align-items: stretch; gap: 10px; padding: 0 16px 16px; border-bottom: 2px solid var(--rule);
+}
+.rg-shells img {
+  height: 190px; padding-top: 8px; object-fit: contain; background: radial-gradient(ellipse closest-side, #aaa2e1, #19182e);
+}
+.rg-shells small { color: var(--steel); margin-left: 7px }
+.rg-shells strong, .rg-gear strong { color: var(--lime); font-size: 1.1em }
+.rg-shells a p { margin-top: 5px }
+.rg-copy :is(.rg-gear, .rg-shells a):hover { outline: 2px solid var(--cyan); text-decoration: none }
+.rg-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.rg-copy .rg-gear { margin-top: 16px }
+.rg-pair .rg-gear { margin: 0 }
+.rg-gear strong, .rg-costs b { display: block }
+.rg-gear img, .rg-costs img { width: min(28%, 92px); height: 80px; object-fit: contain }
+.rg-example { background: #14122f; border-top: 2px solid var(--cyan); margin-top: 26px; padding: 22px }
+.rg-copy .rg-example h3, .rg-cryo h3 { margin-top: 6px }
+.rg-example .rg-gear img { width: min(30%, 160px) }
+.rg-costs { margin-bottom: 16px }
+.rg-costs div { display: flex; align-items: center; gap: 10px; border-block: 1px solid var(--rule); font-size: .9em; line-height: 1.5 }
+.rg-costs b { color: var(--lime); font-family: var(--technical) }
+.rg-copy .rg-series { display: flex; gap: 3px; list-style: none; padding: 0; margin: 22px 0 }
+.rg-series li { flex: 1; background: #31226f; padding: 12px; font-size: .9em; line-height: 1.6; font-weight: 700 }
+.rg-series span { display: block; font: bold 18px var(--technical); margin-bottom: 6px; color: var(--cyan) }
+.rg-series li:nth-child(4) { background: var(--cobalt) }
+.rg-series li:last-child { color: var(--print); background: var(--lime) }
+.rg-series li:last-child span { color: inherit }
+.rg-zones { width: 100%; margin: 20px 0; text-align: left; border-collapse: collapse; font-size: .93em; line-height: 1.55 }
+.rg-zones th, .rg-zones td { padding: 12px; border-bottom: 1px solid var(--rule) }
+.rg-zones thead th { background: var(--panel-dark) }
+.rg-zones th:first-child { width: 29% }
+.rg-zones td { width: 35.5% }
+.rg-copy .rg-fragments { font-size: .95em }
+.rg-plan { border: 1px solid var(--rule); margin: 22px 0 0; padding: 0 18px 10px; min-width: 0 }
+.rg-plan legend { color: var(--lime); font-weight: 750; padding: 0 10px }
+.rg-plan output { font: bold 16px var(--technical); margin-left: 10px }
+.rg-plan label { display: flex; cursor: pointer; gap: 14px; align-items: baseline; padding: 15px 2px }
+.rg-plan label + label, .rg-copy details + details { border-top: 1px solid var(--rule) }
+.rg-plan input { accent-color: var(--lime); width: 20px; height: 20px; flex: none; margin: 0; align-self: center }
+.rg-plan b { color: var(--pink); font-family: var(--technical) }
+.rg-plan input:checked ~ span { color: var(--steel); text-decoration: line-through }
+.rg-copy details { padding: 12px 0 }
+.rg-copy summary { padding: 5px 0; cursor: pointer; font-weight: 750 }
+.rg-copy summary::marker { color: var(--pink) }
+.rg-copy summary:hover { color: var(--lime) }
+.rg-sources { padding-top: 24px; margin-top: 46px; border-top: 2px solid var(--pink); font-size: .9em }
+.rg-copy .rg-sources h3 { margin: 0 }
+.rg-top { display: inline-block; margin-top: 36px }
+@media (max-width: 1000px) {
+  .rg-layout { display: block; padding-right: 0; margin-top: 22px }
+  .rg-index { display: grid; grid-template-columns: repeat(2, 1fr); position: static; margin-bottom: 26px; max-height: none }
+  .rg-index > b { grid-column: 1 / -1 }
+  .rg-index a { padding: 10px; gap: 8px; font-size: 14px }
+  .rg-hero > div { width: 55% }
+}
+@media (max-width: 740px) {
+  .run-guide { width: calc(100% - 32px); margin-top: 14px }
+  .rg-hero { display: block }
+  .rg-hero > img { height: 200px; object-position: 28% center }
+  .rg-hero::before { background: linear-gradient(transparent 90px, #100831 200px) }
+  .rg-hero > div { width: 100%; padding: 162px 20px 24px }
+  .rg-series-label { gap: 6px 10px; font-size: 12px }
+  .rg-series-label span::after { display: none }
+  .rg-tools { padding-left: 12px; font-size: 11px; letter-spacing: 0 }
+  .rg-tools button { min-height: 40px; min-width: 44px }
+  .rg-index a { padding-inline: 4px; gap: 6px }
+  .rg-copy .rg-overview, .rg-copy .rg-cryo { grid-template-columns: 1fr; gap: 8px; padding: 14px }
+  .rg-overview > div { max-width: 360px; margin-inline: auto; width: 100% }
+  .rg-copy .rg-cryo img { height: 210px }
+  .rg-codex figure { padding: 18px 0; display: flow-root }
+  .rg-codex img { width: clamp(76px, 25%, 116px); float: right; margin: 2px 0 10px 14px }
+  .rg-codex small { font-size: 12px }
+  .rg-codex h3 { font-size: 1.1em }
+  .rg-copy .rg-cargo { padding-inline: 10px }
+  .rg-cargo > div { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .rg-cargo a { flex-direction: column; text-align: center; gap: 3px; padding: 8px; font-size: 13px }
+  .rg-copy h2 { margin-top: 44px; gap: 12px }
+  .rg-choices > div, .rg-rows > div, .rg-copy .rg-steps, .rg-pair { grid-template-columns: 1fr; gap: 5px }
+  .rg-copy .rg-steps { gap: 24px }
+  .rg-shells { grid-template-columns: 1fr; gap: 6px }
+  .rg-shells a { flex-direction: row; align-items: center; gap: 16px; padding: 12px }
+  .rg-shells img { width: 27%; height: 128px; padding: 0 }
+  .rg-example { padding: 14px }
+  .rg-costs { gap: 6px }
+  .rg-costs div { display: block; text-align: center; padding-bottom: 12px; font-size: .85em }
+  .rg-costs img { width: 100%; height: 70px; margin: 6px auto }
+  .rg-costs b { margin-top: 6px }
+  .rg-copy .rg-series { display: grid }
+  .rg-series li { display: flex; gap: 18px; align-items: center }
+  .rg-series span { margin: 0 }
+  .rg-zones { table-layout: fixed; font-size: 14px }
+  .rg-zones th, .rg-zones td { padding: 10px 5px }
+  .rg-plan { padding-inline: 12px }
+  .rg-plan label { gap: 9px; line-height: 1.6 }
+}
+@media (max-width: 380px) {
+  .rg-tools > span { font-size: 10px }
+  .rg-index a { font-size: 13px; gap: 4px }
+  .rg-hero > div { padding-inline: 14px }
+  .rg-hero h1 { font-size: 28px }
+}

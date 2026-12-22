@@ -61,6 +61,7 @@ const routes = [
   ['home', '/', '.shell'], ['news', '/news/', '.article-card'],
   ['home-static', '/', '.node-link[href="/contracts/"]'],
   ['article', '/news/articles/marathon-update-1-1-0/', '.story-content'],
+  ['beginner-guide', '/news/articles/symbiosis-beginner-guide/', '.run-guide'],
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
   ['lore-artwork', '/marathon-lore/#marathon-lore/force/cyac/sponsor_kit/cyac_randal/__variant_b', '.visual-media.showroom img[src="/item-models/BFCD7ED3.webp"]'],
   ['store-artwork', '/store/#catalog/Alatavectus_Recon', '.store-detail-visual.showroom img[src="/item-models/D34B20FA.webp"]'],
@@ -179,7 +180,7 @@ try {
         }
         if (name === 'home' && (width === 390 || width === 1440)) {
           if (await evaluate("document.querySelector('.landing-plates [hidden] img[src]') !== null")) errors.push('Inactive features loaded on startup');
-          const destinations = ['/marathon-lore/#marathon-lore/runner', '/map/perimeter/', '/news/articles/marathon-starter-tips/',
+          const destinations = ['/marathon-lore/#marathon-lore/runner', '/map/perimeter/', '/news/articles/symbiosis-beginner-guide/',
             '/equipment/', '/contracts/', '/flash-boosts/', '/factions/'];
           const clock = "document.querySelector('.plate-meter').getAnimations()[0]";
           const toggle = "document.querySelector('.plate-playback')";
@@ -349,6 +350,29 @@ try {
         }
         if (width < 1000 && (layout.video || requests.some(url => /\.mp4(?:$|[?])/.test(url)))) errors.push('Mobile requested a background video');
         if (name === 'lore' && requests.some(url => /content\/modules\//.test(url))) errors.push('Lore home eagerly fetched category modules');
+        if (ready && name === 'beginner-guide') {
+          const issue = await evaluate(`(async () => {
+            const el = selector => document.querySelector(selector);
+            const visible = () => el('[data-lang-panel]:not([hidden])');
+            const original = visible();
+            if (original.dataset.langPanel !== 'zh' || original.querySelectorAll('.rg-view').length !== 6 ||
+                original.querySelectorAll('.rg-shells a').length !== 9) return 'Incomplete illustrated guide';
+            if (!original.querySelector('.rg-view').href.includes('/map/perimeter/?site=ct-1995-'))
+              return 'Missing relay terminal map link';
+            const box = original.querySelector('[data-run="0"]');
+            box.click();
+            el('.rg-tools [data-lang=en]').click();
+            const translated = visible();
+            const matches = translated.dataset.langPanel === 'en' && translated.querySelector('[data-run="0"]').checked === box.checked;
+            const fits = document.documentElement.scrollWidth <= innerWidth + 1;
+            el('.rg-tools [data-lang=zh]').click();
+            box.click();
+            if (!matches || !fits || visible() !== original) return 'Guide translation or checklist failed';
+            await Promise.all([...original.querySelectorAll('img')].map(img => { img.loading = 'eager'; return img.decode(); }));
+            return '';
+          })()`);
+          if (issue) errors.push(issue);
+        }
         if (name === 'news' && requests.some(url => /marathon-news\.json/.test(url))) errors.push('News fetched full article data');
         if (ready && name === 'news') {
           const pagination = await evaluate(`(() => {

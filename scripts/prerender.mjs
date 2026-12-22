@@ -102,19 +102,18 @@ function summarize(...values) {
 // ---------------------------------------------------------------
 // 1. 新闻列表 /news/
 // ---------------------------------------------------------------
-async function buildNews(sourceDir, english = false) {
-  const data = await readJson(path.join(sourceDir, 'news/data/marathon-news.json'));
+async function buildNews(dir, english = false) {
+  const data = await readJson(path.join(dir, 'news/data/news-index.json'));
   const items = data && Array.isArray(data.items) ? data.items : [];
   if (!items.length) return '';
 
   const list = items
     .map((it) => {
-      const zh = it?.content?.[english ? 'en' : 'zh'] || {};
-      const title = zh.title || it?.content?.en?.title || it?.slug || '';
-      const summary = zh.excerpt || zh.subtitle || zh.bodyText || '';
+      const title = it.title;
+      const summary = it.excerpt;
       const date = fmtDate(it?.publishedAt);
       const category = it?.category || '';
-      const href = it?.localPath ? (english ? '/en' : '') + it.localPath : '';
+      const href = it.localPath;
       const meta = [category, date].filter(Boolean).join(' · ');
       const link = href ? `<a href="${esc(href)}">${esc(title)}</a>` : `<strong>${esc(title)}</strong>`;
       const tail = summary ? ` — ${esc(String(summary).slice(0, 160))}` : '';
@@ -237,7 +236,7 @@ const LANDING_SEO = {
     description: '《失落星船：马拉松》中文资料站。查阅百科、互动地图、装备图鉴、阵营升级与合约、闪刷配装、商店外观、新闻、经典终端及社区内容。',
     type: 'WebSite',
   },
-  '/news/': { title: '最新消息 - 《失落星船：马拉松》中文站', description: '按时间整理 Bungie Marathon 官方新闻、赛季更新、补丁说明与开发者消息。', type: 'CollectionPage' },
+  '/news/': { title: '最新消息 - 《失落星船：马拉松》中文站', description: '按时间整理本站原创攻略、Bungie 官方新闻、赛季更新、补丁说明与开发者消息。', type: 'CollectionPage' },
   '/marathon-lore/': { title: '百科 - 《失落星船：马拉松》中文站', description: '《失落星船：马拉松》中文百科，收录世界观、任务、收藏品、装备与赛季资料。', type: 'CollectionPage' },
   '/store/': { title: '商店 - 《失落星船：马拉松》中文站', description: '浏览《失落星船：马拉松》商店的疾行者外壳、武器风格、挂件、贴纸、档案徽标、背景和背包，按型号查找并收藏外观。', type: 'CollectionPage' },
   '/about/': { title: '社区内容 - 《失落星船：马拉松》中文站', description: '了解《失落星船：马拉松》中文站、官方入口、站点作者与推荐社区资源。', type: 'CollectionPage' },
@@ -409,7 +408,7 @@ export async function prerender(root) {
   // 1. 新闻列表
   tasks.push(
     (async () => {
-      const body = await buildNews(sourceDir);
+      const body = await buildNews(publicDir);
       return inject(path.join(publicDir, 'news/index.html'), body);
     })()
   );
@@ -428,7 +427,7 @@ export async function prerender(root) {
 
   const english = path.join(publicDir, 'en');
   for (const [section, body] of [
-    ['news', buildNews(sourceDir, true)], ['marathon-lore', buildLore(english, true)],
+    ['news', buildNews(english, true)], ['marathon-lore', buildLore(english, true)],
     ['store', buildStore(english, true)], ['Classic-marathon', buildClassic(sourceDir, true)],
   ]) tasks.push(body.then(html => inject(path.join(english, section, 'index.html'), html)));
 

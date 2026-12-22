@@ -7,6 +7,10 @@ layout: false
 
 `myblog` 目录下的 `source/news/` 现在只存放前端页面和生成产物，不再承担抓取、对齐、翻译或同步脚本。
 
+## 本站原创攻略
+
+[共生版新手攻略](/news/articles/symbiosis-beginner-guide/) 的中英文稿件、署名和配图引用在 `editorial/beginner-guide.mjs`。运行 `npm run build` 时，`scripts/build-news-index.mjs` 将两版文章写入发布目录，并按日期与官方新闻合并。首页轮播的第 03 项在 `source/index.html`，独立于按日期更新的消息列表。合约点位图引用 `source/contracts/data.json`，更新地图后请一并核对总览标记和六个交互步骤。
+
 ## 产物来源
 
 所有自动维护逻辑统一放在：

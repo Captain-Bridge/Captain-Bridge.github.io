@@ -11,7 +11,6 @@
 
   const els = {
     heroTitle: document.querySelector("[data-hero-title]"),
-    heroDescription: document.querySelector("[data-hero-description]"),
     totalCount: document.querySelector("[data-total-count]"),
     lastUpdated: document.querySelector("[data-last-updated]"),
     pageState: document.querySelector("[data-page-state]"),
@@ -103,7 +102,7 @@
     const publishedAt = escapeHtml(formatDate(item.publishedAt));
     const readMinutes = escapeHtml(`${item.metrics.readMinutes} 分钟阅读`);
     const detailUrl = escapeHtml(item.localPath || item.articleUrl);
-    const sourceUrl = escapeHtml(item.articleUrl?.en || item.articleUrl);
+    const sourceUrl = escapeHtml(item.articleUrl?.en || item.articleUrl || '');
 
     return `
       <article class="article-card">
@@ -120,12 +119,12 @@
           </div>
           <p class="article-summary">${excerpt}</p>
           <div class="article-footer">
-            <span>${item.metrics.wordCount} 词</span>
+            <span>${item.metrics.wordCount} ${item.metrics.unit || '词'}</span>
             <strong>${slug}</strong>
           </div>
           <div class="article-actions">
             <a class="action-link" href="${detailUrl}">站内阅读</a>
-            <a class="action-link secondary" href="${sourceUrl}" target="_blank" rel="noreferrer">原站来源</a>
+            ${sourceUrl ? `<a class="action-link secondary" href="${sourceUrl}" target="_blank" rel="noreferrer">原站来源</a>` : ''}
           </div>
         </div>
       </article>
@@ -142,7 +141,7 @@
     const publishedAt = escapeHtml(formatDate(item.publishedAt));
     const category = escapeHtml(item.category);
     const articleUrl = escapeHtml(item.localPath || item.articleUrl?.en || item.articleUrl);
-    const sourceUrl = escapeHtml(item.articleUrl?.en || item.articleUrl);
+    const sourceUrl = escapeHtml(item.articleUrl?.en || item.articleUrl || '');
     const previewText = item.preview || '';
     const bodyPreview = escapeHtml(previewText);
     const hasPreview = Boolean(previewText);
@@ -157,13 +156,13 @@
         <div class="article-meta">
           <span>${publishedAt}</span>
           <span>${escapeHtml(item.author)}</span>
-          <span>${item.metrics.wordCount} 字</span>
+          <span>${item.metrics.wordCount} ${item.metrics.unit || '字'}</span>
         </div>
         <p class="feature-subtitle">${subtitle}</p>
         ${hasPreview ? `<p class="feature-preview">${bodyPreview}${item.hasMorePreview ? "..." : ""}</p>` : ""}
         <div class="article-actions">
           <a class="action-link" href="${articleUrl}">进入详情页</a>
-          <a class="action-link secondary" href="${sourceUrl}" target="_blank" rel="noreferrer">查看 Bungie 原文</a>
+          ${sourceUrl ? `<a class="action-link secondary" href="${sourceUrl}" target="_blank" rel="noreferrer">查看 Bungie 原文</a>` : ''}
         </div>
       </div>
     `;
@@ -268,11 +267,6 @@
 
     if (els.heroTitle) {
       els.heroTitle.textContent = "Marathon 新闻归档";
-    }
-
-    if (els.heroDescription) {
-      els.heroDescription.textContent =
-        "这里已经载入 Bungie 当前可抓取到的全部 Marathon 新闻。文章详情页默认显示中文内容，并可在正文中切换中英文阅读。";
     }
 
     renderFeature(data.items[0]);

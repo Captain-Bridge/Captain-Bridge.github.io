@@ -25,7 +25,7 @@ body.site-design.site-news { background: radial-gradient(ellipse 62vw 490px at 1
 .feature-media { min-height: 100%; position: relative; background: repeating-linear-gradient(-60deg,#35268e 0 1px,transparent 1px 7px), #1d125b; overflow: hidden; }
 .feature-media img { position: absolute; top: 50%; left: 0; transform: translateY(-50%); width: 100%; height: auto; aspect-ratio: 16/9; max-height: 100%; object-fit: cover; }
 .feature-copy { display: flex; flex-direction: column; gap: 14px; justify-content: center; padding: clamp(25px,2.5vw,48px); }
-.feature-copy h2 { font-size: clamp(27px,2.3vw,45px); line-height: 1.27; text-wrap: pretty; word-break: keep-all; overflow-wrap: anywhere; }
+.feature-copy h2 { font-size: clamp(27px,2.3vw,45px); line-height: 1.27; text-wrap: balance; word-break: keep-all; overflow-wrap: anywhere; }
 .feature-copy .feature-subtitle { font-weight: bold; }
 .feature-preview { color: #d6d5f3; font-size: 14px; line-height: 1.8; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
 .article-kicker, .hero-kicker {

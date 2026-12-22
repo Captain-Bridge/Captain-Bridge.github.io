@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { escapeHtml as esc } from '../source/js/archive-markdown.mjs';
+import { beginnerGuide } from '../editorial/beginner-guide.mjs';
 
 export async function buildNewsIndex(root, english = false) {
   const outputDir = path.join(root, 'public', english ? 'en' : '');
@@ -29,9 +30,17 @@ export async function buildNewsIndex(root, english = false) {
       metrics: item.metrics,
     };
   });
+  // Local articles live outside the news importer's generated directory.
+  const guide = beginnerGuide(english);
+  const guideDir = path.join(root, 'public', guide.item.localPath);
+  await fs.mkdir(guideDir, { recursive: true });
+  await fs.writeFile(path.join(guideDir, 'index.html'), guide.html);
+  items.push(guide.item);
+  items.sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
   const index = {
-    generatedAt: data.generatedAt, count: items.length, itemsPerPage: data.itemsPerPage || 8,
-    bilingualCount: data.bilingualSummary?.bilingualCount || data.translation?.generatedCount || 0,
+    generatedAt: [data.generatedAt, guide.item.publishedAt].sort().at(-1),
+    count: items.length, itemsPerPage: data.itemsPerPage || 8,
+    bilingualCount: (data.bilingualSummary?.bilingualCount || data.translation?.generatedCount || 0) + 1,
     items,
   };
   const output = JSON.stringify(index);
