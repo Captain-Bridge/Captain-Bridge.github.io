@@ -5,7 +5,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkContent } from '../tools/check-content.mjs';
 import { checkLinks } from '../tools/check-links.mjs';
-import { buildTagIndex, packTagIndex, unpackTagIndex, collectLoreEntries, getNodeChildren, getSectionItems, isDetailNode } from '../source/js/archive-data.mjs';
+import { buildTagIndex, codexDocuments, searchCodex, normalizeTagList, packTagIndex, unpackTagIndex, collectLoreEntries, getNodeChildren, getSectionItems, isDetailNode } from '../source/js/archive-data.mjs';
 import { markdownToHtml, escapeHtml } from '../source/js/archive-markdown.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -219,6 +219,27 @@ test('compact tag index preserves every tag, result and its ordering', async () 
   assert.equal(new Set(urls).size, urls.length, 'Entry routes must be unique');
 });
 
+test('百科全文搜索汇总标题、标签和正文，保留对应日志且同一文档只列一次', async () => {
+  assert.deepEqual(normalizeTagList([' 狂暴', '狂暴', '', 'AI', 'ai']), ['狂暴', 'AI']);
+  for (const prefix of ['', '/en']) {
+    const base = 'public' + prefix + '/marathon-lore/content/';
+    const index = await json(base + 'tag-index.json');
+    const docs = codexDocuments(index, await json(base + 'search-text.json'));
+    const term = prefix ? 'inside a MOON' : '一颗卫星内';
+    const [matches] = searchCodex(docs, term);
+    assert.ok(matches.items.some(hit => hit.bodyFile?.endsWith('/On_AI/log3.md') &&
+      hit.logId && hit.excerpt[1].toLowerCase() === term.toLowerCase()));
+    assert.equal(docs.filter(doc => doc.record.logId && doc.text).length, 486);
+    const name = prefix ? 'Arachne' : '阿拉克尼';
+    const [all, first] = searchCodex(docs, name);
+    assert.equal(first.tag.toLowerCase(), name.toLowerCase());
+    assert.equal(first.items.length, index.groups.find(g => g.tag.toLowerCase() === name.toLowerCase()).items.length);
+    const paths = all.items.map(item => [item.categoryId, item.sectionId, ...item.nodePath, item.logId].join('/'));
+    assert.equal(paths.length, new Set(paths).size);
+    assert.deepEqual(searchCodex(docs, 'missing.test.zz_no_hit'), []);
+  }
+});
+
 test('Markdown keeps supported formatting and rejects executable link/image URLs', () => {
   const html = markdownToHtml('## 秘藏\n\n**正文** <span style="color:red; background-image:url(bad)">中文</span>\n\n[阅读](/news/)\n\n[危险](javascript:alert)\n\n![危险](data:image/svg+xml,bad)');
   assert.match(html, /<strong>正文<\/strong>/);
@@ -252,6 +273,30 @@ test('built news list stays small and contains no complete article bodies', asyn
     assert.equal(item.bodyHtml, undefined);
     assert.equal(item.bodyText, undefined);
     assert.ok(item.preview.length <= 180);
+  }
+});
+
+test('首页轮播使用对应的外壳、合约日志和经典终端原图，闪刷归入装备图鉴', async () => {
+  const home = await fs.readFile(path.join(root, 'public/index.html'), 'utf8');
+  const slides = [...home.matchAll(/<a class="plate" href="([^"]+)"[^>]*>\s*<img [^>]*?src="([^"]+)"[^>]*>\s*<span>([^<]+)</g)];
+  assert.deepEqual(slides.map(m => m[3].trim()), ['百科', '三维地图', '入门必看', '装备图鉴', '合约攻略', '外观', '阵营升级', '经典终端']);
+  const store = await json('public/store/content/modules/store.json');
+  const shell = store.items.find(item => item.shell === 'destroyer' && item.title === '伏尔甘的骄傲');
+  assert.equal(slides[5][2], shell.detailImage);
+  assert.equal(store.spotlight[1].id, 'Holy_Seal_triage');
+  assert.ok(store.highlights.includes('Holy_Seal_triage'));
+  assert.ok(store.items.some(item => item.title === '白兔V2'));
+  assert.match(slides[4][2], /\/forces\/sekiguchi\/contract\/sekiguchi_contract\.webp$/);
+  assert.match(slides[7][2], /\/Classic-marathon\/M2\/M2章节配图\/01525\.webp$/);
+  for (const prefix of ['', '/en']) {
+    const gear = await fs.readFile(path.join(root, 'public' + prefix, 'equipment/index.html'), 'utf8');
+    const boost = await fs.readFile(path.join(root, 'public' + prefix, 'flash-boosts/index.html'), 'utf8');
+    const search = await json('public' + prefix + '/site-search.json');
+    assert.equal(search.find(([name]) => name === (prefix ? 'Flash Boosts' : '闪刷加成'))[2], prefix + '/flash-boosts/');
+    assert.ok(gear.includes(`href="${prefix}/flash-boosts/"`));
+    for (const kind of ['weapon', 'implant', 'core', 'mod']) {
+      assert.ok(boost.includes(`href="${prefix}/equipment/?kind=${kind}"`));
+    }
   }
 });
 

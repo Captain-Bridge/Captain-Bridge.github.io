@@ -4,13 +4,13 @@
   const english = document.documentElement.lang === 'en';
   if (navigator.userAgent.includes('UESCArchive/')) {
     guide?.remove();
-    // The original APK reported "UESCArchive/1" and can only read its bundled data.
+    // Versions before 1.1.1 used ordinary WebView reload for the native button.
     const apk = links?.querySelector('.app-download');
-    if (apk && /\bUESCArchive\/1(?:\s|$)/.test(navigator.userAgent)) {
+    if (apk && /\bUESCArchive\/1(?:\.1)?(?:\s|$)/.test(navigator.userAgent)) {
       apk.firstChild.textContent = english ? 'Update APK' : '升级安卓版';
-      apk.search = '?v=1.1.0';
+      apk.search = '?v=1.1.1';
       const hint = document.createElement('small');
-      hint.textContent = english ? 'Enable offline guide updates' : '启用离线资料自动更新';
+      hint.textContent = english ? 'Refresh pages and offline data together' : '刷新网页时同步检查离线资料';
       links.replaceChildren(apk, hint);
     } else links?.remove();
     return;

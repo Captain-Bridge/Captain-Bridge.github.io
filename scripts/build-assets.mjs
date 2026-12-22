@@ -108,7 +108,7 @@ export async function buildAssets(dir, files) {
     ],
     '/equipment/loadout.mjs': ['/equipment/loadout.json', '/flash-boosts/boosts.json', '/equipment/appearances.json'],
     '/js/site-ui.js': ['/site-search.json'],
-    '/js/archive-app.js': paths.filter(url => /^\/marathon-lore\/content\/(modules\/.*|tag-index)\.json$/.test(url)),
+    '/js/archive-app.js': paths.filter(url => /^\/marathon-lore\/content\/(modules\/.*|tag-index|search-text)\.json$/.test(url)),
     '/map/atlas/atlas.js': ['/contracts/data.json', '/map/atlas/mesh-worker.js', '/map/atlas/intros.json'],
   };
   const initialData = { ...pageData };

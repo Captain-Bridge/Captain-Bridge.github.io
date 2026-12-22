@@ -153,7 +153,8 @@
 .boost-tier-stat { display: grid; gap: 3px; margin-top: 3px; }
 .boost-tier-stat-label { color: var(--soft); font-size: 11px; line-height: 1.35; overflow-wrap: anywhere; }
 .boost-tier-value { color: var(--text); font: 12px/1.4 var(--boost-mono); overflow-wrap: anywhere; }
-.boost-card .boost-button { margin-top: auto; }
+.boost-card-actions { display: grid; grid-template-columns: 1fr 44px; gap: 7px; margin-top: auto; }
+.boost-card-actions [data-boost-image] { display: grid; place-items: center; padding: 0; color: var(--acid); }
 .boost-button {
   min-height: 44px;
   padding: 6px 12px;
@@ -212,7 +213,12 @@
 .boost-effect-summary dt { color: var(--soft); font-size: 12px; }
 .boost-effect-summary dd { margin: 0; color: var(--acid); font: 700 13px/1.5 var(--boost-mono); }
 .boost-effect-summary small { display: block; margin-top: 5px; color: var(--tier-color); font-size: 12px; }
-.boost-build-actions { flex-wrap: wrap; padding-top: 0; }
+.boost-build-actions { flex-wrap: wrap; padding-top: 0; gap: 6px; }
+.boost-build-actions button { padding-inline: 8px; font-size: 14px; }
+#boost-share-image { color: var(--acid); border-color: var(--acid); }
+@media (max-width: 430px) {
+  .boost-build-actions button { padding-inline: 6px; font-size: 12px; }
+}
 .boost-build-actions .boost-primary { flex: 1; }
 #boost-transfer { flex-basis: 100%; text-align: center; padding: 8px; color: var(--acid); font-weight: 700; }
 .boost-share-fallback { flex-basis: 100%; }

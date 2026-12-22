@@ -11,13 +11,74 @@ function getEntryDisplayIconImage(entry) {
 }
 
 function normalizeTagList(meta = []) {
-  return Array.isArray(meta)
-    ? meta.map(item => String(item || '').trim()).filter(Boolean)
-    : [];
+  if (!Array.isArray(meta)) return [];
+  // A game transcript can repeat a tag. Keep its spelling in the document,
+  // but only show one chip and one hit for that log.
+  const unique = new Map();
+  for (const value of meta) {
+    const tag = String(value || '').trim();
+    const key = getTagKey(tag);
+    if (key && !unique.has(key)) unique.set(key, tag);
+  }
+  return [...unique.values()];
 }
 
 function getTagKey(tag) {
   return String(tag || '').trim().toLowerCase();
+}
+
+// Keep matches aligned with the original text. Normalizing the whole log
+// expands punctuation such as "…" to three characters and shifts highlights.
+const searchable = value => getTagKey(value).replace(/[！-～]/g, ch => ch.normalize('NFKC'));
+
+export function codexDocuments(index, texts) {
+  if (index.records.length !== texts.length) throw new Error('Mismatched Codex indexes');
+  const docs = index.records.map((record, i) => ({
+    record, tags: [], text: texts[i], body: searchable(texts[i]),
+    titles: [record.logTitle, record.entryTitle, record.sectionTitle, record.categoryTitle].map(searchable)
+  }));
+  for (const { tag, items } of index.groups) {
+    for (const ref of items) docs[Array.isArray(ref) ? ref[0] : ref].tags.push(tag);
+  }
+  return docs;
+}
+
+// Search each document once, then offer tags as facets of those results.
+// An exact tag/title match should precede incidental mentions in a transcript.
+export function searchCodex(docs, query) {
+  const phrase = searchable(query);
+  if (!phrase) return [];
+  const words = [...new Set(phrase.split(/\s+/))];
+  const hits = [];
+  for (const { record, tags, text, body, titles } of docs) {
+    const labels = tags.map(searchable);
+    const names = [...titles, ...labels];
+    if (!words.every(word => names.some(name => name.includes(word)) || body.includes(word))) continue;
+    const rank = titles[0] === phrase ? 0 : labels.includes(phrase) ? 1 :
+      names.some(name => name.startsWith(phrase)) ? 2 : names.some(name => name.includes(phrase)) ? 3 :
+      body.includes(phrase) ? 4 : 5;
+    const term = body.includes(phrase) ? phrase : words.find(word => body.includes(word));
+    let excerpt;
+    if (term) {
+      const at = body.indexOf(term);
+      const start = Math.max(0, at - 34), end = at + term.length + 58;
+      excerpt = [(start ? '…' : '') + text.slice(start, at), text.slice(at, at + term.length),
+        text.slice(at + term.length, end) + (end < text.length ? '…' : '')];
+    }
+    const matching = tags.filter((tag, i) => words.some(word => labels[i].includes(word)));
+    hits.push({ ...record, tags, rank, excerpt, tag: matching.join(' · ') });
+  }
+  if (!hits.length) return [];
+  hits.sort((a, b) => a.rank - b.rank);
+  const facets = new Map();
+  for (const item of hits) {
+    for (const tag of item.tags) {
+      if (!facets.has(tag)) facets.set(tag, { tag, items: [], exact: searchable(tag) === phrase });
+      facets.get(tag).items.push(item);
+    }
+  }
+  return [{ tag: '', items: hits }, ...[...facets.values()].sort((a, b) =>
+    Number(b.exact) - Number(a.exact) || b.items.length - a.items.length)];
 }
 
 function buildTagIndex(categoryData) {
@@ -67,10 +128,10 @@ function buildTagIndex(categoryData) {
                 entryId: entry.id,
                 nodePath: path.length ? [...path, entry.id] : [entry.id],
                 entryTitle: entry.title,
-                logId: log.id || null,
+                logId: entryVariant === 'a' ? log.id : null,
                 logTitle: log.title || entry.title,
                 entryVariant,
-                resultKind: 'log',
+                resultKind: entryVariant === 'a' ? 'log' : 'entry',
                 bodyFile: log.bodyFile || null,
                 image: log.image || null,
                 iconImage: log.iconImage || null

@@ -1,5 +1,6 @@
 import { escapeHtml as esc } from '../js/archive-markdown.mjs';
 import { effectValues } from '../js/effect-values.mjs';
+import { shareLoadout } from '../js/build-share.mjs';
 import { buildValue, MAX_BOOSTS, statValue } from '../flash-boosts/boost-data.mjs';
 import { encodeLoadout, fitsShell, isLoadout, loadoutRules, weaponSlot } from './loadout-data.mjs';
 
@@ -307,6 +308,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
       <div class="kit-actions"><span>${t('装备基础价值', 'Gear value')} <b>${total.toLocaleString('en-US')}</b> CR</span>
         <button data-clear ${!items.length && !boosts.length && !plan.shellStyle ? 'disabled' : ''}>${t('清空', 'Clear')}</button>
         <button data-share>${share} ↗</button>
+        <button data-share-image aria-haspopup="dialog">${t('分享图片', 'Share image')} ↗</button>
       </div>
       <p role="status" class="kit-message">${esc(message)}</p>
       <div class="kit-grid">
@@ -585,6 +587,10 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
       plan.weapons.reverse();
       commit('', '[data-swap]');
     } else if ('share' in data) share(button);
+    else if ('shareImage' in data) {
+      closeTerm();
+      shareLoadout({ plan, rules, language, rarities, image: item => modelImage(item) || symbol(item) });
+    }
     else if ('clear' in data) choose(t('清空配装', 'Clear loadout'), t('保留当前外壳，恢复默认外观并卸下所有装备与闪刷。', 'Keep this shell, restore its default look and remove all gear and boosts.'),
       [[t('确认清空', 'Clear all'), () => { plan = rules.decode('#loadout=' + plan.shell); commit(); }]]);
     else if ('retry' in data) sync();

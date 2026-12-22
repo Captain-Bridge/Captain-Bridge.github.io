@@ -1,18 +1,9 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { buildTagIndex, collectLoreEntries, getNodeChildren, getSectionItems, getTagKey, isDetailNode, normalizeTagList, packTagIndex } from '../source/js/archive-data.mjs';
+import { buildTagIndex, collectLoreEntries, getNodeChildren, getSectionItems, isDetailNode, normalizeTagList, packTagIndex } from '../source/js/archive-data.mjs';
 import { escapeHtml as esc, markdownToHtml, markdownToParagraphs, stripHtmlTags } from '../source/js/archive-markdown.mjs';
 
 const siteUrl = 'https://marathon.uesc.top';
-
-function uniqueTags(values) {
-  const tags = new Map();
-  for (const tag of normalizeTagList(values)) {
-    const key = getTagKey(tag);
-    if (!tags.has(key)) tags.set(key, tag);
-  }
-  return [...tags.values()];
-}
 
 function bodyTags(text) {
   const lastLine = text.trimEnd().split(/\r?\n/).at(-1).trim();
@@ -22,7 +13,7 @@ function bodyTags(text) {
 async function buildNodeMetadata(nodes, pathTags, readBody, english) {
   await Promise.all(nodes.map(async node => {
     if (isDetailNode(node)) {
-      node.meta = uniqueTags([...pathTags, ...bodyTags(await readBody(node.bodyFile))]);
+      node.meta = normalizeTagList([...pathTags, ...bodyTags(await readBody(node.bodyFile))]);
       return;
     }
     const children = getNodeChildren(node);
@@ -66,9 +57,27 @@ export async function buildLore(root, english = false) {
     return { indexItem: { ...item, count }, category, entries };
   }));
   const tags = buildTagIndex(modules.map(({ category }) => category));
-  await fs.writeFile(path.join(output, 'marathon-lore/content/tag-index.json'), JSON.stringify(packTagIndex(tags)));
+  const packed = packTagIndex(tags);
+  await fs.writeFile(path.join(output, 'marathon-lore/content/tag-index.json'), JSON.stringify(packed));
   await fs.writeFile(path.join(output, 'marathon-lore/content/index.json'), JSON.stringify(modules.map(({ indexItem }) => indexItem)));
   const entries = modules.flatMap(module => module.entries);
+  // Keep the text out of the home page search and the tag browser. Its order
+  // matches the deduplicated record table, including distinct logs per entry.
+  const byPath = new Map(entries.map(({ category, section, nodePath, entry }) =>
+    [[category.id, section.id, ...nodePath].join('/'), entry]));
+  const texts = await Promise.all(packed.records.map(async record => {
+    const entry = byPath.get([record.categoryId, record.sectionId, ...record.nodePath].join('/'));
+    const doc = record.logId ? entry.logs.find(log => log.id === record.logId) : entry;
+    const markdown = (await readBody(doc.bodyFile)).trimEnd().replace(/(?:^|\n)\s*(?:标签：|TAGS?:)[^\n]*$/i, '');
+    const html = /\.txt$/i.test(doc.bodyFile || '') ? esc(markdown)
+      : record.logId ? markdownToParagraphs(markdown).join('\n') : markdownToHtml(markdown);
+    // Keep literal angle brackets, underscores and ASCII drawings in logs.
+    const body = html.replace(/<\/?(?:span|b|i|em|strong|a|code|mark|u)\b[^>]*>/gi, '')
+      .replace(/<[^>]+>/g, ' ').replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_, key) =>
+        ({ amp: '&', lt: '<', gt: '>', quot: '"', '#39': "'", nbsp: ' ' })[key]);
+    return [stripHtmlTags(doc.summary), body].join(' ').replace(/\s+/g, ' ').trim();
+  }));
+  await fs.writeFile(path.join(output, 'marathon-lore/content/search-text.json'), JSON.stringify(texts));
   for (const record of entries) {
     const { category, section, entry, nodePath, url } = record;
     async function body(file, terminal = false, voiceCues) {

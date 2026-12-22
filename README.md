@@ -13,7 +13,7 @@
 | 想做什么 | 从这里开始 |
 | --- | --- |
 | 熟悉地图 | 在[互动地图](https://marathon.uesc.top/map/)切换俯视和三维视角，按设施筛选点位，剖切建筑查看楼层。 |
-| 准备疾行 | 在[装备图鉴](https://marathon.uesc.top/equipment/)对比武器配件和不同品质的属性，再到[远征闪刷](https://marathon.uesc.top/flash-boosts/)预览升阶效果和分享配装。 |
+| 准备疾行 | 在[装备图鉴](https://marathon.uesc.top/equipment/)对比武器配件和不同品质的属性，切换到[闪刷加成](https://marathon.uesc.top/flash-boosts/)预览升阶效果和分享配装。 |
 | 推进阵营 | 查看[升级树](https://marathon.uesc.top/factions/)的材料与解锁奖励，按阵营查[合约](https://marathon.uesc.top/contracts/)目标、剧情和攻略。 |
 | 追溯剧情 | 阅读[百科与日志](https://marathon.uesc.top/marathon-lore/entries/)，回听[开局通讯](https://marathon.uesc.top/map/intros/)，或重访[经典三部曲终端](https://marathon.uesc.top/Classic-marathon/)。 |
 | 跟进游戏动态 | 浏览[官方新闻归档](https://marathon.uesc.top/news/)、[外观图录](https://marathon.uesc.top/store/)和[社区资源](https://marathon.uesc.top/about/)。 |

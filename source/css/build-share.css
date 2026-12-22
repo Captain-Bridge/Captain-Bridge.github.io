@@ -1,0 +1,52 @@
+/* Export layout, measured at one fixed width on desktop and on phones. */
+.build-sheet .ls-head { padding: 0 0 0 30px; min-height: 144px; }
+.build-sheet .ls-caption { padding: 22px 0; flex: 1; margin-right: 20px; }
+.build-sheet .ls-title { color: #f4f3ff; font-size: 38px; }
+.bs-caption { font: 700 17px/1.35 var(--ui); color: #c8ff00; }
+.bs-portrait { width: 215px; flex: none; }
+.bs-portrait img { display: block; width: 100%; height: 140px; object-fit: contain; }
+.bs-portrait.cover { width: 275px; }
+.bs-portrait.cover img { height: 174px; object-fit: cover; }
+.build-sheet .ls-body { padding: 22px 26px 26px; font: 17px/1.4 var(--ui); }
+.build-sheet [data-panel] { background: #211e3e; --accent: #acaccd; }
+.build-sheet [data-grade="1"] { --accent: #efefff; }
+.build-sheet [data-grade="2"] { --accent: #6af5ac; }
+.build-sheet [data-grade="3"] { --accent: #71c4ff; }
+.build-sheet [data-grade="4"] { --accent: #d19bff; }
+.build-sheet [data-grade="5"] { --accent: #ffc05e; }
+.build-sheet [data-grade="6"] { --accent: #ff7c98; }
+.build-sheet [data-accent] b { display: block; color: var(--accent); font: 700 15px/1.35 var(--ui); }
+.build-sheet [data-accent] strong { display: block; color: #f9f9ff; font: 800 19px/1.3 var(--ui); }
+.build-sheet .bs-heading { display: flex; justify-content: space-between; align-items: center; color: #c8ff00; margin: 16px 0 8px; font-size: 19px; }
+.bs-heading:first-child { margin-top: 0; }
+.bs-heading span { color: #b4aed5; font: 700 14px var(--technical); }
+.bs-gun, .bs-effect { padding: 14px 18px; }
+.bs-gun + .bs-gun, .bs-effect + .bs-effect, .bs-gun + .bs-empty, .bs-empty + .bs-gun, .ls-body > .bs-empty + .bs-empty { margin-top: 7px; }
+.bs-row, .bs-slot, .bs-parts > div { display: flex; align-items: center; gap: 12px; }
+.bs-gun .bs-row img { width: 226px; height: 72px; }
+.bs-gun .bs-row strong { font-size: 23px; }
+.bs-parts, .bs-grid, .bs-stats { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 6px; }
+.bs-parts { margin-top: 10px; }
+.bs-parts > div[data-panel] { background: #15132d; padding: 6px 10px; font-size: 15px; }
+.bs-parts img { width: 44px; height: 44px; }
+.bs-slot { padding: 10px 12px; }
+.bs-slot img { width: 58px; height: 58px; }
+.bs-row img, .bs-slot img, .bs-parts img { flex: none; object-fit: contain; }
+.bs-empty { display: flex; align-items: center; padding: 14px 16px; font-size: 15px; color: #aaa6cd; }
+.bs-note { color: #bbbada; margin-top: 7px; font-size: 15px; }
+.bs-stats > div { display: flex; align-items: center; gap: 8px; padding: 7px 12px; font-size: 15px; }
+.bs-stats b { margin-left: auto; font-size: 14px; color: #5aefff; }
+.bs-stats strong { min-width: 25px; text-align: right; }
+.bs-effect .bs-row { margin-bottom: 8px; }
+.bs-effect .bs-row img { width: 64px; height: 64px; }
+.bs-effect .bs-row strong { font-size: 24px; }
+.bs-effect .bs-row b { margin-left: auto; flex: none; font-size: 18px; }
+.bs-copy { font-size: 19px; color: #e7e5ff; line-height: 1.55; }
+.bs-values:not(:empty) { color: #c8ff00; margin-top: 8px; font-weight: 750; }
+.bs-level[data-panel] { display: flex; align-items: center; gap: 14px; margin-top: 8px; background: #161431; padding: 12px 16px; }
+.bs-level[data-panel] b { width: 112px; flex: none; font-size: 17px; }
+.bs-effect .effect-values { margin-top: 10px; padding: 0; border: 0; }
+.bs-effect .effect-values dl { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 4px 0; }
+.bs-effect .effect-values dl > div { display: flex; gap: 10px; padding: 0; font-size: 16px; }
+.bs-effect .effect-values dd { margin: 0; color: #5aefff; }
+.bs-effect .effect-values small { color: #ccc6eb; font-size: 15px; }

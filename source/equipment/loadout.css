@@ -20,11 +20,16 @@
 .kit-actions, .kit-label, .kit-links, .kit-dialog-title, .kit-search {
   display: flex; align-items: center; justify-content: space-between; gap: 10px;
 }
-.kit-actions { padding: 12px 0; gap: 8px; font-size: 14px; }
+.kit-actions { padding: 12px 0; gap: 8px; font-size: 14px; flex-wrap: wrap; }
 .kit-actions span { margin-right: auto; color: var(--steel); }
 .kit-actions b { font: bold 19px var(--technical); color: var(--stock); }
 .kit-actions button, .kit-confirm button, .kit-search button { min-height: 40px; padding: 6px 14px; background: var(--raised); font-weight: bold; }
 .kit-actions [data-share] { background: var(--lime); color: var(--print); }
+.kit-actions [data-share-image] { color: var(--cyan); border: 1px solid currentColor; }
+@media (max-width: 600px) {
+  .kit-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .kit-actions [data-clear] { justify-self: end; }
+}
 .kit-actions button:enabled:hover, .kit-confirm button:hover { background: var(--acid); color: var(--print); }
 .kit-message:not(:empty) { padding: 10px 14px; background: var(--raised); margin-bottom: 12px; font-size: 14px; color: var(--cyan); }
 .kit-grid { display: grid; align-items: start; grid-template-columns: minmax(200px,.88fr) minmax(430px,1.65fr) minmax(279px,1fr); gap: clamp(12px,1.4vw,22px); }

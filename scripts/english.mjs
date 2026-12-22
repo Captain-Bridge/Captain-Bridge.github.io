@@ -13,6 +13,7 @@ const json = async file => JSON.parse(await read(file));
 const locale = file => json(new URL('../locales/en/' + file + '.json', import.meta.url));
 const [messages, tags, prologues] = await Promise.all(['interface', 'tags', 'prologues'].map(locale));
 const tagLinks = { en: {}, zh: {} };
+const tagOrigins = {};
 
 // Only static UI templates pass through this compiler. Game strings are looked
 // up as whole records below. Never translate a visitor's query or rendered DOM.
@@ -33,7 +34,7 @@ const styles = ['equipment/equipment.css', 'factions/factions.css', 'css/store.c
 const localizedData = ['equipment/equipment.json', 'map/atlas/zones.json', 'map/atlas/surfaces.json', 'contracts/data.json',
   'factions/data.json', 'store/content/modules/store.json', 'marathon-lore/content/index.json'];
 const resources = new Set([...scripts, ...localizedData, 'contracts/comms.json', 'news/data/news-index.json',
-  'site-search.json', 'marathon-lore/content/tag-index.json']);
+  'site-search.json', 'marathon-lore/content/tag-index.json', 'marathon-lore/content/search-text.json']);
 const routeLink = /(<a\s[^>]*?\bhref=["'])(\/(?=["'#?]|(?:marathon-lore|news|map|equipment|factions|contracts|flash-boosts|store|Classic-marathon|about|offline)\/))/g;
 function englishLinks(html) {
   return html.replace(routeLink, (_, attr, route) => attr + '/en' + route);
@@ -177,7 +178,11 @@ export async function buildEnglish(root) {
     const counterpart = enTags.get((tags[tag] ?? catalog[tag] ?? tag).toLowerCase());
     if (counterpart && counterpart !== tag) {
       tagLinks.en[tag.toLowerCase()] = counterpart;
-      tagLinks.zh[counterpart.toLowerCase()] = tag;
+      // Some translations cover several Chinese labels. Groups are sorted
+      // by hit count, so keep the broadest match instead of the last one.
+      const key = counterpart.toLowerCase();
+      tagLinks.zh[key] ??= tag;
+      if (tagLinks.zh[key] !== tag) tagOrigins[tag] = key;
     }
   }
   const terminalTexts = await locale('terminals');
@@ -256,7 +261,8 @@ export function localizePage(html, route, english) {
   if (english) html = englishPage(html, route);
   if (route === '/marathon-lore/') {
     const aliases = JSON.stringify(tagLinks[english ? 'zh' : 'en']).replaceAll('<', '\\u003c');
-    html = html.replace('</head>', () => `<script type="application/json" id="tag-links">${aliases}</script></head>`);
+    const origins = JSON.stringify(tagOrigins).replaceAll('<', '\\u003c');
+    html = html.replace('</head>', () => `<script type="application/json" id="tag-links">${aliases}</script><script type="application/json" id="tag-origins">${origins}</script></head>`);
   }
   const label = english ? '切换到简体中文' : 'Switch to English';
   const lang = english ? 'zh-CN' : 'en';

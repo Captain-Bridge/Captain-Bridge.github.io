@@ -291,7 +291,7 @@
 .site-design.marathon-lore-page .tag-search-input { background: #16171b; border-color: #383a42; color: #f0f3ed; font-size: 14px; }
 .site-design.marathon-lore-page .tag-search-button { border-color: #667d6c; background: #1c1e23; color: #f0f3ed; }
 .site-design.marathon-lore-page .tag-layout { display: grid; grid-template-columns: 245px minmax(0, 1fr); height: auto; gap: 24px; overflow: visible; }
-.site-design.marathon-lore-page .tag-rail { grid-template-columns: minmax(0,1fr); align-content: start; max-height: 75vh; gap: 0; padding: 0; }
+.site-design.marathon-lore-page .tag-rail { grid-template-columns: minmax(0,1fr); align-content: start; max-height: clamp(200px, 100vh - 340px, 75vh); gap: 0; padding: 0; }
 .site-design.marathon-lore-page .tag-item { padding: 14px 16px; min-height: 48px; border: 0; border-bottom: 1px solid #383a42; background: transparent; color: #b6b8c0; box-shadow: none; font-size: 12px; }
 .site-design.marathon-lore-page .tag-item.is-active { background: #16171b; color: #f0f3ed; box-shadow: none; }
 .site-design.marathon-lore-page .tag-stage, .site-design.marathon-lore-page .tag-grid { overflow: visible; }.site-design.marathon-lore-page .tag-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -513,6 +513,22 @@ html:has(.site-header--news-article) {
 .marathon-lore-page.site-design .lore-shell :is(.entry-card,.tag-result):is(:hover,:focus-visible) { background: #23215a; border-color: var(--signal); }
 .marathon-lore-page.site-design .lore-shell :is(.tag-result,.entry-card) .card-head h3 { font-size: 21px; }
 .marathon-lore-page.site-design .lore-shell .tag-item.is-active { color: var(--print); background: var(--signal); }
+.site-design.marathon-lore-page :is(.tag-result,.tag-item,.frame-view-meta,.meta-chip) { overflow-wrap: anywhere; }
+.site-design.marathon-lore-page .tag-result .card-count { max-width: 100%; white-space: normal; }
+.site-design.marathon-lore-page .codex-excerpt { display: block; color: #d7d6f1; font-size: 15px; line-height: 1.65; text-align: left; }
+.site-design.marathon-lore-page .codex-excerpt mark { color: var(--print); background: var(--signal); }
+.site-design.marathon-lore-page .tag-layout.is-empty .tag-rail { display: none; }
+.site-design.marathon-lore-page .tag-empty { grid-column: 1 / -1; padding: 24px; border: 1px solid var(--rule); }
+.site-design.marathon-lore-page .tag-empty .action-key { margin-top: 16px; color: var(--signal); }
+.site-design.marathon-lore-page .tag-layout.is-empty .tag-stage { grid-column: 1 / -1; }
+@media (min-width: 701px) and (max-width: 900px) {
+  .site-design.marathon-lore-page .viewport.is-tags .frame-header { flex-direction: row; align-items: center; }
+  .site-design.marathon-lore-page .frame-header-search-slot { flex-basis: 320px; padding: 0; }
+  .site-design.marathon-lore-page .view.view-tags .tag-rail { display: grid; max-height: clamp(200px, 100vh - 340px, 75vh); overflow: auto; }
+}
+@media (max-width: 700px) {
+  .site-design.marathon-lore-page .tag-item { max-width: 100%; }
+}
 .marathon-lore-page.site-design .lore-shell .entry-rail, .marathon-lore-page.site-design .lore-shell .detail-rail { background: #121028; border-color: var(--rule); }
 .site-design.marathon-lore-page .lore-directory-link { width: fit-content; max-width: 100%; align-self: flex-start; padding: 0 12px; background: var(--signal); color: var(--print); text-decoration: none; font-weight: 700; font-size: 14px; }
 .site-design.marathon-lore-page .lore-directory-link::after { content: "↗"; margin-left: 12px; }

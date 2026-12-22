@@ -14,7 +14,8 @@ const detail = byId('gear-details');
 const message = byId('gear-message');
 const controls = Object.fromEntries(['query', 'type', 'tier', 'model'].map(key => [key, byId('gear-' + key)]));
 const mobile = matchMedia('(max-width: 760px)');
-const categories = { weapon: '武器', implant: '植入物', core: '核心', mod: '武器配件' };
+const kindButtons = [...byId('gear-tabs').querySelectorAll('button[data-kind]')];
+const categories = Object.fromEntries(kindButtons.map(button => [button.dataset.kind, button.textContent.trim()]));
 const facets = { weapon: '武器类型', implant: '植入部位', core: '适用外壳', mod: '模组类型' };
 const grades = ['基础型', '独特武器', '弹药受限', '标准', '强化', '豪华', '卓越', '尊享', '秘藏', '特殊'];
 const icons = '/marathon-lore/assets/images/icons/';
@@ -36,6 +37,7 @@ const price = item => item.credits.toLocaleString('zh-CN');
 const label = item => item.kind === 'core' && item.shell ? item.type + '外壳' : item.type;
 function address(item) {
   const url = new URL(location.href);
+  if (url.searchParams.get('kind') !== kind) url.searchParams.delete('kind');
   for (const [key, field] of [['ammo', 'query'], ['type', 'type'], ['stat', 'query']]) {
     if (kind !== linkedFilter?.kind || url.searchParams.get(key) !== controls[field].value) url.searchParams.delete(key);
   }
@@ -67,7 +69,7 @@ function configure(category, saved = {}) {
   options(controls.tier, kind === 'weapon' ? '版本与品质' : '全部品质', grades.filter(g => rows.some(item => item.tier === g || item.rarity === g)));
   controls.model.hidden = kind !== 'mod';
   for (const [key, control] of Object.entries(controls)) control.value = saved[key] || '';
-  for (const button of byId('gear-tabs').children) button.setAttribute('aria-pressed', button.dataset.kind === kind);
+  for (const button of kindButtons) button.setAttribute('aria-pressed', button.dataset.kind === kind);
 }
 
 function filters() {
@@ -371,6 +373,8 @@ function readLink() {
       if (directory.categories.get(kind).some(test)) return { kind, query: stat, test };
     }
   }
+  const category = params.get('kind');
+  if (Object.hasOwn(categories, category)) return { kind: category };
 }
 
 function restore() {
@@ -436,9 +440,10 @@ function start(data) {
       item.id, label(item), data.frames[item.frame]?.name, ...(item.count || []), ...Object.keys(metrics(item) || {}),
       ...(members.get(item.id) || [])].join(' ')));
   }
-  byId('gear-tabs').innerHTML = Object.entries(categories).map(([key, title]) =>
-    `<button type="button" data-kind="${key}">${title}<span>${directoryRows(key, directory.categories.get(key)).length}</span></button>`
-  ).join('');
+  for (const button of kindButtons) {
+    const key = button.dataset.kind;
+    button.querySelector('span').textContent = directoryRows(key, directory.categories.get(key)).length;
+  }
   options(controls.model, '全部关联型号', data.items.filter(item => item.pools).map(item => item.name));
   message.hidden = true;
   app.hidden = false;

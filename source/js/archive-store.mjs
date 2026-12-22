@@ -65,7 +65,7 @@ export function heroMarkup(row, index, length) {
   const { item, group } = row;
   return `<button class="shop-feature${item.shellArt ? ' has-art' : ''}" ${target(row)} data-group="${group}">
     <span class="feature-graphic" aria-hidden="true">
-      <span class="feature-orbit">08　/　${group === 'weapon' ? 'WEAPON' : 'SHELL'}</span>
+      <span class="feature-orbit">07　/　${group === 'weapon' ? 'WEAPON' : 'SHELL'}</span>
       <span class="feature-type">${num(index + 1)}</span>
     </span>
     ${image(item.detailImage, '', 'fetchpriority="high"')}

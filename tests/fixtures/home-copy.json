@@ -20,9 +20,9 @@
       "href": "/map/",
       "title": "互动地图",
       "paragraphs": [
-        "杀出一条通往未知的道路。"
+        "现在，把这座建筑放置在一颗卫星内，送往群星深处…"
       ],
-      "source": "world/cryo_archive/cryo_archive_vault/03.md"
+      "source": "world/perimeter/collection/On_AI/log3.md"
     },
     {
       "href": "/equipment/",
@@ -47,14 +47,6 @@
         "迎接奖励…或代价。"
       ],
       "source": "world/activity/supply_delivery.md"
-    },
-    {
-      "href": "/flash-boosts/",
-      "title": "远征闪刷加成",
-      "paragraphs": [
-        "进化，或者死亡。"
-      ],
-      "source": "career/mastery/welcome_center/upgrade.md"
     },
     {
       "href": "/store/",

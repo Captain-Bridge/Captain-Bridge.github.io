@@ -13,13 +13,13 @@ export const nodes = [
   },
   {
     href: '/map/', title: '互动地图', code: 'MAPS',
-    quote: '杀出一条通往未知的道路。',
+    quote: '现在，把这座建筑放置在一颗卫星内，送往群星深处…',
     hint: '旋转三维地图，按高度查看地标、设施和撤离点。',
   },
   {
     href: '/equipment/', title: '装备图鉴', code: 'EQUIPMENT',
     quote: '信息与其他武器无异。',
-    hint: '查询武器、植入物、核心和武器配件的属性与效果。',
+    hint: '查询武器、植入物、核心、武器配件和闪刷加成，模拟配装。',
   },
   {
     href: '/factions/', title: '阵营升级', code: 'FACTIONS',
@@ -30,11 +30,6 @@ export const nodes = [
     href: '/contracts/', title: '阵营合约', code: 'CONTRACTS',
     quote: '迎接奖励…或代价。',
     hint: '查找任务目标、地点、攻略与奖励',
-  },
-  {
-    href: '/flash-boosts/', title: '远征闪刷加成', nav: '闪刷加成', code: 'FLASH BOOSTS',
-    quote: '进化，或者死亡。',
-    hint: '查询加成效果，预览和分享远征配装。',
   },
   {
     href: '/store/', title: '外观', code: 'COSMETICS',

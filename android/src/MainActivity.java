@@ -24,6 +24,7 @@ import java.util.Collections;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import org.json.JSONException;
+import org.json.JSONObject;
 
 public final class MainActivity extends Activity {
     private static final String SITE = "marathon.uesc.top";
@@ -44,7 +45,7 @@ public final class MainActivity extends Activity {
     private static final ExecutorService downloads = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable refreshArchive = this::checkArchive;
-    private boolean started, checking;
+    private boolean started, checking, refreshing;
     private final ConnectivityManager.NetworkCallback connectivity = new ConnectivityManager.NetworkCallback() {
         @Override public void onAvailable(Network network) { main.post(refreshArchive); }
     };
@@ -87,11 +88,7 @@ public final class MainActivity extends Activity {
             else switchPage(false);
         });
         toggle.setTextColor(LIME);
-        refresh = button("刷新", R.drawable.refresh, v -> {
-            if (failed != null) visit(failed);
-            else if (offline) visit(HOME);
-            else web.reload();
-        });
+        refresh = button("刷新", R.drawable.refresh, v -> refreshPage());
         setContentView(root);
         if (Build.VERSION.SDK_INT >= 33) {
             getOnBackInvokedDispatcher().registerOnBackInvokedCallback(
@@ -141,7 +138,7 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setGeolocationEnabled(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString() + " UESCArchive/1.1");
+        settings.setUserAgentString(settings.getUserAgentString() + " UESCArchive/1.1.1");
         CookieManager.getInstance().setAcceptThirdPartyCookies(view, false);
         view.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
@@ -158,6 +155,18 @@ public final class MainActivity extends Activity {
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
                 return local ? asset(request.getUrl()) : null;
+            }
+            @Override public void onPageFinished(WebView v, String url) {
+                if (!local && refreshing) {
+                    finishRefresh();
+                    // A page from an older deployment may not strip the one-use parameter.
+                    if (onHost(Uri.parse(url), SITE) && url.contains("_uesc_refresh=")) {
+                        v.evaluateJavascript("(() => {const u = new URL(location.href);"
+                                + "if (!u.searchParams.has('_uesc_refresh')) return;"
+                                + "u.searchParams.delete('_uesc_refresh');"
+                                + "history.replaceState(history.state, '', u.href)})()", null);
+                    }
+                }
             }
             @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError error) {
                 if (!local && r.isForMainFrame()) fallback(r);
@@ -242,8 +251,37 @@ public final class MainActivity extends Activity {
         web.loadUrl(url);
     }
 
+    private void refreshPage() {
+        if (refreshing) return;
+        String current = failed != null ? failed : offline ? HOME : web.getUrl();
+        if (current == null || !onHost(Uri.parse(current), SITE)) current = HOME;
+        if (getSystemService(ConnectivityManager.class).getActiveNetwork() == null) {
+            visit(current);
+            return;
+        }
+        checkArchive();
+        boolean retry = failed != null || offline || web.getUrl() == null;
+        failed = null;
+        switchPage(false);
+        refreshing = true;
+        // Bypass the WebView cache for just this navigation, and give the HTML
+        // a fresh CDN key. Keep the URL's search, route, and local storage intact.
+        web.getSettings().setCacheMode(WebSettings.LOAD_NO_CACHE);
+        String fresh = Uri.parse(current).buildUpon()
+                .appendQueryParameter("_uesc_refresh", Long.toString(System.currentTimeMillis()))
+                .build().toString();
+        if (retry) web.loadUrl(fresh);
+        else web.evaluateJavascript("location.replace(" + JSONObject.quote(fresh) + ")", null);
+    }
+
+    private void finishRefresh() {
+        refreshing = false;
+        web.getSettings().setCacheMode(WebSettings.LOAD_DEFAULT);
+    }
+
     private void fallback(WebResourceRequest request) {
         if (!onHost(request.getUrl(), SITE) || isFinishing()) return;
+        if (refreshing) finishRefresh();
         failed = request.getUrl().toString();
         if (!offline) {
             closeVideo();

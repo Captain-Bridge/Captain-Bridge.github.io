@@ -50,6 +50,8 @@ final class OfflineStore {
     }
 
     private static byte[] download(String path, int limit) throws IOException {
+        // A previously cached manifest could hide the new digest for up to ten minutes.
+        if (path.equals("version.json")) path += "?check=" + System.currentTimeMillis();
         HttpsURLConnection conn = (HttpsURLConnection) new URL(ROOT + path).openConnection();
         conn.setUseCaches(false);
         conn.setInstanceFollowRedirects(false);

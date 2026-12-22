@@ -88,12 +88,11 @@ function drawText(ctx, sheet, origin) {
   }
 }
 
-async function renderImage(stage, info) {
-  const sheet = makeSheet(stage, info);
+async function renderImage(sheet) {
+  const log = sheet.classList.contains('is-log');
   const canvas = document.createElement('canvas');
   try {
-    const art = sheet.querySelector('.ls-art');
-    await Promise.all([document.fonts.ready, ...Array.from(art.children, async image => {
+    await Promise.all([document.fonts.ready, ...Array.from(sheet.querySelectorAll('img'), async image => {
       try { await image.decode(); } catch { image.remove(); }
     })]);
     const origin = sheet.getBoundingClientRect();
@@ -121,18 +120,30 @@ async function renderImage(stage, info) {
     fill('#0b0a1c', 0, 0, width + 1, height + 1);
     fill(header, 0, 0, width, body.y);
     fill('#c8ff00', 0, 0, width, rect(sheet.firstElementChild).h);
-    fill(info.log ? '#091510' : '#15122a', 0, body.y, width, body.h);
-    fill(info.log ? '#35ffc9' : '#5aefff', 0, body.y, width, 2);
+    fill(log ? '#091510' : '#15122a', 0, body.y, width, body.h);
+    fill(log ? '#35ffc9' : '#5aefff', 0, body.y, width, 2);
+    for (const el of sheet.querySelectorAll('[data-panel]')) {
+      const { x, y, w, h } = rect(el);
+      const style = getComputedStyle(el);
+      fill(style.backgroundColor, x, y, w, h);
+      if (el.hasAttribute('data-accent')) fill(style.getPropertyValue('--accent').trim(), x, y, 4, h);
+    }
     for (const el of sheet.querySelectorAll('hr, blockquote')) {
       const { x, y, w, h } = rect(el);
-      if (el.tagName === 'HR') fill(info.log ? '#246941' : '#48436a', x, y, w, 1);
+      if (el.tagName === 'HR') fill(log ? '#246941' : '#48436a', x, y, w, 1);
       else fill('#5aefff', x, y, 3, h);
     }
-    for (const image of art.children) {
+    for (const image of sheet.querySelectorAll('img')) {
       const { x, y, w, h } = rect(image);
-      const fit = Math.min(w / image.naturalWidth, h / image.naturalHeight);
+      const cover = getComputedStyle(image).objectFit === 'cover';
+      const fit = (cover ? Math.max : Math.min)(w / image.naturalWidth, h / image.naturalHeight);
       const iw = image.naturalWidth * fit, ih = image.naturalHeight * fit;
-      ctx.drawImage(image, x + (w - iw) / 2, y + (h - ih) / 2, iw, ih);
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(x, y, w, h);
+      ctx.clip();
+      ctx.drawImage(image, x + (w - iw) / 2, y + (cover ? 0 : (h - ih) / 2), iw, ih);
+      ctx.restore();
     }
     for (let x = 0; x < 102; x += 6) fill('#ff65c9', width / 2 - 51 + x, height - 36, x % 4 ? 2 : 4, 15);
     drawText(ctx, sheet, origin);
@@ -145,20 +156,23 @@ async function renderImage(stage, info) {
   }
 }
 
-export async function openLoreShare(stage, info) {
-  const en = document.documentElement.lang.startsWith('en');
-  const t = (zh, english) => en ? english : zh;
+export function openLoreShare(stage, info) {
+  return openImageShare(info.title, () => makeSheet(stage, info));
+}
+
+export async function openImageShare(title, createSheet, language = document.documentElement.lang) {
+  const t = (zh, english, tw = zh) => language.startsWith('en') ? english : language === 'tw' ? tw : zh;
   const dialog = document.createElement('dialog');
   dialog.className = 'lore-export';
   dialog.setAttribute('aria-labelledby', 'lore-export-title');
-  dialog.innerHTML = `<div class="le-heading"><strong id="lore-export-title">${t('分享图片', 'Share image')}</strong>
-    <button type="button" autofocus aria-label="${t('关闭', 'Close')}">×</button></div>
+  dialog.innerHTML = `<div class="le-heading"><strong id="lore-export-title">${t('分享图片', 'Share image', '分享圖片')}</strong>
+    <button type="button" autofocus aria-label="${t('关闭', 'Close', '關閉')}">×</button></div>
     <div class="le-preview" tabindex="0"></div>
-    <div class="le-status" role="status">${t('正在生成长图…', 'Rendering image…')}</div>
+    <div class="le-status" role="status">${t('正在生成长图…', 'Rendering image…', '正在產生圖片…')}</div>
     <div class="le-actions" hidden>
-      <button type="button" data-share hidden>${t('系统分享', 'Share')}</button>
-      <button type="button" data-copy hidden>${t('复制图片', 'Copy image')}</button>
-      <a download>${t('保存图片', 'Save image')}</a>
+      <button type="button" data-share hidden>${t('系统分享', 'Share', '系統分享')}</button>
+      <button type="button" data-copy hidden>${t('复制图片', 'Copy image', '複製圖片')}</button>
+      <a download>${t('保存图片', 'Save image', '儲存圖片')}</a>
     </div>`;
   const status = dialog.querySelector('[role=status]');
   let url;
@@ -174,27 +188,27 @@ export async function openLoreShare(stage, info) {
   document.body.append(dialog);
   dialog.showModal();
   try {
-    const blob = await renderImage(stage, info);
+    const blob = await renderImage(createSheet());
     if (!dialog.open) return;
     const image = new Image();
-    image.alt = info.title;
+    image.alt = title;
     image.src = url = URL.createObjectURL(blob);
     dialog.querySelector('.le-preview').append(image);
     const save = dialog.querySelector('a');
     save.href = url;
-    save.download = info.title.replace(/[\\/:*?"<>|]/g, '_') + '.png';
+    save.download = title.replace(/[\\/:*?"<>|]/g, '_') + '.png';
     dialog.querySelector('.le-actions').hidden = false;
     status.textContent = matchMedia('(pointer: coarse)').matches
-      ? t('也可长按图片保存或分享', 'Touch and hold the image to save or share') : '';
+      ? t('也可长按图片保存或分享', 'Touch and hold the image to save or share', '也可長按圖片儲存或分享') : '';
     const copy = dialog.querySelector('[data-copy]');
     if (navigator.clipboard?.write && window.ClipboardItem) {
       copy.hidden = false;
       copy.onclick = async () => {
         try {
           await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
-          status.textContent = t('图片已复制', 'Image copied');
+          status.textContent = t('图片已复制', 'Image copied', '圖片已複製');
         } catch {
-          status.textContent = t('未能复制，请保存图片。', 'Could not copy. Save the image instead.');
+          status.textContent = t('未能复制，请保存图片。', 'Could not copy. Save the image instead.', '無法複製，請儲存圖片。');
         }
       };
     }
@@ -204,14 +218,14 @@ export async function openLoreShare(stage, info) {
       if (navigator.canShare({ files })) {
         native.hidden = false;
         native.onclick = async () => {
-          try { await navigator.share({ files, title: info.title }); }
+          try { await navigator.share({ files, title }); }
           catch (error) {
-            if (error.name !== 'AbortError') status.textContent = t('未能分享，请保存图片。', 'Could not share. Save the image instead.');
+            if (error.name !== 'AbortError') status.textContent = t('未能分享，请保存图片。', 'Could not share. Save the image instead.', '無法分享，請儲存圖片。');
           }
         };
       }
     }
   } catch {
-    status.textContent = t('长图生成失败，请关闭后重试。', 'Could not render the image. Close and try again.');
+    status.textContent = t('长图生成失败，请关闭后重试。', 'Could not render the image. Close and try again.', '圖片產生失敗，請關閉後重試。');
   }
 }

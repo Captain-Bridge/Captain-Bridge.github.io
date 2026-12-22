@@ -6,8 +6,11 @@
   <meta name="description" content="查询《失落星船：马拉松》远征模式闪刷加成，查看各阶数值、外壳与阵营要求，并预览和分享配装。">
   <title>远征闪刷加成 - 《失落星船：马拉松》中文站</title>
   <link rel="stylesheet" href="/flash-boosts/flash-boosts.css">
+  <link rel="stylesheet" href="/css/gear-tabs.css">
   <link rel="stylesheet" href="/css/term-cards.css">
   <link rel="stylesheet" href="/css/effect-values.css">
+  <link rel="stylesheet" href="/css/lore-share.css">
+  <link rel="stylesheet" href="/css/build-share.css">
   <script type="module" src="/flash-boosts/flash-boosts.js"></script>
 </head>
 <body>
@@ -26,6 +29,7 @@
       </div>
     </header>
 
+    <!-- gear-tabs -->
     <details class="boost-guide">
       <summary data-copy="guide">机制说明与数据来源</summary>
       <p data-copy="rules">在远征中搜刮、击败强敌或完成目标可获得闪刷加成。叠加同款可提高稀有度和效果。1.3.0 中，连续完成两场疾行后可进入挑战疾行。</p>
@@ -92,6 +96,7 @@
           </div>
           <div class="boost-build-actions">
             <button class="boost-button boost-primary" id="boost-share" type="button" data-copy="share" disabled>复制配装链接</button>
+            <button class="boost-button" id="boost-share-image" type="button" data-copy="shareImage" aria-haspopup="dialog" disabled>分享图片</button>
             <button class="boost-button" id="boost-clear" type="button" data-copy="clear" disabled>清空</button>
             <a id="boost-transfer" hidden></a>
             <input class="boost-share-fallback" id="boost-share-fallback" type="url" readonly hidden aria-label="配装链接 / Build link">

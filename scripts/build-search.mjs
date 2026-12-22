@@ -5,7 +5,11 @@ import { collectLoreEntries, interactiveLoreUrl, normalizeTagList } from '../sou
 // Only index titles with a direct destination. The client loads these records on demand.
 export async function buildSearch(publicDir, translate) {
   const read = async file => JSON.parse(await fs.readFile(path.join(publicDir, file), 'utf8'));
-  const rows = [['浏览全部百科条目', '百科', '/marathon-lore/entries/']];
+  // Keep the equipment tool above the seasonal Codex goal with the same name.
+  const rows = [
+    ['浏览全部百科条目', '百科', '/marathon-lore/entries/'],
+    [translate ? translate('闪刷加成') : '闪刷加成', '装备图鉴', '/flash-boosts/', '远征闪刷加成 Flash Boosts'],
+  ];
   for (const category of await read('marathon-lore/content/index.json')) {
     for (const { entry, section, url, viewUrl } of collectLoreEntries(await read(category.module))) {
       rows.push([entry.title, `百科 · ${category.title} / ${section.title}`, viewUrl]);

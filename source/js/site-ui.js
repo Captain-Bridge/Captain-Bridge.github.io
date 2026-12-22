@@ -1,4 +1,19 @@
 (() => {
+  // Installed 1.0 and 1.1 clients only call WebView.reload(). Upgrade that
+  // action to a single fresh document request, without adding a history entry.
+  const android = navigator.userAgent.match(/\bUESCArchive\/([\d.]+)/);
+  if (android) {
+    const page = new URL(location.href);
+    if (page.searchParams.has('_uesc_refresh')) {
+      page.searchParams.delete('_uesc_refresh');
+      history.replaceState(history.state, '', page.href);
+    } else if (['1', '1.1'].includes(android[1]) && navigator.onLine !== false &&
+        performance.getEntriesByType('navigation')[0]?.type === 'reload') {
+      page.searchParams.set('_uesc_refresh', String(Date.now()));
+      location.replace(page.href);
+      return;
+    }
+  }
   document.documentElement.classList.add('js-enabled');
   // A home-screen app can be resumed on any page, including the map or a guide.
   if ((navigator.standalone || matchMedia('(display-mode: standalone)').matches) &&
@@ -18,12 +33,21 @@
       const url = new URL(location.href);
       url.pathname = (toEnglish ? '/en' + url.pathname : url.pathname.replace(/^\/en(?=\/)/, ''))
         .replace(/\/index\.html$/, '/');
-      const tag = url.hash.match(/^(#\/?marathon-lore\/tags\/)(.+)$/);
+      const tag = url.hash.match(/^(#\/?marathon-lore\/tags)(?:\/([^?]*))?(?:\?.*)?$/);
       if (tag) {
         const labels = JSON.parse(document.querySelector('#tag-links')?.textContent || '{}');
+        const origins = JSON.parse(document.querySelector('#tag-origins')?.textContent || '{}');
         try {
-          const key = decodeURIComponent(tag[2]).toLowerCase();
-          if (Object.hasOwn(labels, key)) url.hash = tag[1] + encodeURIComponent(labels[key]);
+          // A search in the other language may hide the selected tag.
+          const name = decodeURIComponent(tag[2] || '').trim();
+          const key = name.toLowerCase();
+          let target = Object.hasOwn(labels, key) ? labels[key] : name;
+          // Several Chinese tags share one English label. Only accept a
+          // return link if that label really belongs to the original tag.
+          const origin = new URLSearchParams(url.hash.split('?')[1]).get('zh');
+          if (!toEnglish && origin && origins[origin] === key) target = origin;
+          const suffix = toEnglish && Object.hasOwn(origins, name) ? '?zh=' + encodeURIComponent(name) : '';
+          url.hash = tag[1] + (target ? '/' + encodeURIComponent(target) : '') + suffix;
         } catch { /* Keep an unrecognized legacy fragment as given. */ }
       }
       if (language.dataset.terminal) url.hash = language.dataset.terminal;

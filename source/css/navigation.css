@@ -44,7 +44,7 @@
 .site-brand strong, .footer-wordmark { font: 32px/1 "Archive Display", Impact, sans-serif; letter-spacing: 0; }
 .site-brand img { width: 30px; height: 30px; object-fit: contain; filter: brightness(0) invert(1); }
 .site-brand:hover, .site-header .site-news-back:hover { color: var(--signal); }
-.site-navigation { display: grid; flex: 1; grid-template-columns: repeat(11, minmax(0, 1fr)); }
+.site-navigation { display: grid; flex: 1; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .site-navigation a {
   display: flex; align-items: start; justify-content: center; flex-direction: column;
   border-left: 1px solid #302f48; gap: 5px; padding: 0 clamp(8px, 1vw, 24px);
@@ -144,10 +144,11 @@ body:has(.site-search[open]) { overflow: hidden; }
   .site-find { margin-left: auto; min-width: 55px; }
   .js-enabled .site-menu-toggle { display: flex; padding-inline: 16px; order: 2; }
   .site-navigation {
-    flex: none; grid-template-columns: repeat(3, minmax(0,1fr)); width: 100%;
+    flex: none; grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0,1fr)); width: 100%;
     background: var(--print); border-bottom: 2px solid var(--signal);
   }
   .site-navigation a { min-height: 66px; border-top: 1px solid #302f48; font-size: 15px; padding: 8px 15px; }
+  .site-navigation a:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
   .site-header--news-article .site-navigation a { justify-content: flex-start; min-height: 52px; }
   .js-enabled .site-navigation {
     display: none; position: absolute; left: 0; top: 100%; max-height: calc(100dvh - var(--bar-height));

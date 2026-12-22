@@ -1,6 +1,7 @@
 import { createGlossary } from '/js/term-cards.mjs';
 import { gameTerms } from '/js/game-terms.mjs';
 import { effectValues } from '/js/effect-values.mjs';
+import { shareBoosts } from '/js/build-share.mjs';
 import { MAX_BOOSTS, buildValue, parseBuild, statValue } from './boost-data.mjs';
 
 const glossary = createGlossary(gameTerms);
@@ -18,7 +19,7 @@ const LANGS = {
     chooseTier: '点击品质加入或切换', termHint: '悬停或点按虚线词条查看说明', shellTarget: (shell) => `${shell}外壳`,
     conflict: '配装包含不同外壳的专属加成。游戏中只有与你当前外壳相符的加成才会生效。',
     slot: '槽位', rankUp: '升一阶', rankDown: '降一阶', remove: '移除',
-    share: '复制配装链接', copied: '链接已复制', manual: '请复制下方的配装链接。', clear: '清空',
+    share: '复制配装链接', shareImage: '分享图片', copied: '链接已复制', manual: '请复制下方的配装链接。', clear: '清空',
     loading: '正在加载加成…', failed: '加成加载失败。', retry: '重试',
     guide: '机制说明与数据来源',
     rules: '在远征中搜刮、击败强敌或完成目标可获得闪刷加成。叠加同款可提高稀有度和效果。1.3.0 中，连续完成两场疾行后可进入挑战疾行。',
@@ -41,7 +42,7 @@ const LANGS = {
     chooseTier: '點選品質加入或切換', termHint: '將游標移到虛線詞條上或點按以查看說明', shellTarget: (shell) => `${shell}軀殼`,
     conflict: '配裝包含不同軀殼的專屬加成。遊戲中只有符合目前軀殼的加成才會生效。',
     slot: '欄位', rankUp: '升一階', rankDown: '降一階', remove: '移除',
-    share: '複製配裝連結', copied: '連結已複製', manual: '請複製下方的配裝連結。', clear: '清空',
+    share: '複製配裝連結', shareImage: '分享圖片', copied: '連結已複製', manual: '請複製下方的配裝連結。', clear: '清空',
     loading: '正在載入加成…', failed: '加成載入失敗。', retry: '重試',
     guide: '機制說明與資料來源',
     rules: '在遠征中搜刮、擊敗強敵或完成目標可獲得閃現增幅。疊加同款可提高稀有度和效果。1.3.0 中，連續完成兩場疾行後可進入挑戰疾行。',
@@ -64,7 +65,7 @@ const LANGS = {
     chooseTier: 'Select a tier to add or switch', termHint: 'Hover over or tap an underlined term for details', shellTarget: (shell) => `${shell} shell`,
     conflict: 'This build includes boosts for different shells. Only boosts compatible with your current shell take effect in-game.',
     slot: 'Slot', rankUp: 'Increase tier', rankDown: 'Decrease tier', remove: 'Remove',
-    share: 'Copy build link', copied: 'Link copied', manual: 'Copy the build link below.', clear: 'Clear',
+    share: 'Copy build link', shareImage: 'Share image', copied: 'Link copied', manual: 'Copy the build link below.', clear: 'Clear',
     loading: 'Loading boosts…', failed: 'Unable to load boosts.', retry: 'Retry',
     guide: 'How boosts work and data sources',
     rules: 'Find Flash Boosts while looting, defeating tough enemies, or completing objectives in Expedition. Stack copies to increase their rarity and effect. In 1.3.0, completing two consecutive runs unlocks a Challenge Run.',
@@ -230,9 +231,15 @@ function renderCard(boost, copy, lazy) {
         ${boost.stats.length === 1 ? `<span class="boost-stat-label">${escape(boost.stats[0].label[lang])}</span>` : ''}
         <div class="boost-tier-grid" style="--tier-count:${boost.tiers.length}">${picker}</div>
       </div>
-      <button class="boost-button" type="button" data-add="${boost.slug}" aria-label="${escape(`${copies ? copy.added : copy.add} · ${name}`)}">
-        ${copies ? copy.added : copy.add}
-      </button>
+      <div class="boost-card-actions">
+        <button class="boost-button" type="button" data-add="${boost.slug}" aria-label="${escape(`${copies ? copy.added : copy.add} · ${name}`)}">
+          ${copies ? copy.added : copy.add}
+        </button>
+        <button class="boost-button" type="button" data-boost-image="${boost.slug}" aria-haspopup="dialog"
+          aria-label="${escape(copy.shareImage + ' · ' + name)}" title="${copy.shareImage}">
+          <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 4H3v17h18V11M12 2h10v10M22 2 11 13M4 18l4-4 6 6"/></svg>
+        </button>
+      </div>
     </article>`;
 }
 
@@ -288,13 +295,20 @@ function renderBuildEffects(entries, copy) {
     </section>`).join('');
 }
 
+function selectedBoosts() {
+  return [...state.build].map(([slug, copies]) => {
+    const boost = bySlug.get(slug);
+    return { boost, copies, tier: boost.tiers[copies - 1], name: boost.name[state.lang] };
+  });
+}
+
 function renderBuild() {
   const copy = LANGS[state.lang];
   const size = state.build.size;
   get('build-count').textContent = get('mobile-count').textContent = `${size} / ${MAX_BOOSTS}`;
   get('empty').hidden = size > 0;
   get('full').hidden = true;
-  get('clear').disabled = get('share').disabled = size === 0;
+  get('clear').disabled = get('share').disabled = get('share-image').disabled = size === 0;
   get('share').textContent = copy.share;
   get('share-fallback').hidden = true;
   const transfer = get('transfer');
@@ -302,10 +316,7 @@ function renderBuild() {
   transfer.textContent = { en: 'Use in loadout ↗', cn: '带入装备配装 ↗', tw: '帶入裝備配裝 ↗' }[state.lang];
   transfer.href = (state.lang === 'en' ? '/en' : '') + '/equipment/#loadout&build=' + buildValue(state.build);
 
-  const entries = [...state.build].map(([slug, copies]) => {
-    const boost = bySlug.get(slug);
-    return { boost, copies, tier: boost.tiers[copies - 1], name: boost.name[state.lang] };
-  });
+  const entries = selectedBoosts();
   get('slots').innerHTML = Array.from({ length: MAX_BOOSTS }, (_, index) => {
     const entry = entries[index];
     const number = index + 1;
@@ -349,6 +360,7 @@ async function loadCatalog() {
     const response = await fetch('/flash-boosts/boosts.json' + new URL(import.meta.url).search);
     if (!response.ok) throw new Error(`Flash Boosts request failed: ${response.status}`);
     boosts = await response.json();
+    get('total').textContent = boosts.length;
     bySlug = new Map(boosts.map((boost) => [boost.slug, boost]));
     searchIndex = new Map(boosts.map((boost) => {
       const labels = Object.entries(LANGS).flatMap(([lang, copy]) => [
@@ -413,6 +425,11 @@ get('reset').addEventListener('click', () => {
   get('search').focus();
 });
 get('results').addEventListener('click', ({ target }) => {
+  const share = target.closest('[data-boost-image]');
+  if (share) {
+    closeTerm();
+    return shareBoosts([{ boost: bySlug.get(share.dataset.boostImage), copies: 1 }], state.lang, LANGS[state.lang], boostRequirements, true);
+  }
   const button = target.closest('[data-add]');
   if (!button) return;
   const { add: slug, copies: selectedTier } = button.dataset;
@@ -463,6 +480,10 @@ get('clear').addEventListener('click', () => {
   updateBuild();
   const toggle = get('build-toggle');
   (toggle.getClientRects().length ? toggle : get('search')).focus();
+});
+get('share-image').addEventListener('click', () => {
+  closeTerm();
+  shareBoosts(selectedBoosts(), state.lang, LANGS[state.lang], boostRequirements);
 });
 get('share').addEventListener('click', async () => {
   const url = window.location.href;

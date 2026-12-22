@@ -1,4 +1,4 @@
-import { getEntryDisplayIconImage, normalizeTagList, getTagKey, getSectionItems, getNodeChildren, isDetailNode, hasVariantAData, hasVariantBData, normalizeEntryRecord, getLogs, getPreviewBodyFile, unpackTagIndex } from './archive-data.mjs';
+import { getEntryDisplayIconImage, normalizeTagList, getTagKey, codexDocuments, searchCodex, getSectionItems, getNodeChildren, isDetailNode, hasVariantAData, hasVariantBData, normalizeEntryRecord, getLogs, getPreviewBodyFile, unpackTagIndex } from './archive-data.mjs';
 import { openLoreShare } from './lore-share.mjs';
 import { escapeHtml, stripHtmlTags, markdownToHtml, markdownToParagraphs, getPreviewAccent } from './archive-markdown.mjs';
 import { setupAudioControls } from './lore-audio.mjs';
@@ -26,8 +26,10 @@ const markdownSourceCache = new Map();
 const previewCache = new Map();
 let tagIndex = [];
 let tagIndexRequest = null;
+let packedTags, searchRequest;
 let tagSearchQuery = '';
 let tagRailScrollTop = 0;
+let tagRailScrollLeft = 0;
 let previewTooltip = null;
 let activePreviewAnchor = null;
 let activePreviewToken = 0;
@@ -70,14 +72,23 @@ function rememberTagRailScroll() {
   const tagRail = appView.querySelector('.tag-rail');
   if (tagRail) {
     tagRailScrollTop = tagRail.scrollTop;
+    tagRailScrollLeft = tagRail.scrollLeft;
   }
 }
 
 function restoreTagRailScroll() {
   const tagRail = appView.querySelector('.tag-rail');
-  if (tagRail) {
-    tagRail.scrollTop = tagRailScrollTop;
-  }
+  if (!tagRail) return;
+  tagRail.scrollTop = tagRailScrollTop;
+  tagRail.scrollLeft = tagRailScrollLeft;
+  const active = tagRail.querySelector('.is-active')?.getBoundingClientRect();
+  if (!active) return;
+  const box = tagRail.getBoundingClientRect();
+  // Desktop uses a vertical rail, phones a horizontal strip. Do not scroll the page.
+  if (active.left < box.left) tagRail.scrollLeft += active.left - box.left;
+  else if (active.right > box.right) tagRail.scrollLeft += active.right - box.right;
+  if (active.top < box.top) tagRail.scrollTop += active.top - box.top;
+  else if (active.bottom > box.bottom) tagRail.scrollTop += active.bottom - box.bottom;
 }
 
 function ensureFrameHeaderStack() {
@@ -192,23 +203,8 @@ function iconVisual(item) {
 function tagResultVisual(item) {
   if (!item) return iconMarkup('archive');
   const alt = item.logTitle || item.entryTitle || 'Icon';
-  const isLogResult = item.resultKind === 'log' || Boolean(item.logId);
-
-  if (isLogResult) {
-    if (item.image) {
-      return `<img src="${item.image}" alt="${alt}">`;
-    }
-    if (item.iconImage) {
-      return `<img src="${item.iconImage}" alt="${alt}">`;
-    }
-  } else {
-    if (item.iconImage) {
-      return `<img src="${item.iconImage}" alt="${alt}">`;
-    }
-    if (item.image) {
-      return `<img src="${item.image}" alt="${alt}">`;
-    }
-  }
+  const image = item.entryVariant === 'a' ? item.image || item.iconImage : item.iconImage || item.image;
+  if (image) return `<img src="${escapeAttr(image)}" alt="${escapeAttr(alt)}" loading="lazy" decoding="async">`;
   return iconMarkup('archive');
 }
 
@@ -284,35 +280,6 @@ async function ensureCategoryLoaded(categoryId) {
 function getSection(category, id) {
   const normalizedId = normalizeId(id);
   return category?.sections?.find(item => normalizeId(item.id) === normalizedId) || null;
-}
-
-function matchesTagQuery(value, query) {
-  if (!query) return true;
-  return String(value || '').toLowerCase().includes(query);
-}
-
-function filterTagIndex(query) {
-  const normalized = String(query || '').trim().toLowerCase();
-  if (!normalized) return tagIndex;
-
-  return tagIndex
-    .map(group => ({
-      tag: group.tag,
-      items: group.items.filter(item => (
-        matchesTagQuery(group.tag, normalized) ||
-        matchesTagQuery(item.tag, normalized) ||
-        matchesTagQuery(item.logTitle, normalized) ||
-        matchesTagQuery(item.entryTitle, normalized) ||
-        matchesTagQuery(item.sectionTitle, normalized) ||
-        matchesTagQuery(item.categoryTitle, normalized)
-      ))
-    }))
-    .filter(group => group.items.length > 0);
-}
-
-
-function getTagContext(tag) {
-  return tagIndex.find(item => getTagKey(item.tag) === getTagKey(tag)) || null;
 }
 
 function isFolderNode(node) {
@@ -430,7 +397,7 @@ function setHash() {
   if (state.view === 'tags') {
     parts.push('tags');
     if (state.tag) parts.push(encodeURIComponent(state.tag));
-    const nextHash = parts.join('/');
+    const nextHash = parts.join('/') + (tagSearchQuery ? '?q=' + encodeURIComponent(tagSearchQuery) : '');
     if (location.hash.replace(/^#/, '') !== nextHash) {
       location.hash = nextHash;
     }
@@ -450,20 +417,37 @@ function setHash() {
 
   const nextHash = parts.join('/');
   if (location.hash.replace(/^#/, '') !== nextHash) {
+    const fromTags = state.view === 'detail' && /^#\/?marathon-lore\/tags(?:[/?]|$)/.test(location.hash);
     location.hash = nextHash;
+    if (fromTags) history.replaceState({ ...history.state, fromCodexTags: true }, '');
   }
 }
 
 function parseHash() {
-  const parts = location.hash.replace(/^#/, '').split('/').filter(Boolean).map(decodeHashPart);
+  const [path, query] = location.hash.slice(1).split('?');
+  const parts = path.split('/').filter(Boolean).map(decodeHashPart);
 
   if (parts[0] !== 'marathon-lore') {
+    return;
+  }
+  if (parts.length === 1) {
+    resetStateToRoot();
     return;
   }
 
   if (parts[1] === 'tags') {
     state.view = 'tags';
+    tagSearchQuery = new URLSearchParams(query).get('q') || '';
     state.tag = parts.slice(2).join('/') || null;
+    if (document.documentElement.lang === 'en') {
+      // Bookmarks created before the English tag names were corrected.
+      const legacy = { runners: 'Runner', 'traxus iv': 'traxus-iv', aghub: 'anchor' };
+      const key = getTagKey(state.tag);
+      if (Object.hasOwn(legacy, key)) {
+        state.tag = legacy[key];
+        history.replaceState(history.state, '', '#marathon-lore/tags/' + encodeURIComponent(state.tag) + (query ? '?' + query : ''));
+      }
+    }
     state.categoryId = null;
     state.sectionId = null;
     state.nodePath = [];
@@ -579,7 +563,7 @@ async function syncStateFromHash() {
 function metaList(items = []) {
   return `
     <div class="meta-list">
-      ${items.map(item => `<a class="meta-chip" href="#/marathon-lore/tags/${encodeURIComponent(item)}">${escapeHtml(item)}</a>`).join('')}
+      ${normalizeTagList(items).map(item => `<a class="meta-chip" href="#marathon-lore/tags/${encodeURIComponent(item)}">${escapeHtml(item)}</a>`).join('')}
     </div>
   `;
 }
@@ -1175,31 +1159,30 @@ function rootView() {
         >
           <span class="archive-card-index">${String(categoryData.length + 1).padStart(2, '0')} ↗</span>
           <div class="card-head">
-            <span class="card-icon"><img src="/marathon-lore/assets/images/icons/tag.svg" alt="标签"></span>
+            <span class="card-icon"><svg viewBox="0 0 32 32" width="36" height="36" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><circle cx="13" cy="13" r="9"/><path d="M20 20l9 9"/></svg></span>
             <div>
-              <h2>标签</h2>
-              <p>按日志末尾标签自动聚合的索引视图。</p>
+              <h2>搜索</h2>
+              <p>搜索百科条目和日志的标题、标签与正文。</p>
             </div>
           </div>
-          <span class="card-count">${tagIndex.length ? `${tagIndex.length} 条` : '浏览标签'}</span>
+          <span class="card-count">全文搜索</span>
         </button>
       </div>
     </div>
   `;
 }
 
-function tagsView() {
-  const visibleTags = filterTagIndex(tagSearchQuery);
-  const current = visibleTags.find(item => getTagKey(item.tag) === getTagKey(state.tag)) || visibleTags[0] || null;
+function tagsView(visibleTags) {
+  const current = state.tag ? visibleTags.find(item => getTagKey(item.tag) === getTagKey(state.tag)) : visibleTags[0];
   const activeTag = current?.tag || state.tag || '';
   const items = current?.items || [];
-  const headerTitle = activeTag || '全部标签';
+  const headerTitle = escapeHtml(activeTag) || (tagSearchQuery ? '全部结果' : '全部标签');
   const headerSummary = items.length ? `${items.length} 个命中条目` : '暂无命中结果。';
 
   syncFrameViewMeta(`
     <div class="frame-view-meta-copy">
       <div class="frame-view-meta-row">
-        ${buildBreadcrumbs(['百科', '标签', headerTitle])}
+        ${buildBreadcrumbs(['百科', '搜索', headerTitle])}
         <span class="frame-view-meta-summary">${headerSummary}</span>
       </div>
     </div>
@@ -1210,7 +1193,8 @@ function tagsView() {
       <input
         class="tag-search-input frame-view-search-input"
         type="search"
-        placeholder="搜索标签、日志或条目"
+        placeholder="搜索标题、标签或正文"
+        aria-label="搜索标题、标签或正文"
         value="${escapeAttr(tagSearchQuery)}"
         autocomplete="off"
         spellcheck="false"
@@ -1226,7 +1210,7 @@ function tagsView() {
 
   appView.innerHTML = `
     <div class="view view-tags">
-      <div class="tag-layout">
+      <div class="tag-layout${visibleTags.length ? '' : ' is-empty'}">
         <aside class="tag-rail scrollbar">
           ${visibleTags.map(item => `
             <button
@@ -1234,13 +1218,17 @@ function tagsView() {
               type="button"
               data-kind="tag"
               data-tag="${escapeAttr(item.tag)}"
+              aria-pressed="${item === current}"
             >
-              <span>${item.tag}</span>
+              <span>${escapeHtml(item.tag) || '全部结果'}</span>
               <span>${item.items.length}</span>
             </button>
           `).join('')}
         </aside>
         <section class="tag-stage">
+          ${items.length ? '' : `<div class="tag-empty" role="status">
+            <p>暂无命中结果。</p><button type="button" class="action-key" data-kind="tags">全部标签</button>
+          </div>`}
           <div class="tag-grid scrollbar">
             ${items.map(item => `
               <button
@@ -1256,11 +1244,12 @@ function tagsView() {
                 <div class="card-head">
                   <span class="card-icon">${tagResultVisual(item)}</span>
                   <div>
-                    <h3>${item.logTitle}</h3>
-                    <p>${item.categoryTitle} / ${item.sectionTitle} / ${item.entryTitle}</p>
+                    <h3>${escapeHtml(item.logTitle)}</h3>
+                    <p>${escapeHtml(item.categoryTitle)} / ${escapeHtml(item.sectionTitle)} / ${escapeHtml(item.entryTitle)}</p>
                   </div>
                 </div>
-                <span class="card-count">${item.tag}</span>
+                ${item.excerpt ? `<span class="codex-excerpt">${escapeHtml(item.excerpt[0])}<mark>${escapeHtml(item.excerpt[1])}</mark>${escapeHtml(item.excerpt[2])}</span>` : ''}
+                <span class="card-count">${escapeHtml(item.tag || (item.excerpt ? '正文' : '标题'))}</span>
               </button>
             `).join('')}
           </div>
@@ -1607,9 +1596,9 @@ function bind() {
         state.nodePath = [];
         state.logId = null;
         state.entryVariant = null;
-        if (!state.tag && tagIndex[0]) {
-          state.tag = tagIndex[0].tag;
-        }
+        state.tag = null;
+        tagSearchQuery = '';
+        tagRailScrollLeft = tagRailScrollTop = 0;
       } else if (type === 'tag') {
         rememberTagRailScroll();
         state.view = 'tags';
@@ -1646,6 +1635,7 @@ function bind() {
         state.logId = activeVariant === 'a' ? (getLogs(entry)[0]?.id || null) : null;
         state.tag = null;
       } else if (type === 'log') {
+        if (state.view === 'tags') rememberTagRailScroll();
         state.view = 'detail';
         state.categoryId = categoryId;
         state.sectionId = sectionId;
@@ -1694,13 +1684,18 @@ function bind() {
   // Use one delegated listener so replacing the form cannot drop its submit handler.
   if (!document.documentElement.dataset.tagSearchBound) {
     document.documentElement.dataset.tagSearchBound = 'true';
+    document.addEventListener('search', event => {
+      const field = event.target;
+      if (field.matches?.('.tag-search-input') && tagSearchQuery && !field.value) field.form.requestSubmit();
+    }, true);
     document.addEventListener('submit', async event => {
       const form = event.target.closest?.('[data-tag-search-form]');
       if (!form) return;
       event.preventDefault();
-      rememberTagRailScroll();
       const input = form.querySelector('.tag-search-input');
-      tagSearchQuery = input?.value || '';
+      tagSearchQuery = input?.value.trim() || '';
+      state.tag = null;
+      tagRailScrollLeft = tagRailScrollTop = 0;
       state.view = 'tags';
       await render();
     });
@@ -1722,7 +1717,23 @@ async function renderView(generation, fromLink) {
   } else if (state.view === 'tags') {
     await ensureTagIndex();
     if (generation !== renderGeneration) return;
-    tagsView();
+    let groups = tagIndex;
+    if (tagSearchQuery) {
+      if (!searchRequest) {
+        appView.innerHTML = '<p class="tag-empty" role="status">正在搜索正文…</p>';
+        searchRequest = fetch('/marathon-lore/content/search-text.json' + archiveVersion)
+          .then(response => {
+            if (!response.ok) throw new Error('Search index unavailable');
+            return response.json();
+          })
+          .then(texts => codexDocuments(packedTags, texts))
+          .catch(error => { searchRequest = null; throw error; });
+      }
+      const docs = await searchRequest;
+      if (generation !== renderGeneration) return;
+      groups = searchCodex(docs, tagSearchQuery);
+    }
+    tagsView(groups);
   } else if (state.view === 'entries') {
     entriesView();
   } else if (state.view === 'detail') {
@@ -1736,6 +1747,7 @@ async function renderView(generation, fromLink) {
   syncLayoutState();
   bind();
   if (state.view === 'tags') {
+    if (frameHeader?.getBoundingClientRect().top < 0) window.scrollTo({ top: 0, behavior: 'instant' });
     restoreTagRailScroll();
   }
   applyManifestLayout(appView);
@@ -1758,13 +1770,16 @@ async function renderView(generation, fromLink) {
 
 function back() {
   if (state.view === 'detail') {
+    if (history.state?.fromCodexTags && history.length > 1) {
+      history.back();
+      return;
+    }
     state.view = 'entries';
     state.nodePath = state.nodePath.slice(0, -1);
     state.logId = null;
     state.entryVariant = null;
   } else if (state.view === 'tags') {
-    state.view = 'root';
-    state.tag = null;
+    resetStateToRoot();
   } else if (state.view === 'entries' && state.nodePath.length > 1) {
     state.nodePath = state.nodePath.slice(0, -1);
     state.logId = null;
@@ -1798,6 +1813,7 @@ window.addEventListener('keydown', event => {
   if (event.key === 'Escape') {
     if (document.querySelector('dialog[open]')) return;
     if (event.target.matches?.('.shop-search input')) return;
+    if (event.target.matches?.('.tag-search-input') && event.target.value) return;
     hidePreviewTooltip();
     back();
   }
@@ -1843,7 +1859,7 @@ async function ensureTagIndex() {
         if (!response.ok) throw new Error('标签索引暂时无法加载');
         return response.json();
       })
-      .then(data => { tagIndex = unpackTagIndex(data); })
+      .then(data => { packedTags = data; tagIndex = unpackTagIndex(data); })
       .catch(error => { tagIndexRequest = null; throw error; });
   }
   await tagIndexRequest;

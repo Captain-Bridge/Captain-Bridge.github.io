@@ -4,7 +4,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
-import { collectLoreEntries } from '../source/js/archive-data.mjs';
+import { collectLoreEntries, unpackTagIndex, getTagKey, normalizeTagList, hasVariantBData } from '../source/js/archive-data.mjs';
 import { catalogRows } from '../source/js/archive-store.mjs';
 import { equipmentDirectory } from '../source/equipment/archive-equipment.mjs';
 import { equipmentDirectory as englishDirectory } from '../public/en/equipment/archive-equipment.mjs';
@@ -53,6 +53,39 @@ test('the English search index preserves every address and covers the same entri
   for (const [title, group] of en) noHan(title + group);
   for (const page of ['store', 'news', 'marathon-lore', 'Classic-marathon']) {
     assert.match(await read('en/' + page + '/index.html'), /class="seo-static-content"/);
+  }
+});
+
+test('每个中英文标签只收录对应的条目或日志一次，并能切换到另一种语言', async () => {
+  const [zh, en] = await paired('marathon-lore/content/tag-index.json');
+  for (const [prefix, index, other] of [['', zh, en], ['en/', en, zh]]) {
+    const html = await read(prefix + 'marathon-lore/index.html');
+    const pairs = JSON.parse(html.match(/id="tag-links">([^<]+)</)[1]);
+    const otherTags = new Set(other.groups.map(group => getTagKey(group.tag)));
+    const key = (...parts) => JSON.stringify(parts);
+    const expected = new Set();
+    for (const { module } of await data(prefix + 'marathon-lore/content/index.json')) {
+      for (const { category, section, entry, nodePath } of collectLoreEntries(await data(module))) {
+        const docs = [...(entry.logs || [])];
+        if (hasVariantBData(entry)) docs.push(entry);
+        for (const doc of docs) {
+          for (const tag of normalizeTagList(doc.meta)) {
+            expected.add(key(getTagKey(tag), category.id, section.id, nodePath, doc === entry ? null : doc.id));
+          }
+        }
+      }
+    }
+    for (const { tag, items } of unpackTagIndex(index)) {
+      const label = getTagKey(tag);
+      assert.ok(otherTags.has(getTagKey(pairs[label] || tag)), tag);
+      for (const item of items) {
+        const route = key(label, item.categoryId, item.sectionId, item.nodePath, item.logId);
+        assert.ok(expected.delete(route), route);
+        assert.equal(item.entryVariant, item.logId ? 'a' : 'b');
+        assert.equal(item.resultKind, item.logId ? 'log' : 'entry');
+      }
+    }
+    assert.equal(expected.size, 0, [...expected][0]);
   }
 });
 

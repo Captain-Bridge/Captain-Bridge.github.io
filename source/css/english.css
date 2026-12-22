@@ -11,7 +11,7 @@
 
 .site-navigation a { overflow-wrap: normal; }
 @media (min-width: 1001px) {
-  .site-navigation { grid-template-columns: .85fr .85fr .85fr .8fr .8fr 1.05fr 1.1fr .95fr .85fr 1.12fr .9fr; }
+  .site-navigation { grid-template-columns: .85fr .85fr .85fr .8fr .8fr 1.05fr 1.1fr .95fr 1.12fr .9fr; }
   .site-navigation a { white-space: nowrap; }
 }
 @media (min-width: 1001px) and (max-width: 1140px) {

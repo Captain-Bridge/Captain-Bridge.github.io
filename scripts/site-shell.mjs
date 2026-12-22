@@ -16,18 +16,34 @@ const flashBoostRelatedRoutes = new Set([
   '/news/articles/dev-deep-dive-expedition-phase-1/',
   '/news/articles/marathon-update-1-3-0/',
 ]);
+// The boost planner keeps its own shareable URLs, but belongs to the same
+// category bar as the four lists in the equipment catalog.
+const gearKinds = { weapon: '武器', implant: '植入物', core: '核心', mod: '武器配件' };
+function gearTabs(boosts) {
+  const tabs = Object.entries(gearKinds).map(([key, name]) => boosts
+    ? `<a href="/equipment/?kind=${key}">${name}<span aria-hidden="true">↗</span></a>`
+    : `<button type="button" data-kind="${key}">${name}<span></span></button>`);
+  tabs.push(boosts
+    ? '<span aria-current="page">闪刷加成<span id="boost-total"></span></span>'
+    : '<a href="/flash-boosts/">闪刷加成<span aria-hidden="true">↗</span></a>');
+  return `<div class="gear-tabs" id="gear-tabs" role="group" aria-label="装备分类">${tabs.join('')}</div>`;
+}
 export function applySiteShell(html, route, english = false) {
   const compact = english ? { '互动地图': 'Maps', '装备图鉴': 'Gear', '阵营升级': 'Factions', '阵营合约': 'Contracts',
-    '远征闪刷加成': 'Boosts', '经典马拉松终端': 'Terminals', '社区内容': 'About' } : {};
+    '经典马拉松终端': 'Terminals', '社区内容': 'About' } : {};
   const section = route === '/' ? 'home' : route.startsWith('/marathon-lore/') ? 'lore' : route.startsWith('/news/') ? 'news' : route.startsWith('/Classic-marathon/') ? 'classic' : route.split('/')[1];
   const isNewsArticle = route.startsWith('/news/articles/');
   const isArticle = isNewsArticle || route.startsWith('/marathon-lore/entry/');
-  const active = href => href === '/' ? route === '/' : route.startsWith(href);
+  const parentRoute = section === 'flash-boosts' ? '/equipment/' : route;
+  const active = href => href === '/' ? route === '/' : parentRoute.startsWith(href);
+  if (section === 'equipment' || section === 'flash-boosts') {
+    html = html.replace('<!-- gear-tabs -->', gearTabs(section === 'flash-boosts'));
+  }
   const current = nodes.find(node => active(node.href));
   const label = current ? `<span class="site-label" aria-hidden="true">${mark(current.code)}<span>${current.number}</span> ${current.code}</span>` : '';
   html = html.replace('<!-- node-label -->', label);
   if (section === 'home') {
-    html = html.replace('<!-- node-list -->', nodeList).replace('<!-- node-count -->', String(nodes.length));
+    html = html.replace('<!-- node-list -->', nodeList).replace('<!-- node-count -->', nodes.at(-1).number);
   }
   const headerLink = isNewsArticle
     ? `<a class="site-news-back" href="/news/"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m12 5-7 7 7 7M5 12h14"/></svg>返回新闻列表</a>`

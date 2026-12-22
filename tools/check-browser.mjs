@@ -60,6 +60,7 @@ const report = [];
 const routes = [
   ['home', '/', '.shell'], ['news', '/news/', '.article-card'],
   ['home-static', '/', '.node-link[href="/contracts/"]'],
+  ['android-refresh', '/?source=app#guide', '.app-download'],
   ['article', '/news/articles/marathon-update-1-1-0/', '.story-content'],
   ['beginner-guide', '/news/articles/symbiosis-beginner-guide/', '.run-guide'],
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
@@ -89,6 +90,7 @@ const routes = [
 try {
   for (const width of [320, 360, 390, 768, 844, 1100, 1440]) {
     for (const [name, route, selector] of routes.filter(([name]) => !process.env.CHECK_ROUTES || process.env.CHECK_ROUTES.split(',').includes(name))) {
+      if (name === 'android-refresh' && width !== 390) continue;
       const target = await fetch(`${cdp}/json/new?about:blank`, { method: 'PUT' }).then(response => response.json());
       const client = await connect(target.webSocketDebuggerUrl);
       const errors = [];
@@ -108,6 +110,17 @@ try {
         for (let i = 0; i < 100; i++) { if (await evaluate(expression)) return true; await delay(100); }
         return false;
       }
+      async function checkImageShare(selector) {
+        if (width !== 390 && width !== 1440) return;
+        const previous = await evaluate('location.href');
+        await evaluate(`document.querySelector('${selector}').click()`);
+        if (!await waitFor(`document.querySelector('.le-preview img')?.naturalWidth === 1080 &&
+          document.querySelector('.le-actions:not([hidden]) a')?.download.endsWith('.png')`)) {
+          errors.push(`Missing PNG preview or download for ${selector}`);
+        }
+        await evaluate(`document.querySelector('.le-heading button')?.click()`);
+        if (previous !== await evaluate('location.href')) errors.push(`Sharing ${selector} changed the selection`);
+      }
       try {
         await client.send('Page.enable');
         // Hidden headless tabs suspend animation frames during rapid route changes.
@@ -116,6 +129,9 @@ try {
         await client.send('Runtime.enable');
         await client.send('Log.enable');
         await client.send('Network.enable');
+        if (name === 'android-refresh') {
+          await client.send('Network.setUserAgentOverride', { userAgent: 'Mozilla/5.0 (Linux; Android 16; wv) UESCArchive/1.1' });
+        }
         await client.send('Network.setBlockedURLs', { urls: ['*googletagmanager.com*', '*google-analytics.com*'] });
         await client.send('Emulation.setDeviceMetricsOverride', { width, height: width === 1440 ? 1000 : width === 844 ? 390 : 844, deviceScaleFactor: 1, mobile: width < 1000 });
         await client.send('Emulation.setTouchEmulationEnabled', { enabled: width < 1000, maxTouchPoints: 5 });
@@ -147,11 +163,25 @@ try {
             if (hits !== 1) errors.push(`Expected one request for ${url}, got ${hits}`);
           }
         }
+        if (name === 'android-refresh') {
+          const historyLength = await evaluate('history.length');
+          await client.send('Page.reload');
+          const reloaded = await waitFor(`performance.getEntriesByType('navigation')[0]?.name.includes('_uesc_refresh=') &&
+            document.readyState === 'complete' && location.search === '?source=app' && location.hash === '#guide' &&
+            history.length === ${historyLength} && Boolean(document.querySelector('.app-download')?.search)`);
+          if (!reloaded || requests.filter(url => url.includes('_uesc_refresh=')).length !== 1) {
+            errors.push('Android legacy refresh did not fetch a fresh page once and restore the original URL');
+          }
+        }
         if (name === 'home' || name === 'home-static') {
           if (!await evaluate(`(() => {
             const links = [...document.querySelectorAll('.node-link')];
             const nav = [...document.querySelectorAll('.site-navigation a')].slice(1);
-            return links.length === 10 && links.length === nav.length &&
+            const rows = new Map();
+            for (const link of links) rows.set(link.offsetTop, (rows.get(link.offsetTop) || 0) + 1);
+            const layout = innerWidth > 960 ? '5,4' : innerWidth > 700 ? '3,3,3' : '2,2,2,2,1';
+            return links.length === 9 && links.length === nav.length &&
+              [...rows.values()].join(',') === layout &&
               document.querySelectorAll('.home-news-item').length === 3 &&
               links.every((link, i) => link.pathname === nav[i].pathname &&
                 link.clientHeight >= 100 &&
@@ -182,7 +212,7 @@ try {
         if (name === 'home' && (width === 390 || width === 1440)) {
           if (await evaluate("document.querySelector('.landing-plates [hidden] img[src]') !== null")) errors.push('Inactive features loaded on startup');
           const destinations = ['/marathon-lore/#marathon-lore/runner', '/map/perimeter/', '/news/articles/symbiosis-beginner-guide/',
-            '/equipment/', '/contracts/', '/flash-boosts/', '/factions/'];
+            '/equipment/', '/contracts/', '/store/', '/factions/', '/Classic-marathon/'];
           const clock = "document.querySelector('.plate-meter').getAnimations()[0]";
           const toggle = "document.querySelector('.plate-playback')";
           const picker = "document.querySelector('.plate-picker')";
@@ -217,7 +247,7 @@ try {
           await evaluate(`${picker}.click(); ${options}.children[4].click()`);
           await checkSlide(4, 'paused');
           await evaluate(`${toggle}.click()`);
-          await evaluate("for (let i = 0; i < 3; i++) document.querySelector('.plate-next').click()");
+          await evaluate(`for (let i = 4; i < ${destinations.length}; i++) document.querySelector('.plate-next').click()`);
           await checkSlide(0, 'running');
           await evaluate("document.querySelector('.plate').focus()");
           if (!await evaluate(`${clock}.playState === 'paused'`)) errors.push('Focused feature kept rotating');
@@ -602,10 +632,18 @@ try {
             if (!await waitFor(`Boolean(document.querySelector('[data-kind="category"]'))`)) errors.push('Lore back failed');
           }
           if (name === 'tags') {
-            await evaluate(`{ const input = document.querySelector('.tag-search-input'); input.value = '生涯'; input.form.requestSubmit(); }`);
-            if (!await waitFor(`Boolean(document.querySelector('.tag-result'))`)) errors.push('Tag search failed');
+            if (requests.some(url => url.includes('/search-text.json'))) errors.push('Codex body index loaded before a search');
+            await evaluate(`{ const input = document.querySelector('.tag-search-input'); input.value = '阿拉克尼'; input.form.requestSubmit(); }`);
+            const match = `document.querySelector('.tag-item.is-active')?.dataset.tag === '' && document.querySelector('.tag-item:nth-child(2)')?.dataset.tag === '阿拉克尼' && document.querySelector('.tag-search-input')?.value === '阿拉克尼' && location.hash.includes('?q=')`;
+            if (!await waitFor(match)) errors.push('Tag search failed to prioritize exact matches');
             await evaluate(`document.querySelector('.tag-result').click()`);
             if (!await waitFor(`Boolean(document.querySelector('.detail-copy'))`)) errors.push('Tag result deep link failed');
+            await evaluate(`document.querySelector('[data-action="back"]').click()`);
+            if (!await waitFor(match)) errors.push('Tag search not restored on return from detail');
+            await evaluate(`location.hash = '#/marathon-lore/tags/' + encodeURIComponent('纽卡洛里')`);
+            if (!await waitFor(`document.querySelector('.tag-item.is-active')?.dataset.tag === '纽卡洛里' && document.querySelector('.tag-search-input')?.value === '' && document.querySelectorAll('.tag-result').length > 1`)) errors.push('Tag deep link retained stale search');
+            await evaluate(`{ const input = document.querySelector('.tag-search-input'); input.value = '送往群星深处'; input.form.requestSubmit(); }`);
+            if (!await waitFor(`document.querySelector('.tag-result[data-log-id="On_AI_log3"] .codex-excerpt mark')?.textContent === '送往群星深处'`)) errors.push('Codex text search missed the passage or highlighted the wrong text');
           }
           if (name === 'store') {
             await evaluate(`document.querySelector('.store-card').click()`);
@@ -1331,6 +1369,7 @@ try {
           if (issue) errors.push(issue);
         }
         if (ready && name === 'equipment-looks') {
+          await checkImageShare('[data-share-image]');
           const failure = await evaluate(`(async () => {
             const el = selector => document.querySelector(selector);
             const stats = el('.kit-stats').innerText;
@@ -1373,6 +1412,7 @@ try {
             const back = () => { if (innerWidth <= 760) el('[data-back]').click(); };
             const fits = () => document.documentElement.scrollWidth <= innerWidth + 1;
             if (el('.site-navigation [aria-current=page]').pathname !== '/equipment/' ||
+                !el('#gear-tabs a[href="/flash-boosts/"]') ||
                 document.querySelectorAll('.gear-row').length !== 99 || el('#gear-status') || el('#gear-sort')) return 'Wrong equipment catalog';
             const results = () => [...document.querySelectorAll('.gear-row')];
             if (results().slice(0, 3).map(row => row.dataset.id).join() !== '6F95AD10,D2E6F970,DF4263CA' ||
@@ -1623,7 +1663,10 @@ try {
             input.value = ${JSON.stringify(value)};
             input.dispatchEvent(new Event('input', { bubbles: true }));
           })()`);
-          if (!await evaluate("document.querySelectorAll('.boost-card').length === 82 && document.querySelector('.site-navigation [aria-current=page]').pathname === '/flash-boosts/'")) {
+          if (!await evaluate(`document.querySelectorAll('.boost-card').length === 82 &&
+            document.querySelector('.site-navigation [aria-current=page]').pathname === '/equipment/' &&
+            document.querySelector('#gear-tabs [aria-current=page] #boost-total')?.textContent === '82' &&
+            document.querySelectorAll('#gear-tabs a[href^="/equipment/"]').length === 4`)) {
             errors.push('Flash Boosts initial catalog or active navigation is wrong');
           }
           if (width === 390 || width === 1440) {
@@ -1698,6 +1741,8 @@ try {
             if (width === 390) await evaluate("document.querySelector('#boost-build-toggle[aria-expanded=false]')?.click()");
             const shot = await client.send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
             await fs.writeFile(path.join(output, `flash-boosts-build-${width}.png`), Buffer.from(shot.data, 'base64'));
+            await checkImageShare('[data-boost-image]');
+            await checkImageShare('#boost-share-image');
             await evaluate("document.querySelector('#boost-share').click()");
             if (!await waitFor("document.querySelector('#boost-share').textContent === '链接已复制' || document.querySelector('#boost-share-fallback:not([hidden])')?.value === location.href")) {
               errors.push('Flash Boosts could not copy or display the share URL');
