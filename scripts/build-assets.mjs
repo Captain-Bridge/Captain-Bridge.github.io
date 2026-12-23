@@ -109,6 +109,8 @@ export async function buildAssets(dir, files) {
     '/equipment/loadout.mjs': ['/equipment/loadout.json', '/flash-boosts/boosts.json', '/equipment/appearances.json'],
     '/js/site-ui.js': ['/site-search.json'],
     '/js/archive-app.js': paths.filter(url => /^\/marathon-lore\/content\/(modules\/.*|tag-index|search-text)\.json$/.test(url)),
+    '/js/lore-audio.mjs': paths.filter(url => url.startsWith('/marathon-lore/assets/audio/') && url.endsWith('.opus')),
+    '/map/intros/voice.mjs': paths.filter(url => url.startsWith('/map/atlas/intro/') && url.endsWith('.m4a')),
     '/map/atlas/atlas.js': ['/contracts/data.json', '/map/atlas/mesh-worker.js', '/map/atlas/intros.json'],
   };
   const initialData = { ...pageData };

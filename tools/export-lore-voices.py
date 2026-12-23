@@ -1,14 +1,12 @@
 """Resolve Codex recordings through the game's log, sound and event records."""
 import argparse
 import json
-import re
-import subprocess
-import tempfile
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
 from contract_tables import SOURCE, Snapshot, check, h, q, rows, tag, u
+from voice_audio import export_clip
 
 AUDIO = "/marathon-lore/assets/audio/"
 
@@ -81,44 +79,27 @@ def clips(root):
     return result
 
 
-def loudness(file):
-    proc = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-nostats", "-i", file,
-                           "-af", "ebur128=framelog=verbose", "-f", "null", "-"],
-                          stderr=subprocess.PIPE, check=True)
-    return float(re.search(rb"\bI:\s*(-?[0-9.]+) LUFS", proc.stderr)[1])
-
-
-def export(folder, clip, audio):
-    original = (folder / "english/files" / (clip + ".bin")).read_bytes()
-    reference = (folder / "chinese/files" / (clip + ".bin")).read_bytes()
+def export(folder, clip, audio, player):
+    original = folder / "english/files" / (clip + ".bin")
+    reference = folder / "chinese/files" / (clip + ".bin")
     shared = audio["src"] == audio["en"]
-    check(original.startswith(b"RIFF") and reference.startswith(b"RIFF"), clip)
-    check(shared == (original == reference), f"中英共用音轨状态变化 {clip}")
-    dest = SOURCE / audio["en"].lstrip("/")
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=folder) as temp:
-        wem, wave, opus = [Path(temp) / (clip + ext) for ext in (".wem", ".wav", ".opus")]
-        wem.write_bytes(original)
-        subprocess.run(["vgmstream-cli", "-i", "-o", wave, wem], check=True, stdout=subprocess.DEVNULL)
-        # Match each existing recording. Shared effects have no separate
-        # counterpart, so use the median of the original Chinese library.
-        target = -38.8 if shared else loudness(SOURCE / audio["src"].lstrip("/"))
-        gain = min(0, target - loudness(wave))
-        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", wave,
-                        "-map_metadata", "-1", "-af", f"volume={gain:.1f}dB", "-c:a", "libopus",
-                        "-b:a", "64k", "-vbr", "on", "-fflags", "+bitexact", opus], check=True)
-        opus.replace(dest)
+    check(shared == (original.read_bytes() == reference.read_bytes()), f"中英共用音轨状态变化 {clip}")
+    export_clip(reference, player, SOURCE / audio["src"].lstrip("/"))
+    if not shared:
+        export_clip(original, player, SOURCE / audio["en"].lstrip("/"))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("root", type=Path, help="包含 inv 和 voice 的只读快照目录")
     parser.add_argument("--media", type=Path, help="包含 english/files 和 chinese/files 的离线音频目录")
+    parser.add_argument("--decoder", default="vgmstream-cli")
     args = parser.parse_args()
     tracks = clips(args.root)
     if not args.media:
         print(" ".join(sorted(tracks)))
     else:
+        (SOURCE / AUDIO.lstrip("/") / "en").mkdir(parents=True, exist_ok=True)
         with ThreadPoolExecutor(max_workers=4) as pool:
-            list(pool.map(lambda key: export(args.media, key, tracks[key]), tracks))
+            list(pool.map(lambda key: export(args.media, key, tracks[key], args.decoder), tracks))
         print(f"{len(tracks)} recordings, {sum(a['src'] == a['en'] for a in tracks.values())} shared.")

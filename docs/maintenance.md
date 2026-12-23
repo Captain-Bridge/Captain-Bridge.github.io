@@ -23,6 +23,23 @@ npm run check:browser
 
 默认检查 320、360、390、768、844、1100 和 1440 像素宽度（844 为手机横屏），覆盖主要入口、新闻详情、百科深链接、标签、商店单品和经典终端，并验证分页返回、加载失败重试、标签搜索，以及禁用 JavaScript 后的独立条目阅读。截图及报告保存在 `artifacts/browser-check/`。可通过 `PREVIEW_URL` 指定服务地址，通过 `CHROME_PATH` 指定浏览器程序。浏览器模拟不能替代 iOS Safari / Android 真机验收。
 
+## 中英文录音
+
+百科、合约和开局通讯共用 `tools/voice_audio.py`。从游戏离线副本解码到 48 kHz 立体声 PCM，每个原声片段首尾做 5 毫秒平滑淡入淡出，不增删采样。整段按综合响度调整增益，峰值余量不足时才用四倍过采样前瞻限幅。每次重试都从 PCM 编码，不对发布文件反复转码。成品解码后用 FFmpeg 的 `ebur128` 复测，要求综合响度为 −18 ± 0.1 LUFS、真峰值不高于 −1.3 dBTP。
+
+按[百科](../source/marathon-lore/README.md)、[合约](../source/contracts/README.md)、[开局通讯](../source/map/README.md)的说明准备同版快照。下列命令假设 FFmpeg 和 vgmstream-cli 在 PATH 中。合约的 `--audio-only` 接收对应语言的音源目录，逐段检查已有场景编号、时长、发言人和字幕起点，不改动视频和文案。
+
+```sh
+python -B tools/export-lore-voices.py artifacts/contracts --media artifacts/lore-en
+python -B tools/export-contract-comms.py artifacts/contracts --audio-only artifacts/contracts/voice/files
+python -B tools/export-contract-comms.py artifacts/contracts --output locales/en/contracts --audio-only artifacts/locale/voice-en/files
+python -B tools/export-run-intros.py artifacts/contracts --voice both --force
+npm run build
+python -B tools/voice_audio.py public
+```
+
+录音内容或首尾有变化时，复核百科的双语高亮时间。构建会把百科和开局通讯音频的内容摘要计入各自播放器版本，合约按单个文件校验。日常站点构建无需音频工具。
+
 ## 选择列表
 
 首页轮播和各栏目共用 `source/css/choices.css`。筛选器保留原有的单选 `<select>`，使用 `aria-label` 或关联的 `label` 标明用途。`source/js/choices.js` 在打开时读取实时选项，选中后通过原控件的 `input` 与 `change` 事件更新页面。新增纯动态控件的栏目时，在 `scripts/site-shell.mjs` 检查脚本是否已接入。网页离线速查的样式和脚本由 `scripts/web-app.mjs` 一起打包。

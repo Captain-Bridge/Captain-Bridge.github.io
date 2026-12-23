@@ -40,7 +40,11 @@ test('only the transcript is timed and each slice remains ordinary escaped text'
 
 async function opusDuration(src) {
   const buf = await fs.readFile(new URL('../public' + src, import.meta.url));
-  const skip = buf.readUInt16LE(buf.indexOf('OpusHead') + 10);
+  const header = buf.indexOf('OpusHead');
+  assert.ok(header >= 0, src);
+  assert.equal(buf[header + 9], 2, src);
+  assert.equal(buf.readUInt32LE(header + 12), 48000, src);
+  const skip = buf.readUInt16LE(header + 10);
   return (Number(buf.readBigUInt64LE(buf.lastIndexOf('OggS') + 6)) - skip) / 48;
 }
 
@@ -56,6 +60,7 @@ test('every spoken log matches the two published Opus tracks and both reading vi
       for (const { id, audio, bodyFile } of logs) {
         const record = audio.record;
         if (audio.en === audio.src) {
+          assert.ok(await opusDuration(audio.src) > 0, id);
           assert.equal(zh.voiceCues[record], undefined);
           assert.equal(en.voiceCues[record], undefined);
           continue;

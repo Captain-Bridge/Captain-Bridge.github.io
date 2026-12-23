@@ -573,7 +573,7 @@ try {
             if (!await evaluate(`Boolean(document.querySelector('[data-audio-track]') && document.querySelector('audio source')?.src.includes('vacuum_tree_log1.opus'))`)) errors.push('Recording audio control is missing');
             await evaluate(`document.querySelector('[data-voice=en]').click()`);
             const englishVoice = `document.querySelector('[data-voice=en]')?.ariaPressed === 'true' &&
-              document.querySelector('audio source')?.getAttribute('src') === '/marathon-lore/assets/audio/en/80BAAC2C.opus'`;
+              document.querySelector('audio source')?.getAttribute('src')?.startsWith('/marathon-lore/assets/audio/en/80BAAC2C.opus?v=')`;
             if (!await evaluate(`(${englishVoice}) && document.querySelector('audio').paused && !location.pathname.startsWith('/en/')`)) errors.push('Voice change disturbed playback or site language');
             await evaluate(`document.querySelector('[data-log-id="vacuum_tree_log2"]').click()`);
             if (!await waitFor(`document.querySelector('.detail-copy')?.getAttribute('aria-label')==='盆栽照料手册' && document.querySelector('.detail-copy').scrollTop===0 && !document.querySelector('audio')`)) errors.push('Recording switch failed to reset text and audio');
@@ -737,6 +737,25 @@ try {
             if (count('.tx-line') || !el('.tx-toggle').disabled) return 'Empty result can still play';
           })()`);
           if (player) errors.push(player);
+          if (!player && width === 390) {
+            await client.send('Runtime.evaluate', { userGesture: true, expression: `(() => {
+              const query = document.querySelector('.tx-tools input[type=search]');
+              query.value = '';
+              query.dispatchEvent(new Event('input'));
+              document.querySelector('.tx-console audio').muted = true;
+              document.querySelector('.tx-toggle').click();
+            })()` });
+            for (const lang of ['zh', 'en']) {
+              if (lang === 'en') await evaluate(`document.querySelector('.intro-voice [data-voice=en]').click()`);
+              if (!await waitFor(`(() => {
+                const audio = document.querySelector('.tx-console audio');
+                return audio.lang === '${lang}' && !audio.paused && audio.currentTime > 0 &&
+                  audio.currentSrc.includes('.m4a?v=') && audio.currentSrc.includes('/intro/en/') === ${lang === 'en'};
+              })()`)) errors.push('Run intro playback failed: ' + lang);
+            }
+            await evaluate(`document.querySelector('.tx-console audio').pause();
+              document.querySelector('.intro-voice [data-voice=zh]').click()`);
+          }
         }
         if (ready && name === 'atlas') {
           const overview = await evaluate(`(async () => {

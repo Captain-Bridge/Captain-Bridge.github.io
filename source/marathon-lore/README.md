@@ -14,7 +14,7 @@
 
 1. 使用同版本的 `artifacts/contracts/inv` 和 `artifacts/contracts/voice` 只读快照及 `voice/files` 事件文件。运行 `python -B tools/export-lore-voices.py artifacts/contracts` 列出音频标签。
 2. 从 `sr_audio_01d5_en` 和 `sr_audio_01d5_cs` 的离线副本分别导出对应 WEM 文件到 `artifacts/lore-en/english/files/<标签>.bin` 和 `artifacts/lore-en/chinese/files/<标签>.bin`。两个语言目录分开存放。
-3. 将 vgmstream-cli 和含 libopus 的 FFmpeg 加入 PATH，运行 `python -B tools/export-lore-voices.py artifacts/contracts --media artifacts/lore-en`。英文立体声音轨按对应中文录音的综合响度调整，共用音效使用原中文库的响度中位数。原始游戏包和中间文件留在发布目录外。
+3. 将 vgmstream-cli 和含 libopus 的 FFmpeg 加入 PATH，运行 `python -B tools/export-lore-voices.py artifacts/contracts --media artifacts/lore-en`。中英文均从完整原声导出为 48 kHz 立体声，共用音效只导出一次。不要用旧版裁过首尾的中文录音替换。响度和峰值检查见[维护手册](../../docs/maintenance.md#中英文录音)。原始游戏包和中间文件留在发布目录外。
 4. 运行 `npm run build`、`npm test`。本地试听用 `npm run serve:public`，支持 Opus 的 HTTP 字节范围请求。
 
 ## 双语对白时间轴

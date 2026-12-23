@@ -1,13 +1,13 @@
 """Build the expedition entry dialogue catalogue from read-only snapshots."""
 import argparse
 import json
-import subprocess
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
 from contract_tables import BUILD, SOURCE, Snapshot, check, localized, q, rows, tag, u
+from voice_audio import export_clip
 
 # Event IDs in each solo_player_vo_exp.es entity. The day and night events share a script.
 EVENTS = {
@@ -102,23 +102,6 @@ class Intros:
                     yield dict(group=group, lines=[line])
 
 
-def audio(work, player, output, clip):
-    source = work / 'files' / (clip+'.bin')
-    dest = output / (clip+'.m4a')
-    if dest.exists() and dest.stat().st_mtime > source.stat().st_mtime:
-        return
-    wave = work / (clip+'.wav')
-    temporary = work / (clip+'.m4a')
-    wem = work / (clip+'.wem')
-    wem.write_bytes(source.read_bytes())
-    subprocess.run([player, '-i', '-o', wave, wem], check=True, stdout=subprocess.DEVNULL)
-    wem.unlink()
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-xerror', '-i', wave, '-vn', '-ac', '1',
-                    '-c:a', 'aac', '-b:a', '64k', '-movflags', '+faststart', temporary], check=True)
-    temporary.replace(dest)
-    wave.unlink()
-
-
 def transcript(entries):
     yield '# 疾行开局通讯\n'
     yield f'游戏版本 {BUILD} · {len(entries)} 组 · 简体中文。按开局事件与条件整理。收录候选台词，实际播放取决于当局。'
@@ -138,6 +121,7 @@ def main():
     parser.add_argument('--list-clips', action='store_true')
     parser.add_argument('--decoder', default='vgmstream-cli')
     parser.add_argument('--voice', choices=('zh', 'en', 'both'), default='zh')
+    parser.add_argument('--force', action='store_true', help='重新制作已有录音')
     args = parser.parse_args()
     source = Intros(args.root)
     entries = list(source.catalogue())
@@ -162,11 +146,13 @@ def main():
         for clip in source.sources:
             file = folder / 'files' / (clip + '.bin')
             check(file.is_file() and file.read_bytes()[:4] == b'RIFF', f'缺少游戏内语音 {lang} {clip}')
-            jobs.append((folder, args.decoder, output, clip))
+            dest = output / (clip + '.m4a')
+            if args.force or not dest.is_file() or dest.stat().st_mtime <= file.stat().st_mtime:
+                jobs.append((file, args.decoder, dest))
     (work / 'sources.json').write_text(json.dumps(source.sources, indent=2), encoding='utf8')
     (work / '开局台词.md').write_text('\n'.join(transcript(entries)) + '\n', encoding='utf8')
     with ThreadPoolExecutor(max_workers=4) as pool:
-        list(pool.map(lambda job: audio(*job), jobs))
+        list(pool.map(lambda job: export_clip(*job), jobs))
     (assets / 'intros.json').write_text(json.dumps(entries, ensure_ascii=False, indent=1) + '\n',
                                         encoding='utf8', newline='\n')
     print(Counter(row['group'] for row in entries), len(jobs), args.voice)

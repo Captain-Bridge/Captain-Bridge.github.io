@@ -1,7 +1,8 @@
 const voiceKey = 'marathon.intros.voice';
+const voiceVersion = new URL(import.meta.url).search;
 
 export function introSource(clip, lang, files) {
-  return files ? files[lang][clip] : '/map/atlas/intro/' + (lang === 'en' ? 'en/' : '') + clip + '.m4a';
+  return files ? files[lang][clip] : '/map/atlas/intro/' + (lang === 'en' ? 'en/' : '') + clip + '.m4a' + voiceVersion;
 }
 
 // One entry event can queue several recordings. Only the current clip changes

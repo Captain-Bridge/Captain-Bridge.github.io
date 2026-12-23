@@ -5,10 +5,12 @@ import struct
 import subprocess
 import tempfile
 import wave
+from concurrent.futures import ThreadPoolExecutor
 from functools import lru_cache
 from pathlib import Path
 
 from contract_tables import BUILD, CATEGORIES, SOURCE, Snapshot, check, h, localized, q, rows, tag, u
+from voice_audio import PCM, RATE, decode, encode
 
 # 台词的发言人索引、视频原名、阵营首次联络序列。首次联络没有合约外键。
 SPEAKERS = {
@@ -21,7 +23,6 @@ SPEAKERS = {
     20: ("uesc", "uesc_comm_talking", None),
 }
 EMPTY = 0xFFFF
-RATE = 48000
 
 
 def seconds(d, p):
@@ -183,26 +184,25 @@ def encode_video(movie, frames, target):
                "-maxrate", "2000k", "-bufsize", "4000k", "-g", "60")
 
 
-def encode_voice(comms, player, fragments, target, temp):
+def encode_voice(files, player, fragments, target, temp, expected=None):
     # 全程使用采样点计时，避免用表内的估算字幕时长累积误差。
     track = temp / "track.wav"
     cues = []
     with wave.open(str(track), "wb") as out:
-        out.setparams((2, 2, RATE, 0, "NONE", ""))
+        out.setparams(PCM)
         for lead, speaker, text, clip, tail in fragments:
             out.writeframesraw(bytes(lead * 4))
             cues.append([round(out.tell() * 1000 / RATE), speaker, text])
             if not clip:
                 continue
-            wem, wav = temp / "clip.wem", temp / "clip.wav"
-            wem.write_bytes(comms.raw("voice", clip).read_bytes())
-            subprocess.run([player, "-i", "-o", wav, wem], stdout=subprocess.DEVNULL, check=True)
-            with wave.open(str(wav), "rb") as src:
-                check(src.getparams()[:3] == (2, 2, RATE) and src.getnframes() > 0, f"格式异常 {clip}")
-                out.writeframesraw(src.readframes(src.getnframes()))
+            out.writeframesraw(decode(files / (clip + ".bin"), player, temp))
             out.writeframesraw(bytes(tail * 4))
         duration = round(out.tell() * 1000 / RATE)
-    ffmpeg(track, target, "-c:a", "aac", "-b:a", "80k")
+    if expected is not None:
+        check(duration == expected["duration"] and
+              [cue[:2] for cue in cues] == [cue[:2] for cue in expected["cues"]],
+              f"通讯时长或对白时间不匹配 {target}")
+    encode(track, target)
     return duration, cues
 
 
@@ -212,8 +212,10 @@ def main():
     parser.add_argument("--decoder", default="vgmstream-cli")
     parser.add_argument("--output", type=Path, default=SOURCE / "contracts")
     parser.add_argument("--list-clips", action="store_true", help="仅输出需提取的简中语音标签")
+    parser.add_argument("--audio-only", type=Path, metavar="FILES", help="从指定语言的原声目录更新已有通讯音轨，校验原字幕时间")
     args = parser.parse_args()
-    catalog = json.loads((args.output / "data.json").read_text("utf8"))
+    catalog_dir = SOURCE / "contracts" if args.audio_only else args.output
+    catalog = json.loads((catalog_dir / "data.json").read_text("utf8"))
     comms = Comms(args.root)
     assignments = list(comms.assignments(catalog))
     sequences = {i: comms.sequence(i) for _, _, i in assignments}
@@ -223,11 +225,28 @@ def main():
         return
     dest = args.output / "comms"
     dest.mkdir(exist_ok=True)
+    if args.audio_only:
+        index = json.loads((args.output / "comms.json").read_bytes())
+        check(index["build"] == BUILD, "通讯版本不匹配")
+
+        def refresh(assignment):
+            owner, phase, scene = assignment
+            expected = index["intro"][owner] if phase == "intro" else index["contracts"][owner][phase]
+            key, fragments = sequences[scene]
+            check(key == expected["id"], f"通讯片段不匹配 {key}")
+            with tempfile.TemporaryDirectory() as work:
+                encode_voice(args.audio_only, args.decoder, fragments, dest / (key + ".m4a"), Path(work), expected)
+
+        with ThreadPoolExecutor(max_workers=4) as pool:
+            list(pool.map(refresh, assignments))
+        print(f"{len(assignments)} 段通讯已更新：{dest}")
+        return
     result = {"build": BUILD, "intro": {}, "contracts": {}}
     with tempfile.TemporaryDirectory() as work:
         for owner, phase, i in assignments:
             key, fragments = sequences[i]
-            duration, cues = encode_voice(comms, args.decoder, fragments, dest / (key + ".m4a"), Path(work))
+            duration, cues = encode_voice(args.root / "voice/files", args.decoder, fragments,
+                                          dest / (key + ".m4a"), Path(work))
             bucket = result["intro"] if phase == "intro" else result["contracts"].setdefault(owner, {})
             slot = owner if phase == "intro" else phase
             check(slot not in bucket, f"重复通讯 {owner} {phase}")

@@ -129,6 +129,14 @@ test('entry dialogue keeps ordered lines, alternate signals and both subtitle tr
   }
 });
 
+test('intro audio follows the player version without changing embedded recordings', async () => {
+  const { introSource } = await import('../source/map/intros/voice.mjs?v=sample');
+  assert.equal(introSource('80BACAB4', 'zh'), '/map/atlas/intro/80BACAB4.m4a?v=sample');
+  assert.equal(introSource('80BACAB4', 'en'), '/map/atlas/intro/en/80BACAB4.m4a?v=sample');
+  const embedded = 'data:audio/mp4;base64,AAAA';
+  assert.equal(introSource('80BACAB4', 'en', { en: { '80BACAB4': embedded } }), embedded);
+});
+
 test('the standalone intro player shares both subtitle languages and preserves the full event when searching', async () => {
   const entries = JSON.parse(await read(atlas + 'intros.json'));
   const keys = Object.keys(introGroups(false));

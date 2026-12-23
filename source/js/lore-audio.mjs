@@ -3,6 +3,7 @@ import { syncDialogue } from './lore-sync.mjs';
 // Both editions of the Codex share a listening preference. Only the
 // control labels use the page language.
 const key = 'marathon.lore.voice';
+const version = new URL(import.meta.url).search;
 let preference = 'zh';
 const english = document.documentElement.lang.startsWith('en');
 const labels = english
@@ -29,7 +30,8 @@ function time(value) {
 function player(host, choose, pauseOthers, signal) {
   const audio = host.querySelector('audio');
   const source = audio.querySelector('source');
-  const choices = { zh: source.getAttribute('src'), en: audio.dataset.voiceEn };
+  const recording = path => path?.endsWith('.opus') ? path + version : path;
+  const choices = { zh: recording(source.getAttribute('src')), en: recording(audio.dataset.voiceEn) };
   const shared = choices.en === choices.zh;
   const selector = choices.en && !shared ? `
     <div class="voice-switch" role="group" aria-label="${labels.voice}">
