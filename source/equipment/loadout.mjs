@@ -2,7 +2,7 @@ import { escapeHtml as esc } from '../js/archive-markdown.mjs';
 import { effectValues } from '../js/effect-values.mjs';
 import { shareLoadout } from '../js/build-share.mjs';
 import { buildValue, MAX_BOOSTS, statValue } from '../flash-boosts/boost-data.mjs';
-import { encodeLoadout, fitsShell, isLoadout, loadoutRules, weaponSlot } from './loadout-data.mjs';
+import { encodeLoadout, fitsShell, isLoadout, loadoutRules, panelChanges, weaponSlot } from './loadout-data.mjs';
 
 const storageKey = 'marathon.gear.loadout.v1';
 const version = new URL(import.meta.url).search;
@@ -17,6 +17,9 @@ const glyphs = {
 };
 const icon = type => `<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.5"><path d="${glyphs[type]}"/></svg>`;
 const signed = n => n > 0 ? '+' + n : String(n);
+const lowerIsBetter = new Set(['腰射散布', '瞄准散布', '移动失准', '装备速度', '瞄准速度', '重量', '后坐力', '填装速度', '伏特消耗', '充能时间', '散布角度',
+  'Hipfire Spread', 'ADS Spread', 'Moving Inaccuracy', 'Equip Speed', 'ADS Speed', 'Weight', 'Recoil', 'Reload Speed', 'Volt Drain', 'Charge Time', 'Spread Angle']);
+const neutral = new Set(['缩放', 'Zoom', '蹲伏散布加成', 'Crouch Spread Bonus']);
 const normalize = text => text.normalize('NFKC').toLowerCase().replace(/[\s-]/g, '');
 
 async function fetchData(path) {
@@ -41,9 +44,6 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
   const boostName = t('远征闪刷', 'Flash Boosts');
   const nameOf = item => item.slug ? item.name[language] : item.name;
   const tier = item => item.rarity || item.tier;
-  const points = score => score + t(' 分', ' pts');
-  const gradeText = quality => quality.score == null ? quality.tier : quality.tier + ' · ' + points(quality.score);
-  const modGrade = mod => gradeText({ tier: mod.tier, score: rules.modPoints(mod) });
   const image = item => item.slug ? item.image : modelImage(item, true) || symbol(item);
   const labels = ['head', 'torso', 'legs', 'shield'];
   const back = t('返回图鉴', 'Catalog');
@@ -207,12 +207,11 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
   function slot(key, name, type, item, { copies, style, weapon } = {}) {
     const quality = weapon?.tier || (item?.slug ? rarities[item.tiers[copies - 1] - 1] : item && tier(item));
     const label = weapon && quality !== item.tier ? name + ' · ' + item.tier : name;
-    const rating = weapon ? gradeText(weapon) : quality;
     const description = item ? nameOf(item) : t('选择', 'Select');
     return `<button class="kit-slot ${item ? 'filled' : ''}" data-slot="${key}" data-tier="${esc(quality)}"
-      aria-label="${esc([label, description, rating].filter(Boolean).join(' · '))}" aria-haspopup="dialog">
+      aria-label="${esc([label, description, quality].filter(Boolean).join(' · '))}" aria-haspopup="dialog">
       ${item ? `<img src="${style?.detailImage || image(item)}" alt="">` : icon(type)}
-      <span><small>${esc(label)}</small>${item ? `<strong>${esc(description)}</strong><em>${esc(rating)}</em>` : ''}</span>
+      <span><small>${esc(label)}</small>${item ? `<strong>${esc(description)}</strong><em>${esc(quality)}</em>` : ''}</span>
       ${item ? '' : '<b aria-hidden="true">＋</b>'}
     </button>`;
   }
@@ -241,7 +240,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
         ${presetButtons(weapon, gun, preset)}</div>` : ''}
       <article class="kit-preset" data-tier="${esc(mod.tier)}">
         <header><img src="${modelImage(mod) || symbol(mod)}" alt="">
-          <div><small>${esc(modGrade(mod))} · ${esc(mod.type)}</small><h3>${esc(mod.name)}</h3></div>
+          <div><small>${esc(mod.tier)} · ${esc(mod.type)}</small><h3>${esc(mod.name)}</h3></div>
         </header>
         <p>${esc(mod.effect)}</p>
         ${stats.length ? `<dl class="gear-stats">${stats.map(([name, value]) =>
@@ -250,6 +249,11 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
         <footer>${t('固定预装，无法更换。属性点已计入武器面板。', 'Fixed mod. Its stat points are already included in the weapon panel.')}</footer>
       </article>`);
     if (switching) dialog.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+  }
+
+  function deltaTag({ name, delta }) {
+    const tone = neutral.has(name) ? '' : (delta < 0) === lowerIsBetter.has(name) ? 'gain' : 'loss';
+    return `<b class="kit-delta ${tone}">${signed(delta)}${esc(unit(name))}</b>`;
   }
 
   function gun(current, i) {
@@ -261,19 +265,19 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
     const mods = (item.pools || []).map((pool, j) => {
       const part = rules.index.get(current.mods[j]);
       return `<button class="kit-part" data-slot="mod-${i}-${j}" data-tier="${esc(part?.tier)}" aria-haspopup="dialog"
-        title="${esc(part ? part.type + ' · ' + modGrade(part) : modLabel(pool))}">${part ? `<img src="${image(part)}" alt="">${esc(part.name)}` : '＋ ' + esc(modLabel(pool))}</button>`;
+        title="${esc(part ? part.type + ' · ' + part.tier : modLabel(pool))}">${part ? `<img src="${image(part)}" alt="">${esc(part.name)}` : '＋ ' + esc(modLabel(pool))}</button>`;
     });
-    const panel = Object.entries(rules.panel(current)).map(([key, value]) => {
-      const base = item.panel[key];
-      return `<div><dt>${explain(key)}</dt><dd>${base !== value ? `<s>${esc(base)}</s> ` : ''}${esc(value)}<small>${esc(unit(key))}</small></dd></div>`;
+    const values = rules.panel(current);
+    const differences = new Map(panelChanges(item.panel, values).map(change => [change.name, change]));
+    const panel = Object.entries(values).map(([key, value]) => {
+      const change = differences.get(key);
+      return `<div><dt>${explain(key)}</dt><dd>${esc(value)}<small>${esc(unit(key))}</small>${change ? ' ' + deltaTag(change) : ''}</dd></div>`;
     });
     return `<div class="kit-gun">${button}
       ${styleButton(i, item.frame, style)}
       <div class="kit-parts">${mods.length ? mods.join('') : `<span>${t('固定配置', 'Fixed')}</span>${presetButtons(item, i)}`}</div>
       <details class="kit-inspect" data-fold="gun${i}"><summary>${t('武器面板', 'Weapon stats')} · ${esc(item.ammo || item.type)}</summary>
-        ${item.rarity ? `<p>${t('整枪品质分包含全部固定预装，部分配件未单独列出。',
-          'The score includes all fixed mods, including any not listed separately.')}</p>` : ''}
-        <div class="kit-links"><a href="#${item.id}">${esc(item.name)} ↗</a>${item.pools ? t('按装配后的属性点换算', 'Calculated with installed mods') : t('已计入固定预装', 'Includes presets')}</div>
+        <div class="kit-links"><a href="#${item.id}">${esc(item.name)} ↗</a>${item.pools ? t('变化量相对原装', 'Changes from stock') : t('已计入固定预装', 'Includes presets')}</div>
         <dl class="gear-stats gear-panel">${panel.join('')}</dl>
         ${item.missing ? `<p>${t('缺少静态值', 'Unavailable')} · ${esc(item.missing.join(' / '))}</p>` : ''}
       </details></div>`;
@@ -382,33 +386,44 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
   function gearOption(item, current, j) {
     let info = '', label = grade(item), quality = tier(item), preview;
     if (item.kind === 'weapon') {
-      const weapon = rules.weaponQuality(current?.id === item.id ? current : rules.weapon(item.id));
-      if (weapon.score != null) {
-        quality = weapon.tier;
-        label = item.tier + ' · ' + gradeText(weapon);
-      }
+      quality = rules.weaponQuality(current?.id === item.id ? current : rules.weapon(item.id)).tier;
+      label = quality === item.tier ? quality : item.tier + ' · ' + quality;
       info = [catalog.frames[item.frame]?.name, item.ammo, item.pools ?
         item.pools.length + t(' 个配件槽', ' mod slots') : t('固定配置', 'Fixed')].filter(Boolean).join(' · ');
     } else if (item.kind === 'mod' && current) {
-      const mods = current.mods.slice();
-      mods[j] = item.id;
-      const candidate = { id: current.id, mods };
-      if (rules.modPoints(item) != null) {
-        label = modGrade(item);
-        preview = [rules.weaponQuality(current), rules.weaponQuality(candidate)];
-      }
-      const before = rules.panel(current);
-      info = Object.entries(rules.panel(candidate)).filter(([key, value]) => value !== before[key])
-        .map(([key, value]) => key + ' ' + before[key] + ' → ' + value + unit(key)).join(' · ');
+      preview = rules.previewMod(current, j, item.id);
+      info = preview.changes.map(row => row.name + ' ' + signed(row.delta) + unit(row.name)).join(' · ');
     }
-    if (!info && item.stats) info = Object.entries(item.stats).map(([key, value]) => key + ' ' + signed(value)).join(' · ');
+    if (!preview && !info && item.stats) info = Object.entries(item.stats).map(([key, value]) => key + ' ' + signed(value)).join(' · ');
     return { item, id: item.id, grade: quality, label, preview, description: item.effect, info };
   }
 
   function previewGrade([before, after]) {
     return `<span class="kit-preview">${t('整枪', 'Weapon')}
-      ${before.score !== after.score ? `<span>${esc(gradeText(before))}</span> →` : ''}
-      <span data-tier="${esc(after.tier)}">${esc(gradeText(after))}</span></span>`;
+      ${before !== after ? `<span>${esc(before)}</span> →` : ''}
+      <span data-tier="${esc(after)}">${esc(after)}</span></span>`;
+  }
+
+  function modSummary({ changes, replacing, grades }) {
+    const basis = replacing ? t('替换当前配件', 'Replacing current mod') : t('相对空槽', 'From empty slot');
+    return `${previewGrade(grades)}<span class="kit-changes"><small>${basis}</small>${changes.length
+      ? changes.map(change => `<span>${esc(change.name)} ${deltaTag(change)}</span>`).join('')
+      : t('常驻面板无变化', 'No persistent stat change')}</span>`;
+  }
+
+  function modDetails({ item, preview, description }) {
+    const stats = Object.entries(item.stats || {});
+    const traits = (item.traits || []).filter(row => row.effect && row.effect !== description);
+    return `<details class="kit-mod-details"><summary>${t('配件详情', 'Mod details')}<span>${esc(item.name)} · ${esc(item.tier)}</span></summary>
+      ${description ? `<p>${esc(description)}</p>` : ''}
+      ${traits.map(row => `<p><strong>${esc(row.name)}</strong>　${esc(row.effect)}</p>`).join('')}
+      ${preview.changes.length ? `<strong>${t('装配前后', 'Before and after')}</strong>
+        <dl>${preview.changes.map(({ name, before, after }) =>
+          `<div><dt>${esc(name)}</dt><dd>${esc(before)} → ${esc(after)}${esc(unit(name))}</dd></div>`).join('')}</dl>` : ''}
+      ${preview.changes.some(row => unit(row.name) === '%') ? `<p>${t('百分比属性的变化量按百分点计算。', 'Changes to percentage stats are in percentage points.')}</p>` : ''}
+      ${stats.length ? `<strong>${t('模组属性点', 'Mod stat points')}</strong><dl>${stats.map(([name, value]) =>
+        `<div><dt>${esc(name)}</dt><dd>${signed(value)}</dd></div>`).join('')}</dl>` : ''}
+    </details>`;
   }
 
   function choiceRow(variants, option) {
@@ -422,11 +437,11 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
       <span><small>${esc(option.label || option.grade)}${hint ? ' · ' + esc(hint) : ''}
       ${item.unlock ? ' · ' + esc(item.unlock) : ''}${copies ? '' : ' · ' + item.credits.toLocaleString('en-US') + ' CR'}</small>
       <strong>${esc(nameOf(item))}</strong>
-      ${preview ? previewGrade(preview) : ''}
-      ${description ? `<span>${esc(description)}</span>` : ''}
-      ${info ? `<b>${esc(info)}</b>` : ''}
+      ${preview ? modSummary(preview) : ''}
+      ${description && (!preview || !preview.changes.length) ? `<span>${esc(description)}</span>` : ''}
+      ${!preview && info ? `<b>${esc(info)}</b>` : ''}
       ${item.note ? `<span class="loss">${esc(item.note)}</span>` : ''}
-      </span><em>${selected ? '✓' : t('装配','Equip')}</em></button>${variantButtons}`;
+      </span><em>${selected ? '✓' : t('装配','Equip')}</em></button>${variantButtons}${preview ? modDetails(option) : ''}`;
   }
 
   function showOptions() {
@@ -460,7 +475,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
       groups.add(option.group);
       option.keywords = normalize([nameOf(item), item.alias, item.en, item.type, id,
         item.slug ? Object.values(item.name).join(' ') : option.label, item.unlock,
-        description, info, ...(item.aliases || []), ...(item.traits || []).map(trait => trait.name)].join(' '));
+        description, info, ...Object.keys(item.stats || {}), ...(item.aliases || []), ...(item.traits || []).map(trait => trait.name)].join(' '));
     }
     picker = { options, apply, focus, count: new Set(options.map(row => row.family)).size };
     const sorted = [...groups].sort((a,b) => rarities.indexOf(a) - rarities.indexOf(b));

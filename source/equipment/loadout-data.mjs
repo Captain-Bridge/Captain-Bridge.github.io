@@ -4,6 +4,17 @@ export const fitsShell = (item, shell) => !item.shell || item.shell.toLowerCase(
 export const weaponSlot = item => item.kind === 'weapon' && item.panel && !item.mode;
 export const isLoadout = () => /^#loadout(?:=|&|$)/.test(location.hash);
 
+// Subtract displayed values, not raw stat points or independently rounded
+// mod effects. Percentage fields are differences in percentage points.
+export function panelChanges(before, after) {
+  const changes = [];
+  for (const [name, value] of Object.entries(after)) {
+    const delta = Math.round((Number(value) - Number(before[name])) * 100) / 100;
+    if (Number.isFinite(delta) && delta) changes.push({ name, before: before[name], after: value, delta });
+  }
+  return changes;
+}
+
 // Only inventory IDs, slot positions and boost ranks cross the URL / storage boundary.
 export function encodeLoadout(plan) {
   const parts = ['loadout=' + plan.shell];
@@ -99,6 +110,21 @@ export function loadoutRules(catalog, data, boosts, lang, appearances = []) {
     return result;
   }
 
+  function previewMod(slot, position, id) {
+    const mods = slot.mods.slice();
+    mods[position] = id;
+    const candidate = { id: slot.id, mods };
+    const equipped = slot.mods[position] === id;
+    // Inspecting the installed part shows what it contributes in this build.
+    // A replacement compares against what the player is actually using.
+    const baseline = equipped ? { id: slot.id, mods: slot.mods.map((mod, i) => i === position ? '' : mod) } : slot;
+    return {
+      changes: panelChanges(panel(baseline), panel(candidate)),
+      replacing: !!slot.mods[position] && !equipped,
+      grades: [weaponQuality(baseline).tier, weaponQuality(candidate).tier],
+    };
+  }
+
   function stats(plan) {
     const shell = shells.get(plan.shell);
     return data.attributes.map((names, i) => {
@@ -128,5 +154,5 @@ export function loadoutRules(catalog, data, boosts, lang, appearances = []) {
   }
 
   return { parts, index, shells, flash, looks, styleFor, eligible, partIndex, decode, weapon, weaponQuality, modPoints,
-    panel, stats, equipped, conflicts, transfer };
+    panel, previewMod, stats, equipped, conflicts, transfer };
 }

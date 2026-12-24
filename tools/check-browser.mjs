@@ -113,7 +113,13 @@ try {
       async function checkImageShare(selector) {
         if (width !== 390 && width !== 1440) return;
         const previous = await evaluate('location.href');
-        await evaluate(`document.querySelector('${selector}').click()`);
+        const gunLabels = await evaluate(`(() => {
+          document.querySelector('${selector}').click();
+          return Array.from(document.querySelectorAll('.bs-gun .bs-row b'), el => el.textContent);
+        })()`);
+        if (selector === '[data-share-image]' && (gunLabels.length !== 2 || gunLabels.some(label => /\d+\s*(?:分|pts)/.test(label)))) {
+          errors.push('Expected both weapon labels without rarity scores in shared image');
+        }
         if (!await waitFor(`document.querySelector('.le-preview img')?.naturalWidth === 1080 &&
           document.querySelector('.le-actions:not([hidden]) a')?.download.endsWith('.png')`)) {
           errors.push(`Missing PNG preview or download for ${selector}`);
@@ -1412,7 +1418,7 @@ try {
                 !el('.kit-gun [data-preset]') || el('.kit-stats').innerText !== stats) return 'Appearance selection mismatch';
             el('[data-swap]').click();
             if (!location.hash.endsWith('&styles=0B9256A5,EE39D6F6,227879B0')) return 'Gun swap lost styles';
-            if (!el('[data-slot="weapon-0"][data-tier="标准"] em')?.textContent.includes('29 分') ||
+            if (el('[data-slot="weapon-0"][data-tier="标准"] em')?.textContent !== '标准' ||
                 !el('[data-slot="weapon-1"][data-tier="尊享"]')) return 'Weapon tier did not follow swap';
             el('[data-shell="triage"]').click();
             if (!location.hash.endsWith('&styles=,EE39D6F6,227879B0')) return 'Incompatible shell style retained';
@@ -1651,29 +1657,41 @@ try {
                   count('.kit-gun [data-preset]') !== 3 || count('.kit-flash .filled') !== 2 ||
                   !el('.kit-inspect dl').textContent.includes('60.0')) return 'Loadout weapons or boosts incorrect';
                 const gun = () => el('[data-slot="weapon-0"]');
-                if (gun().dataset.tier !== '卓越' || !gun().textContent.includes('88 分')) return 'Incorrect restored weapon score';
-                if (el('.kit-thresholds, .kit-next') || /门槛|还差/.test(el('.kit-inspect').textContent)) {
-                  return 'Internal weapon thresholds shown in loadout';
-                }
+                const rated = tier => gun().dataset.tier === tier && gun().querySelector('em').textContent === tier;
+                const exposed = () => Array.from(document.querySelectorAll('.kit-gun, #gear-picker[open]'))
+                  .some(node => /门槛|还差|品质分|[0-9]+ *(?:分(?!钟)|pts)/.test(node.innerHTML));
+                if (!rated('卓越') || exposed() || el('.kit-thresholds, .kit-next')) return 'Incorrect restored weapon label';
                 const hash = location.hash;
+                gun().click();
+                if (!el('#gear-picker[open] .kit-choice') || exposed()) return 'Unexpected weapon picker rating';
+                el('#gear-picker [data-close]').click();
                 el('.kit-gun [data-preset="8E4C08BC"]').click();
                 if (el('#gear-picker[open] .kit-preset h3')?.textContent !== '间隔弹匣' ||
                   !el('.kit-preset').textContent.includes('间隔联结') || !el('.kit-preset .gear-stats').textContent.includes('+60') ||
-                  el('#gear-picker [data-remove]')) return 'Missing read-only preset details';
+                  exposed() || el('#gear-picker [data-remove]')) return 'Incorrect read-only preset details';
                 el('#gear-picker [data-preset="9F62D6DB"]').click();
                 if (el('.kit-preset h3').textContent !== '群体指令' || el('.kit-preset .gear-stats')) return 'Incorrect preset chip';
                 el('#gear-picker [data-close]').click();
                 if (location.hash !== hash || el('#gear-loadout').hidden) return 'Inspecting preset left loadout';
                 el('[data-slot="mod-0-1"]').click();
+                const active = el('.kit-choice[aria-pressed="true"] .kit-changes');
+                if (!active?.textContent.includes('后坐力 -24%') || !active.querySelector('.gain') ||
+                    !active.textContent.includes('相对空槽')) return 'Missing active mod delta';
                 el('#gear-picker [data-filter="尊享"]').click();
-                if (!el('.kit-preview [data-tier="尊享"]')?.textContent.includes('177 分') ||
+                const details = el('.kit-mod-details');
+                if (details.open || !el('.kit-changes').textContent.includes('替换当前配件') ||
+                    el('.kit-choice').textContent.includes('模组属性点')) return 'Incorrect change summary';
+                details.querySelector('summary').click();
+                if (!details.open || !details.textContent.includes('模组属性点') || !details.textContent.includes('→') ||
+                    location.hash !== hash || !el('#gear-picker[open]')) return 'Inline mod detail changed the build';
+                if (el('.kit-preview [data-tier="尊享"]')?.textContent !== '尊享' || exposed() ||
                     gun().dataset.tier !== '卓越' || location.hash !== hash) return 'Mod preview should replace only its own slot';
                 el('.kit-choice').click();
-                if (gun().dataset.tier !== '尊享' || !gun().textContent.includes('177 分')) return 'Mod upgrade failed';
+                if (!rated('尊享') || exposed()) return 'Mod upgrade failed';
                 el('[data-slot="mod-0-1"]').click();
                 el('#gear-picker [data-remove]').click();
-                if (gun().dataset.tier !== '强化' || !gun().textContent.includes('44 分') ||
-                    !el('[data-slot="weapon-1"][data-tier="尊享"]')) return 'Mod removal changed wrong weapon score';
+                if (!rated('强化') || exposed() ||
+                    !el('[data-slot="weapon-1"][data-tier="尊享"]')) return 'Incorrect weapon tier after mod removal';
                 el('[data-slot="implant-3"]').click();
                 el('.kit-choice').click();
                 if (!location.hash.includes('A0F202E5') || !el('.kit-stats dd').textContent.includes('-5')) return 'Shield failed to update shell stats';

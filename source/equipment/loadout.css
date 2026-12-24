@@ -147,8 +147,9 @@
 .kit-inspect summary { padding: 8px 0 10px; color: var(--acid); }
 .kit-inspect .gear-panel { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 16px; }
 .kit-inspect .gear-panel > div { display: flex; justify-content: space-between; flex-wrap: wrap; padding: 8px 0; }
-.kit-inspect s { color: var(--steel); font-size: 12px; margin-right: 4px; }
-.kit-inspect dd:has(s) { color: var(--cyan); }
+.kit-delta { font: 700 13px var(--technical); white-space: nowrap; color: var(--cyan); }
+.kit-inspect .kit-delta { display: inline-block; margin-left: 3px; }
+.kit-inspect .kit-delta.gain, .kit-choice .kit-delta.gain { color: var(--lime); }
 .kit-links { color: var(--soft); }
 .kit-links a { color: var(--cyan); }
 .kit-stats { position: sticky; top: 12px; padding: 15px 18px; background: var(--panel); border: 1px solid var(--line); }
@@ -219,6 +220,20 @@ body:has(#gear-picker[open]) { overflow: hidden; }
 .kit-preview { display: flex; align-items: baseline; gap: 3px 7px; flex-wrap: wrap; font-size: 13px; }
 .kit-preview [data-tier] { font-weight: 700; color: color-mix(in srgb,var(--tier) 62%,white); }
 .kit-choice b { color: var(--cyan); font-weight: 500; }
+.kit-changes { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-size: 13px; }
+.kit-changes > span { white-space: nowrap; color: var(--stock); }
+.kit-choice .kit-changes small { color: var(--steel); font-size: 12px; }
+.kit-mod-details { font-size: 13px; line-height: 1.55; padding-inline: 14px; background: var(--panel); }
+.kit-mod-details summary { display: flex; align-items: center; gap: 8px; min-height: 38px; color: var(--cyan); }
+.kit-mod-details summary::before { content: "+"; }
+.kit-mod-details[open] summary::before { content: "−"; }
+.kit-mod-details summary span { color: var(--steel); margin-left: auto; text-align: right; }
+.kit-mod-details[open] { padding-bottom: 12px; }
+.kit-mod-details > p { margin-bottom: 8px; white-space: pre-line; }
+.kit-mod-details > strong { display: block; color: var(--steel); padding: 6px 0 2px; }
+.kit-mod-details dl { display: grid; gap: 0 18px; grid-template-columns: repeat(auto-fit,minmax(min(100%,200px),1fr)); }
+.kit-mod-details dl > div { display: flex; justify-content: space-between; gap: 8px; padding: 4px 0; border-top: 1px solid var(--line); }
+.kit-mod-details dd { white-space: nowrap; }
 .kit-choice em { margin-left: auto; flex: none; font: 700 13px var(--ui); color: var(--cyan); padding: 9px; background: var(--raised); }
 .kit-choice[aria-pressed=true] em { font-size: 20px; color: var(--lime); }
 .kit-choices > div { border-bottom: 1px solid var(--line); }

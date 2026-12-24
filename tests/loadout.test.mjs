@@ -152,6 +152,24 @@ test('fixed weapons use complete presets, and special weapons retain their own l
   assert.equal(cn.weaponQuality(cn.weapon('4CFFAFDC')), null);
 });
 
+test('mod previews use the current build for swaps and an empty slot when inspecting installed parts', () => {
+  const slot = cn.weapon('6F95AD10', ['', '244177BC', '02C8A91C']);
+  const original = structuredClone(slot);
+  const active = cn.previewMod(slot, 1, '244177BC');
+  assert.equal(active.replacing, false);
+  assert.deepEqual(active.changes.find(x => x.name === '后坐力'),
+    { name: '后坐力', before: '84.0', after: '60.0', delta: -24 });
+  const swap = cn.previewMod(slot, 1, '8E4C08BC');
+  assert.equal(swap.replacing, true);
+  assert.deepEqual(swap.grades, ['卓越', '尊享']);
+  assert.deepEqual(swap.changes.map(x => x.delta), [-0.14, 24, 0.05, -0.5, -3, 9]);
+  assert.deepEqual(en.previewMod(slot, 1, '8E4C08BC').changes.map(x => x.delta), swap.changes.map(x => x.delta));
+  assert.deepEqual(slot, original);
+  for (const slot of [cn.weapon('6F95AD10'), cn.weapon('6F95AD10', ['', '', '02C8A91C'])]) {
+    assert.equal(cn.previewMod(slot, 1, '244177BC').replacing, false);
+  }
+});
+
 test('two guns retain independent compatible mods. Multiple bonuses use curves and presets stay fixed', () => {
   const plan = cn.decode('#loadout=vandal&w1=6F95AD10,,244177BC,02C8A91C&w2=6F95AD10,,8E4C08BC');
   const [first, second] = plan.weapons;
