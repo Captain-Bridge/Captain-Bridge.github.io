@@ -1,4 +1,5 @@
 """从已解包的 Marathon 物品表导出静态图鉴。输入格式见 source/equipment/README.md。"""
+from bisect import bisect_right
 from collections import Counter
 import argparse
 import json
@@ -10,6 +11,7 @@ from pathlib import Path
 import texture2ddecoder
 from PIL import Image
 
+from contract_tables import rows as table_rows
 from equipment_models import Models
 from equipment_panel import Panel
 from faction_materials import MaterialRenderer
@@ -213,7 +215,10 @@ def attributes(config):
 
 
 def mod_rank(config):
-    return u16(config, pointer(config, 216) + 4)
+    pos = pointer(config, 216)
+    if not pos or tag(config, pos - 4) != '808092AD':
+        raise ValueError('缺少配件品质配置')
+    return u16(config, pos + 4)
 
 
 def perk_rows(config):
@@ -237,15 +242,39 @@ def traits(dump, config, owner=None):
     return result
 
 
-def unique_rank(code, mods):
-    # 用物品哈希区分同名的独特/死斗版本。两个例外及交叉核对来源见 README。
-    if code == 'BA191C63':  # 偏锋 LS
-        return 8
-    if code == 'B6A84A1E':  # 终极炼狱，预装三枚芯片
-        return 7
-    if 8 in mods:
-        return 8
-    return 7 if mods.count(7) >= 2 else 6
+class WeaponRarity:
+    """按配件的品质分值和每把武器引用的门槛计算整枪品质。"""
+    def __init__(self, dump, ranks):
+        labels = dump.read('80A84166')
+        scores = dump.read('80A84206')
+        weights = {tag(scores, p): u32(scores, p + 4) for p in table_rows(scores, 8, 32, 0x8AD6)}
+        self.points = {i: weights[tag(labels, p)] for i, p in enumerate(table_rows(labels, 8, 48, 0x343F))}
+
+        rules = dump.read('80A8420E')
+        self.grades = {}
+        for p in table_rows(rules, 456, 24, 0x8AC0):
+            # 部分分档还含内部品质索引，每档只有一个具名品质。
+            grade, = [ranks[rules[q]] for q in table_rows(rules, p + 8, 1, 0x92B0) if rules[q] in ranks]
+            self.grades[u32(rules, p)] = grade
+        self.thresholds = {}
+        for p in table_rows(rules, 488, 24, 0x8AB0):
+            key = tag(rules, p)
+            limits = [u32(rules, q) for q in table_rows(rules, p + 8, 4, 0x000B)]
+            if key in self.thresholds or len(limits) != len(self.grades) or limits != sorted(set(limits)):
+                raise ValueError(f'武器品质门槛异常 {key}')
+            self.thresholds[key] = limits
+
+    def limits(self, config, mode):
+        pos = pointer(config, 224)
+        if not pos or tag(config, pos - 4) != '808092A5' or u32(config, pos + 20) != mode:
+            raise ValueError('武器品质配置与装配模式不符')
+        return self.thresholds[tag(config, pos + 24)]
+
+    def preset(self, config, mods):
+        if not mods:
+            raise ValueError('独特武器缺少预装配件')
+        score = sum(self.points[mod_rank(mod)] for mod in mods)
+        return self.grades[bisect_right(self.limits(config, 2), score)], score
 
 
 def release(dump, build):
@@ -329,6 +358,7 @@ def mod_panels(entries, configs, pools, panel):
 def export(dump, build, models=None):
     manifest, groups, allowed = release(dump, build)
     panel = Panel(dump)
+    rarity = WeaponRarity(dump, panel.ranks)
     if models is None:
         models = Models(dump)
     tiers = dict(zip((1015, 1014, 1010, 1016, 1013), (panel.ranks[i] for i in range(4, 9))))
@@ -384,7 +414,9 @@ def export(dump, build, models=None):
                 if missing:
                     entry['missing'] = missing
             if 1018 in tags:
-                entry['rarity'] = panel.ranks[unique_rank(code, [mod_rank(mod) for _, _, mod in fixed])]
+                if len(fixed) != sum(n != 65535 for _, _, _, n in sockets):
+                    raise ValueError(f'独特武器预装引用不完整 {code}')
+                entry['rarity'], _ = rarity.preset(config, [mod for _, _, mod in fixed])
             if code in groups['deathmatch']:
                 entry['mode'] = '团队死斗'
             elif code in groups['supplyDrop']:

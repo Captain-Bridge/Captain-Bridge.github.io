@@ -41,6 +41,9 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
   const boostName = t('远征闪刷', 'Flash Boosts');
   const nameOf = item => item.slug ? item.name[language] : item.name;
   const tier = item => item.rarity || item.tier;
+  const points = score => score + t(' 分', ' pts');
+  const gradeText = quality => quality.score == null ? quality.tier : quality.tier + ' · ' + points(quality.score);
+  const modGrade = mod => gradeText({ tier: mod.tier, score: rules.modPoints(mod) });
   const image = item => item.slug ? item.image : modelImage(item, true) || symbol(item);
   const labels = ['head', 'torso', 'legs', 'shield'];
   const back = t('返回图鉴', 'Catalog');
@@ -201,13 +204,15 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
     </section>`;
   }
 
-  function slot(key, name, type, item, copies, style) {
-    const quality = item?.slug ? rarities[item.tiers[copies - 1] - 1] : item && tier(item);
+  function slot(key, name, type, item, { copies, style, weapon } = {}) {
+    const quality = weapon?.tier || (item?.slug ? rarities[item.tiers[copies - 1] - 1] : item && tier(item));
+    const label = weapon && quality !== item.tier ? name + ' · ' + item.tier : name;
+    const rating = weapon ? gradeText(weapon) : quality;
     const description = item ? nameOf(item) : t('选择', 'Select');
     return `<button class="kit-slot ${item ? 'filled' : ''}" data-slot="${key}" data-tier="${esc(quality)}"
-      aria-label="${esc([name, description, quality].filter(Boolean).join(' · '))}" aria-haspopup="dialog">
+      aria-label="${esc([label, description, rating].filter(Boolean).join(' · '))}" aria-haspopup="dialog">
       ${item ? `<img src="${style?.detailImage || image(item)}" alt="">` : icon(type)}
-      <span><small>${esc(name)}</small>${item ? `<strong>${esc(description)}</strong><em>${esc(quality)}</em>` : ''}</span>
+      <span><small>${esc(label)}</small>${item ? `<strong>${esc(description)}</strong><em>${esc(rating)}</em>` : ''}</span>
       ${item ? '' : '<b aria-hidden="true">＋</b>'}
     </button>`;
   }
@@ -236,7 +241,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
         ${presetButtons(weapon, gun, preset)}</div>` : ''}
       <article class="kit-preset" data-tier="${esc(mod.tier)}">
         <header><img src="${modelImage(mod) || symbol(mod)}" alt="">
-          <div><small>${esc(mod.tier)} · ${esc(mod.type)}</small><h3>${esc(mod.name)}</h3></div>
+          <div><small>${esc(modGrade(mod))} · ${esc(mod.type)}</small><h3>${esc(mod.name)}</h3></div>
         </header>
         <p>${esc(mod.effect)}</p>
         ${stats.length ? `<dl class="gear-stats">${stats.map(([name, value]) =>
@@ -250,12 +255,13 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
   function gun(current, i) {
     const item = rules.index.get(current?.id);
     const style = rules.styleFor(item?.frame, current?.style);
-    const button = slot('weapon-' + i, weaponName(i), 'weapon', item, null, style);
+    const weapon = rules.weaponQuality(current);
+    const button = slot('weapon-' + i, weaponName(i), 'weapon', item, { style, weapon });
     if (!item) return `<div class="kit-gun">${button}</div>`;
     const mods = (item.pools || []).map((pool, j) => {
       const part = rules.index.get(current.mods[j]);
       return `<button class="kit-part" data-slot="mod-${i}-${j}" data-tier="${esc(part?.tier)}" aria-haspopup="dialog"
-        title="${esc(modLabel(pool))}">${part ? `<img src="${image(part)}" alt="">${esc(part.name)}` : '＋ ' + esc(modLabel(pool))}</button>`;
+        title="${esc(part ? part.type + ' · ' + modGrade(part) : modLabel(pool))}">${part ? `<img src="${image(part)}" alt="">${esc(part.name)}` : '＋ ' + esc(modLabel(pool))}</button>`;
     });
     const panel = Object.entries(rules.panel(current)).map(([key, value]) => {
       const base = item.panel[key];
@@ -265,6 +271,8 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
       ${styleButton(i, item.frame, style)}
       <div class="kit-parts">${mods.length ? mods.join('') : `<span>${t('固定配置', 'Fixed')}</span>${presetButtons(item, i)}`}</div>
       <details class="kit-inspect" data-fold="gun${i}"><summary>${t('武器面板', 'Weapon stats')} · ${esc(item.ammo || item.type)}</summary>
+        ${item.rarity ? `<p>${t('整枪品质分包含全部固定预装，部分配件未单独列出。',
+          'The score includes all fixed mods, including any not listed separately.')}</p>` : ''}
         <div class="kit-links"><a href="#${item.id}">${esc(item.name)} ↗</a>${item.pools ? t('按装配后的属性点换算', 'Calculated with installed mods') : t('已计入固定预装', 'Includes presets')}</div>
         <dl class="gear-stats gear-panel">${panel.join('')}</dl>
         ${item.missing ? `<p>${t('缺少静态值', 'Unavailable')} · ${esc(item.missing.join(' / '))}</p>` : ''}
@@ -327,7 +335,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
           <section><div class="kit-label"><h2>${boostName}</h2>
             <a href="${flashPage}#build=${buildValue(plan.boosts)}">${boosts.length} / ${MAX_BOOSTS} · ${t('闪刷目录', 'Boosts')} ↗</a></div>
             <div class="kit-flash">${Array.from({ length: MAX_BOOSTS }, (_, i) => slot('boost-' + i, boostName + ' ' + (i + 1), 'flash',
-              boosts[i], plan.boosts.get(boosts[i]?.slug))).join('')}</div>
+              boosts[i], { copies: plan.boosts.get(boosts[i]?.slug) })).join('')}</div>
           </section>
         </div>
         ${attributes()}
@@ -372,32 +380,49 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
   }
 
   function gearOption(item, current, j) {
-    let info = '';
+    let info = '', label = grade(item), quality = tier(item), preview;
     if (item.kind === 'weapon') {
+      const weapon = rules.weaponQuality(current?.id === item.id ? current : rules.weapon(item.id));
+      if (weapon.score != null) {
+        quality = weapon.tier;
+        label = item.tier + ' · ' + gradeText(weapon);
+      }
       info = [catalog.frames[item.frame]?.name, item.ammo, item.pools ?
         item.pools.length + t(' 个配件槽', ' mod slots') : t('固定配置', 'Fixed')].filter(Boolean).join(' · ');
     } else if (item.kind === 'mod' && current) {
       const mods = current.mods.slice();
       mods[j] = item.id;
+      const candidate = { id: current.id, mods };
+      if (rules.modPoints(item) != null) {
+        label = modGrade(item);
+        preview = [rules.weaponQuality(current), rules.weaponQuality(candidate)];
+      }
       const before = rules.panel(current);
-      info = Object.entries(rules.panel({ id: current.id, mods })).filter(([key, value]) => value !== before[key])
+      info = Object.entries(rules.panel(candidate)).filter(([key, value]) => value !== before[key])
         .map(([key, value]) => key + ' ' + before[key] + ' → ' + value + unit(key)).join(' · ');
     }
     if (!info && item.stats) info = Object.entries(item.stats).map(([key, value]) => key + ' ' + signed(value)).join(' · ');
-    return { item, id: item.id, grade: tier(item), description: item.effect, info };
+    return { item, id: item.id, grade: quality, label, preview, description: item.effect, info };
+  }
+
+  function previewGrade([before, after]) {
+    return `<span class="kit-preview">${t('整枪', 'Weapon')}
+      ${before.score !== after.score ? `<span>${esc(gradeText(before))}</span> →` : ''}
+      <span data-tier="${esc(after.tier)}">${esc(gradeText(after))}</span></span>`;
   }
 
   function choiceRow(variants, option) {
-    const { item, description, info, copies, selected } = option;
+    const { item, description, info, copies, selected, preview } = option;
     const hint = item.slug ? (item.shell && shellName(rules.shells.get(plan.shell))) : item.type;
     const variantButtons = variants.length < 2 ? '' : `<div class="kit-ranks" role="group" aria-label="${t('预览品质', 'Preview tier')}">
       ${variants.map(row => `<button type="button" data-rank="${row.index}" data-tier="${esc(row.grade)}"
         aria-pressed="${row === option}">${esc(row.grade)}${row.selected ? ' ✓' : ''}</button>`).join('')}</div>`;
     return `<button class="kit-choice" type="button" data-choice="${option.index}" data-tier="${esc(option.grade)}"
       aria-pressed="${selected}"><img loading="lazy" src="${image(item)}" alt="">
-      <span><small>${esc(copies ? option.grade : grade(item))}${hint ? ' · ' + esc(hint) : ''}
+      <span><small>${esc(option.label || option.grade)}${hint ? ' · ' + esc(hint) : ''}
       ${item.unlock ? ' · ' + esc(item.unlock) : ''}${copies ? '' : ' · ' + item.credits.toLocaleString('en-US') + ' CR'}</small>
       <strong>${esc(nameOf(item))}</strong>
+      ${preview ? previewGrade(preview) : ''}
       ${description ? `<span>${esc(description)}</span>` : ''}
       ${info ? `<b>${esc(info)}</b>` : ''}
       ${item.note ? `<span class="loss">${esc(item.note)}</span>` : ''}
@@ -434,7 +459,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
       option.group = item.kind === 'weapon' || item.kind === 'core' ? item.type : option.grade;
       groups.add(option.group);
       option.keywords = normalize([nameOf(item), item.alias, item.en, item.type, id,
-        item.slug ? Object.values(item.name).join(' ') : grade(item), item.unlock,
+        item.slug ? Object.values(item.name).join(' ') : option.label, item.unlock,
         description, info, ...(item.aliases || []), ...(item.traits || []).map(trait => trait.name)].join(' '));
     }
     picker = { options, apply, focus, count: new Set(options.map(row => row.family)).size };
@@ -519,12 +544,13 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
         const j = poolIndex(rules.index.get(slot?.id));
         if (j >= 0) return [name, () => finish(key, () => { slot.mods[j] = item.id; })];
         return [name + t(' → 选择适配武器', ' → Choose compatible gun'), () => {
-          const options = weapons.filter(w => poolIndex(w) >= 0).map(w => gearOption(w));
-          pick(weaponName(i) + ' / ' + item.name, options, null, id => {
+          const withMod = id => {
             const weapon = rules.weapon(id, [], slot?.style);
             weapon.mods[poolIndex(rules.index.get(id))] = item.id;
-            plan.weapons[i] = weapon;
-          }, key);
+            return weapon;
+          };
+          const options = weapons.filter(w => poolIndex(w) >= 0).map(w => gearOption(w, withMod(w.id)));
+          pick(weaponName(i) + ' / ' + item.name, options, null, id => { plan.weapons[i] = withMod(id); }, key);
         }];
       });
     }

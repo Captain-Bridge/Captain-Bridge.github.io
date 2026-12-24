@@ -25,6 +25,8 @@ export function loadoutRules(catalog, data, boosts, lang, appearances = []) {
   const parts = en ? ['Head', 'Torso', 'Legs', 'Shield'] : ['头部', '躯干', '腿部', '护盾'];
   const shells = new Map(data.shells.map(shell => [shell.id, shell]));
   const index = new Map(catalog.items.map(item => [item.id, item]));
+  const rarities = Object.keys(catalog.colors);
+  const modPoints = mod => data.rarity?.points[rarities.indexOf(mod.tier)];
   const flash = new Map(boosts.map(item => [item.slug, item]));
   // Shell IDs are strings and weapon frames are numbers. Never match by display name.
   const looks = new Map();
@@ -43,6 +45,18 @@ export function loadoutRules(catalog, data, boosts, lang, appearances = []) {
     if (!item || !weaponSlot(item)) return null;
     return { id, style: styleFor(item.frame, style)?.code || '',
       mods: (item.pools || []).map((pool, i) => eligible(mods[i], pool) ? mods[i] : '') };
+  }
+
+  // Recompute per slot, even when both weapons use the same catalog entry.
+  // A unique weapon can have fixed mods that aren't listed in its visible preset.
+  function weaponQuality(slot) {
+    if (!slot) return null;
+    const item = index.get(slot.id);
+    const thresholds = data.rarity?.thresholds[slot.id];
+    if (!thresholds) return { tier: item.rarity || item.tier, score: data.rarity?.fixed[slot.id] };
+    const score = slot.mods.reduce((total, id) => total + (id ? modPoints(index.get(id)) : 0), 0);
+    const level = thresholds.filter(min => score >= min).length;
+    return { tier: rarities[level], score };
   }
 
   function decode(hash) {
@@ -113,5 +127,6 @@ export function loadoutRules(catalog, data, boosts, lang, appearances = []) {
     return { plan: decode(encodeLoadout(plan)), removed: conflicts(plan, plan.shell) };
   }
 
-  return { parts, index, shells, flash, looks, styleFor, eligible, partIndex, decode, weapon, panel, stats, equipped, conflicts, transfer };
+  return { parts, index, shells, flash, looks, styleFor, eligible, partIndex, decode, weapon, weaponQuality, modPoints,
+    panel, stats, equipped, conflicts, transfer };
 }

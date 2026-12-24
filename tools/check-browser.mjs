@@ -1412,6 +1412,8 @@ try {
                 !el('.kit-gun [data-preset]') || el('.kit-stats').innerText !== stats) return 'Appearance selection mismatch';
             el('[data-swap]').click();
             if (!location.hash.endsWith('&styles=0B9256A5,EE39D6F6,227879B0')) return 'Gun swap lost styles';
+            if (!el('[data-slot="weapon-0"][data-tier="标准"] em')?.textContent.includes('29 分') ||
+                !el('[data-slot="weapon-1"][data-tier="尊享"]')) return 'Weapon tier did not follow swap';
             el('[data-shell="triage"]').click();
             if (!location.hash.endsWith('&styles=,EE39D6F6,227879B0')) return 'Incompatible shell style retained';
             el('[data-look="0"]').click();
@@ -1442,7 +1444,9 @@ try {
             if (document.querySelectorAll('.gear-row').length !== 60 ||
                 el('.gear-row').dataset.tier !== '豪华') return 'Wrong unique weapon grade';
             change('#gear-tier', '卓越');
-            if (document.querySelectorAll('.gear-row').length !== 12) return 'Weapon rarity filter failed';
+            if (results().length !== 13 || !el('.gear-row[data-id="BA191C63"][data-tier="卓越"]')) return 'Weapon rarity filter failed';
+            change('#gear-tier', '尊享');
+            if (results().length !== 16 || el('.gear-row[data-id="BA191C63"]')) return 'Wrong gold weapon selection';
             el('#gear-reset').click();
             change('#gear-query', '团队死斗');
             if (document.querySelectorAll('.gear-row').length !== 4) return 'Weapon mode filter failed';
@@ -1646,6 +1650,11 @@ try {
                 if (count('.kit-shells button') !== 8 || count('.kit-gun .kit-part[data-slot]') !== 3 ||
                   count('.kit-gun [data-preset]') !== 3 || count('.kit-flash .filled') !== 2 ||
                   !el('.kit-inspect dl').textContent.includes('60.0')) return 'Loadout weapons or boosts incorrect';
+                const gun = () => el('[data-slot="weapon-0"]');
+                if (gun().dataset.tier !== '卓越' || !gun().textContent.includes('88 分')) return 'Incorrect restored weapon score';
+                if (el('.kit-thresholds, .kit-next') || /门槛|还差/.test(el('.kit-inspect').textContent)) {
+                  return 'Internal weapon thresholds shown in loadout';
+                }
                 const hash = location.hash;
                 el('.kit-gun [data-preset="8E4C08BC"]').click();
                 if (el('#gear-picker[open] .kit-preset h3')?.textContent !== '间隔弹匣' ||
@@ -1655,6 +1664,16 @@ try {
                 if (el('.kit-preset h3').textContent !== '群体指令' || el('.kit-preset .gear-stats')) return 'Incorrect preset chip';
                 el('#gear-picker [data-close]').click();
                 if (location.hash !== hash || el('#gear-loadout').hidden) return 'Inspecting preset left loadout';
+                el('[data-slot="mod-0-1"]').click();
+                el('#gear-picker [data-filter="尊享"]').click();
+                if (!el('.kit-preview [data-tier="尊享"]')?.textContent.includes('177 分') ||
+                    gun().dataset.tier !== '卓越' || location.hash !== hash) return 'Mod preview should replace only its own slot';
+                el('.kit-choice').click();
+                if (gun().dataset.tier !== '尊享' || !gun().textContent.includes('177 分')) return 'Mod upgrade failed';
+                el('[data-slot="mod-0-1"]').click();
+                el('#gear-picker [data-remove]').click();
+                if (gun().dataset.tier !== '强化' || !gun().textContent.includes('44 分') ||
+                    !el('[data-slot="weapon-1"][data-tier="尊享"]')) return 'Mod removal changed wrong weapon score';
                 el('[data-slot="implant-3"]').click();
                 el('.kit-choice').click();
                 if (!location.hash.includes('A0F202E5') || !el('.kit-stats dd').textContent.includes('-5')) return 'Shield failed to update shell stats';

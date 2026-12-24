@@ -219,7 +219,7 @@
   "武器默认按系列排列，基础型在前，独特武器按品质从低到高排列，弹药受限版在同系列末尾。": "Weapons are grouped by family. Base models come first, followed by Unique weapons in ascending rarity and ammo-restricted variants last.",
   "武器面板按各型号的游戏内曲线、检视公式和显示精度计算，已计入固定预装模组的属性点。精准伤害显示倍率，射速单位为": "Weapon panels use the game’s curves, inspection formulas and rounding for each model, including fixed preinstalled mods. Precision damage is a multiplier and rate of fire is in",
   "临时效果、角色增益及对局中的动态修正未计入。": "Temporary effects, character buffs and in-match modifiers are excluded.",
-  "独特武器采用游戏内的稀有度颜色。物品表没有单独列出整把武器的品质，图鉴根据预装模组、赛季公告与公开掉落记录推定豪华、卓越或尊享。": "Unique weapons use in-game rarity colors. The item table does not specify rarity for the whole weapon. Deluxe, Superior and Prestige are inferred from installed mods, seasonal announcements and documented drops.",
+  "配装模拟根据武器型号和已装配件计算整枪品质。选择配件时可预览品质变化。独特武器计入全部固定预装。": "Loadout calculates weapon rarity from the model and installed mods. Preview the change when choosing a mod. Unique weapons include all fixed mods.",
   "其他数值": "Other stats",
   "同部位的同名植入物合并为一款。同类型的同名武器配件也合并为一款，包括名称末尾带": "Implants with the same name and slot share one entry. Mods with the same name and type are grouped, including ranks",
   "的不同等级。切换品质即可查看该等级的属性和装配效果。": ". Select a rarity to see its stats and effects.",

@@ -128,6 +128,7 @@
 .kit-gun > .kit-slot svg { width: 52px; height: 52px; }
 .kit-gun > .kit-slot img { width: 44%; height: 72px; order: 1; margin-left: auto; }
 .kit-gun .kit-slot b { margin-left: auto; font-size: 24px; }
+.kit-gun .kit-slot.filled em { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
 .kit-slot.filled[data-slot^=weapon] { border: 1px solid var(--line); border-inline-start: 3px solid var(--tier); }
 .kit-implants .kit-slot, .kit-flash .kit-slot { flex-direction: column; min-height: 93px; gap: 5px; }
 .kit-implants .kit-slot b, .kit-flash .kit-slot b { position: absolute; top: 4px; right: 7px; font-size: 14px; }
@@ -215,6 +216,8 @@ body:has(#gear-picker[open]) { overflow: hidden; }
 .kit-choice img { width: clamp(70px,16vw,115px); height: 78px; object-fit: contain; background: #242848; border-bottom: 2px solid var(--tier); }
 .kit-choice > span { display: grid; gap: 4px; font-size: 14px; line-height: 1.5; color: var(--steel); }
 .kit-choice strong { color: var(--stock); font-size: 17px; }
+.kit-preview { display: flex; align-items: baseline; gap: 3px 7px; flex-wrap: wrap; font-size: 13px; }
+.kit-preview [data-tier] { font-weight: 700; color: color-mix(in srgb,var(--tier) 62%,white); }
 .kit-choice b { color: var(--cyan); font-weight: 500; }
 .kit-choice em { margin-left: auto; flex: none; font: 700 13px var(--ui); color: var(--cyan); padding: 9px; background: var(--raised); }
 .kit-choice[aria-pressed=true] em { font-size: 20px; color: var(--lime); }

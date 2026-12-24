@@ -81,6 +81,7 @@ test('every compatible single mod reproduces its catalog preview, including in E
         for (const id of edition.pools[key]) {
           const mod = rules.index.get(id);
           slot.mods[j] = id;
+          assert.equal(rules.weaponQuality(slot).score, [0, 17, 29, 44, 133][Object.keys(edition.colors).indexOf(mod.tier)]);
           assert.deepEqual(rules.panel(slot), { ...item.panel, ...mod.changes?.[item.id] }, item.id + '/' + id);
           count++;
         }
@@ -89,6 +90,66 @@ test('every compatible single mod reproduces its catalog preview, including in E
     }
     assert.equal(count, 2794);
   }
+});
+
+test('weapon tiers use the equipped gun’s breakpoints internally and expose only the current rating', () => {
+  const guns = gear.items.filter(item => item.pools);
+  assert.equal(guns.length, 32);
+  assert.deepEqual(Object.keys(data.rarity.thresholds).sort(), guns.map(item => item.id).sort());
+  for (const gun of guns) {
+    const empty = cn.weaponQuality(cn.weapon(gun.id));
+    assert.deepEqual(empty, { tier: '标准', score: 0 });
+    assert.deepEqual(data.rarity.thresholds[gun.id], {
+      1: [17, 29, 44], 3: [34, 58, 88, 138], 4: [46, 72, 117, 177],
+    }[gun.pools.length]);
+    const best = gun.pools.map(pool => gear.pools[pool].map(id => cn.index.get(id))
+      .sort((a, b) => cn.modPoints(b) - cn.modPoints(a))[0].id);
+    const top = cn.weaponQuality(cn.weapon(gun.id, best));
+    assert.equal(top.tier, gun.id === '9A4D51C9' ? '卓越' : '尊享');
+  }
+  const blue = cn.weaponQuality(cn.weapon('6F95AD10', ['600C4B83', '5899D3E0']));
+  const green = cn.weaponQuality(cn.weapon('202E5843', ['600C4B83', 'DA90E6C5']));
+  assert.deepEqual([blue.score, blue.tier, green.score, green.tier], [58, '豪华', 58, '强化']);
+});
+
+test('removing, replacing and swapping mods recomputes each copy without changing catalog or shared IDs', () => {
+  const hash = '#loadout=destroyer&w1=202E5843,940D5DE2,DA90E6C6,8254A2BB,3CD90533&w2=202E5843,940D5DE2,E975A689';
+  const plan = cn.decode(hash);
+  const [first, second] = plan.weapons;
+  const purple = cn.weaponQuality(first);
+  assert.deepEqual(purple, { tier: '卓越', score: 176 });
+  assert.deepEqual(plan.weapons.map(slot => en.weaponQuality(slot).tier), ['Superior', 'Prestige']);
+  assert.equal(cn.weaponQuality(second).score, 177);
+  assert.equal(encodeLoadout(plan), hash);
+  second.mods[0] = '';
+  assert.equal(cn.weaponQuality(second).tier, '卓越');
+  second.mods[1] = 'DA90E6C5';
+  assert.equal(cn.weaponQuality(second).tier, '标准');
+  assert.deepEqual(cn.weaponQuality(first), purple);
+  plan.weapons.reverse();
+  const restored = en.decode(encodeLoadout(plan));
+  assert.deepEqual(restored.weapons.map(slot => en.weaponQuality(slot).score), [29, 176]);
+  assert.equal(cn.index.get(first.id).tier, '基础型');
+  assert.equal(cn.weaponQuality(cn.decode('#loadout=destroyer&w1=202E5843,E975A689').weapons[0]).score, 0);
+});
+
+test('fixed weapons use complete presets, and special weapons retain their own labels', () => {
+  const unique = gear.items.filter(item => item.rarity && item.kind === 'weapon');
+  assert.equal(unique.length, 60);
+  assert.deepEqual(Object.keys(data.rarity.fixed).sort(), unique.map(item => item.id).sort());
+  for (const item of unique) {
+    const rating = cn.weaponQuality(cn.weapon(item.id, ['600C4B83']));
+    assert.equal(rating.tier, item.rarity);
+    assert.ok(rating.score > 0);
+  }
+  assert.deepEqual(cn.weaponQuality(cn.weapon('BA191C63')), { tier: '卓越', score: 176 });
+  assert.deepEqual(en.weaponQuality(en.weapon('B6A84A1E')), { tier: 'Superior', score: 107 });
+  for (const id of ['A3DF1228', '01AD1959']) {
+    const rating = cn.weaponQuality(cn.weapon(id));
+    assert.equal(rating.tier, cn.index.get(id).tier);
+    assert.equal(rating.score, undefined);
+  }
+  assert.equal(cn.weaponQuality(cn.weapon('4CFFAFDC')), null);
 });
 
 test('two guns retain independent compatible mods. Multiple bonuses use curves and presets stay fixed', () => {

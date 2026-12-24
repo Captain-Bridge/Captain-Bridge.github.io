@@ -25,7 +25,7 @@ test('weapon series stay contiguous and follow increasing rarity in the director
   assert.deepEqual(categories.get('weapon'), expected);
   assert.equal(expected.length, original.length);
   assert.deepEqual(weapons.get(49).map(i => i.name), ['M77突击步枪', 'M77暴动者', 'M77全向器']);
-  assert.deepEqual(weapons.get(81).map(quality), ['基础型', '豪华', '豪华', '尊享', '弹药受限']);
+  assert.deepEqual(weapons.get(81).map(quality), ['基础型', '豪华', '豪华', '卓越', '弹药受限']);
   assert.deepEqual(categories.get('core'), items.filter(i => i.kind === 'core'));
 });
 
@@ -281,14 +281,20 @@ test('weapon inspection values use display units, model curves and all fixed mod
 test('unique editions, rarity colors and availability follow item ids, including same-name editions', () => {
   const unique = items.filter(x => x.tier === '独特武器');
   assert.equal(unique.length, 60);
-  assert.deepEqual(['豪华', '卓越', '尊享'].map(g => unique.filter(i => i.rarity === g).length), [31, 12, 17]);
+  const distribution = list => ['豪华', '卓越', '尊享'].map(g => list.filter(i => i.rarity === g).length);
+  assert.deepEqual(distribution(unique), [31, 13, 16]);
+  assert.deepEqual(distribution(release.groups.uniqueOriginal.ids.map(id => index.get(id))), [11, 1, 7]);
+  assert.deepEqual(distribution(release.groups.uniqueSymbiosis.ids.map(id => index.get(id))), [20, 12, 9]);
   assert.deepEqual(['豪华', '卓越', '尊享'].map(g => colors[g]), ['#009bff', '#8d40ff', '#ffa82c']);
   assert.equal(index.get('DF4263CA').rarity, '尊享');
   assert.equal(index.get('D2E6F970').rarity, '豪华');
   assert.equal(index.get('0C8FF593').rarity, '卓越');
-  assert.equal(index.get('BA191C63').rarity, '尊享');
+  assert.equal(index.get('9D8BD696').rarity, '豪华'); // 58 分，刚好达到本组蓝色门槛。
+  assert.equal(index.get('396129B9').rarity, '豪华'); // 116 分，距紫色差 1 分。
+  assert.equal(index.get('BA191C63').rarity, '卓越'); // 176 分，距金色差 1 分。
   assert.equal(index.get('B6A84A1E').rarity, '卓越');
   assert.equal(index.get('4CFFAFDC').mode, '团队死斗');
+  assert.equal(quality(index.get('4CFFAFDC')), '弹药受限');
   assert.deepEqual(items.filter(x => x.mode === '团队死斗').map(i => i.id), release.groups.deathmatch.ids);
   assert.ok(!index.get('BA191C63').mode);
   assert.equal(index.get('9349575F').en, 'V85 Circuit Breaker');

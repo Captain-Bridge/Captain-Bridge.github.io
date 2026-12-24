@@ -76,8 +76,10 @@ export function shareLoadout({ plan, rules, language, image, rarities }) {
       if (!gun) return `<div class="bs-empty" data-panel>${label}　/　${empty}</div>`;
       const look = rules.styleFor(gun.frame, slot.style);
       const parts = (gun.preset || slot.mods).map(id => rules.index.get(id)).filter(Boolean);
-      const detail = [label, gun.tier, gun.rarity, look?.title].filter(Boolean).join(' · ');
-      return `<div class="bs-gun" ${accent(rank(gun))}>
+      const { tier, score } = rules.weaponQuality(slot);
+      const detail = [label, gun.tier, tier !== gun.tier && tier,
+        score != null && score + t(' 分', ' pts'), look?.title].filter(Boolean).join(' · ');
+      return `<div class="bs-gun" ${accent(rarities.indexOf(tier) + 1)}>
         <div class="bs-row">${art(look?.detailImage || image(gun))}
           <div><b>${esc(detail)}</b><strong>${esc(gun.name)}</strong></div></div>
         ${parts.length ? `<div class="bs-parts">${parts.map(part =>
