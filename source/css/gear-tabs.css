@@ -1,5 +1,5 @@
 .gear-tabs {
-  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  display: grid; grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1px; background: var(--line); border: 1px solid var(--line);
 }
 .boost-page .gear-tabs { margin-top: 20px; }
@@ -21,9 +21,8 @@
   .gear-tabs > * > span { font-size: 12px; }
   .gear-tabs > a > span { font-size: 14px; }
 }
-@media (max-width: 500px) {
-  .gear-tabs { grid-template-columns: repeat(3,minmax(0,1fr)) repeat(2,minmax(0,1.3fr)); }
-  .gear-tabs > :is(button, a, span) { font-size: 13px; }
-  .gear-tabs:lang(en) { grid-template-columns: repeat(5,minmax(0,1fr)); }
+@media (max-width: 600px) {
+  .gear-tabs { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .gear-tabs > :is(button, a, span) { font-size: 13px; min-height: 40px; padding: 6px 3px; flex-direction: row; gap: 4px; }
   .gear-tabs:lang(en) > :is(button, a, span) { font-size: clamp(11px, 3.2vw, 14px); line-height: 1.12; }
 }

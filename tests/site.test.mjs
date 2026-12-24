@@ -294,6 +294,7 @@ test('首页轮播使用对应的外壳、合约日志和经典终端原图，�
     const search = await json('public' + prefix + '/site-search.json');
     assert.equal(search.find(([name]) => name === (prefix ? 'Flash Boosts' : '闪刷加成'))[2], prefix + '/flash-boosts/');
     assert.ok(gear.includes(`href="${prefix}/flash-boosts/"`));
+    for (const page of [gear, boost]) assert.ok(page.includes('href="https://marathon.uesc.top/schemas/"'));
     for (const kind of ['weapon', 'implant', 'core', 'mod']) {
       assert.ok(boost.includes(`href="${prefix}/equipment/?kind=${kind}"`));
     }

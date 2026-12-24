@@ -1,0 +1,33 @@
+<section id="cloudPanel" aria-labelledby="cloudTitle">
+ <h3 id="cloudTitle"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M7 18H6a5 5 0 0 1-.8-9.9 7 7 0 0 1 13.5 1.7A4.1 4.1 0 0 1 18 18h-1M12 21v-11m-4 4 4-4 4 4"/></svg>云存档<span id="cloudBadge">仅本机</span></h3>
+ <p role="status" id="cloudStatus"></p>
+ <div id="cloudOff">
+  <div class="actions">
+   <button id="createSave" class="acid">开启云存档</button>
+   <button id="recoverSave">输入恢复码</button>
+  </div>
+ </div>
+ <div id="cloudEntry" hidden>
+  <label for="cloudInput">输入另一台设备上的恢复码</label>
+  <input type="password" id="cloudInput" placeholder="SC1-•••••-•••••-…" maxlength="80" autocomplete="off" autocapitalize="characters" spellcheck="false">
+  <div class="actions"><button class="acid" id="checkSave">读取进度</button><button id="backSave">取消</button></div>
+ </div>
+ <div id="cloudPreview" hidden>
+  <p id="mergeText"></p>
+  <div class="actions"><button class="acid" id="mergeSave">合并并同步</button><button id="cancelMerge">取消</button></div>
+ </div>
+ <div id="cloudOn" hidden>
+  <div class="actions"><button id="syncSave">立即同步</button><button id="showCode" aria-expanded="false" aria-controls="codeBox">查看恢复码</button></div>
+  <div id="codeBox" hidden>
+   <p><strong>请将恢复码另存到安全的地方。</strong>持码人可查看和修改进度。清除本机数据后，丢失的恢复码无法找回。</p>
+   <output id="recoveryCode" aria-label="恢复码"></output>
+   <button id="copyCode" class="acid">复制恢复码</button>
+  </div>
+  <button id="disconnectSave">断开本机</button>
+  <div id="disconnectBox" hidden>
+   <p id="disconnectText"></p>
+   <div class="actions"><button id="confirmDisconnect">确认断开</button><button id="cancelDisconnect">取消</button></div>
+  </div>
+ </div>
+ <p id="cloudError" role="alert" hidden></p>
+</section>

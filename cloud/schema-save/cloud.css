@@ -1,0 +1,25 @@
+.brand a{font:700 23px/32px var(--mono);width:30px;text-decoration:none;color:var(--acid);text-align:center}
+.brand a:hover{color:var(--aqua)}
+@media(max-width:420px){.brand a{width:17px;font-size:16px}.brand{gap:3px}}
+#vault[data-sync]{position:relative}
+#vault[data-sync]::after{content:"";position:absolute;top:-3px;right:-3px;width:7px;height:7px;box-shadow:0 0 0 2px #0e0d23;background:var(--acid)}
+#vault[data-sync=waiting]::after{background:#ffad60}
+#vault[data-sync=busy]::after{background:var(--aqua)}
+#cloudPanel{padding:14px;background:#101026;border:1px solid #373859;border-left:3px solid var(--aqua)}
+#cloudTitle{display:flex;align-items:center;gap:8px;font-size:16px;margin:0}
+#cloudTitle svg{color:var(--aqua)}
+#cloudBadge{margin-left:auto;font-size:12px;background:#242543;color:var(--muted);padding:3px 8px}
+#cloudBadge[data-state=ok]{color:var(--acid);background:#252e22}
+#cloudBadge[data-state=waiting],#cloudError,#disconnectText{color:#ffc080}
+#cloudBadge[data-state=busy]{color:var(--aqua)}
+#cloudPanel .acid{background:var(--acid);color:var(--bg)}
+#cloudPanel .acid:hover{background:#d6ff49}
+#cloudEntry label{font-size:13px}
+#cloudInput,#recoveryCode{display:block;border:1px solid #56567b;width:100%;background:#09091a;font:16px/1.5 var(--mono);padding:9px 10px;margin:7px 0 10px}
+#recoveryCode{color:var(--aqua);font-weight:bold;user-select:all;overflow-wrap:anywhere;white-space:pre-wrap;letter-spacing:.04em;text-align:center}
+#codeBox strong{color:var(--ink)}
+#copyCode{width:100%}
+#disconnectSave{display:block;color:var(--muted);font-size:12px;font-weight:500;margin:8px 0 -6px auto;min-height:32px;padding:0 3px;background:none}
+#disconnectSave:hover,#confirmDisconnect{color:#ffb57a}
+#cloudError{margin-bottom:0}
+@media(max-width:390px){#cloudPanel{padding:10px}#recoveryCode{font-size:14px;padding:8px 3px;letter-spacing:0}}

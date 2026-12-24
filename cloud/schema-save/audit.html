@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>方案核对 · 共生 / 马拉松资料站</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0a0919;--panel:#17162e;--edge:#393854;--dim:#bbbcdc;--cyan:#64eeff;--lime:#c5ff00}
+body{margin:0;color:#f4f4ff;background:var(--bg);font:15px/1.65 "Microsoft YaHei",system-ui,sans-serif}
+main{width:min(1136px,94%);margin:auto;padding-bottom:46px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:19px 0 15px;border-bottom:2px solid var(--lime);color:var(--lime);font:bold 13px Consolas,monospace}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,3vw,38px);line-height:1.3;margin:23px 0 10px}
+h2{font-size:21px;margin:29px 0 10px;line-height:1.5}
+h2 span{color:var(--cyan);margin-right:14px;font:700 16px Consolas,monospace}
+h3{font-size:19px}h3 small{display:inline;font-weight:500}
+p{color:var(--dim);margin:6px 0 10px}p b{color:white}
+a{color:var(--cyan);text-decoration:underline;text-underline-offset:4px}
+.pair,.set,.models{display:grid;gap:8px}.pair{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0}
+.set{grid-template-columns:repeat(2,minmax(0,1fr));margin:16px 0 8px}
+@media(max-width:700px){.set{grid-template-columns:1fr}}
+.models{grid-template-columns:repeat(5,minmax(0,1fr));margin-top:16px}
+@media(max-width:850px){.models{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.family,article,.model{background:var(--panel);border:1px solid var(--edge);display:flex;align-items:center;gap:16px;padding:14px}
+.family img{width:106px;height:99px}.family p{margin:6px 0 0;font-size:14px}
+img{object-fit:contain;flex:none}article img{width:68px;height:76px}
+.model{flex-direction:column;text-align:center;gap:6px;font-size:14px;padding-inline:5px}
+.model img{width:100%;height:84px}
+#keycards{grid-template-columns:repeat(4,minmax(0,1fr))}
+#keycards img{height:clamp(102px,16vw,174px)}
+#keycards code{white-space:normal;font-size:12px}
+@media(max-width:740px){#keycards{grid-template-columns:1fr 1fr}}
+small{display:block;color:var(--dim);font-size:13px;line-height:1.55}
+code{color:var(--cyan);font:13px/1.6 Consolas,monospace;white-space:nowrap}
+.tags{display:flex;gap:4px;margin-top:6px}
+.tier{font-size:12px;font-weight:bold;padding:1px 9px;color:#09091b}.t1{background:#11ec97}.t2{background:#30abff}.t3{background:#ad78ff}.t4{background:#ffaf35}
+details{border:1px solid var(--edge);padding:10px 14px;margin-top:14px}
+summary{cursor:pointer;color:var(--cyan)}
+.table{overflow-x:auto}
+table{min-width:715px;border-collapse:collapse;width:100%;font-size:14px}
+td,th{text-align:left;border-bottom:1px solid var(--edge);padding:7px 9px}th{color:var(--dim)}
+footer{border-top:1px solid var(--edge);margin-top:30px;padding-top:17px}
+@media(max-width:780px){
+ table,tbody{min-width:0;display:block}
+ thead{display:none}
+ tr{padding-block:7px;border-bottom:1px solid var(--edge);display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+ td{padding:3px 0;font-size:12px;border:none}
+ td:first-child{grid-column:1/-1;font-size:14px;font-weight:bold}
+ td:last-child{grid-column:1/-1;font-size:13px}
+ td:before{display:block;font-size:11px;color:var(--dim)}
+ td:nth-child(2):before{content:"方案编号"}td:nth-child(3):before{content:"名称资源"}td:nth-child(4):before{content:"军械库记录"}
+ td:last-child:before{display:inline;content:"解锁物品　"}td:last-child b{margin-right:4px}
+}
+@media(max-width:790px){.pair{grid-template-columns:1fr}.family img{width:74px;height:78px}h2{font-size:18px}}
+@media(max-width:470px){main{width:93%}body{font-size:14px}.family,article{padding:10px;gap:9px}.family img{width:62px;height:70px}.family p{font-size:13px}h3{font-size:17px}header{font-size:12px}.models{grid-template-columns:1fr 1fr}.model{font-size:13px}}
+</style>
+<main><header><a href="方案速查.html">← 方案速查</a><span>共生 1.3.0.1　/　27320986</span></header>
+<h1>方案与解锁物品核对</h1>
+<p>482 条方案记录中，18 条是随机奖励包，余下 464 条逐一核对军械库产出。排除下方 13 条、合并同品质的重复物品后，速查页共有 <b>449 个解锁项，分为 308 格</b>。</p>
+<h2><span>01</span>躯干植入物方案对照</h2>
+<div class="pair"><div class="family"><img src="__ART(item-models/AF8788AA)__" alt="搏击俱乐部"><div><h3>搏击俱乐部 <small>Fight Club</small></h3>
+ <div class="tags"><span class="tier t1">强化</span><span class="tier t2">豪华</span><span class="tier t3">卓越</span><span class="tier t4">尊享</span></div>
+ <p>使用近战攻击敌对目标时，你和附近的盟友在短时间内获得近战伤害叠加加成。</p></div></div><div class="family"><img src="__ART(item-models/F9E74512)__" alt="能量转移"><div><h3>能量转移 <small>Freeloader</small></h3>
+ <div class="tags"><span class="tier t2">豪华</span><span class="tier t3">卓越</span><span class="tier t4">尊享</span></div>
+ <p>用近战武器消灭敌对目标可以提供战术和主要技能能量。</p></div></div></div>
+<div class="table"><table><thead><tr><th>游戏内方案名</th><th>方案编号</th><th>名称资源</th><th>军械库记录</th><th>实际物品及编号</th></tr></thead>
+<tbody><tr><td>强化搏击俱乐部方案</td><td><code>68928551</code></td><td><code>2F6792A4</code></td>
+ <td><code>287740FA</code></td><td><b>搏击俱乐部</b> <code>AF8788AF</code></td></tr><tr><td>豪华搏击俱乐部方案</td><td><code>68928552</code></td><td><code>558DE27D</code></td>
+ <td><code>14B8E6DB</code></td><td><b>搏击俱乐部</b> <code>AF8788AC</code></td></tr><tr><td>卓越搏击俱乐部方案</td><td><code>68928553</code></td><td><code>F60E8E7E</code></td>
+ <td><code>A70E2234</code></td><td><b>搏击俱乐部</b> <code>AF8788AD</code></td></tr><tr><td>尊享搏击俱乐部方案</td><td><code>68928554</code></td><td><code>638B6717</code></td>
+ <td><code>9CDA0375</code></td><td><b>搏击俱乐部</b> <code>AF8788AA</code></td></tr><tr><td>豪华搏击俱乐部方案</td><td><code>975D1822</code></td><td><code>E4E1279D</code></td>
+ <td><code>D7B2386B</code></td><td><b>能量转移</b> <code>F9E74514</code></td></tr><tr><td>卓越搏击俱乐部方案</td><td><code>975D1823</code></td><td><code>4CA9961E</code></td>
+ <td><code>51135684</code></td><td><b>能量转移</b> <code>F9E74515</code></td></tr><tr><td>尊享搏击俱乐部方案</td><td><code>975D1824</code></td><td><code>83B20C37</code></td>
+ <td><code>463FD385</code></td><td><b>能量转移</b> <code>F9E74512</code></td></tr></tbody></table></div>
+<p>豪华与卓越「砍杀」和尊享「近身骇入」都解锁近身骇入。根基护盾的豪华、卓越各有两条记录，分别落到同一物品 <code>323667A5</code>、<code>323667A6</code>。每档只统计一次。</p>
+<h2><span>02</span>固定屏蔽条件　/　8 条</h2>
+<p>这 8 条的方案条件末尾都有「或 真」，按本地规则始终命中屏蔽条件。V75 和铁律还带早期版本限制，归入此组一次。以下都已从解锁清单移除。</p>
+<div class="set"><article><img src="__ART(reward/F17990EF)__" alt="8XS基础包"><div><b>8XS基础包方案</b><small>8XS Base Pack Schema</small><code>44001A1E → F17990EF</code></div></article><article><img src="__ART(equipment/models/80AB6F70)__" alt="V75 SCAR"><div><b>V75 SCAR方案</b><small>V75 SCAR Schema</small><code>4F055D07 → 8A399235</code><small>同时受早期版本条件限制</small></div></article><article><img src="__ART(equipment/models/80AB6EC9)__" alt="复仇者轻机枪"><div><b>复仇者轻机枪方案</b><small>Retaliator LMG Schema</small><code>78959A5E → B29BAD61</code></div></article><article><img src="__ART(equipment/models/80AC3F61)__" alt="铁律精密步枪"><div><b>铁律精密步枪方案</b><small>Hardline PR Schema</small><code>C8F098D4 → 6B3F177E</code><small>同时受早期版本条件限制</small></div></article><article><img src="__ART(equipment/models/80ABD830)__" alt="V17火焰放射器"><div><b>V17火焰放射器方案</b><small>V17 Flamethrower Schema</small><code>E144FA4C → 9A4D51C9</code></div></article><article><img src="__ART(item-models/A0F202E5)__" alt="保护者V1"><div><b>强化保护者V1方案</b><small>Enhanced Protector V1 Schema</small><code>28E6D522 → A0F202E5</code></div></article><article><img src="__ART(item-models/0957DAC9)__" alt="堆叠溢出"><div><b>堆叠溢出方案</b><small>Stack Overflow Schema</small><code>AF3FEC89 → E1BF79EC</code></div></article><article><img src="__ART(render/BE45C7CD)__" alt="实验室06
+[低温档案室06]"><div><b>保险库6钥匙方案</b><small>Vault 6 Key Schema</small><code>B3F69B1E → 111C6AF6</code><small>对应低温档案室的实验室 06</small></div></article></div>
+<h2><span>03</span>只匹配早期版本　/　5 条</h2>
+<p>这 5 条要求版本变量在 110 至 120 之间，包含 110、排除 120。按同表版本顺序推断，共生已超出这一范围。速查页不计入这 5 条。</p>
+<div class="set"><article><img src="__ART(render/7277de3f88d7)__" alt="特别优惠免费配装方案"><div><b>特别优惠免费配装方案</b><small>Special Offer Free Loadout Schema</small><code>002F19C4 → 002F19C4</code><small>军械库记录指回方案自身，未见独立配装产出</small></div></article><article><img src="__ART(render/ccfcb728ffcb)__" alt="UESC安全包"><div><b>豪华UESC安全包方案</b><small>Deluxe UESC Security Kit Schema</small><code>C5A4F825 → A3484532</code></div></article><article><img src="__ART(equipment/models/80AB6FCD)__" alt="V22伏特放射器"><div><b>V22伏特放射器方案</b><small>V22 Volt Thrower Schema</small><code>53F84ED4 → 09C7930E</code></div></article><article><img src="__ART(item-models/124682EC)__" alt="圣约"><div><b>卓越圣约方案</b><small>Superior Testament Schema</small><code>AD5B347D → F04CD72A</code></div></article><article><img src="__ART(item-models/0957DAC9)__" alt="超速启动"><div><b>豪华超速启动方案</b><small>Deluxe Rocket Start Schema</small><code>59142BB7 → 7297F333</code></div></article></div>
+<p><b>结论仅针对方案。</b>能获取 V22 等实物，不代表能获取对应方案。检查 460 条合约的奖励展示及结算字段、阵营配装和编译器的直接产出，均未找到以上 13 条。军械库里有一条「特别优惠免费配装」指回自身，不能证明它会掉落。</p>
+<p>本次使用本地静态配置。无法读取服务器实时版本变量、随机奖励池和临时活动配置。清单仅用于追踪解锁，未逐项实测掉落，无法据此断定某项永远绝版。</p>
+<details><summary>查看本地表与判定方法</summary>
+<p>解锁后的常规价格取自军械库的购买与兑换记录。固定价格对应 <code>80A84208</code>，按品质兑换的记录对应 <code>80A84207</code>。按实际产出物的品质查表，配件使用模组等级。32 把钥匙的价格包含信用点及材料两项。每次携带方案成功撤离获得的<a href="https://www.bungie.net/7/en/News/Article/marathon_update_1_3_0" target="_blank" rel="noopener noreferrer">免费领取机会</a>单独计算。</p>
+<p>14 款背包、5 款护盾、仁心包和独行侠未单列常规售价。这 21 项显示物品的基础信用点价值，实际扣费以军械库为准。</p>
+<p>属性点对应各档产出物的固定加减值。配件适用范围取自基础武器的可更换插槽。点选武器可对比单件装配前后的检视面板，触发效果另列。</p>
+<p>在 <code>80A8416A</code> 与 <code>80A8420D</code> 交叉检查方案编号、中英文名称和配置。按每个方案条件及相邻的两项标志（<code>80A841BB</code> 和 <code>80A841BC</code> 双向核对）匹配军械库 <code>80A8421D</code>，再用 <code>80A84171</code> 同行条件复核。464 条都与 <code>808088E1</code> 单项产出的物品编号和中英文名相符。豪华、卓越、尊享三档逐对比对方案显示资源，每份 1,072 字节。同品质的两份数据仅偏移 200 的名称编号不同，中英文名称、图标、描述都相同。图中展示的是解锁物品。</p>
+<p>方案条件来自 <code>80806831</code>。固定屏蔽组的末两项为 <code>(11,1) (3,FFFFFFFF)</code>。版本组取反引用 <code>80A841BE</code> 表达式 5951，变量 4487 依次与 110 和 120 比较。对照表达式 5943、5948、5952、5956 的下界依次为 100、110、120、130。同为 895 标签的随机奖励包单独排除，未单凭该标签判断掉落。</p>
+<p>合约奖励表 <code>80A8414E / 80A841E5</code>，阵营配装 <code>80A84176</code>，编译器 <code>80A84272</code>。<a href="https://www.bungie.net/7/en/News/article/marathon_update_1_3_0" target="_blank" rel="noopener noreferrer">Bungie 共生更新说明</a>说明了方案解锁军械库库存的机制，没有公布这 13 条的掉率。</p>
+</details>
+<h2><span>04</span>补齐的游戏模型</h2>
+<p>48 条缺图记录都已按物品引用渲染，43 条进入速查页，其余 5 条仅在上方核对区展示。以下按外观合并展示补齐的 2 种消耗品、9 种装备和 32 把钥匙。图下方为模型编号。</p>
+<p>四个地区共用卡身模型 <code>80A86825</code> 和「03」标记，各有独立的立体字标、卡身配色和字标材质。</p>
+<div class="models" id="keycards"><div class="model"><img src="__ART(render/C52B07CF)__" alt="储水库仓库钥匙"><b>外围区域 · 9 把钥匙</b><small>卡身与字标材质</small><code>80A8685A / 80A8685E</code></div><div class="model"><img src="__ART(render/D965260E)__" alt="AI上行系统服务器"><b>恐怖沼泽 · 9 把钥匙</b><small>卡身与字标材质</small><code>80A8685B / 80A8685F</code></div><div class="model"><img src="__ART(render/E51A6E2D)__" alt="处理站上层"><b>前哨 · 9 把钥匙</b><small>卡身与字标材质</small><code>80A8685C / 80A86860</code></div><div class="model"><img src="__ART(render/BE45C7CD)__" alt="低温监控
+[低温档案室04]"><b>低温档案室 · 5 把钥匙</b><small>卡身与字标材质</small><code>80A8685D / 80A86862</code></div></div>
+<div class="models"><div class="model"><img src="__ART(render/A89E6D23)__" alt="仁心包"><b>仁心包</b><code>80A87F1D</code></div><div class="model"><img src="__ART(render/C5A47495)__" alt="自我复活"><b>自我复活</b><code>80A87F1D</code></div><div class="model"><img src="__ART(render/81E3BE87)__" alt="冰霜地雷"><b>冰霜地雷</b><code>80AAA114</code></div><div class="model"><img src="__ART(render/00CFADDE)__" alt="化学手雷"><b>化学手雷</b><code>80AAA690</code></div><div class="model"><img src="__ART(render/7BDCF584)__" alt="气泡护盾"><b>气泡护盾</b><code>80AA4EC3</code></div><div class="model"><img src="__ART(render/BE797093)__" alt="热量手雷"><b>热量手雷</b><code>80A867BC</code></div><div class="model"><img src="__ART(render/AA1C156B)__" alt="矢量手雷"><b>矢量手雷</b><code>80AAA4E5</code></div><div class="model"><img src="__ART(render/E5A11C05)__" alt="破片手雷"><b>破片手雷</b><code>80A870C8</code></div><div class="model"><img src="__ART(render/94D55592)__" alt="近接传感器"><b>近接传感器</b><code>80AA3FCD</code></div><div class="model"><img src="__ART(render/0A82D791)__" alt="陷阱包"><b>陷阱包</b><code>80AA4666</code></div><div class="model"><img src="__ART(render/E9348CC8)__" alt="高级弹药箱"><b>高级弹药箱</b><code>80AA3CFE</code></div></div>
+<footer><a href="方案速查.html">← 返回方案速查</a></footer></main></html>

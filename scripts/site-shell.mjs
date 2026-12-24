@@ -16,8 +16,8 @@ const flashBoostRelatedRoutes = new Set([
   '/news/articles/dev-deep-dive-expedition-phase-1/',
   '/news/articles/marathon-update-1-3-0/',
 ]);
-// The boost planner keeps its own shareable URLs, but belongs to the same
-// category bar as the four lists in the equipment catalog.
+// Both tools keep independent URLs. Schema saves and their UI are served
+// together by the Cloudflare Worker, outside the static Pages build.
 const gearKinds = { weapon: '武器', implant: '植入物', core: '核心', mod: '武器配件' };
 function gearTabs(boosts) {
   const tabs = Object.entries(gearKinds).map(([key, name]) => boosts
@@ -26,6 +26,7 @@ function gearTabs(boosts) {
   tabs.push(boosts
     ? '<span aria-current="page">闪刷加成<span id="boost-total"></span></span>'
     : '<a href="/flash-boosts/">闪刷加成<span aria-hidden="true">↗</span></a>');
+  tabs.push('<a href="https://marathon.uesc.top/schemas/">方案速查<span aria-hidden="true">↗</span></a>');
   return `<div class="gear-tabs" id="gear-tabs" role="group" aria-label="装备分类">${tabs.join('')}</div>`;
 }
 export function applySiteShell(html, route, english = false) {

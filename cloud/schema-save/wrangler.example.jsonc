@@ -1,0 +1,24 @@
+{
+  "name": "uesc-schema-save",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    { "pattern": "marathon.uesc.top/schemas/*", "zone_name": "uesc.top" }
+  ],
+  "assets": {
+    "directory": "../../artifacts/schema-dev/site",
+    "binding": "ASSETS",
+    "run_worker_first": ["/schemas/api/*"],
+    "not_found_handling": "none"
+  },
+  "observability": { "enabled": false },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "uesc-schema-save", "database_id": "REPLACE_WITH_D1_DATABASE_ID" }
+  ],
+  "ratelimits": [
+    { "name": "REGISTER", "namespace_id": "481521", "simple": { "limit": 6, "period": 60 } },
+    { "name": "TRAFFIC", "namespace_id": "481522", "simple": { "limit": 90, "period": 60 } }
+  ]
+}
