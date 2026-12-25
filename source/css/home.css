@@ -174,27 +174,6 @@ body:has(#cache-dialog[open]) { overflow: hidden; }
 #cache-dialog b { flex: none; font-size: 13px; color: var(--signal); }
 #cache-dialog footer { margin: 22px 0 10px; }
 #cache-dialog footer button:first-child { color: #ffafcc; }
-#ios-guide {
-  width: min(430px,calc(100% - 32px)); max-height: 90dvh; padding: 24px;
-  background: linear-gradient(155deg,#3213bf -22%,transparent 45%),#0a091b;
-  color: white; border: 1px solid #736b9e; border-top: 4px solid var(--signal);
-  overscroll-behavior: contain;
-}
-#ios-guide::backdrop { background: #040316d9; }
-body:has(#ios-guide[open]) { overflow: hidden; }
-#ios-guide button { font: inherit; font-weight: 800; color: inherit; border: 0; cursor: pointer; border-radius: 0; }
-#ios-guide form { position: absolute; top: 12px; right: 12px; }
-#ios-guide form button { background: transparent; font-size: 28px; width: 44px; height: 44px; }
-.ios-brand { display: flex; align-items: center; gap: 14px; font: 700 14px var(--technical); color: var(--cyan); }
-.ios-brand img { border-radius: 12px; }
-#ios-guide h2 { font-size: 24px; line-height: 1.25; margin-top: 16px; }
-#ios-guide ol { padding: 0; list-style: none; counter-reset: step; line-height: 1.55; }
-#ios-guide li { display: flex; gap: 12px; padding: 10px 0; border-top: 1px solid #59597a; }
-#ios-guide li::before { counter-increment: step; content: counter(step,decimal-leading-zero); color: var(--signal); font-family: monospace; }
-#ios-guide p { font-size: 14px; color: #c9c7e9; line-height: 1.6; }
-#ios-guide .copy-install-url, #ios-guide input {
-  margin-top: 18px; width: 100%; background: var(--signal); color: var(--print); min-height: 46px; font-size: 16px; text-align: center;
-}
 .home-heading {
   padding: 0 var(--edge-space); display: flex; align-items: center; justify-content: space-between;
   min-height: 58px; border-bottom: 1px solid var(--print);
@@ -309,7 +288,10 @@ body:has(#ios-guide[open]) { overflow: hidden; }
   .plate:first-child::after { background: linear-gradient(-100deg,#13032ced 6%,#180443b3 26%,transparent 41%); }
   .plate-controls { bottom: auto; top: 14px; right: 12px; }
   .landing:has(.plate-picker[aria-expanded=true])::after { background: #07061c88; }
-  .plate-options { top: calc(100% + 7px); bottom: auto; max-height: calc(100dvh - 134px); --choice-height: 44px; }
+  .plate-options {
+    top: calc(100% + 7px); bottom: auto; --choice-height: 44px;
+    max-height: min(calc(100dvh - 134px), calc(var(--cover-height) - 74px));
+  }
   .plate span { right: 12px; top: 60px; font-size: 13px; }
   .plate::after { background: linear-gradient(-125deg,#050323ed 5%,#09052899 27%,transparent 56%); }
   .plate-register { inset: 16px max(42%, var(--controls-width) + 24px) 44% 7%; }
@@ -323,7 +305,6 @@ body:has(#ios-guide[open]) { overflow: hidden; }
   .landing-links a, .landing-links:lang(en) a, .app-links :is(a,button,small) {
     width: auto; flex: 1; padding-inline: clamp(8px,3vw,15px);
   }
-  .app-links svg { width: 16px; }
   .node-grid { --columns: 2; }
   .node-link { padding: 16px 13px; gap: 14px; }
   .node-copy strong { font-size: clamp(17px,4.8vw,24px); }

@@ -76,7 +76,7 @@ await fs.cp(sourceDir, publicDir, {
   filter: async file => {
     const name = path.basename(file);
     const relative = path.relative(sourceDir, file).replaceAll(path.sep, '/');
-    if (SOURCE_ONLY_PATHS.has(relative)) return false;
+    if (SOURCE_ONLY_PATHS.has(relative) || /\.apk$/i.test(name)) return false;
     if (relative.startsWith('store/content/docs/') && name.endsWith('.md') && !storeDocs.has('/' + relative)) return false;
     // Retain the old 2D sources for comparison without shipping the old tiles or scripts.
     if (relative.startsWith('map/') && !/^map\/(?:index\.html$|(?:atlas|intros|views)(?:\/|$))/.test(relative)) return false;

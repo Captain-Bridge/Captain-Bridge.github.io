@@ -1,22 +1,18 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir } from 'node:fs/promises';
 import { snapshot } from '../android/export.mjs';
 
 const read = path => readFile(new URL('../' + path, import.meta.url));
 
-test('两个首页直接下载同一个带签名的 Android 安装包', async () => {
-  const apk = await read('source/downloads/marathon.apk');
-  assert.deepEqual(await read('public/downloads/marathon.apk'), apk);
-  // The release build runs apksigner verify. Here we check that Pages copied the binary, not a placeholder.
-  assert.equal(apk.readUInt32LE(), 0x04034b50);
-  for (const entry of ['AndroidManifest.xml', 'classes.dex', 'assets/index.json', 'assets/index.html',
-    'assets/reader.js', 'assets/reader.css', 'assets/version.json', 'APK Sig Block 42']) {
-    assert.ok(apk.includes(entry), entry);
-  }
+test('安装包只在 GitHub Releases 发布，网站首页不再推广安装', async () => {
+  const files = await readdir(new URL('../public/', import.meta.url), { recursive: true });
+  assert.deepEqual(files.filter(file => /\.apk$/i.test(file)), []);
   for (const file of ['public/index.html', 'public/en/index.html']) {
     const page = (await read(file)).toString();
-    assert.match(page, /href="\/downloads\/marathon\.apk" download="marathon\.apk"/);
+    assert.doesNotMatch(page, /\.apk\b|app-download|ios-install|ios-guide|github\.io\/releases/i);
+    assert.match(page, /class="app-links installed-links" hidden/);
+    assert.match(page, /id="cache-open"/);
   }
 });
 

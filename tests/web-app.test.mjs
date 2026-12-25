@@ -12,7 +12,6 @@ test('iPhone installation uses local icons and opens the selected language', asy
     const html = (await read(start + 'index.html')).toString();
     assert.ok(html.includes('href="/app/' + lang + '.webmanifest"'));
     assert.match(html, /rel="apple-touch-icon".+icon-180\.png/);
-    assert.match(html, /aria-controls="ios-guide"/);
     const manifest = JSON.parse(await read('/app/' + lang + '.webmanifest'));
     assert.equal(manifest.start_url, start);
     assert.equal(manifest.scope, '/');
@@ -22,6 +21,25 @@ test('iPhone installation uses local icons and opens the selected language', asy
       assert.equal(icon.readUInt32BE(0), 0x89504e47);
       assert.equal(icon.readUInt32BE(16) + 'x' + icon.readUInt32BE(20), i.sizes);
     }
+  }
+});
+
+test('the home page only enables cache management for installed clients', async () => {
+  const code = (await read('/app/install.js')).toString();
+  for (const [userAgent, standalone, enabled] of [
+    ['Browser', false, false], ['UESCArchive/1.1', false, false],
+    ['UESCArchive/1.2.0', false, true], ['Safari', true, true]
+  ]) {
+    const links = { hidden: true };
+    const document = {
+      documentElement: { lang: 'zh-CN' },
+      querySelector: selector => selector === '.installed-links' ? links : null,
+      getElementById: () => null
+    };
+    vm.runInNewContext(code, {
+      document, navigator: { userAgent, standalone }, matchMedia: () => ({ matches: false })
+    });
+    assert.equal(!links.hidden, enabled, userAgent);
   }
 });
 

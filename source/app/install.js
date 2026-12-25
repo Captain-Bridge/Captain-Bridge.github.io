@@ -1,59 +1,15 @@
 (() => {
-  const links = document.querySelector('.app-links');
-  const guide = document.querySelector('#ios-guide');
+  const links = document.querySelector('.installed-links');
   const english = document.documentElement.lang === 'en';
   const native = navigator.userAgent.match(/\bUESCArchive\/([\d.]+)/);
   const [major,minor] = native ? native[1].split('.').map(Number) : [];
   const app = native && (major > 1 || major === 1 && minor >= 2);
-  if (native) guide?.remove();
-  if (native && !app) {
-    const apk = links?.querySelector('.app-download');
-    if (apk) {
-      apk.firstChild.textContent = english ? 'Update APK' : '升级安卓版';
-      apk.search = '?v=1.2.0';
-      const hint = document.createElement('small');
-      hint.textContent = english ? 'Faster startup and downloads' : '本地启动与资源下载';
-      links.replaceChildren(apk, hint);
-    } else links?.remove();
-    return;
-  }
+  if (native && !app) return;
 
   const standalone = app || navigator.standalone || matchMedia('(display-mode: standalone)').matches;
-  if (!standalone && guide) {
-    const install = document.querySelector('.ios-install');
-    const copy = guide.querySelector('.copy-install-url');
-    const field = guide.querySelector('input');
-    const original = copy.textContent;
-    field.value = new URL(english ? '/en/' : '/', location.origin).href;
-    install.hidden = false;
-    install.onclick = () => {
-      field.hidden = true;
-      copy.textContent = original;
-      guide.showModal();
-    };
-    copy.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(field.value);
-        copy.textContent = english ? 'Link copied' : '网址已复制';
-      } catch {
-        field.hidden = false;
-        field.focus();
-        field.select();
-      }
-    };
-    guide.onclick = event => {
-      if (event.target !== guide) return;
-      const rect = guide.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right ||
-          event.clientY < rect.top || event.clientY > rect.bottom) guide.close();
-    };
-    return;
-  }
-
-  if (links) {
-    links.hidden = true;
-    document.querySelector('.installed-links').hidden = false;
-  }
+  // The home page only manages downloads in installed clients. /offline/ also works in a browser.
+  if (links && !standalone) return;
+  if (links) links.hidden = false;
   const status = document.querySelector('#offline-status');
   function report(zh, en, ready = false) {
     if (!status) return;

@@ -60,7 +60,7 @@ const report = [];
 const routes = [
   ['home', '/', '.shell'], ['news', '/news/', '.article-card'],
   ['home-static', '/', '.node-link[href="/contracts/"]'],
-  ['android-refresh', '/?source=app#guide', '.app-download'],
+  ['android-refresh', '/?source=app#guide', '.landing-links'],
   ['article', '/news/articles/marathon-update-1-1-0/', '.story-content'],
   ['beginner-guide', '/news/articles/symbiosis-beginner-guide/', '.run-guide'],
   ['lore', '/marathon-lore/', '[data-kind="category"]'],
@@ -174,7 +174,7 @@ try {
           await client.send('Page.reload');
           const reloaded = await waitFor(`performance.getEntriesByType('navigation')[0]?.name.includes('_uesc_refresh=') &&
             document.readyState === 'complete' && location.search === '?source=app' && location.hash === '#guide' &&
-            history.length === ${historyLength} && Boolean(document.querySelector('.app-download')?.search)`);
+            history.length === ${historyLength} && !document.querySelector('.app-download, #ios-guide, .installed-links:not([hidden])')`);
           if (!reloaded || requests.filter(url => url.includes('_uesc_refresh=')).length !== 1) {
             errors.push('Android legacy refresh did not fetch a fresh page once and restore the original URL');
           }
@@ -196,6 +196,9 @@ try {
                 link.querySelector('.node-copy > span').innerText.trim() &&
                 link.querySelector('.section-mark use')?.getBBox().width > 0);
           })()`)) errors.push('Home directory is incomplete, clipped or inconsistent with the header');
+          if (await evaluate(`Boolean(document.querySelector('.app-download, #ios-guide, .installed-links:not([hidden])'))`)) {
+            errors.push('Unexpected installation or cache controls on the public home page');
+          }
           if (requests.some(url => url.includes('/site-search.json'))) errors.push('Search loaded before opening');
           if (name === 'home-static' && !await evaluate(`document.querySelector('.plate-controls').hidden &&
             document.querySelectorAll('.plate:not([hidden])').length === 1 && document.querySelector('.plate img').naturalWidth > 0`)) {

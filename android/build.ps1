@@ -1,5 +1,5 @@
 #Requires -Version 7.4
-param([switch]$InitializeKey, [switch]$Publish)
+param([switch]$InitializeKey, [Alias('Publish')][switch]$CheckReleaseKey)
 $ErrorActionPreference = 'Stop'
 $PSNativeCommandUseErrorActionPreference = $true
 [Console]::OutputEncoding = [Text.Encoding]::UTF8
@@ -9,7 +9,8 @@ $platform = Join-Path $env:ANDROID_HOME 'platforms/android-36/android.jar'
 $jdk = Join-Path $env:JAVA_HOME 'bin'
 $base = Join-Path $root 'artifacts/android'
 $out = Join-Path $base ('build-' + [guid]::NewGuid().ToString('N'))
-$dest = Join-Path $root 'source/downloads'
+# Public signing certificate fingerprint of the original Android 1.2.0 release.
+$releaseCert = '3bdf09ab8deb223459b0f89e59645e71edb5272aa5ba1f45e9f5a67b360ab9cf'
 $keys = Join-Path $env:USERPROFILE '.android/uesc-archive'
 $store = Join-Path $keys 'release.p12'
 $pw = Join-Path $keys 'release.dpapi'
@@ -18,7 +19,7 @@ foreach ($required in $signer, $platform, "$jdk/javac.exe") {
     if (!(Test-Path -LiteralPath $required)) { throw "Missing $required" }
 }
 if ($InitializeKey) {
-    if ((Test-Path $keys) -or (Test-Path "$dest/marathon.apk")) { throw 'Use the original signing key.' }
+    if ($CheckReleaseKey -or (Test-Path $keys) -or (Test-Path "$base/marathon.apk")) { throw 'Use the original signing key.' }
 } elseif (!(Test-Path $store) -or !(Test-Path $pw)) {
     throw "Restore the signing key in $keys or use -InitializeKey for the first build only."
 }
@@ -63,16 +64,8 @@ try {
 }
 $verified = & "$jdk/java.exe" -jar $signer verify --verbose --print-certs "$out/marathon.apk"
 $verified
-if ($Publish -and (Test-Path "$dest/marathon.apk")) {
-    $prior = & "$jdk/java.exe" -jar $signer verify --print-certs "$dest/marathon.apk"
-    $cert = $verified -match 'certificate SHA-256 digest:'
-    if (!$cert -or (Compare-Object $cert ($prior -match 'certificate SHA-256 digest:'))) {
-        throw 'The signing certificate differs from the published APK.'
-    }
+if ($CheckReleaseKey -and $verified -notcontains "Signer #1 certificate SHA-256 digest: $releaseCert") {
+    throw 'The signing certificate differs from the published APK.'
 }
 Copy-Item -LiteralPath "$out/marathon.apk" -Destination "$base/marathon.apk"
-if ($Publish) {
-    New-Item -ItemType Directory -Force -Path $dest | Out-Null
-    Copy-Item -LiteralPath "$out/marathon.apk" -Destination "$dest/marathon.apk"
-}
 Get-FileHash "$base/marathon.apk" | Format-List

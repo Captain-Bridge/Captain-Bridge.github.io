@@ -4,7 +4,7 @@
 
 1.2.0 将中英文首页、导航、百科正文、装备与配装、闪刷、方案速查、合约、阵营等常用资料放进 APK。即使首次启动时没有网络，也能打开本地页面。底栏「离线速查」保留独立的中文索引与缩略图，未缓存的页面加载失败时可以继续阅读。
 
-旧版用户请用原签名的 1.2.0 或更高版本覆盖安装一次，直接安装即可保留收藏。旧版联网打开首页时会显示升级入口。此后只更新资料时无需重新下载 APK。
+安装包只在 [GitHub Releases](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases) 发布。旧版用户请用原签名的 1.2.0 或更高版本覆盖安装一次，直接安装即可保留收藏。此后只更新资料时无需重新下载 APK。
 
 从 1.1.1 起，点击底栏「刷新」会为当前页面请求一个新的缓存地址，本次加载绕过 WebView 缓存，同时检查离线资料。页面加载后恢复正常缓存，保留原来的网址、配装和收藏。旧版收到新版网页后也会在普通刷新时重新请求页面，更新底栏按钮本身需要覆盖安装新 APK。
 
@@ -38,13 +38,12 @@ Windows 环境使用 PowerShell 7.4+、Node.js 22+、JDK 21、Android SDK Platfo
 $env:JAVA_HOME = 'C:\Program Files\Java\jdk-21'
 $env:ANDROID_HOME = (Resolve-Path artifacts/android/sdk).Path
 npm.cmd run build
-pwsh -NoLogo -File android/build.ps1 -Publish
-npm.cmd run build
+pwsh -NoLogo -File android/build.ps1 -CheckReleaseKey
 npm.cmd test
 npm.cmd run check:pages-size
 ```
 
-不带 `-Publish` 时只生成 `artifacts/android/marathon.apk`。带上此参数时，脚本核验资源、签名和原安装包证书后，将 APK 复制到 `source/downloads/marathon.apk`。正常的 Pages 构建会将这个文件放到中英文首页共用的 `/downloads/marathon.apk`，无需在 CI 配置私钥。此脚本不会提交代码或上传文件。
+脚本只在本地生成 `artifacts/android/marathon.apk`。`-CheckReleaseKey` 会核对原发布证书的 SHA-256 指纹，旧参数 `-Publish` 也只执行本地校验。发布时在 GitHub Releases 创建与版本对应的标签，例如 `android-v1.2.0`，将已校验的 APK 作为附件上传，在说明中列出文件 SHA-256 和 iOS 安装步骤。Pages 构建会排除所有 APK。
 
 ## 签名与验收
 
@@ -55,4 +54,4 @@ npm.cmd run check:pages-size
 - 在测试设备上先打开线上首页，再以飞行模式冷启动，确认本地列表缩略图正常。
 - 搜索「强力阻击」，切换装备品质，收藏条目并重启，验证收藏仍然存在。
 - 恢复联网，点击「查看网页版」，确认落到同一条目，返回键能回到此前的离线详情。
-- 检查两种语言的首页链接均下载同一份签名 APK，并确认应用自己的首页隐藏下载入口。
+- 检查中英文首页都没有安装入口，已安装的应用仍可打开「缓存管理」。从 Release 下载附件，核对文件摘要和签名。
