@@ -23,9 +23,9 @@
 
 ### 手机上查资料
 
-Android 可直接安装 [APK](https://marathon.uesc.top/downloads/marathon.apk)。iPhone 和 iPad 用户可在 Safari 打开[首页](https://marathon.uesc.top/)，通过分享菜单添加到主屏幕，首次联网打开后等待「离线资料已就绪」。
+Android 可安装 [APK](https://marathon.uesc.top/downloads/marathon.apk)。旧版用户直接覆盖安装 1.2.0 即可保留数据。iPhone 和 iPad 用户可在 Safari 打开[首页](https://marathon.uesc.top/)，通过分享菜单添加到主屏幕。首次从主屏幕打开时请保持联网，在「缓存管理」确认资料已保存。
 
-[离线速查](https://marathon.uesc.top/offline/)支持搜索中文资料、切换规格和本机收藏。Android 1.1.0 及以上版本和主屏幕网页应用在联网使用时自动更新资料。三维地图、完整攻略图和音视频需要联网。
+应用优先打开本地首页和常用资料，联网时自动检查更新。首页「缓存管理」可以按地区保存三维地图、按语言下载语音，还可以下载视频、外观和攻略图。清理可选缓存保留收藏、配装和方案进度。[离线速查](https://marathon.uesc.top/offline/)仍可独立使用。
 
 ## 本地运行
 

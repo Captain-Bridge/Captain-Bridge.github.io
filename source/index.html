@@ -69,7 +69,7 @@
             <a href="/news/">最近消息 <span aria-hidden="true">↗</span></a>
           </div>
           <div class="app-links">
-            <a class="app-download" href="/downloads/marathon.apk" download="marathon.apk" title="下载安卓版，中文离线资料会在联网时自动更新">安卓 APK
+            <a class="app-download" href="/downloads/marathon.apk" download="marathon.apk" title="下载安卓版，内置常用资料，联网后自动更新">安卓 APK
               <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v13m-6-6 6 6 6-6M3 15v6h18v-6"/></svg>
             </a>
             <button type="button" class="ios-install" aria-haspopup="dialog" aria-controls="ios-guide" hidden>iOS 安装
@@ -78,6 +78,7 @@
           </div>
           <div class="app-links installed-links" hidden>
             <a href="/offline/">离线速查 <span aria-hidden="true">↗</span></a>
+            <button type="button" id="cache-open" aria-haspopup="dialog" aria-controls="cache-dialog">缓存管理 <span aria-hidden="true">＋</span></button>
             <small role="status" id="offline-status"></small>
           </div>
         </div>
@@ -92,7 +93,7 @@
           <li>轻点分享按钮，选择「添加到主屏幕」。</li>
           <li>若有「作为网页 App 打开」选项，请开启它，然后轻点「添加」。</li>
         </ol>
-        <p>首次从主屏幕打开时请保持联网，等首页显示「离线资料已就绪」。此后联网打开时会自动更新资料。三维地图和音视频需要联网。</p>
+        <p>首次从主屏幕打开时请保持联网。在「缓存管理」查看保存进度，下载地图和音视频。下次打开优先读取本地内容，联网后自动检查更新。</p>
         <button type="button" class="copy-install-url" aria-live="polite">复制网址</button>
         <input class="install-url" type="text" aria-label="网址" readonly hidden>
       </dialog>

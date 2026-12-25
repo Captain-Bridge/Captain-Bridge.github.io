@@ -131,6 +131,49 @@
 .app-links :is(a,button):hover { color: var(--print); background: var(--cyan); }
 .app-links small { border: 0; padding-inline: 5px; font-size: 12px; background: none; cursor: default; }
 .app-links small[data-ready] { color: var(--signal); }
+.installed-links { flex-wrap: wrap; }
+.installed-links #offline-status { flex: 0 0 100%; min-height: 16px; padding: 0; }
+body:has(#cache-dialog[open]) { overflow: hidden; }
+#cache-dialog, #cache-dialog * { box-sizing: border-box; }
+#cache-dialog {
+  width: min(480px,calc(100% - 24px)); max-width: none; max-height: 88vh; max-height: 88dvh;
+  margin: auto; padding: 0; overscroll-behavior: contain; color: #fafaff;
+  background: #0a091b; border: 1px solid #685f99; border-top: 4px solid var(--signal);
+}
+#cache-dialog::backdrop { background: #040316db; }
+#cache-dialog [hidden] { display: none; }
+#cache-dialog :is(header,label,footer,.cache-summary,.cache-row) {
+  display: flex; align-items: center; gap: 12px;
+}
+#cache-dialog :is(header,.cache-summary,.cache-row) { justify-content: space-between; }
+#cache-dialog header {
+  position: sticky; top: 0; z-index: 1; padding: 9px 16px;
+  background: linear-gradient(115deg,#341af4,#1d114f); border-bottom: 1px solid #6655da;
+}
+#cache-dialog h2 { margin: 0; font-size: 21px; line-height: 1.2; }
+#cache-dialog button {
+  font: 700 14px/1.25 var(--technical); padding: 6px 14px; min-height: 40px; flex: none;
+  border: 1px solid currentColor; border-radius: 0; background: transparent; color: var(--cyan); cursor: pointer;
+}
+#cache-dialog header button { font-size: 27px; border: 0; padding: 0; width: 40px; color: white; }
+#cache-dialog button.saved { color: #c6c1ea; border-color: #655f8e; }
+#cache-dialog button:disabled { opacity: .52; cursor: default; }
+#cache-dialog .cache-summary button, #cache-dialog button:enabled:is(:hover,:focus-visible) {
+  color: var(--print); background: var(--signal); border-color: var(--signal);
+}
+#cache-dialog .cache-body { padding: 18px; font-size: 15px; }
+#cache-dialog strong { font: 800 clamp(19px,5.6vw,26px)/1.1 var(--technical); }
+#cache-dialog p, #cache-dialog small { display: block; margin: 5px 0 0; color: #bbbada; font: 13px/1.5 var(--technical); }
+#cache-dialog [role=status] { color: var(--cyan); }
+#cache-dialog [role=status].warning { color: #ffafcc; }
+#cache-dialog progress { width: 100%; height: 8px; accent-color: var(--signal); }
+#cache-dialog label { margin-top: 8px; min-height: 38px; cursor: pointer; }
+#cache-dialog input { width: 19px; height: 19px; margin: 0; accent-color: var(--signal); }
+#cache-dialog h3 { margin: 22px 0 0; padding: 8px 0; border-bottom: 2px solid; color: var(--cyan); font-size: 15px; }
+#cache-dialog .cache-row { padding: 10px 0; border-bottom: 1px solid #393552; }
+#cache-dialog b { flex: none; font-size: 13px; color: var(--signal); }
+#cache-dialog footer { margin: 22px 0 10px; }
+#cache-dialog footer button:first-child { color: #ffafcc; }
 #ios-guide {
   width: min(430px,calc(100% - 32px)); max-height: 90dvh; padding: 24px;
   background: linear-gradient(155deg,#3213bf -22%,transparent 45%),#0a091b;

@@ -42,10 +42,12 @@ public final class MainActivity extends Activity {
     private boolean offline;
     private int readerReturnIndex = -1;
     private OfflineStore archive;
+    private Library library;
     private static final ExecutorService downloads = Executors.newSingleThreadExecutor();
     private final Handler main = new Handler(Looper.getMainLooper());
     private final Runnable refreshArchive = this::checkArchive;
-    private boolean started, checking, refreshing;
+    private boolean started, checking;
+    private volatile boolean refreshing;
     private final ConnectivityManager.NetworkCallback connectivity = new ConnectivityManager.NetworkCallback() {
         @Override public void onAvailable(Network network) { main.post(refreshArchive); }
     };
@@ -57,6 +59,8 @@ public final class MainActivity extends Activity {
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         archive = new OfflineStore(getFilesDir(), () -> getAssets().open("index.json"));
+        library = Library.get(this);
+        LibraryJob.schedule(this);
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setBackgroundColor(INK);
@@ -138,13 +142,17 @@ public final class MainActivity extends Activity {
         settings.setAllowContentAccess(false);
         settings.setGeolocationEnabled(false);
         settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        settings.setUserAgentString(settings.getUserAgentString() + " UESCArchive/1.1.1");
+        settings.setUserAgentString(settings.getUserAgentString() + " UESCArchive/1.2.0");
         CookieManager.getInstance().setAcceptThirdPartyCookies(view, false);
         view.setWebViewClient(new WebViewClient() {
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (!request.isForMainFrame()) return local;
                 if (onHost(uri, SITE)) {
+                    if ("/offline/".equals(uri.getPath()) || "/en/offline/".equals(uri.getPath())) {
+                        showReader();
+                        return true;
+                    }
                     if (!local) return false;
                     readerReturnIndex = web.copyBackForwardList().getCurrentIndex() + 1;
                     visit(uri.toString());
@@ -154,7 +162,8 @@ public final class MainActivity extends Activity {
                 return true;
             }
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
-                return local ? asset(request.getUrl()) : null;
+                if (local) return asset(request.getUrl());
+                return onHost(request.getUrl(), SITE) ? library.handle(request,refreshing) : null;
             }
             @Override public void onPageFinished(WebView v, String url) {
                 if (!local && refreshing) {
@@ -239,13 +248,6 @@ public final class MainActivity extends Activity {
     }
 
     private void visit(String url) {
-        // A cached HTML response may succeed even when its scripts and data cannot load.
-        if (getSystemService(ConnectivityManager.class).getActiveNetwork() == null) {
-            failed = url;
-            showReader();
-            toast("当前无网络，已打开离线速查");
-            return;
-        }
         failed = null;
         switchPage(false);
         web.loadUrl(url);
@@ -259,6 +261,7 @@ public final class MainActivity extends Activity {
             visit(current);
             return;
         }
+        library.start("sync",null);
         checkArchive();
         boolean retry = failed != null || offline || web.getUrl() == null;
         failed = null;
@@ -281,7 +284,13 @@ public final class MainActivity extends Activity {
 
     private void fallback(WebResourceRequest request) {
         if (!onHost(request.getUrl(), SITE) || isFinishing()) return;
-        if (refreshing) finishRefresh();
+        if (refreshing) {
+            finishRefresh();
+            // A forced network refresh can fail even while Android considers
+            // the network connected. Retry through the local library once.
+            visit(request.getUrl().toString());
+            return;
+        }
         failed = request.getUrl().toString();
         if (!offline) {
             closeVideo();
@@ -314,7 +323,9 @@ public final class MainActivity extends Activity {
     }
 
     private void checkArchive() {
-        if (!started || checking || getSystemService(ConnectivityManager.class).getActiveNetwork() == null) return;
+        if (!started || getSystemService(ConnectivityManager.class).getActiveNetwork() == null || !library.allowed()) return;
+        library.start("auto",null);
+        if (checking) return;
         checking = true;
         main.removeCallbacks(refreshArchive);
         downloads.execute(() -> {

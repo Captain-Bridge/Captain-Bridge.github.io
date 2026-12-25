@@ -108,7 +108,7 @@ test('the reader switches caches only after a verified download and reuses uncha
   assert.deepEqual(Buffer.from(await stores.get(saved).get('/offline/index.json').arrayBuffer()), bytes);
 });
 
-test('the offline worker leaves APKs, live assets and third-party requests alone', async () => {
+test('the offline worker leaves APKs, saves and third-party requests alone', async () => {
   const handlers = {};
   const origin = 'https://marathon.uesc.top';
   const self = { location: { origin }, navigator: { onLine: false }, addEventListener: (k, fn) => { handlers[k] = fn; } };
@@ -125,12 +125,13 @@ test('the offline worker leaves APKs, live assets and third-party requests alone
   assert.equal(await request('/offline/'), 'saved /offline/');
   assert.equal(await request('/offline/index.json', 'cors'), 'saved /offline/index.json');
   assert.equal((await request('/en/')).headers.get('location'), origin + '/en/offline/');
-  for (const path of ['/downloads/marathon.apk', '/contracts/comms/uesc.mp4', 'https://example.org/']) {
+  for (const path of ['/downloads/marathon.apk', '/schemas/api/v1/save/', 'https://example.org/']) {
     assert.equal(request(path), undefined);
   }
   assert.equal(request('/', 'navigate', 'POST'), undefined);
   self.navigator.onLine = true;
   network = () => new Response('latest');
+  assert.equal(await (await request('/contracts/comms/uesc.mp4','cors')).text(), 'latest');
   assert.equal(await (await request('/')).text(), 'latest');
   network = () => { throw Error('no connection'); };
   assert.equal((await request('/equipment/')).headers.get('location'), origin + '/offline/');

@@ -52,7 +52,11 @@ final class OfflineStore {
     private static byte[] download(String path, int limit) throws IOException {
         // A previously cached manifest could hide the new digest for up to ten minutes.
         if (path.equals("version.json")) path += "?check=" + System.currentTimeMillis();
-        HttpsURLConnection conn = (HttpsURLConnection) new URL(ROOT + path).openConnection();
+        return fetch(ROOT + path, limit);
+    }
+
+    static byte[] fetch(String url, int limit) throws IOException {
+        HttpsURLConnection conn = (HttpsURLConnection) new URL(url).openConnection();
         conn.setUseCaches(false);
         conn.setInstanceFollowRedirects(false);
         conn.setConnectTimeout(10000);
@@ -124,7 +128,7 @@ final class OfflineStore {
         }
     }
 
-    private static String sha256(byte[] bytes) {
+    static String sha256(byte[] bytes) {
         try {
             StringBuilder hex = new StringBuilder(64);
             for (byte b : MessageDigest.getInstance("SHA-256").digest(bytes)) {

@@ -26,9 +26,11 @@ if ($InitializeKey) {
 New-Item -ItemType Directory -Path "$out/assets","$out/generated","$out/classes","$out/dex" | Out-Null
 Copy-Item -Path "$PSScriptRoot/offline/*" -Destination "$out/assets"
 & node "$PSScriptRoot/export.mjs" "$out/assets"
+& node "$PSScriptRoot/bundle.mjs" "$out/assets"
 & "$tools/aapt2.exe" compile --dir "$PSScriptRoot/res" -o "$out/resources.zip"
 & "$tools/aapt2.exe" link -I $platform --manifest "$PSScriptRoot/AndroidManifest.xml" -A "$out/assets" --java "$out/generated" -o "$out/base.apk" "$out/resources.zip"
-& "$jdk/javac.exe" "-J-Duser.language=en" -encoding UTF-8 -source 8 -target 8 -Xlint:-options -bootclasspath "$platform;$tools/core-lambda-stubs.jar" -d "$out/classes" "$out/generated/top/uesc/marathon/R.java" "$PSScriptRoot/src/MainActivity.java" "$PSScriptRoot/src/OfflineStore.java"
+$sources = (Get-ChildItem -LiteralPath "$PSScriptRoot/src" -Filter '*.java' -File).FullName
+& "$jdk/javac.exe" "-J-Duser.language=en" -encoding UTF-8 -source 8 -target 8 -Xlint:-options -bootclasspath "$platform;$tools/core-lambda-stubs.jar" -d "$out/classes" "$out/generated/top/uesc/marathon/R.java" @sources
 & "$jdk/jar.exe" --create --file "$out/classes.jar" -C "$out/classes" .
 & "$jdk/java.exe" -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 --min-api 26 --lib $platform --output "$out/dex" "$out/classes.jar"
 & "$jdk/jar.exe" --update --file "$out/base.apk" -C "$out/dex" classes.dex

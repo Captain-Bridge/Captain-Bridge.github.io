@@ -11,7 +11,7 @@ $jdk = "$env:JAVA_HOME/bin"
 $out = "$root/artifacts/android/test-store"
 $remote = '/data/local/tmp/uesc-store-' + [guid]::NewGuid().ToString('N')
 New-Item -ItemType Directory -Force -Path "$out/classes","$out/dex" | Out-Null
-& "$jdk/javac.exe" -encoding UTF-8 -source 8 -target 8 -Xlint:-options -bootclasspath "$platform;$tools/core-lambda-stubs.jar" -d "$out/classes" "$root/android/src/OfflineStore.java" "$PSScriptRoot/OfflineStoreTest.java"
+& "$jdk/javac.exe" -encoding UTF-8 -source 8 -target 8 -Xlint:-options -bootclasspath "$platform;$tools/core-lambda-stubs.jar" -d "$out/classes" "$root/android/src/OfflineStore.java" "$root/android/src/LibraryResponse.java" "$PSScriptRoot/OfflineStoreTest.java"
 & "$jdk/jar.exe" --create --file "$out/test.jar" -C "$out/classes" .
 & "$jdk/java.exe" -cp "$tools/lib/d8.jar" com.android.tools.r8.D8 --min-api 26 --lib $platform --output "$out/dex" "$out/test.jar"
 & $adb -s $Serial shell mkdir $remote

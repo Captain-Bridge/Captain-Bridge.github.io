@@ -62,7 +62,8 @@ export async function buildWebApp(root, dir) {
 
   const files = ['/offline/', '/en/offline/', '/offline/reader.js', '/offline/reader.css', '/offline/maratype.otf',
     '/app/install.js', '/app/icon-180.png', '/app/zh.webmanifest', '/app/en.webmanifest'];
-  const worker = await fs.readFile(path.join(root, 'scripts/offline-worker.js'), 'utf8');
+  const worker = (await fs.readFile(path.join(root, 'scripts/library-worker.js'), 'utf8')) + '\n' +
+    await fs.readFile(path.join(root, 'scripts/offline-worker.js'), 'utf8');
   const hash = createHash('sha256').update(worker);
   for (const url of files) hash.update(await fs.readFile(path.join(dir, url.endsWith('/') ? url + 'index.html' : url)));
   await fs.writeFile(path.join(dir, 'sw.js'), worker.replace('__VERSION__', hash.digest('hex').slice(0, 16))

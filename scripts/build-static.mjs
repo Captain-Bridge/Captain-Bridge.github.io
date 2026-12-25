@@ -10,6 +10,7 @@ import { prerender } from './prerender.mjs';
 import { applySiteShell } from './site-shell.mjs';
 import { buildEnglish, localizePage } from './english.mjs';
 import { buildWebApp, webAppHead } from './web-app.mjs';
+import { buildLibrary } from './app-library.mjs';
 import { itemModels } from '../source/equipment/item-models.mjs';
 import { guideShellThumbnails } from '../editorial/beginner-guide.mjs';
 
@@ -175,6 +176,8 @@ for (const file of htmlFiles) {
 }
 await prerender(root);
 await buildWebApp(root, publicDir);
+// Include the shared CSS, generated navigation, search indexes and manifests.
+await buildLibrary(publicDir, await listFiles(publicDir));
 await checkContent(publicDir);
 
 // Build-output mtimes describe a build, not a content modification. Omit lastmod

@@ -18,6 +18,16 @@ export function createDelivery(env = globalThis) {
   const network = env.navigator?.connection;
   const allowed = () => env.location?.origin === main && env.crypto?.subtle && !network?.saveData;
   const networkId = () => network?.type || 'default';
+  function local(path) {
+    if (env.navigator?.onLine === false) return true;
+    try {
+      const groups = JSON.parse(env.localStorage?.getItem('uesc.local.packs') || '[]');
+      const map = path.match(/^\/map\/atlas\/([a-z-]+)\./);
+      const group = map ? 'map-' + map[1].replace('-night','') : path.includes('.mp4?') ? 'video' :
+        path.startsWith('/en/') ? 'contracts-en' : 'contracts-zh';
+      return groups.includes(group);
+    } catch { return false; }
+  }
 
   try {
     saved = JSON.parse(env.sessionStorage.getItem(key));
@@ -132,7 +142,7 @@ export function createDelivery(env = globalThis) {
   // A Blob has already passed the same-origin manifest's hash and size checks.
   async function source(path, file, signal) {
     signal.throwIfAborted();
-    if (!allowed() || !valid(path, file, files)) return path;
+    if (!allowed() || !valid(path, file, files) || local(path)) return path;
     if (probe && !probe.signal.aborted) await probe.ready;
     signal.throwIfAborted();
     const route = preference();
@@ -149,6 +159,7 @@ export function createDelivery(env = globalThis) {
 
   // Native video retains Range streaming. The player handles errors and stalls.
   async function video(path, file) {
+    if (local(path)) return path;
     if (probe && !probe.signal.aborted) await probe.ready;
     return preference() === 'edge' && valid(path, file, movies) ? edge + path : path;
   }

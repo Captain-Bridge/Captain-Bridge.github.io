@@ -13,7 +13,7 @@ const preview = new URL('../../artifacts/schemas/', here);
 const site = new URL('../../artifacts/schema-dev/site/', here);
 const production = new URL('schemas/', site);
 
-async function page() {
+export async function schemaPages() {
   const [catalog, pictures, factions, layout, panel, css, client, audit] = await Promise.all([
     text('catalog.json'), text('art.json'), text(source + 'factions/data.json'), read('layout.html'),
     read('panel.html'), read('cloud.css'), read('client.js'), read('audit.html')
@@ -55,7 +55,7 @@ async function page() {
   return { html, check };
 }
 export async function stage() {
-  const { html, check } = await page();
+  const { html, check } = await schemaPages();
   await mkdir(preview, { recursive:true });
   await writeFile(new URL('方案速查.html', preview), html);
   await writeFile(new URL('方案核对.html', preview), check);
