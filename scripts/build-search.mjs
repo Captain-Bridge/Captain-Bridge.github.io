@@ -41,7 +41,8 @@ export async function buildSearch(publicDir, translate) {
   for (const faction of (await read('contracts/data.json')).factions) {
     for (const type of ['priority', 'standard', 'target', 'vip']) {
       for (const contract of faction[type].flat()) {
-        rows.push([contract.name, `阵营合约 · ${faction.name}`, '/contracts/#' + contract.id, contract.en]);
+        // As with equipment tiers, site-ui supplies the common label once.
+        rows.push([contract.name, faction.name, '/contracts/#' + contract.id, contract.en]);
       }
     }
   }

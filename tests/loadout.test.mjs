@@ -101,7 +101,19 @@ test('every compatible single mod reproduces its catalog preview, including in E
         slot.mods[j] = '';
       }
     }
-    assert.equal(count, 2794);
+    assert.equal(count, 2878);
+  }
+});
+
+test('universal cores and new mod grades travel together without adding conditional bonuses to base stats', () => {
+  const hash = '#loadout=destroyer&w1=F0F8B532,,48AF65EC&cores=A57AB18B,DDFE26F5';
+  for (const rules of [cn, en]) {
+    const plan = rules.decode(hash);
+    assert.equal(encodeLoadout(plan), hash);
+    assert.deepEqual(rules.stats(plan), rules.stats(rules.decode('#loadout=destroyer')));
+    assert.deepEqual(rules.panel(plan.weapons[0]), {
+      ...rules.index.get('F0F8B532').panel, ...rules.index.get('48AF65EC').changes.F0F8B532,
+    });
   }
 });
 

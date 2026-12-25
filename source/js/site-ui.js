@@ -151,7 +151,9 @@
           if (Array.isArray(rows)) index = rows.filter(row => Array.isArray(row) &&
             typeof row[0] === 'string' && typeof row[1] === 'string' && /^\/[a-z]/i.test(row[2]));
           for (const row of index || []) {
-            if (row[2].includes('/equipment/#') && !row[1].includes(' · ')) row[1] = '装备图鉴 · ' + row[1];
+            if (row[1].includes(' · ')) continue;
+            if (row[2].includes('/equipment/#')) row[1] = '装备图鉴 · ' + row[1];
+            if (row[2].includes('/contracts/#')) row[1] = '阵营合约 · ' + row[1];
           }
         }
       } catch { /* The static navigation remains available offline. */ }

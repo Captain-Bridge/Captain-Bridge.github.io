@@ -181,12 +181,21 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
     images, by_pixels, cache = {}, {}, {}
     # A partial run still resolves parents from the same inventory tables.
     shop = {code for path, code in entries.items() if path.startswith('store/')}
+    # Reuse a published image name when a new grade shares its preview. Other
+    # pages (including the schema catalog) may already link to that filename.
+    module = SOURCE / 'equipment/item-models.mjs'
+    current = {}
+    if module.exists():
+        current = json.loads(module.read_text('utf8').split('export const itemModels = ', 1)[1].strip().removesuffix(';'))
+    published = set(current.values())
+
+    def render_order(code):
+        return code in equipment and code not in published, code
+
     if gear_only or chips_only:
         # Validate the existing sharing scheme before writing any partial export.
-        module = (SOURCE / 'equipment/item-models.mjs').read_text(encoding='utf8')
-        current = json.loads(module.split('export const itemModels = ', 1)[1].strip().removesuffix(';'))
         owners = {}
-        for code in sorted(equipment):
+        for code in sorted(equipment, key=render_order):
             key, _, category, ui, style, pickup = reader.inventory_art(indices[code])
             # Several chip UI indices point to the same inventory model.
             asset = reader.equipment_entity(ui) if chips_only else ui
@@ -214,7 +223,7 @@ def export(folder, showroom_only=False, backpack_only=False, collections_only=Fa
         F.check(selected and selected <= set(entries.values()), '请检查外观索引')
     else:
         selected = set(entries.values()) | equipment
-    for code in sorted(selected):
+    for code in sorted(selected, key=render_order):
         i = indices[code]
         signature = None
         label = reader.read(tag(reader.labels, 64+32*i))

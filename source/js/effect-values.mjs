@@ -44,6 +44,8 @@ const labels = {
   stackHandling: ['每层填装与操控', '每層填裝與操控', 'Reload and handling per stack'],
   stackHeat: ['每层耐热性', '每層耐熱性', 'Heat capacity per stack'],
   stackAgility: ['每层敏捷', '每層敏捷', 'Agility per stack'],
+  hardware: ['修补包 · 硬件', '修補包 · 硬體', 'Patch Kit · Hardware'],
+  firewall: ['护盾电池 · 防火墙', '護盾電池 · 防火牆', 'Shield Charge · Firewall'],
   stackMelee: ['每层近战伤害', '每層近戰傷害', 'Melee damage per stack'],
   stackDefence: ['每层硬件与防火墙', '每層硬體與防火牆', 'Hardware and firewall per stack'],
   stackReload: ['每层填装速度', '每層填裝速度', 'Reload per stack'],

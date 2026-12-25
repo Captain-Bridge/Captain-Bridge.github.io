@@ -277,6 +277,12 @@ try {
             await client.send('Input.insertText', { text: 'M77' });
             if (!await waitFor(`document.querySelector('.site-results a[href="/equipment/#6F95AD10"]')?.textContent.includes('M77突击步枪')`)) errors.push('Missing equipment search result');
             if (!await evaluate(`document.querySelector('.site-results a[href="/equipment/#6F95AD10"] small')?.textContent.startsWith('装备图鉴 · ')`)) errors.push('Missing equipment search label');
+            await evaluate(`(() => {
+              const field = document.querySelector('.site-search input');
+              field.value = '阵营合约 赛博艾克米';
+              field.dispatchEvent(new Event('input'));
+            })()`);
+            if (!await evaluate(`document.querySelector('.site-results a[href^="/contracts/#"] small')?.textContent === '阵营合约 · 赛博艾克米'`)) errors.push('Missing contract search label');
             await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown' });
             if (!await evaluate("document.activeElement.matches('.site-results a')")) errors.push('Cannot focus search result');
             await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
@@ -1519,8 +1525,8 @@ try {
             back();
             history.pushState(null, '', '#A61755F1');
             dispatchEvent(new PopStateEvent('popstate'));
-            if (results().length !== 187 || el('[data-kind=mod] span').textContent !== '187' ||
-                !el('#gear-count').textContent.includes('187 款') || el('.gear-tiers [aria-current]')?.textContent !== '卓越' ||
+            if (results().length !== 190 || el('[data-kind=mod] span').textContent !== '190' ||
+                !el('#gear-count').textContent.includes('190 款') || el('.gear-tiers [aria-current]')?.textContent !== '卓越' ||
                 !el('.gear-row[aria-current] img').src.includes('A61755F1-small.webp')) return 'Wrong mod count or linked tier';
             el('.gear-tiers a:first-child').click();
             if (!el('.gear-photo').src.includes('04B4658E.webp') ||
@@ -1585,7 +1591,7 @@ try {
             change('#gear-query', '伏特抗性');
             if (!el('.gear-empty')) return 'Resistance shield found';
             change('#gear-type', '头部');
-            if (results().length !== 1 || document.querySelectorAll('.gear-strip i').length !== 4) return 'Head implants missing';
+            if (results().length !== 1 || document.querySelectorAll('.gear-strip i').length !== 5) return 'Head implants missing';
             for (const [name, id, grades] of [['明目张胆', 'C0E4A76F', '豪华,卓越,尊享'], ['末班外训', '625C72C6', '标准,强化,豪华,卓越,尊享']]) {
               change('#gear-query', name);
               if (results().length !== 1) return 'Missing implant ' + name;
@@ -1645,7 +1651,12 @@ try {
             change('#gear-query', 'no_results_expected');
             if (!el('.gear-empty')) return 'Missing empty state';
             el('[data-clear]').click();
-            if (document.querySelectorAll('.gear-row').length !== 88) return 'Filter reset failed';
+            if (document.querySelectorAll('.gear-row').length !== 90) return 'Filter reset failed';
+            change('#gear-query', '溢流恢复');
+            el('.gear-row').click();
+            if (location.hash !== '#DDFE26F5' || !el('.effect-values')?.textContent.includes('60 秒') ||
+                !el('.effect-values').textContent.includes('护盾电池 · 防火墙') || !fits()) return 'Universal core data missing';
+            back();
             el('[data-kind=weapon]').click();
             history.pushState(null, '', '#6DEE2549');
             dispatchEvent(new PopStateEvent('popstate'));

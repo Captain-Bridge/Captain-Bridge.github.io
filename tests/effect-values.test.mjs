@@ -29,7 +29,7 @@ test('effect values resolve to published items and a value for every selectable 
       }
     }
   }
-  assert.deepEqual(count, { boost: 23, implant: 136, core: 31 });
+  assert.deepEqual(count, { boost: 23, implant: 165, core: 33 });
   assert.equal(effectValues('not-in-catalog', 'cn'), '');
 });
 
@@ -43,6 +43,9 @@ test('separate trigger checks, stat points, condition-specific bonuses and durat
   assert.equal(effects['40B17B31'].duration, 15);
   assert.equal(effects['40B17B31'].timer, 3);
   assert.match(effectValues('40B17B31', 'cn'), /敏捷.*\+50 点/);
+  assert.deepEqual(effects.A57AB18B, { stackAgility: 1 });
+  assert.deepEqual(effects.DDFE26F5, { duration: 60, hardware: 100, firewall: 100 });
+  assert.match(effectValues('DDFE26F5', 'cn'), /修补包 · 硬件.*\+100 点.*护盾电池 · 防火墙.*\+100 点/);
   assert.deepEqual(effects['5294DA69'], { finishTactical: 20, finishPrime: 20, hotTactical: 8, hotPrime: 6 });
   for (const item of items.filter(i => i.kind === 'implant' && ['伏特抗性','弹道抗性','爆炸和近战抗性'].includes(i.name))) {
     assert.equal(effects[item.id].resist, item.name === '爆炸和近战抗性' ? 15 : 10);

@@ -171,7 +171,7 @@ function modPreview(item, compareId) {
   </section>`;
 }
 
-function statistics(item) {
+function statistics(item, parameters) {
   if (item.panel) {
     const rows = Object.entries(item.panel).map(([name, value]) => `
       <div>
@@ -186,7 +186,7 @@ function statistics(item) {
   }
   const stats = Object.entries(item.stats || {});
   if (!stats.length) {
-    if (item.note || item.count) return '';
+    if (item.note || item.count || (item.kind === 'core' && parameters)) return '';
     return `<p class="gear-muted">${item.kind === 'core' ? '游戏内只提供此核心的效果说明和基础价值，未列出独立属性点。' : '此模组未列出固定的属性点变化。'}</p>`;
   }
   return `<section class="gear-section">
@@ -254,6 +254,7 @@ function extraEffects(item) {
 
 function renderDetail(item, compareId) {
   closeTerm();
+  const parameters = effectValues(item.id, document.documentElement.lang.startsWith('en') ? 'en' : 'cn');
   const frame = catalog.frames[item.frame];
   const art = modelImage(item);
   const previewName = frame ? frame.name + '系列' : item.name;
@@ -280,13 +281,13 @@ function renderDetail(item, compareId) {
     <div class="gear-body">
       ${tierPicker(item)}
       <p class="gear-effect">${explain(item.effect)}</p>
-      ${effectValues(item.id, document.documentElement.lang.startsWith('en') ? 'en' : 'cn')}
+      ${parameters}
       ${item.count ? `<p class="gear-quantity">${esc(item.count[0])} <strong>${esc(item.count[1])}</strong></p>` : ''}
       ${item.effectEn ? `<details class="gear-original"><summary>英文原文</summary><p class="gear-effect" lang="en">${explain(item.effectEn, 'en')}</p></details>` : ''}
       ${item.lore ? `<details><summary>补充说明</summary><p class="gear-effect">${explain(item.lore)}</p></details>` : ''}
       ${item.note ? `<p class="gear-note">${esc(item.note)}</p>` : ''}
       ${extraEffects(item)}
-      ${modPreview(item, compareId)}${statistics(item)}${related(item)}
+      ${modPreview(item, compareId)}${statistics(item, parameters)}${related(item)}
     </div>`;
 }
 

@@ -6,9 +6,14 @@ const defaultRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '
 
 // Static builds copy the committed snapshot without running the game exporter.
 export function checkEquipment(catalog, release) {
-  const allowed = new Set(Object.values(release.groups).flatMap(group => group.ids));
+  const approved = Object.values(release.groups).flatMap(group => group.ids);
+  const allowed = new Set(approved);
+  const excluded = Object.values(release.excluded).flat();
+  const fixed = new Set(Object.values(release.fixedEffects).flat());
+  const classified = [...approved, ...fixed, ...excluded];
   const items = new Map(catalog.items.map(item => [item.id, item]));
   if (catalog.build !== release.build || catalog.checked !== release.checked || 'internal' in catalog ||
+      new Set(classified).size !== classified.length ||
       items.size !== allowed.size || items.size !== catalog.items.length || [...items.keys()].some(id => !allowed.has(id))) {
     throw new Error('Equipment snapshot differs from the reviewed release');
   }
@@ -17,6 +22,9 @@ export function checkEquipment(catalog, release) {
   };
   for (const pool of Object.values(catalog.pools)) pool.forEach(requireMod);
   for (const item of items.values()) {
+    if (item.builtIn?.length !== release.fixedEffects[item.id]?.length) {
+      throw new Error('Invalid fixed effects ' + item.id);
+    }
     item.preset?.forEach(requireMod);
     for (const pool of item.pools || []) {
       if (!catalog.pools[pool]?.length) throw new Error('Missing equipment pool ' + pool);

@@ -333,6 +333,37 @@ def built_in(dump, weapon, fixed, manifest):
     return effects, extra
 
 
+def check_coverage(dump, selected, allowed, manifest):
+    """反查同版本物品总表，并逐把检查独特武器的具名预装。"""
+    excluded = [code for group in manifest['excluded'].values() for code in group]
+    fixed = {code for group in manifest['fixedEffects'].values() for code in group}
+    assigned = [*allowed, *fixed, *excluded]
+    if len(set(assigned)) != len(assigned):
+        raise ValueError('目录、专属预装或排除清单中的物品编号重复')
+    inventory = {dump.items[i][0] for i in selected}
+    missing = set()
+    for i, (slot, tags) in selected.items():
+        code, ui, config = dump.items[i]
+        # 895 也用于模式或武器专属模组，按已核对清单和固定槽位处理。
+        if code not in allowed and code not in fixed and code not in excluded and not (slot == 68 and 895 in tags):
+            missing.add(code)
+        if slot != 69 or code not in allowed:
+            continue
+        required = set()
+        for _, _, _, mod in dump.sockets(config):
+            if mod not in selected or selected[mod][0] != 68:
+                continue
+            mod_code, mod_ui, _ = dump.items[mod]
+            if mod_code not in allowed and dump.text(mod_ui, 196):
+                required.add(mod_code)
+        difference = required ^ set(manifest['fixedEffects'].get(code, []))
+        if difference:
+            raise ValueError(f'需复核武器 {code} 的具名预装 {sorted(difference)}')
+    stale = set(assigned) - inventory
+    if missing or stale:
+        raise ValueError(f'需复核遗漏的装备编号 {sorted(missing)}，失效编号 {sorted(stale)}')
+
+
 def mod_panels(entries, configs, pools, panel):
     """按单件配件和基础型号计算变化，不以固定比例换算属性点。"""
     by_code = {item['id']: item for item in entries}
@@ -372,6 +403,7 @@ def export(dump, build, models=None):
         tags = [u16(config, p) for p in arrays(config, 0x8080B189, 2)]
         if slot in KINDS and (78 in tags or slot == 8):
             selected[i] = (slot, tags)
+    check_coverage(dump, selected, allowed, manifest)
     # 保持图鉴以有基础属性的武器开头，近战条目单列在武器末尾。
     for i in sorted(selected, key=lambda key: selected[key][0] == 8):
         slot, tags = selected[i]

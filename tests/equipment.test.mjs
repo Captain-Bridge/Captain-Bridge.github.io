@@ -66,8 +66,8 @@ test('mod rows retain every id, compatible weapon and grade in ascending order',
   const original = items.filter(i => i.kind === 'mod');
   const all = categories.get('mod');
   const rows = directoryRows('mod', all);
-  assert.equal(rows.length, 187);
-  assert.equal(rows.filter(row => row.length > 1).length, 89);
+  assert.equal(rows.length, 190);
+  assert.equal(rows.filter(row => row.length > 1).length, 95);
   assert.deepEqual(rows, [...mods.values()]);
   assert.deepEqual(rows.flat().map(i => i.id).sort(), original.map(i => i.id).sort());
   assert.deepEqual(rows.map(row => modName(row[0])), [...new Set(original.map(modName))]);
@@ -84,7 +84,7 @@ test('mod rows retain every id, compatible weapon and grade in ascending order',
   assert.deepEqual(directoryRows('mod', hollow.filter(i => i.tier === '豪华')), [[index.get('5899D3E0')]]);
   const varying = rows.filter(row => !modLevel(row[0]) &&
     new Set(row.map(i => Object.keys(i.stats || {}).sort().join())).size > 1);
-  assert.equal(varying.length, 13);
+  assert.equal(varying.length, 17);
   const steady = mods.get(modKey(index.get('34510FAC')));
   assert.deepEqual(steady.map(i => i.stats), [
     { 稳定性: 30 }, { 稳定性: 50, 操控性: 20 }, { 稳定性: 90, 操控性: 45, 移动精准度: 90 },
@@ -115,6 +115,8 @@ test('static builds reject an unreviewed build, an extra record or a leaked refe
   assert.throws(() => checkEquipment({ ...catalog, items: [...items, { id: '6DEE2549' }] }, release), /reviewed release/);
   const leaked = { ...catalog, pools: { ...pools, removed: ['5BB8598D'] } };
   assert.throws(() => checkEquipment(leaked, release), /Invalid equipment mod reference/);
+  const conflict = { ...release, excluded: { ...release.excluded, conflict: ['57C39911'] } };
+  assert.throws(() => checkEquipment(catalog, conflict), /reviewed release/);
 });
 
 test('only approved ids for this build are in the public catalog', () => {
@@ -127,7 +129,7 @@ test('only approved ids for this build are in the public catalog', () => {
   const json = JSON.stringify(catalog);
   for (const id of ['78A232FC', '5A9F5F80', '6DEE2549', '6DEE254A', '6DEE254B', '16A4BB43', '16A4BB40',
     '16A4BB41', '0A7991AB', '0A7991A8', '0A7991A9', '5BB8598D', '02196A3E', '031A9B6D', '24780573',
-    ...Object.values(release.fixedEffects).flat()]) assert.ok(!json.includes(id), id);
+    ...Object.values(release.fixedEffects).flat(), ...Object.values(release.excluded).flat()]) assert.ok(!json.includes(id), id);
   assert.ok(items.every(i => !('status' in i || 'replacement' in i || 'availability' in i)));
 });
 
@@ -135,13 +137,13 @@ test('shields are identified by slot and item id, separately from resistance imp
   const shields = items.filter(i => i.kind === 'implant' && i.type === '护盾');
   assert.deepEqual(shields.map(i => i.name), ['保护者V1', '保护者V2', '保护者V3', '幽灵护甲', '加固护盾V1', '加固护盾V2']);
   assert.deepEqual(shields.map(i => i.id), release.groups.shields.ids);
-  assert.deepEqual(items.filter(i => i.name === '伏特抗性').map(i => i.type), Array(4).fill('头部'));
+  assert.deepEqual(items.filter(i => i.name === '伏特抗性').map(i => i.type), Array(5).fill('头部'));
   assert.deepEqual(items.filter(i => i.type === '近战武器').map(i => i.name), ['多功能匕首']);
 });
 
-test('the four Ballistic Resistance tiers share the same localized perk, not a shield description', () => {
+test('all five Ballistic Resistance tiers retain the torso perk in both languages', () => {
   const ballistic = items.filter(item => item.name === '弹道抗性');
-  assert.deepEqual(ballistic.map(i => i.id), ['C0CDC497', 'C0CDC494', 'C0CDC495', 'C0CDC492']);
+  assert.deepEqual(ballistic.map(i => i.id), ['C0CDC496', 'C0CDC497', 'C0CDC494', 'C0CDC495', 'C0CDC492']);
   for (const item of ballistic) {
     assert.equal(item.type, '躯干');
     assert.equal(item.effect, '减少弹道武器造成的UESC伤害。');
@@ -155,7 +157,7 @@ test('secondary descriptions and traits follow the exact weapon, mod and tier', 
   assert.ok(limited.every(i => i.lore && i.lore !== i.effect));
   assert.equal(index.get('4CFFAFDC').lore, '弹道半自动狙击步枪。高伤害，高度自定义。');
   const traits = items.flatMap(i => i.traits || []);
-  assert.equal(traits.length, 174);
+  assert.equal(traits.length, 182);
   for (const { name, effect } of traits) {
     assert.ok(name.trim() && effect.trim());
     assert.doesNotMatch(name + effect, /[\uE000-\uF8FF\uFFFD]/);
@@ -184,18 +186,18 @@ test('equipment catalog preserves item identity and signed stat values', () => {
     assert.ok(Number.isInteger(item.credits) && item.credits >= 0);
     assert.ok(Object.values(item.stats || {}).every(Number.isInteger));
   }
-  assert.deepEqual(counts, { weapon: 99, implant: 308, core: 88, mod: 342 });
+  assert.deepEqual(counts, { weapon: 99, implant: 342, core: 90, mod: 375 });
   assert.equal(index.get('6F95AD10').stats['射速'], 50);
   assert.equal(index.get('A4F11D4E').stats['瞄准速度'], -20);
   assert.equal(index.get('5294DA67').shell, 'recon');
   assert.equal(index.get('5294DA67').credits, 3000);
   assert.deepEqual(index.get('4084FE06').count, ['额外充能', '+1 次']);
-  assert.equal(items.filter(item => item.kind === 'core' && item.count).length, 9);
+  assert.equal(items.filter(item => item.kind === 'core' && item.count).length, 10);
   assert.deepEqual(items.find(item => item.name === '幽灵护甲' && item.kind === 'implant').count, ['护盾栏', '+3 栏']);
   const injected = items.filter(item => item.kind === 'implant' && item.name === '毒素注射');
   assert.deepEqual(injected.map(item => item.stats['防火墙']), [15, 25, 35, 45, 50]);
   const conflicts = items.filter(item => item.kind === 'implant' && !item.stats);
-  assert.equal(conflicts.length, 8);
+  assert.equal(conflicts.length, 9);
   assert.deepEqual(new Set(conflicts.map(i => i.name)), new Set(['群体控制', '出手如电', '杀意助兴', '夺命之手', '增幅完成']));
   assert.ok(conflicts.every(item => item.note.includes('等级')));
 });
@@ -334,9 +336,38 @@ test('each chip has one released grade, with weapon-exclusive effects kept inlin
   assert.equal(index.get('B6A84A1E').builtIn.length, 3);
 });
 
+test('catalog coverage preserves individual grades, matching sockets and named fixed effects', () => {
+  const { implants, mods } = equipmentDirectory(items);
+  const { catalogImplantTiers, catalogMods } = release.groups;
+  const additions = catalogImplantTiers.ids.map(id => index.get(id));
+  assert.equal(additions.length, 34);
+  assert.equal(new Set(additions.map(implantKey)).size, 25);
+  for (const item of additions) {
+    assert.ok(implants.get(implantKey(item)).some(other => !catalogImplantTiers.ids.includes(other.id)));
+  }
+  assert.equal(items.filter(i => i.kind === 'core' && !i.shell).length, 10);
+  assert.equal(catalogMods.ids.length, 33);
+  assert.equal(catalogMods.ids.flatMap(id => Object.keys(index.get(id).changes)).length, 84);
+  for (const [code, guns] of [['990CC06A', ['F0F8B532']], ['48AF65EE', ['F0F8B532']], ['98F12523', ['B80D4230', 'F0FEC680']]]) {
+    const series = mods.get(modKey(index.get(code)));
+    assert.deepEqual(series.map(quality), ['强化', '豪华', '卓越']);
+    for (const grade of series) assert.deepEqual(Object.keys(grade.changes).sort(), guns);
+  }
+  assert.equal(index.get('98F12523').changes.B80D4230['后坐力'], '41.0');
+  for (const [gun, ids] of Object.entries(release.fixedEffects)) {
+    assert.equal(index.get(gun).builtIn.length, ids.length);
+  }
+  assert.equal(index.get('E715B87C').builtIn[0][0][0], '决斗者镜片');
+  assert.equal(index.get('E715B87C').traits[0].name, '热能瞄准镜');
+  assert.equal(index.get('1A9653DE').traits[0].owner, '鼓式弹匣');
+  for (const variant of ['BA191C63', '4CFFAFDC']) {
+    assert.ok(index.get(variant).builtIn.flat().some(([name]) => name === '冷峻警戒瞄准镜'));
+  }
+});
+
 test('single-mod previews only report changed panel values on linked models', () => {
   const mods = items.filter(i => i.changes);
-  assert.equal(mods.length, 291);
+  assert.equal(mods.length, 324);
   let combinations = 0;
   for (const mod of mods) {
     assert.equal(mod.kind, 'mod');
@@ -351,7 +382,7 @@ test('single-mod previews only report changed panel values on linked models', ()
       combinations++;
     }
   }
-  assert.equal(combinations, 1184);
+  assert.equal(combinations, 1268);
   assert.equal(index.get('A4F11D4E').changes.B29BAD62['射程'], '120');
   assert.equal(index.get('A4F11D4E').changes.B29BAD61['射程'], '66');
 });
