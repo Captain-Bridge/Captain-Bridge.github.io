@@ -86,7 +86,6 @@ kbd{color:#bbbcdb;border:1px solid #484966;min-width:20px;font:13px/19px var(--m
 .category[data-shelf="钥匙"] .art{height:48px;transform:translateY(5px) scale(1.42);pointer-events:none}
 .category[data-shelf="钥匙"] .type{top:1px;line-height:12px}
 .category[data-shelf="钥匙"] .name{margin-top:4px}
-.type.unlisted{color:#ffcb95;background:#22192b;padding:1px 3px}
 .name{margin-top:2px;font-size:13px;line-height:17px;font-weight:650;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
 .type{font-size:10px;line-height:14px;color:#a3a3c5;text-shadow:0 1px 3px #0a091f;position:absolute;top:3px;left:4px;letter-spacing:.02em;pointer-events:none}
 .ranks{display:flex;padding:0 4px 4px;gap:3px}
@@ -483,7 +482,6 @@ function details(members){
  const commonTraits=members.every(x=>JSON.stringify(x.traits)===JSON.stringify(it.traits));
  const path=[it.tab,it.shelf!==it.tab&&it.shelf,it.type&&!it.shelf.includes(it.type)&&it.type,it.area].filter(Boolean);
  modal(it.title,path.join('　/　'));
- if(it.unlisted)appendTo($('note'),'span','sub','有兑换记录，当前军械库列表未列出。');
  $('modal').classList.add('reading');$('purchase').hidden=false;
  $('priceNote').textContent=members.some(x=>x.reference)?'按基础信用点价值估算':'不含免费领取';
  if(it.productTier||it.target!==it.title&&it.group!=='武器配件'){
@@ -576,7 +574,6 @@ function mount(){
    inspect.title=[first.title,first.type,first.area,first.targetEn].filter(Boolean).join(' · ')+'　查看解锁物品';
    inspect.innerHTML=icon(first)+'<span class="name">'+esc(first.title)+'</span>'+
     (['植入物','核心','钥匙'].includes(first.group)?'<span class="type">'+esc(first.area||first.type)+'</span>':'');
-   if(first.unlisted)appendTo(inspect,'span','type unlisted','未列出');
    if(first.group==='武器配件')setLight(inspect.firstElementChild,first);
    inspect.onclick=()=>details(stack);
    const ranks=document.createElement('div');
