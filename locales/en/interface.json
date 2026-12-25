@@ -201,7 +201,7 @@
   "游戏版本": "Game version",
   "构建号": "Build",
   "收录范围": "Coverage",
-  "图鉴按物品编号和品质核对游戏内军械库、配装与奖励记录，并参照赛季更新和公开获取记录。只收录有可用依据的版本。补给、轮换和限时掉落可能随服务器调整。": "Items and rarities are checked against the Armory, loadouts, rewards, patch notes and documented drops. Only verified variants are included. Supplies, rotations and limited drops can change.",
+  "图鉴按游戏内物品编号核对名称、品质、效果和属性。军械库供应、奖励与对局掉落会随赛季和服务器配置调整。": "Names, rarities, effects and stats are checked against in-game item IDs. Armory stock, rewards and drops can change with the season and server settings.",
   "芯片每种只列一个品质。独特武器的双芯片和其他专属效果列在武器详情中。团队死斗专用武器单独注明模式。": "Each chip has one entry. Unique weapons list dual chips and exclusive effects in their details. Weapons exclusive to Team Deathmatch are marked.",
   "装备说明": "Equipment notes",
   "名称和效果沿用游戏内简体中文。展开": "Names and effects use in-game English. Open",

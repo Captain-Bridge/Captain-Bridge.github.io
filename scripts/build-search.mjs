@@ -30,7 +30,8 @@ export async function buildSearch(publicDir, translate) {
   rows.push([translate ? 'ONI · Run intros' : 'ONI · 疾行开局通讯', '互动地图', '/map/intros/', '开场语音 开局播报 台词 广播']);
   rows.push([translate ? 'Durandal · Signal overrides' : '杜兰德尔 · 异常信号覆盖', '互动地图', '/map/intros/?group=override', 'Durandal 开局通讯 开局播报 语音']);
   for (const item of (await read('equipment/equipment.json')).items) {
-    rows.push([item.name, `装备图鉴 · ${item.tier}`, '/equipment/#' + item.id, item.en]);
+    // site-ui restores the shared label from the URL, keeping every tier searchable.
+    rows.push([item.name, item.tier, '/equipment/#' + item.id, item.en]);
   }
   for (const faction of (await read('factions/data.json')).factions) {
     for (const node of faction.nodes) {

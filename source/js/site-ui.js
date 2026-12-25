@@ -150,6 +150,9 @@
           const rows = await response.json();
           if (Array.isArray(rows)) index = rows.filter(row => Array.isArray(row) &&
             typeof row[0] === 'string' && typeof row[1] === 'string' && /^\/[a-z]/i.test(row[2]));
+          for (const row of index || []) {
+            if (row[2].includes('/equipment/#') && !row[1].includes(' · ')) row[1] = '装备图鉴 · ' + row[1];
+          }
         }
       } catch { /* The static navigation remains available offline. */ }
       pending = false;

@@ -88,6 +88,7 @@ export const effects = {
   "58EC49A2": {"resist": 15},
   "A6108B03": {"duration": 5, "agility": 50},
   "A6108B00": {"duration": 5, "agility": 50},
+  "7FEE01DB": {"agility": 50},
   "7FEE01D8": {"agility": 50},
   "7FEE01D9": {"agility": 50},
   "7FEE01DE": {"agility": 50},

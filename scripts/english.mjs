@@ -106,17 +106,21 @@ export async function buildEnglish(root) {
     // Labels may be shared by several different styles. Match the in-game
     // English descriptions by item, keeping the original for category lookup.
     const appearances = file === 'store/content/modules/store.json' ? await locale('appearances') : null;
-    const data = translateData(appearances ? {
-      ...input, items: input.items.map(item => ({ ...item, ...appearances[item.id] }))
-    } : input);
+    let records = input;
+    if (appearances) {
+      records = { ...input, items: input.items.map(item => ({ ...item, ...appearances[item.id] })) };
+    } else if (file === 'equipment/equipment.json') {
+      // Use each item's localized perk before dictionary lookup. Identical Chinese
+      // names can refer to different effects on implants, cores and boosts.
+      records = { ...input, items: input.items.map(item => ({
+        ...item, name: item.en || item.name, effect: item.effectEn || item.effect
+      })) };
+    }
+    const data = translateData(records);
     if (file === 'equipment/equipment.json') {
       for (const [i, item] of data.items.entries()) {
         item.alias = input.items[i].name;
-        item.name = item.en || item.name;
-        if (item.effectEn) {
-          item.effect = item.effectEn;
-          item.effectEn = '';
-        }
+        if (item.effectEn) item.effectEn = '';
       }
       for (const [id, frame] of Object.entries(data.frames)) {
         const base = data.items.find(item => String(item.frame) === id && item.kind === 'weapon' && item.tier === 'Base');

@@ -29,11 +29,15 @@ test('effect values resolve to published items and a value for every selectable 
       }
     }
   }
-  assert.deepEqual(count, { boost: 23, implant: 135, core: 31 });
+  assert.deepEqual(count, { boost: 23, implant: 136, core: 31 });
   assert.equal(effectValues('not-in-catalog', 'cn'), '');
 });
 
 test('separate trigger checks, stat points, condition-specific bonuses and duration', () => {
+  assert.deepEqual(effects['crowd-controller'], { damage: 30 });
+  for (const item of items.filter(i => i.kind === 'implant' && i.name === '群体控制')) {
+    assert.equal(effects[item.id]?.damage, undefined);
+  }
   assert.deepEqual(effects['stopping-power'], { near: 15, damage: 15 });
   assert.match(effectValues('stopping-power', 'cn'), /0–15 米.*15%/);
   assert.equal(effects['40B17B31'].duration, 15);

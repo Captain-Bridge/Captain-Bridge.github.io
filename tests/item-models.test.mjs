@@ -108,16 +108,22 @@ test('core finishes follow the shell and implant markings follow the item across
     if (byFinish.has(finish)) assert.equal(key, byFinish.get(finish), item.name);
     byFinish.set(finish, key);
   }
-  // 8 shells + universal, 18 markings on each of 3 bodies and 2 shield models.
-  assert.equal(byFinish.size, 9 + 3 * 18 + 2);
-  assert.equal(new Set(byFinish.values()).size, byFinish.size);
-  const images = await Promise.all([...byFinish.values()].map(async key => {
+  // Three pairs of implants use the same inventory preview in the game.
+  assert.equal(byFinish.size, 9 + 97 + 2);
+  const models = new Set(byFinish.values());
+  assert.equal(models.size, 9 + 94 + 2);
+  for (const [a, b] of [['头部/近身骇入', '头部/明目张胆'], ['腿部/热量虹吸', '腿部/肾上腺转换器'],
+    ['躯干/冰冷切断', '躯干/增幅完成']]) {
+    assert.ok(byFinish.has(a));
+    assert.equal(byFinish.get(a), byFinish.get(b));
+  }
+  const images = await Promise.all([...models].map(async key => {
     const file = 'item-models/' + key + '.webp';
     const bytes = await readFile(new URL('../source/' + file, import.meta.url));
     assert.deepEqual(await readFile(new URL('../public/' + file, import.meta.url)), bytes);
     return bytes.toString('base64');
   }));
-  assert.equal(new Set(images).size, byFinish.size);
+  assert.equal(new Set(images).size, models.size);
 });
 
 test('archive, store and equipment reference complete pairs of published renders', async () => {

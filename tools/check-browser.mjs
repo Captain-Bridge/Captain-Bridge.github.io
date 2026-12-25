@@ -276,6 +276,7 @@ try {
           } else {
             await client.send('Input.insertText', { text: 'M77' });
             if (!await waitFor(`document.querySelector('.site-results a[href="/equipment/#6F95AD10"]')?.textContent.includes('M77突击步枪')`)) errors.push('Missing equipment search result');
+            if (!await evaluate(`document.querySelector('.site-results a[href="/equipment/#6F95AD10"] small')?.textContent.startsWith('装备图鉴 · ')`)) errors.push('Missing equipment search label');
             await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'ArrowDown', code: 'ArrowDown' });
             if (!await evaluate("document.activeElement.matches('.site-results a')")) errors.push('Cannot focus search result');
             await client.send('Input.dispatchKeyEvent', { type: 'keyDown', key: 'Escape', code: 'Escape', windowsVirtualKeyCode: 27 });
@@ -1577,14 +1578,21 @@ try {
             if (location.hash !== '#A4E12C47') return 'Current chip reference failed';
             back();
             el('[data-kind=implant]').click();
-            if (results().length !== 60 || el('[data-kind=implant] span').textContent !== '60' ||
-                !el('#gear-count').textContent.includes('60 款')) return 'Unmerged implant count';
+            if (results().length !== 103 || el('[data-kind=implant] span').textContent !== '103' ||
+                !el('#gear-count').textContent.includes('103 款')) return 'Unmerged implant count';
             change('#gear-type', '护盾');
             if (document.querySelectorAll('.gear-row').length !== 6 || el('#gear-list').textContent.includes('抗性')) return 'Unreleased shield shown';
             change('#gear-query', '伏特抗性');
             if (!el('.gear-empty')) return 'Resistance shield found';
             change('#gear-type', '头部');
             if (results().length !== 1 || document.querySelectorAll('.gear-strip i').length !== 4) return 'Head implants missing';
+            for (const [name, id, grades] of [['明目张胆', 'C0E4A76F', '豪华,卓越,尊享'], ['末班外训', '625C72C6', '标准,强化,豪华,卓越,尊享']]) {
+              change('#gear-query', name);
+              if (results().length !== 1) return 'Missing implant ' + name;
+              el('.gear-row').click();
+              if (location.hash !== '#' + id || tierNames() !== grades || !el('.gear-photo').src.includes('/item-models/')) return 'Invalid implant ' + name;
+              back();
+            }
             el('#gear-reset').click();
             change('#gear-query', '弹道抗性');
             el('.gear-row').click();
@@ -1626,7 +1634,7 @@ try {
                 el('.gear-price').textContent !== '125–12,000') return 'Implant attribute search failed';
             history.pushState(null, '', '#7ED391CC');
             dispatchEvent(new PopStateEvent('popstate'));
-            if (results().length !== 60 || el('.gear-row[aria-current]')?.dataset.id !== '7ED391CC' ||
+            if (results().length !== 103 || el('.gear-row[aria-current]')?.dataset.id !== '7ED391CC' ||
                 el('.gear-tiers [aria-current]')?.textContent !== '豪华' || !el('.gear-stats').textContent.includes('+35')) return 'Implant deep link failed';
             back();
             el('[data-kind=core]').click();
@@ -1699,7 +1707,7 @@ try {
                 el('.kit-choice').click();
                 if (!location.hash.includes('A0F202E5') || !el('.kit-stats dd').textContent.includes('-5')) return 'Shield failed to update shell stats';
                 el('[data-slot="implant-0"]').click();
-                if (count('.kit-choice') !== 18) return 'Implant variants not grouped in loadout';
+                if (count('.kit-choice') !== 33) return 'Implant variants not grouped in loadout';
                 el('.kit-ranks button:last-child').click();
                 const name = el('.kit-choice strong').textContent, rank = el('.kit-choice').dataset.tier;
                 el('.kit-choice').click();

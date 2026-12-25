@@ -10,6 +10,19 @@ const [gear, english, data, boosts] = await Promise.all([
 const cn = loadoutRules(gear, data, boosts, 'cn');
 const en = loadoutRules(english, data, boosts, 'en');
 
+test('both editions preserve every implant tier in loadout links and use the corresponding game text', () => {
+  const localized = new Map(english.items.map(item => [item.id, item]));
+  for (const item of gear.items.filter(item => item.kind === 'implant')) {
+    const other = localized.get(item.id);
+    assert.equal(other.name, item.en);
+    assert.equal(other.effect, item.effectEn);
+    const slot = ['头部', '躯干', '腿部', '护盾'].indexOf(item.type);
+    const hash = '#loadout=destroyer&implants=' + ','.repeat(slot) + item.id;
+    assert.equal(encodeLoadout(cn.decode(hash)), hash);
+    assert.equal(encodeLoadout(en.decode(hash)), hash);
+  }
+});
+
 test('appearance selections follow shell and weapon frame, including separate styles on identical frames', async () => {
   const { build, styles } = await read('equipment/appearances.json');
   assert.equal(build, gear.build);

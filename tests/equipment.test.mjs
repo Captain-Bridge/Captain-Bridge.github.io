@@ -33,7 +33,7 @@ test('implant rows group matching grades by name and slot without losing a share
   const { categories, implants } = equipmentDirectory(items);
   const all = categories.get('implant');
   const rows = directoryRows('implant', all);
-  assert.equal(rows.length, 60);
+  assert.equal(rows.length, 103);
   assert.deepEqual(rows, [...implants.values()]);
   assert.deepEqual(new Set(rows.flat().map(i => i.id)), new Set(items.filter(i => i.kind === 'implant').map(i => i.id)));
   for (const variants of rows) {
@@ -47,6 +47,18 @@ test('implant rows group matching grades by name and slot without losing a share
   assert.deepEqual(filtered[0].map(quality), ['强化', '豪华', '卓越', '尊享']);
   assert.equal(tox[0].tier, '标准');
   assert.equal(directoryRows('implant', [...tox, { ...tox[0], type: '腿部' }]).length, 2);
+});
+
+test('additional implant variants retain their own slot, grade and inventory id', () => {
+  const added = release.groups.catalogImplants.ids.map(id => index.get(id));
+  assert.equal(added.length, 132);
+  assert.ok(added.every(item => item.kind === 'implant' && item.type !== '护盾'));
+  const { implants } = equipmentDirectory(items);
+  const names = new Set(added.map(implantKey));
+  assert.equal(names.size, 44);
+  assert.deepEqual(implants.get('头部/明目张胆').map(quality), ['豪华', '卓越', '尊享']);
+  assert.deepEqual(implants.get('头部/末班外训').map(quality), ['标准', '强化', '豪华', '卓越', '尊享']);
+  assert.deepEqual(implants.get(implantKey(index.get('7FEE01DB'))).map(quality), ['强化', '豪华', '卓越', '尊享']);
 });
 
 test('mod rows retain every id, compatible weapon and grade in ascending order', () => {
@@ -172,7 +184,7 @@ test('equipment catalog preserves item identity and signed stat values', () => {
     assert.ok(Number.isInteger(item.credits) && item.credits >= 0);
     assert.ok(Object.values(item.stats || {}).every(Number.isInteger));
   }
-  assert.deepEqual(counts, { weapon: 99, implant: 176, core: 88, mod: 342 });
+  assert.deepEqual(counts, { weapon: 99, implant: 308, core: 88, mod: 342 });
   assert.equal(index.get('6F95AD10').stats['射速'], 50);
   assert.equal(index.get('A4F11D4E').stats['瞄准速度'], -20);
   assert.equal(index.get('5294DA67').shell, 'recon');
@@ -183,7 +195,8 @@ test('equipment catalog preserves item identity and signed stat values', () => {
   const injected = items.filter(item => item.kind === 'implant' && item.name === '毒素注射');
   assert.deepEqual(injected.map(item => item.stats['防火墙']), [15, 25, 35, 45, 50]);
   const conflicts = items.filter(item => item.kind === 'implant' && !item.stats);
-  assert.deepEqual(conflicts.map(i => i.name), ['出手如电']);
+  assert.equal(conflicts.length, 8);
+  assert.deepEqual(new Set(conflicts.map(i => i.name)), new Set(['群体控制', '出手如电', '杀意助兴', '夺命之手', '增幅完成']));
   assert.ok(conflicts.every(item => item.note.includes('等级')));
 });
 
