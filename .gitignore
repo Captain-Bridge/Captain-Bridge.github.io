@@ -8,6 +8,9 @@ public/
 _multiconfig.yml
 .npm-cache/
 artifacts/
+# 历史报告已归档至 GitHub Releases，保留本地副本。
+/output/pdf/Marathon-changes.pdf
+/output/pdf/Marathon-log-only.pdf
 *.apk
 *.jks
 *.keystore

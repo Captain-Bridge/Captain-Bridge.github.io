@@ -1,6 +1,6 @@
 # 失落星船：马拉松中文站 · Marathon Archive
 
-[访问中文站](https://marathon.uesc.top/) · [English](https://marathon.uesc.top/en/) · [移动端发布](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases) · [反馈问题](https://github.com/Captain-Bridge/Captain-Bridge.github.io/issues) · [参与贡献](#参与贡献) · [许可范围](#许可范围)
+[访问中文站](https://marathon.uesc.top/) · [English](https://marathon.uesc.top/en/) · [移动端发布](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/latest) · [反馈问题](https://github.com/Captain-Bridge/Captain-Bridge.github.io/issues) · [参与贡献](#参与贡献) · [许可范围](#许可范围)
 
 由玩家维护的《失落星船：马拉松》非官方双语资料站。你可以从一份合约查到目标位置，在三维地图里看清建筑和楼层，再把具体点位或配装分享给队友。
 
@@ -23,9 +23,13 @@
 
 ### 手机上查资料
 
-Android 安装包和 iPhone、iPad 添加到主屏幕的说明见 [GitHub Releases](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases)。旧版 Android 用户可直接覆盖安装，保留已有数据。在已安装的应用中打开「缓存管理」即可查看离线资料。
+Android 安装包和 iPhone、iPad 添加到主屏幕的说明见 [GitHub Releases](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/latest)。旧版 Android 用户可直接覆盖安装，保留已有数据。在已安装的应用中打开「缓存管理」即可查看离线资料。
 
 应用优先打开本地首页和常用资料，联网时自动检查更新。首页「缓存管理」可以按地区保存三维地图、按语言下载语音，还可以下载视频、外观和攻略图。清理可选缓存保留收藏、配装和方案进度。[离线速查](https://marathon.uesc.top/offline/)仍可独立使用。
+
+### 百科历史报告
+
+[2026 年 12 月 16 日的归档](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/tag/lore-reports-2026-12-16)保留了[百科图片与文档调整记录](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/download/lore-reports-2026-12-16/Marathon-changes.pdf)和[日志调整记录](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/download/lore-reports-2026-12-16/Marathon-log-only.pdf)两份 PDF。
 
 ## 本地运行
 

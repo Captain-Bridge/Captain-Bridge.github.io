@@ -16,15 +16,26 @@ for (const candidate of candidates) {
 if (!executable) throw new Error('Set CHROME_PATH to a Chromium browser executable.');
 const profile = await fs.mkdtemp(path.join(output, 'profile-'));
 const child = spawn(executable, ['--headless=new', '--disable-gpu', '--no-first-run', '--remote-debugging-port=0', `--user-data-dir=${profile}`, 'about:blank'], { windowsHide: true, stdio: 'ignore' });
-child.on('error', error => { throw error; });
+let startupError;
+child.once('error', error => { startupError = error; });
+const closed = new Promise(resolve => child.once('close', () => resolve(true)));
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
 let cdp;
-for (let i = 0; i < 100; i++) {
-  const port = await fs.readFile(path.join(profile, 'DevToolsActivePort'), 'utf8').catch(() => '');
-  if (port) { cdp = `http://127.0.0.1:${port.split('\n')[0]}`; break; }
-  await delay(100);
+async function cleanupProfile() {
+  // Only remove the directory created by this run, after the browser has exited.
+  const timeout = new Promise(resolve => setTimeout(() => resolve(false), 6000).unref());
+  if (!await Promise.race([closed, timeout])) {
+    child.unref();
+    console.warn('Browser still running, keeping its temporary profile.');
+    return;
+  }
+  const dir = await fs.realpath(profile);
+  const expected = path.join(await fs.realpath(root), 'artifacts', 'browser-check', path.basename(profile));
+  if (dir !== expected || !/^profile-[a-zA-Z0-9]{6}$/.test(path.basename(dir))) {
+    throw new Error('Unexpected browser profile path, refusing cleanup.');
+  }
+  await fs.rm(dir, { recursive: true, maxRetries: 6, retryDelay: 200 });
 }
-if (!cdp) throw new Error('Browser did not start.');
 async function connect(url) {
   const ws = new WebSocket(url);
   await new Promise((resolve, reject) => { ws.addEventListener('open', resolve, { once: true }); ws.addEventListener('error', reject, { once: true }); });
@@ -88,6 +99,13 @@ const routes = [
   ['classic', '/Classic-marathon/', '#terminal-body .doc-section'], ['about', '/about/', 'main'],
 ];
 try {
+  for (let i = 0; i < 100; i++) {
+    if (startupError) throw startupError;
+    const port = await fs.readFile(path.join(profile, 'DevToolsActivePort'), 'utf8').catch(() => '');
+    if (port) { cdp = `http://127.0.0.1:${port.split('\n')[0]}`; break; }
+    await delay(100);
+  }
+  if (!cdp) throw new Error('Browser did not start.');
   for (const width of [320, 360, 390, 768, 844, 1100, 1440]) {
     for (const [name, route, selector] of routes.filter(([name]) => !process.env.CHECK_ROUTES || process.env.CHECK_ROUTES.split(',').includes(name))) {
       if (name === 'android-refresh' && width !== 390) continue;
@@ -1928,9 +1946,16 @@ try {
   await fs.writeFile(path.join(output, 'report.json'), JSON.stringify(report, null, 2));
   if (failures.length) { console.error(JSON.stringify(failures, null, 2)); process.exitCode = 1; }
 } finally {
-  const version = await fetch(`${cdp}/json/version`).then(response => response.json());
-  const browser = await connect(version.webSocketDebuggerUrl);
-  await browser.send('Browser.close').catch(() => {});
-  browser.close();
-  child.unref();
+  try {
+    if (cdp) {
+      const version = await fetch(`${cdp}/json/version`).then(response => response.json());
+      const browser = await connect(version.webSocketDebuggerUrl);
+      await browser.send('Browser.close').catch(() => {});
+      browser.close();
+    } else if (child.pid && child.exitCode === null) {
+      child.kill();
+    }
+  } finally {
+    await cleanupProfile();
+  }
 }
