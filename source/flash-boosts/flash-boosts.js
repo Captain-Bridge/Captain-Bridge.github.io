@@ -104,7 +104,8 @@ const escape = (value) => String(value).replace(/[&<>"']/g, (character) => (
   { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[character]
 ));
 const normalize = (value) => value.normalize('NFKC').toLowerCase();
-const defaultLanguage = document.documentElement.lang === 'en' ? 'en' : 'cn';
+const traditional = document.documentElement.lang === 'zh-Hant';
+const defaultLanguage = traditional ? 'tw' : document.documentElement.lang === 'en' ? 'en' : 'cn';
 const state = { lang: defaultLanguage, focus: 'all', rarity: 'all', shell: 'all', query: '', boost: '', build: new Map() };
 let boosts = [];
 let bySlug = new Map();
@@ -122,7 +123,7 @@ function readLocation() {
   const params = locationParams();
   let savedLanguage;
   try { savedLanguage = localStorage.getItem('fb_lang'); } catch {}
-  const language = params.get('lang') || (defaultLanguage === 'en' ? 'en' : savedLanguage || defaultLanguage);
+  const language = params.get('lang') || (defaultLanguage === 'cn' ? savedLanguage || defaultLanguage : defaultLanguage);
   if (Object.hasOwn(LANGS, language)) state.lang = language;
   const focus = params.get('focus');
   const rarity = params.get('rarity');
@@ -314,7 +315,7 @@ function renderBuild() {
   const transfer = get('transfer');
   transfer.hidden = !size;
   transfer.textContent = { en: 'Use in loadout ↗', cn: '带入装备配装 ↗', tw: '帶入裝備配裝 ↗' }[state.lang];
-  transfer.href = (state.lang === 'en' ? '/en' : '') + '/equipment/#loadout&build=' + buildValue(state.build);
+  transfer.href = (state.lang === 'en' ? '/en' : traditional ? '/zh-hant' : '') + '/equipment/#loadout&build=' + buildValue(state.build);
 
   const entries = selectedBoosts();
   get('slots').innerHTML = Array.from({ length: MAX_BOOSTS }, (_, index) => {

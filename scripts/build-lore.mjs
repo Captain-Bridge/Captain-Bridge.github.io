@@ -7,7 +7,7 @@ const siteUrl = 'https://marathon.uesc.top';
 
 function bodyTags(text) {
   const lastLine = text.trimEnd().split(/\r?\n/).at(-1).trim();
-  return normalizeTagList(lastLine.match(/^(?:标签：|TAGS:\s*)(.+)$/i)?.[1].split(/[；;]/));
+  return normalizeTagList(lastLine.match(/^(?:标签：|標籤：|TAGS:\s*)(.+)$/i)?.[1].split(/[；;]/));
 }
 
 async function buildNodeMetadata(nodes, pathTags, readBody, english) {
@@ -23,9 +23,32 @@ async function buildNodeMetadata(nodes, pathTags, readBody, english) {
   }));
 }
 
-export async function buildLore(root, english = false) {
-  const output = path.join(root, 'public', english ? 'en' : '');
-  const source = english ? output : path.join(root, 'source');
+// A recording has the same lines in all editions. Re-anchor sub-line highlights
+// to the nearest punctuation in the Traditional transcript, keeping both clocks.
+function traditionalCues(cues, body, file) {
+  const lines = body.split(/^---$/m)[1]?.split('\n').map(s => s.trim()).filter(Boolean) || [];
+  return cues.map(([row, end, , ...times], i) => {
+    const line = lines[row];
+    if (!line) throw new Error('Missing dialogue line in ' + file);
+    const ends = cues.filter(c => c[0] === row);
+    const last = ends.at(-1)[1];
+    if (end === last) return [row, line.length, ...times];
+    const target = line.length * end / last;
+    const breaks = [...line.matchAll(/[。！？…；，、：,.!?]/g)].map(m => m.index + 1);
+    const best = breaks.sort((a,b) => Math.abs(a-target) - Math.abs(b-target))[0];
+    const marker = Math.abs(best - target) <= 4 ? best : Math.round(target);
+    const next = cues.slice(i + 1).filter(c => c[0] === row).length;
+    return [row, Math.min(line.length-next, Math.max(1, marker)), ...times];
+  }).map((cue, i, rows) => {
+    if (rows[i-1]?.[0] === cue[0]) cue[1] = Math.max(cue[1], rows[i-1][1]+1);
+    return cue;
+  });
+}
+
+export async function buildLore(root, locale = '') {
+  const english = locale === 'en', traditional = locale === 'zh-hant';
+  const output = path.join(root, 'public', locale);
+  const source = locale ? output : path.join(root, 'source');
   const timings = JSON.parse(await fs.readFile(path.join(root, 'tools/lore-voice/cues.json'), 'utf8'));
   const bodies = new Map();
   function readBody(file) {
@@ -44,7 +67,9 @@ export async function buildLore(root, english = false) {
         const cues = timings[log.audio?.record];
         if (!cues) continue;
         // Each edition needs only its own text offsets, but both dubs' times.
-        voiceCues[log.audio.record] = cues.map(([row, zh, en, ...times]) => [row, english ? en : zh, ...times]);
+        voiceCues[log.audio.record] = traditional
+          ? traditionalCues(cues, await readBody(log.bodyFile), log.bodyFile)
+          : cues.map(([row, zh, en, ...times]) => [row, english ? en : zh, ...times]);
       }
     }
     const count = english ? String(entries.length) : `${entries.length} 条`;
@@ -68,7 +93,7 @@ export async function buildLore(root, english = false) {
   const texts = await Promise.all(packed.records.map(async record => {
     const entry = byPath.get([record.categoryId, record.sectionId, ...record.nodePath].join('/'));
     const doc = record.logId ? entry.logs.find(log => log.id === record.logId) : entry;
-    const markdown = (await readBody(doc.bodyFile)).trimEnd().replace(/(?:^|\n)\s*(?:标签：|TAGS?:)[^\n]*$/i, '');
+    const markdown = (await readBody(doc.bodyFile)).trimEnd().replace(/(?:^|\n)\s*(?:标签：|標籤：|TAGS?:)[^\n]*$/i, '');
     const html = /\.txt$/i.test(doc.bodyFile || '') ? esc(markdown)
       : record.logId ? markdownToParagraphs(markdown).join('\n') : markdownToHtml(markdown);
     // Keep literal angle brackets, underscores and ASCII drawings in logs.
@@ -115,7 +140,7 @@ export async function buildLore(root, english = false) {
     const description = stripHtmlTags(entry.summary || entry.note || `${category.title} / ${section.title} / ${entry.title}`).slice(0, 155);
     const interactive = '/marathon-lore/#marathon-lore/' + [category.id, section.id, ...nodePath].map(encodeURIComponent).join('/');
     const title = `${entry.title} - 马拉松中文百科`;
-    const canonical = siteUrl + (english ? '/en' : '') + url;
+    const canonical = siteUrl + (locale ? '/' + locale : '') + url;
     const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Article', headline: entry.title, description, url: canonical, inLanguage: 'zh-CN', isPartOf: { '@type': 'WebSite', name: '马拉松中文站', url: siteUrl } }).replaceAll('<', '\\u003c');
     const html = `<!DOCTYPE html>
 <html lang="zh-CN"><head>

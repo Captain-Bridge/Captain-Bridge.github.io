@@ -1,4 +1,5 @@
-const voiceKey = 'marathon.intros.voice';
+const traditional = globalThis.document?.documentElement?.lang === 'zh-Hant';
+const voiceKey = traditional ? 'marathon.intros.voice.tw' : 'marathon.intros.voice';
 const voiceVersion = new URL(import.meta.url).search;
 
 export function introSource(clip, lang, files) {
@@ -95,8 +96,11 @@ export function setupIntroVoice(control, audio, english, { files, changed, faile
     pending = null;
   });
   function restore() {
-    let lang = 'zh';
-    try { if (localStorage.getItem(voiceKey) === 'en') lang = 'en'; }
+    let lang = traditional ? 'en' : 'zh';
+    try {
+      const saved = localStorage.getItem(voiceKey);
+      if (saved === 'zh' || saved === 'en') lang = saved;
+    }
     catch { if (audio.lang) return; }
     select(lang);
   }

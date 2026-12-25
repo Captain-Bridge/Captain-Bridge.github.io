@@ -16,6 +16,10 @@ Marathon、Bungie 及相关名称、标志和游戏作品的权利归 Bungie 或
 
 转换格式、重新渲染、整理成数据文件或打包到 APK 和离线资料中，不会让使用者取得底层游戏素材的再许可。地图查看器、导出工具和阅读器的原创代码可按 [MPL-2.0](LICENSE) 使用。
 
+## 繁体文字转换
+
+构建使用 [opencc-js](https://github.com/nk2028/opencc-js) 1.4.2，程序署名 © 2020–2021 The nk2028 Project。程序使用 MIT 许可，词典数据使用 Apache-2.0 许可，详见依赖包内的 `LICENSE` 和 `THIRD_PARTY_LICENSES.md`。浏览器只接收转换后的站点内容。游戏繁体原文与字幕的权利仍归原权利人。
+
 ## 字体
 
 ### Maratype

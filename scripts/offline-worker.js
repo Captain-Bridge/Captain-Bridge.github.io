@@ -83,7 +83,8 @@ async function navigate(request) {
       if (response.status < 500) return response;
     } catch { /* No connection. Keep the reader at its own URL. */ }
   }
-  const reader = new URL(request.url).pathname.startsWith('/en/') ? '/en/offline/' : '/offline/';
+  const path = new URL(request.url).pathname;
+  const reader = path.startsWith('/zh-hant/') ? '/zh-hant/offline/' : path.startsWith('/en/') ? '/en/offline/' : '/offline/';
   return Response.redirect(new URL(reader, self.location.origin).href, 302);
 }
 

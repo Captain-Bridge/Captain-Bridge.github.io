@@ -109,7 +109,7 @@ export function setupIntros(getZone, version) {
     </div>
     <div class="intro-list"></div>
     <footer>${T('可用中英文角色名或台词搜索。', 'Search either language by speaker or line.')}
-      <a href="${en ? '/en' : ''}/map/intros/">${T('完整语音库', 'Audio library')} ↗</a></footer>`);
+      <a href="${en ? '/en' : document.documentElement.lang === 'zh-Hant' ? '/zh-hant' : ''}/map/intros/">${T('完整语音库', 'Audio library')} ↗</a></footer>`);
   const select = box.querySelector('select');
   const query = box.querySelector('input');
   const status = box.querySelector('.intro-count');

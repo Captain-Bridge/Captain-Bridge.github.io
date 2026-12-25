@@ -1218,7 +1218,7 @@ async function openZone() {
   clearTimeout(selectDelay);
   controller?.abort();
   const { signal } = (controller = new AbortController());
-  zone = zones.find((z) => z.slug === location.pathname.replace(/^\/en\//, '/').split('/')[2]) || zones[0];
+  zone = zones.find((z) => z.slug === location.pathname.replace(/^\/(?:en|zh-hant)\//, '/').split('/')[2]) || zones[0];
   ready = false;
   clearTimeout(settle);
   fast = false;

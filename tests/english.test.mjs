@@ -17,7 +17,7 @@ const noHan = value => assert.doesNotMatch(value, /\p{Script=Han}/u);
 
 test('language links open the matching content, with interactive destinations for legacy lore pages', async () => {
   const tree = new Set((await fs.readdir(dir, { recursive: true })).map(name => name.replaceAll('\\', '/')));
-  const pages = [...tree].filter(file => file.endsWith('index.html') && !file.startsWith('en/'));
+  const pages = [...tree].filter(file => file.endsWith('index.html') && !file.startsWith('en/') && !file.startsWith('zh-hant/'));
   assert.equal(pages.length, [...tree].filter(file => file.endsWith('index.html') && file.startsWith('en/')).length);
   for (const file of pages) {
     const page = '/' + encodeURI(file.slice(0, -10));
@@ -60,7 +60,8 @@ test('每个中英文标签只收录对应的条目或日志一次，并能切�
   const [zh, en] = await paired('marathon-lore/content/tag-index.json');
   for (const [prefix, index, other] of [['', zh, en], ['en/', en, zh]]) {
     const html = await read(prefix + 'marathon-lore/index.html');
-    const pairs = JSON.parse(html.match(/id="tag-links">([^<]+)</)[1]);
+    const links = JSON.parse(html.match(/id="tag-links">([^<]+)</)[1]);
+    const pairs = prefix ? links.zh : links.en;
     const otherTags = new Set(other.groups.map(group => getTagKey(group.tag)));
     const key = (...parts) => JSON.stringify(parts);
     const expected = new Set();

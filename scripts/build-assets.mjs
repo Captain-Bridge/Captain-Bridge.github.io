@@ -116,8 +116,10 @@ export async function buildAssets(dir, files) {
   const initialData = { ...pageData };
   for (const table of [initialData, lazyData]) {
     for (const [entry, inputs] of Object.entries(table)) {
-      if (!paths.includes('/en' + entry)) continue;
-      table['/en' + entry] = inputs.map(input => paths.includes('/en' + input) ? '/en' + input : input);
+      for (const prefix of ['/en', '/zh-hant']) {
+        if (!paths.includes(prefix + entry)) continue;
+        table[prefix + entry] = inputs.map(input => paths.includes(prefix + input) ? prefix + input : input);
+      }
     }
   }
   const assets = new Map();

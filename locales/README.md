@@ -1,8 +1,15 @@
-# 中英文站点维护
+# 多语言站点维护
 
-中文继续使用原有网址，英文在同一路径前加 `/en`。例如 [中文合约](https://marathon.uesc.top/contracts/#3D0BF738) 和 [English contracts](https://marathon.uesc.top/en/contracts/#3D0BF738) 打开相同任务。页面语言由网址决定，分享链接和前进后退都保留语言。新闻正文和闪刷仍可在栏目内独立切换。
+简体中文保留原有网址，繁体中文在同一路径前加 `/zh-hant`，英文加 `/en`。例如 [中文合约](https://marathon.uesc.top/contracts/#3D0BF738) 和 [English contracts](https://marathon.uesc.top/en/contracts/#3D0BF738) 打开相同任务。页面语言由网址决定，分享链接和前进后退都保留语言。新闻正文和闪刷仍可在栏目内独立切换。
 
-## 更新内容
+## 繁体中文
+
+- `zh-Hant/records.json` 按日志路径固定文本表、标题和正文的行号。`python tools/export-traditional.py artifacts/contracts` 从站内同版本的离线快照读取繁体字段，以配对的英文标题和整篇正文核验身份。该快照含 `inv`、`geo`、`media`、`voice` 和 `voice2`。构建站点时直接读仓库中的导出结果。
+- `logs.json` 包含 486 篇日志。`subtitles.json` 按合约通讯场景和台词顺序保存 665 条字幕。其余可匹配的游戏名称、描述、开局台词等放在 `game.json`。素材归属见[第三方说明](../THIRD_PARTY_NOTICES.md)。
+- `scripts/traditional.mjs` 在构建时使用游戏译文、术语表和 OpenCC 转换界面、玩家攻略及缺少直接对应关系的文字。新闻和经典终端沿用本站中文稿。地图模型、图片和录音复用原地址。繁体页面默认选择英文配音，切换后分栏目记忆，不覆盖简体和英文站的选择。百科以原录音时间对齐行，行内按繁体标点和相对长度分段。
+- 方案速查由独立 Worker 提供，沿用现有页面和存档接口。安卓与网页离线库在联网更新后可读取新增的繁体页面。网页版离线速查共用预览图和收藏键。
+
+## 英文内容
 
 - `source/` 存放原有结构、中文内容和共用资源。`scripts/english.mjs` 在构建时读取同一套页面与模块，构建英文页面、查询索引和交互脚本。无需在浏览器中翻译页面或下载双份地图模型。不要直接编辑 `public/`。
 - `en/interface.json` 对应站点界面、导航、操作说明和可访问名称。优先使用完整短语，含动态值的句子保留插值表达式。构建优先匹配较长短语。新脚本、数据和带有语言选择器的样式表需要加入 `scripts/english.mjs` 对应列表。

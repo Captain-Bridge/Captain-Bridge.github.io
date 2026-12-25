@@ -9,9 +9,10 @@ const play = $('#ct-play'), mute = $('#ct-mute'), seek = $('#ct-seek'), expand =
 const transcript = $('.ct-script'), status = $('.ct-stream-status');
 const clock = seconds => Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0');
 const pageLang = document.documentElement.lang.startsWith('en') ? 'en' : 'zh';
-const voiceKey = 'marathon.contracts.voice';
+const traditional = document.documentElement.lang === 'zh-Hant';
+const voiceKey = traditional ? 'marathon.contracts.voice.tw' : 'marathon.contracts.voice';
 const voiceControl = $('.ct-filmbar .ct-voice');
-let voice = pageLang, displayed;
+let voice = traditional ? 'en' : pageLang, displayed;
 let manifest, speakers, active, speaker, cueIndex, request, voiceRequest, loop, stallTimer;
 
 function mediaPath(name, file = manifest.files[name]) {

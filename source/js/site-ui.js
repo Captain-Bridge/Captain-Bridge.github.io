@@ -24,40 +24,44 @@
   }
   const toggle = document.querySelector('.site-menu-toggle');
   const header = document.querySelector('.site-header');
-  const language = header?.querySelector('.site-language');
-  // Details, loadouts and the 3D viewer can change the URL without reloading.
-  // Re-read it at activation as pushState/replaceState do not fire hashchange.
-  if (language && !language.hash.startsWith('#marathon-lore/')) {
-    const toEnglish = language.hreflang === 'en';
+  // Resolve the destination when activated: the viewer, loadout and reader
+  // can change their current record without a hashchange event.
+  for (const language of header?.querySelectorAll('.site-language') || []) {
+    if (language.hash.startsWith('#marathon-lore/')) continue;
+    const prefix = language.hreflang === 'en' ? '/en' : language.hreflang === 'zh-Hant' ? '/zh-hant' : '';
     function pairPage() {
       const url = new URL(location.href);
-      url.pathname = (toEnglish ? '/en' + url.pathname : url.pathname.replace(/^\/en(?=\/)/, ''))
-        .replace(/\/index\.html$/, '/');
+      url.pathname = prefix + url.pathname.replace(/^\/(?:en|zh-hant)(?=\/)/, '').replace(/\/index\.html$/, '/');
       const tag = url.hash.match(/^(#\/?marathon-lore\/tags)(?:\/([^?]*))?(?:\?.*)?$/);
       if (tag) {
-        const labels = JSON.parse(document.querySelector('#tag-links')?.textContent || '{}');
-        const origins = JSON.parse(document.querySelector('#tag-origins')?.textContent || '{}');
         try {
-          // A search in the other language may hide the selected tag.
+          const labels = JSON.parse(document.querySelector('#tag-links')?.textContent || '{}');
+          const origins = JSON.parse(document.querySelector('#tag-origins')?.textContent || '{}');
           const name = decodeURIComponent(tag[2] || '').trim();
           const key = name.toLowerCase();
-          let target = Object.hasOwn(labels, key) ? labels[key] : name;
-          // Several Chinese tags share one English label. Only accept a
-          // return link if that label really belongs to the original tag.
           const origin = new URLSearchParams(url.hash.split('?')[1]).get('zh');
-          if (!toEnglish && origin && origins[origin] === key) target = origin;
-          const suffix = toEnglish && Object.hasOwn(origins, name) ? '?zh=' + encodeURIComponent(name) : '';
-          url.hash = tag[1] + (target ? '/' + encodeURIComponent(target) : '') + suffix;
+          const lookup = (dict, key, fallback) => Object.hasOwn(dict, key) ? dict[key] : fallback;
+          let zh = name;
+          if (location.pathname.startsWith('/en/')) {
+            zh = origin && origins[origin] === key ? origin : lookup(labels.zh,key,name);
+          } else if (location.pathname.startsWith('/zh-hant/')) {
+            zh = origin && labels.tw[origin.toLowerCase()] === name ? origin : lookup(labels.cn,key,name);
+          }
+          const target = prefix === '/en' ? lookup(labels.en,zh.toLowerCase(),zh)
+            : prefix ? lookup(labels.tw,zh.toLowerCase(),zh) : zh;
+          const remember = prefix === '/en' ? Object.hasOwn(origins,zh)
+            : prefix && labels.cn[target.toLowerCase()] !== zh;
+          url.hash = tag[1] + (target ? '/' + encodeURIComponent(target) : '') +
+            (remember ? '?zh=' + encodeURIComponent(zh) : '');
         } catch { /* Keep an unrecognized legacy fragment as given. */ }
       }
-      if (language.dataset.terminal) url.hash = language.dataset.terminal;
+      const terminal = header.querySelector('.site-language[data-terminal]');
+      if (terminal) url.hash = terminal.dataset.terminal;
       if (url.pathname.endsWith('/flash-boosts/')) {
         url.searchParams.delete('lang');
         const build = new URLSearchParams(url.hash.slice(1));
-        if (build.has('lang') || !toEnglish) {
-          build.set('lang', toEnglish ? 'en' : 'cn');
-          url.hash = build.toString();
-        }
+        build.set('lang', prefix === '/en' ? 'en' : prefix ? 'tw' : 'cn');
+        url.hash = build.toString();
       }
       language.href = url.href;
     }

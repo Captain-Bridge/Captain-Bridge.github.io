@@ -1,13 +1,22 @@
 # 站点维护手册
 
-[返回项目简介](../README.md) · [双语内容维护](../locales/README.md) · [移动端与离线速查](../android/README.md)
+[返回项目简介](../README.md) · [多语言内容维护](../locales/README.md) · [移动端与离线速查](../android/README.md)
+
+## 音视频与首次构建
+
+站点、安卓和 iOS 沿用原有的音视频 URL、缓存分组和校验。仅构建机需要访问 [GitHub Releases 中的七个归档](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/tag/media-27320986-v1)。
+
+- `npm run build` 在检查源文件和清理旧版 `public/` 之前运行 `tools/media-packs.py`。已有的源文件会保留，本地有指定历史提交时直接从 Git 恢复缺失项。浅克隆会下载缺少文件的分组，核对整个 ZIP 和各文件的 SHA-256，再按清单写回。也可以先运行 `python tools/media-packs.py`。
+- 下载失败时可重新运行。若手动导出的文件与已发布的版本不同，测试会指出对应文件。先备份改动，确认是损坏的本地副本后再移出对应路径并重新构建。
+- 更新音视频时保留旧版本。在本地完成导出后，使用 `python tools/media-packs.py --pack artifacts/media-next --tag media-版本号 --commit 完整提交号` 生成候选归档和清单。标签应仅包含小写字母、数字、点和连字符。若该提交本身未跟踪完整音视频，恢复脚本使用 Releases。
+- 发布新的七份 ZIP 时取消 GitHub 的最新版本标记，保持 Android 安装包入口不变。校验后再更新 `tools/media-packs.json`，在空工作目录复测完整构建。发布站点不使用 Releases 作为播放源。
 
 ## 开发与验证
 
 ```sh
 npm ci
-npm run check:content
 npm run build
+npm run check:content
 npm test
 npm run check:pages-size
 ```

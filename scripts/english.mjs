@@ -1,3 +1,4 @@
+import { traditionalPage, traditionalTag } from './traditional.mjs';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { buildLore } from './build-lore.mjs';
@@ -12,7 +13,7 @@ const read = file => fs.readFile(file, 'utf8');
 const json = async file => JSON.parse(await read(file));
 const locale = file => json(new URL('../locales/en/' + file + '.json', import.meta.url));
 const [messages, tags, prologues] = await Promise.all(['interface', 'tags', 'prologues'].map(locale));
-const tagLinks = { en: {}, zh: {} };
+const tagLinks = { en: {}, zh: {}, tw: {}, cn: {} };
 const tagOrigins = {};
 
 // Only static UI templates pass through this compiler. Game strings are looked
@@ -161,7 +162,7 @@ export async function buildEnglish(root) {
     await write(path.join(output, file), text.body ?? text);
   }
   await fs.cp(path.join(root, 'locales/en/contracts'), path.join(output, 'contracts'), { recursive: true });
-  await buildLore(root, true);
+  await buildLore(root, 'en');
   await buildNewsIndex(root, true);
   await buildSearch(output, translate);
 
@@ -179,6 +180,9 @@ export async function buildEnglish(root) {
   const valid = async folder => (await json(path.join(folder, 'marathon-lore/content/tag-index.json'))).groups;
   const enTags = new Map((await valid(output)).map(({ tag }) => [tag.toLowerCase(), tag]));
   for (const { tag } of await valid(dir)) {
+    const tw = traditionalTag(tag);
+    tagLinks.tw[tag.toLowerCase()] = tw;
+    tagLinks.cn[tw.toLowerCase()] ??= tag;
     const counterpart = enTags.get((tags[tag] ?? catalog[tag] ?? tag).toLowerCase());
     if (counterpart && counterpart !== tag) {
       tagLinks.en[tag.toLowerCase()] = counterpart;
@@ -260,21 +264,30 @@ function englishPage(html, route) {
   return html;
 }
 
-export function localizePage(html, route, english) {
+export function localizePage(html, route, english, traditional = false) {
   const href = encodeURI(route);
   if (english) html = englishPage(html, route);
+  if (traditional) html = traditionalPage(html, route);
   if (route === '/marathon-lore/') {
-    const aliases = JSON.stringify(tagLinks[english ? 'zh' : 'en']).replaceAll('<', '\\u003c');
-    const origins = JSON.stringify(tagOrigins).replaceAll('<', '\\u003c');
-    html = html.replace('</head>', () => `<script type="application/json" id="tag-links">${aliases}</script><script type="application/json" id="tag-origins">${origins}</script></head>`);
+    const safe = value => JSON.stringify(value).replaceAll('<', '\\u003c');
+    html = html.replace('</head>', () => '<script type="application/json" id="tag-links">' +
+      safe(tagLinks) + '</script><script type="application/json" id="tag-origins">' +
+      safe(tagOrigins) + '</script></head>');
   }
-  const label = english ? '切换到简体中文' : 'Switch to English';
-  const lang = english ? 'zh-CN' : 'en';
   const destination = route.startsWith('/marathon-lore/entry/') ? interactiveLoreUrl(href) : href;
-  const control = `<a class="site-language" href="${english ? destination : '/en' + destination}" lang="${lang}" hreflang="${lang}" aria-label="${label}" title="${label}">
-    <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg>${english ? '中文' : 'EN'}</a>`;
-  return html.replace('<!-- language-switch -->', control).replace('</head>', `<link rel="alternate" hreflang="zh-CN" href="${base}${href}">
-<link rel="alternate" hreflang="en" href="${base}/en${href}">
-<link rel="alternate" hreflang="x-default" href="${base}${href}">
-</head>`);
+  const versions = [
+    ['zh-CN', '', '简', '简体中文'],
+    ['zh-Hant', '/zh-hant', '繁', '繁體中文'],
+    ['en', '/en', 'EN', 'English'],
+  ];
+  const current = english ? 'en' : traditional ? 'zh-Hant' : 'zh-CN';
+  const controls = versions.filter(([lang]) => lang !== current).reverse().map(([lang, prefix, title, label]) =>
+    '<a class="site-language" href="' + prefix + destination + '" lang="' + lang + '" hreflang="' + lang +
+    '" aria-label="' + label + '" title="' + label + '">' + title + '</a>');
+  if (english) controls.reverse();
+  const links = versions.map(([lang, prefix]) =>
+    '<link rel="alternate" hreflang="' + lang + '" href="' + base + prefix + href + '">');
+  links.push('<link rel="alternate" hreflang="x-default" href="' + base + href + '">');
+  return html.replace('<!-- language-switch -->', controls.join(''))
+    .replace('</head>', links.join('\n') + '\n</head>');
 }

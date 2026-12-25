@@ -36,8 +36,9 @@ def lookup(d):
 
 
 class Comms:
-    def __init__(self, root):
+    def __init__(self, root, subtitle_field=60):
         self.root = root
+        self.subtitle_field = subtitle_field
         self.inv = Snapshot(root / "inv")
         self.voice = Snapshot(root / "voice")
         self.extra = Snapshot(root / "voice2")
@@ -101,7 +102,7 @@ class Comms:
     @lru_cache(None)
     def subtitles(self, key):
         table = self.voice(key)
-        block = tag(table, 60)
+        block = tag(table, self.subtitle_field)
         data = self.voice if block in self.voice.idx else self.extra
         return localized(table, data(block))
 
@@ -128,7 +129,7 @@ class Comms:
             handle = q(locale, 64 + 24 * u(d, p + 4))
             src = self.inv if handle in self.inv.handles else self.geo
             strings = src(src.handles[handle])
-            text = localized(strings, src(tag(strings, 60)))[u(d, p + 8)]
+            text = localized(strings, src(tag(strings, self.subtitle_field)))[u(d, p + 8)]
             yield (0, speaker, text, None, 0)
             return
         ev = events[event]

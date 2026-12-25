@@ -1,8 +1,8 @@
 # 失落星船：马拉松中文站 · Marathon Archive
 
-[访问中文站](https://marathon.uesc.top/) · [English](https://marathon.uesc.top/en/) · [移动端发布](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/latest) · [反馈问题](https://github.com/Captain-Bridge/Captain-Bridge.github.io/issues) · [参与贡献](#参与贡献) · [许可范围](#许可范围)
+[简体中文](https://marathon.uesc.top/) · [繁體中文](https://marathon.uesc.top/zh-hant/) · [English](https://marathon.uesc.top/en/) · [移动端发布](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/latest) · [反馈问题](https://github.com/Captain-Bridge/Captain-Bridge.github.io/issues) · [参与贡献](#参与贡献) · [许可范围](#许可范围)
 
-由玩家维护的《失落星船：马拉松》非官方双语资料站。你可以从一份合约查到目标位置，在三维地图里看清建筑和楼层，再把具体点位或配装分享给队友。
+由玩家维护的《失落星船：马拉松》非官方多语言资料站。你可以从一份合约查到目标位置，在三维地图里看清建筑和楼层，再把具体点位或配装分享给队友。
 
 [![马拉松中文站首页，包含轮播推荐、站内搜索与栏目导航](source/images/friends/marathon-archive.webp)](https://marathon.uesc.top/)
 
@@ -19,7 +19,7 @@
 | 追溯剧情 | 阅读[百科与日志](https://marathon.uesc.top/marathon-lore/entries/)，回听[开局通讯](https://marathon.uesc.top/map/intros/)，或重访[经典三部曲终端](https://marathon.uesc.top/Classic-marathon/)。 |
 | 跟进游戏动态 | 浏览[官方新闻归档](https://marathon.uesc.top/news/)、[外观图录](https://marathon.uesc.top/store/)和[社区资源](https://marathon.uesc.top/about/)。 |
 
-按 `/` 打开站内搜索。切换中英文时，站点会保留当前条目的位置。
+按 `/` 打开站内搜索。切换简体中文、繁體中文和 English 时，站点会保留当前条目的位置。繁体版默认播放英文语音，可在播放器里单独切换。
 
 ### 手机上查资料
 
@@ -33,7 +33,7 @@ Android 安装包和 iPhone、iPad 添加到主屏幕的说明见 [GitHub Releas
 
 ## 本地运行
 
-站点使用原生 HTML、CSS 和 JavaScript，构建产物为静态文件。使用与 CI 一致的 Node.js 22 和 npm，另需 Python 3 启动预览服务。仓库包含已导出的数据和图片，预览网站无需安装游戏或配置 Android SDK。
+站点使用原生 HTML、CSS 和 JavaScript，构建产物为静态文件。使用与 CI 一致的 Node.js 22 和 npm，另需 Python 3 启动预览服务。仓库包含已导出的数据和图片，预览网站无需安装游戏或配置 Android SDK。浅克隆后第一次构建会从 [GitHub Releases](https://github.com/Captain-Bridge/Captain-Bridge.github.io/releases/tag/media-27320986-v1) 下载约 417 MiB 的音视频并校验。已有完整素材时可离线构建。
 
 ```sh
 git clone --depth 1 https://github.com/Captain-Bridge/Captain-Bridge.github.io.git
@@ -66,7 +66,7 @@ npm run check:pages-size
 | 内容 | 源码和文档 |
 | --- | --- |
 | 站点构建与浏览器测试 | [开发、部署与缓存](docs/maintenance.md) · [构建脚本](scripts/) · [测试](tests/) |
-| 页面与语言 | [公共导航](scripts/site-shell.mjs) · [栏目清单](scripts/site-nodes.mjs) · [双语内容](locales/README.md) |
+| 页面与语言 | [公共导航](scripts/site-shell.mjs) · [栏目清单](scripts/site-nodes.mjs) · [多语言内容](locales/README.md) |
 | 地图与阵营 | [互动地图](source/map/README.md) · [阵营升级](source/factions/README.md) · [合约与攻略](source/contracts/README.md) |
 | 物品与效果 | [装备与模型](source/equipment/README.md) · [闪刷](source/flash-boosts/README.md) · [外观](source/store/README.md) |
 | 内容归档与移动端 | [百科数据](source/marathon-lore/content/) · [新闻归档](source/news/README.md) · [Android 与离线速查](android/README.md) |

@@ -11,6 +11,12 @@ artifacts/
 # 历史报告已归档至 GitHub Releases，保留本地副本。
 /output/pdf/Marathon-changes.pdf
 /output/pdf/Marathon-log-only.pdf
+# Verified build inputs restored by tools/media-packs.py.
+/source/marathon-lore/assets/audio/**/*.opus
+/source/map/atlas/intro/**/*.m4a
+/source/contracts/comms/*.m4a
+/source/contracts/comms/*.mp4
+/locales/en/contracts/comms/*.m4a
 *.apk
 *.jks
 *.keystore

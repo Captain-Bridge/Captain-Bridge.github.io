@@ -127,7 +127,8 @@ function bindCards(root, entries) {
     card.dataset.group = type;
     const actions = links.map(({ href, title }) => {
       const path = typeof href === 'function' ? href(lang) : href;
-      const url = lang === 'en' && path.startsWith('/') ? '/en' + path : path;
+      const locale = lang === 'en' ? '/en' : document.documentElement.lang === 'zh-Hant' ? '/zh-hant' : '';
+      const url = path.startsWith('/') && !path.startsWith('/zh-hant/') ? locale + path : path;
       return `<a href="${esc(url)}">${esc(title[i])} <span aria-hidden="true">↗</span></a>`;
     });
     card.innerHTML = `<div class="term-head">

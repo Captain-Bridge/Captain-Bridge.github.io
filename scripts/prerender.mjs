@@ -316,7 +316,7 @@ async function enhanceLandingPages(publicDir) {
       }
       if (!entry.name.toLowerCase().endsWith('.html')) continue;
       const route = routeFromPublicFile(publicDir, file);
-      if (route.startsWith('/en/') || route.startsWith('/news/articles/') || route.startsWith('/marathon-lore/entry/')) continue;
+      if (route.startsWith('/en/') || route.startsWith('/zh-hant/') || route.startsWith('/news/articles/') || route.startsWith('/marathon-lore/entry/')) continue;
       let html = await fs.readFile(file, 'utf8');
       const meta = pageSeoFor(route, html);
       html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${esc(meta.title)}</title>`);

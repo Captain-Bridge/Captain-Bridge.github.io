@@ -2,9 +2,10 @@ import { syncDialogue } from './lore-sync.mjs';
 
 // Both editions of the Codex share a listening preference. Only the
 // control labels use the page language.
-const key = 'marathon.lore.voice';
+const traditional = document.documentElement.lang === 'zh-Hant';
+const key = traditional ? 'marathon.lore.voice.tw' : 'marathon.lore.voice';
 const version = new URL(import.meta.url).search;
-let preference = 'zh';
+let preference = traditional ? 'en' : 'zh';
 const english = document.documentElement.lang.startsWith('en');
 const labels = english
   ? { voice: 'Voice', zh: 'Chinese audio', en: 'English audio', shared: 'Shared audio',

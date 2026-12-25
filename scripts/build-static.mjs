@@ -1,4 +1,5 @@
 import fs from 'node:fs/promises';
+import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { checkContent } from '../tools/check-content.mjs';
@@ -9,6 +10,7 @@ import { buildSearch } from './build-search.mjs';
 import { prerender } from './prerender.mjs';
 import { applySiteShell } from './site-shell.mjs';
 import { buildEnglish, localizePage } from './english.mjs';
+import { buildTraditional } from './traditional.mjs';
 import { buildWebApp, webAppHead } from './web-app.mjs';
 import { buildLibrary } from './app-library.mjs';
 import { itemModels } from '../source/equipment/item-models.mjs';
@@ -25,6 +27,7 @@ const newsCovers = await fs.readFile(path.join(sourceDir, 'news/assets/cover-ind
 });
 
 // Validate before replacing the previous build, including Linux-sensitive paths.
+execFileSync(process.platform === 'win32' ? 'python' : 'python3', ['-B','tools/media-packs.py'], { cwd: root, stdio: 'inherit' });
 await checkContent();
 if (path.dirname(publicDir) !== root || path.basename(publicDir) !== 'public') throw new Error('Invalid build output directory');
 await fs.rm(publicDir, { recursive: true, force: true });
@@ -121,6 +124,7 @@ const styles = looks.items.filter(item => (item.shell || item.frame != null) && 
   });
 await fs.writeFile(path.join(publicDir, 'equipment/appearances.json'), JSON.stringify({ build: looks.build, styles }));
 await writeCommsIndex(publicDir);
+await buildTraditional(root, await listFiles(publicDir));
 const files = await listFiles(publicDir);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
 const preparePage = await buildAssets(publicDir, files);
@@ -163,10 +167,11 @@ for (const file of htmlFiles) {
   const relative = path.relative(publicDir, file).replaceAll(path.sep, '/');
   const route = relative === 'index.html' ? '/' : '/' + relative.replace(/index\.html$/, '');
   const english = route.startsWith('/en/');
-  const baseRoute = english ? route.slice(3) : route;
+  const traditional = route.startsWith('/zh-hant/');
+  const baseRoute = route.replace(/^\/(?:en|zh-hant)(?=\/)/, '');
   html = applySiteShell(html, baseRoute, english);
-  html = localizePage(html, baseRoute, english);
-  html = html.replace('</head>', webAppHead(english) + '\n</head>');
+  html = localizePage(html, baseRoute, english, traditional);
+  html = html.replace('</head>', webAppHead(english, traditional) + '\n</head>');
   if (html.includes('data-background-video')) {
     html = html.replace('</head>', '<script src="/js/site-media.js" defer></script>\n</head>');
   }

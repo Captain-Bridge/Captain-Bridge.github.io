@@ -30,6 +30,8 @@ async function fetchData(path) {
 
 export function setupLoadout({ catalog, directory, app, modelImage, symbol, grade, unit, explain, closeTerm, language }) {
   const en = language === 'en';
+  const traditional = document.documentElement.lang === 'zh-Hant';
+  const boostLanguage = traditional ? 'tw' : language;
   const t = (zh, english) => en ? english : zh;
   const host = document.getElementById('gear-loadout');
   const toggle = document.getElementById('gear-mode');
@@ -42,7 +44,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
   const weaponName = i => t('武器 ', 'Weapon ') + (i + 1);
   const coreName = i => t('核心 ', 'Core ') + (i + 1);
   const boostName = t('远征闪刷', 'Flash Boosts');
-  const nameOf = item => item.slug ? item.name[language] : item.name;
+  const nameOf = item => item.slug ? item.name[boostLanguage] : item.name;
   const tier = item => item.rarity || item.tier;
   const image = item => item.slug ? item.image : modelImage(item, true) || symbol(item);
   const labels = ['head', 'torso', 'legs', 'shield'];
@@ -182,7 +184,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
       <img class="kit-watermark" src="${symbol({ shell: shell.id })}" alt="">
       <img class="kit-body" src="${style?.detailImage || shell.image}" alt="${esc(style?.title || shellName(shell))}">
       ${styleButton('shell', shell.id, style)}
-      <a href="${en ? '/en' : ''}/marathon-lore/#marathon-lore/runner/${shell.id}/welcome_center/${shell.id}_extraction">${t('外壳档案', 'Shell dossier')} ↗</a>
+      <a href="${en ? '/en' : traditional ? '/zh-hant' : ''}/marathon-lore/#marathon-lore/runner/${shell.id}/welcome_center/${shell.id}_extraction">${t('外壳档案', 'Shell dossier')} ↗</a>
       <button class="kit-jump" data-jump=".kit-stats">${t('属性', 'Stats')} ↓</button>
     </section>`;
   }
@@ -285,7 +287,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
 
   function boostStats(boost, copies) {
     return boost.stats.filter(stat => stat.values[copies-1] != null)
-      .map(stat => esc(stat.label[language] + ' ' + statValue(stat, copies-1, language))).join(' · ');
+      .map(stat => esc(stat.label[boostLanguage] + ' ' + statValue(stat, copies-1, boostLanguage))).join(' · ');
   }
 
   function effects(items, boosts) {
@@ -297,7 +299,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
         const link = copies ? flashPage + '#boost=' + item.slug + '&build=' + buildValue(plan.boosts) : '#' + item.id;
         const extra = [...(item.traits || []), ...(item.builtIn || []).flatMap(parts => parts.map(([name, effect]) => ({ name, effect })))];
         return `<article><a href="${link}"><img src="${image(item)}" alt="">${esc(nameOf(item))} ↗</a>
-          <p>${explain(copies ? item.effect[language] : item.effect || '')}</p>
+          <p>${explain(copies ? item.effect[boostLanguage] : item.effect || '')}</p>
           ${copies ? `<strong>${boostStats(item, copies)}</strong>` : ''}
           ${item.note ? `<p>${esc(item.note)}</p>` : ''}
           ${extra.map(({name, effect}) => `<p><strong>${esc(name)}</strong>　${explain(effect)}</p>`).join('')}
@@ -379,7 +381,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
     const copies = level + 1;
     return {
       item, copies, id: item.slug, grade: rarities[item.tiers[level] - 1],
-      description: item.effect[language], info: boostStats(item, copies),
+      description: item.effect[boostLanguage], info: boostStats(item, copies),
     };
   }
 
@@ -630,7 +632,7 @@ export function setupLoadout({ catalog, directory, app, modelImage, symbol, grad
     } else if ('share' in data) share(button);
     else if ('shareImage' in data) {
       closeTerm();
-      shareLoadout({ plan, rules, language, rarities, image: item => modelImage(item) || symbol(item) });
+      shareLoadout({ plan, rules, language: boostLanguage, rarities, image: item => modelImage(item) || symbol(item) });
     }
     else if ('clear' in data) choose(t('清空配装', 'Clear loadout'), t('保留当前外壳，恢复默认外观并卸下所有装备与闪刷。', 'Keep this shell, restore its default look and remove all gear and boosts.'),
       [[t('确认清空', 'Clear all'), () => { plan = rules.decode('#loadout=' + plan.shell); commit(); }]]);

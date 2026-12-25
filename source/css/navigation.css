@@ -182,7 +182,7 @@ body:has(.site-search[open]) { overflow: hidden; }
 
 .site-header .site-language {
   display: inline-flex; flex: none; align-items: center; justify-content: center; gap: .45em;
-  min-width: 46px; min-height: 44px; padding-inline: clamp(10px, 1.1vw, 25px);
+  min-width: 44px; min-height: 44px; padding-inline: clamp(8px, .7vw, 16px);
   color: var(--signal); border-left: 1px solid var(--rule); font-weight: 750; letter-spacing: .03em;
 }
 .site-header .site-language:hover { background: var(--signal); color: var(--print); }
@@ -199,4 +199,11 @@ body:has(.site-search[open]) { overflow: hidden; }
   .site-language svg, .site-menu-toggle span { display: none; }
   .site-header .site-find, .js-enabled .site-menu-toggle { min-width: 44px; padding-inline: 10px; }
   .site-header .site-brand, .site-header .site-news-back { padding-inline: 10px; }
+}
+
+html:lang(zh-Hant) { --ui: "Segoe UI", "Microsoft JhengHei", "PingFang TC", sans-serif; }
+.site-language:focus-visible { outline: 2px solid var(--signal); outline-offset: -4px; }
+@media (max-width: 390px) {
+  .site-header .site-brand strong { font-size: clamp(18px, 6vw, 24px); }
+  .site-header .site-brand { gap: 6px; padding-inline: 8px; }
 }

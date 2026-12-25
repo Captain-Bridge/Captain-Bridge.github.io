@@ -8,7 +8,7 @@ import { schemaPages } from '../cloud/schema-save/stage.mjs';
 
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const MB = 1024 * 1024;
-const lanes = {
+export const lanes = {
   home: ['首页与导航', 'Home & navigation'],
   base: ['常用资料与配装', 'Reference & loadouts'],
   art: ['百科配图', 'Codex illustrations'],
@@ -33,7 +33,7 @@ const lanes = {
 };
 function group(url, home) {
   if (home.has(url)) return 'home';
-  const p = url.replace(/^\/en\//, '/');
+  const p = url.replace(/^\/(?:en|zh-hant)\//, '/');
   if (p === '/sw.js' || /^\/(?:offline|downloads|marathon-lore\/entry)\//.test(p)) return;
   if (p.endsWith('.opus')) return p.includes('/audio/en/') ? 'lore-en' : 'lore-zh';
   if (/^\/(?:Classic-marathon|news)\/.*\.webp$/i.test(p)) return 'covers';
@@ -65,12 +65,12 @@ export async function buildLibrary(dir, files) {
     ['/schemas/index.html', Buffer.from(pages.html.replace('href="方案核对.html"', 'href="./audit/"'))],
     ['/schemas/audit/index.html', Buffer.from(pages.check.replaceAll('href="方案速查.html"', 'href="../"'))]
   ]);
-  const home = new Set(['/index.html','/en/index.html','/images/sections.svg','/css/english.css','/app/install.js',
+  const home = new Set(['/index.html','/en/index.html','/zh-hant/index.html','/images/sections.svg','/css/english.css','/app/install.js',
     '/app/zh.webmanifest','/app/en.webmanifest','/images/archive-hero-800.webp','/images/archive-hero-1600.webp']);
   for (const m of (await readFile(path.join(dir,'css/shared.css'),'utf8')).matchAll(/url\("?(\/news\/assets\/covers\/[^"]+\.webp)"?\)/g)) {
     home.add(m[1]);
   }
-  for (const url of ['/index.html','/en/index.html']) {
+  for (const url of ['/index.html','/en/index.html','/zh-hant/index.html']) {
     const html = await readFile(path.join(dir, url),'utf8');
     for (const m of html.matchAll(/(?:href|src)="(\/[^"?]+\.(?:webp|css|js|svg|otf|png|webmanifest))(?=[?"])/g)) home.add(m[1]);
   }
@@ -82,8 +82,9 @@ export async function buildLibrary(dir, files) {
     if (!id) continue;
     if (!lanes[id]) throw Error('Missing cache group ' + id);
     // Stable buckets keep an insert in one section from shifting every later block.
-    const section = url.split('/')[1 + Number(url.startsWith('/en/'))];
-    const key = id === 'base' ? id + ':' + section + ':' + (url.startsWith('/en/') ? 'en' : 'shared') : id;
+    const locale = url.match(/^\/(en|zh-hant)\//)?.[1];
+    const section = url.split('/')[locale ? 2 : 1];
+    const key = id === 'base' ? id + ':' + section + ':' + (locale || 'shared') : id;
     if (!buckets.has(key)) buckets.set(key, { id, urls:[] });
     buckets.get(key).urls.push(url);
   }
