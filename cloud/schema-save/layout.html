@@ -34,12 +34,15 @@ kbd{color:#bbbcdb;border:1px solid #484966;min-width:20px;font:13px/19px var(--m
 #unlock{color:var(--acid)}.stats button[aria-pressed=true]{color:var(--aqua)}
 .stats #vault{border:1px solid #484968;background:#171730;padding:0 12px;color:var(--ink);font-weight:bold}
 .stats svg{width:16px}
-.nav{gap:12px;justify-content:space-between;border-bottom:1px solid var(--line);padding-top:2px}
+.nav{gap:12px;justify-content:space-between;border-top:1px solid var(--line)}
 .tabs{white-space:nowrap}
 #groups{gap:clamp(8px,1.75vw,34px);overflow-x:auto;scrollbar-width:none}
 #groups button{height:41px;font-size:14px;font-weight:700;position:relative;padding-inline:3px;color:#b9bada}
 #groups [aria-pressed=true]{color:var(--acid)}
 #groups [aria-pressed=true]:after{content:"";position:absolute;inset:auto 0 0;background:var(--acid);height:3px}
+#shelves{display:flex;flex-wrap:wrap;gap:4px 6px;padding-top:10px}
+#shelves button{padding:6px 11px;min-height:33px;color:#c5c6e1;font-size:13px;background:#15152e;border:1px solid var(--line)}
+#shelves button[aria-pressed=true]{background:#113041;color:var(--aqua);border-color:var(--aqua)}
 #reset{color:var(--aqua);font-size:13px;white-space:nowrap;min-height:32px}
 .tools{gap:18px;padding-top:10px;flex-wrap:wrap}
 #status{padding:2px;background:#15152e;border:1px solid var(--line)}
@@ -58,8 +61,11 @@ kbd{color:#bbbcdb;border:1px solid #484966;min-width:20px;font:13px/19px var(--m
 .subhead{gap:12px;height:41px}
 .subhead h2{font-size:16px;letter-spacing:.02em}
 .index{color:var(--aqua);font:700 13px var(--mono);letter-spacing:.08em}
-.subhead:after{content:"";height:1px;flex:1;background:var(--line)}
+.subhead:after{content:"";height:2px;flex:1;background:linear-gradient(to right,var(--acid) var(--percent,0%),var(--line) 0)}
+.scope{color:var(--muted);font-weight:500;font-size:.85em}
+#shelves:not([hidden]) ~ #rows .scope{display:none}
 .subhead small{color:var(--muted);font:12px var(--mono)}
+.subhead small b{color:var(--acid)}
 .subhead .hint{order:5}
 .category:not([hidden]) ~ .category{margin-top:6px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(114px,1fr));gap:6px}
@@ -76,10 +82,11 @@ kbd{color:#bbbcdb;border:1px solid #484966;min-width:20px;font:13px/19px var(--m
  -webkit-mask:var(--light-map) center/contain no-repeat;mask:var(--light-map) center/contain no-repeat;
  mix-blend-mode:screen;background-color:var(--light-color);opacity:var(--progress,0);
  transition:opacity .35s ease,background-color .28s ease}
-.category[data-group="钥匙"] .inspect{overflow:hidden}
-.category[data-group="钥匙"] .art{height:48px;transform:translateY(5px) scale(1.42);pointer-events:none}
-.category[data-group="钥匙"] .type{top:1px;line-height:12px}
-.category[data-group="钥匙"] .name{margin-top:4px}
+.category[data-shelf="钥匙"] .inspect{overflow:hidden}
+.category[data-shelf="钥匙"] .art{height:48px;transform:translateY(5px) scale(1.42);pointer-events:none}
+.category[data-shelf="钥匙"] .type{top:1px;line-height:12px}
+.category[data-shelf="钥匙"] .name{margin-top:4px}
+.type.unlisted{color:#ffcb95;background:#22192b;padding:1px 3px}
 .name{margin-top:2px;font-size:13px;line-height:17px;font-weight:650;text-wrap:balance;overflow-wrap:anywhere;max-width:100%}
 .type{font-size:10px;line-height:14px;color:#a3a3c5;text-shadow:0 1px 3px #0a091f;position:absolute;top:3px;left:4px;letter-spacing:.02em;pointer-events:none}
 .ranks{display:flex;padding:0 4px 4px;gap:3px}
@@ -95,7 +102,7 @@ kbd{color:#bbbcdb;border:1px solid #484966;min-width:20px;font:13px/19px var(--m
 @media (hover:hover){
  .item:hover{border-color:#7879a6}
  .rank:hover{outline:1px solid var(--t);outline-offset:0}
- #tiers button:hover,.stats button:hover,#groups button:hover,#reset:hover,.box button:hover,.ghost:hover{color:var(--aqua)}
+ #tiers button:hover,.stats button:hover,#groups button:hover,#shelves button:hover,#reset:hover,.box button:hover,.ghost:hover{color:var(--aqua)}
 }
 main{padding-bottom:68px}
 #empty{padding:70px 0;text-align:center;color:var(--muted)}
@@ -179,7 +186,8 @@ button.gun[aria-pressed=true]{color:#0a0b1a;background:var(--aqua);border-color:
  .tools{padding-top:7px;gap:6px}
  .rank{height:29px}.subhead{height:41px}
  #status button{padding:6px 12px}#found{order:1}#tiers{order:2}
- #groups{mask-image:linear-gradient(90deg,black calc(100% - 10px),transparent);padding-right:10px}
+ #shelves{gap:4px;padding-top:7px}
+ #shelves button{font-size:12px;padding-inline:7px}
 }
 @media(max-width:630px){
  :root{--pad:10px}.brand{gap:7px}h1{font-size:18px}
@@ -191,6 +199,11 @@ button.gun[aria-pressed=true]{color:#0a0b1a;background:var(--aqua);border-color:
  #tiers button:not(:first-child):before{height:7px;width:7px;margin-right:4px}
  #status button{flex:1;padding:6px 7px;font-size:12px}
  #found{font-size:11px}.subhead{gap:7px;height:39px}.subhead h2{font-size:14px}.index{font-size:11px}
+ .scope{display:none}
+ .nav{gap:8px}
+ #groups{gap:4px;justify-content:space-between}
+ #groups button{padding-inline:1px;font-size:clamp(12px,3vw,13px)}
+ #shelves button{flex:auto;min-height:34px}
  .hint{font-size:11px;gap:4px}.hint .long{display:none}
  .subhead small{font-size:11px}
  .grid{grid-template-columns:repeat(auto-fill,minmax(99px,1fr));gap:5px}
@@ -220,6 +233,8 @@ button.gun[aria-pressed=true]{color:#0a0b1a;background:var(--aqua);border-color:
  #comparison th small{display:block;margin:0}
 }
 @media(max-width:425px){
+ #reset span,.hint .detail{display:none}
+ #reset{width:32px;font-size:18px}
  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
  .stats{gap:9px}.stats button{font-size:11px}
  #tiers button{padding-inline:2px}
@@ -238,15 +253,17 @@ __CLOUD_CSS__
 <header><div class="wrap top">
  <div class="brand"><a href="https://marathon.uesc.top/equipment/" aria-label="返回装备图鉴" title="返回装备图鉴">←</a><h1>方案速查</h1><span class="season">共生 / 1.3.0.1</span></div>
  <label class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg>
- <input type="search" id="query" aria-label="搜索方案、物品或编号" placeholder="搜索方案、物品或编号" autocomplete="off"><kbd>/</kbd></label>
+ <input type="search" id="query" aria-label="搜索方案、物品、分栏或编号" placeholder="搜索方案、物品、分栏或编号" autocomplete="off"><kbd>/</kbd></label>
  <div class="stats">
   <button data-filter="已解锁">已解锁<b id="unlock">0</b></button>
   <button data-filter="未解锁">未解锁<b id="locked">0</b></button>
   <button id="vault" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 4h14l4 4v13H3zM7 4v6h9V4M7 21v-7h10v7"/></svg>存档</button>
  </div>
-</div><p id="warning" hidden role="alert">浏览器无法保存，请在关闭前导出存档。</p></header>
+</div>
+<div class="wrap nav"><div class="tabs" role="group" id="groups" aria-label="军械库分类"></div><button id="reset" aria-label="重置筛选"><span>重置 </span>↺</button></div>
+<p id="warning" hidden role="alert">浏览器无法保存，请在关闭前导出存档。</p></header>
 <main class="wrap">
- <div class="nav"><div class="tabs" role="group" id="groups" aria-label="分类"></div><button id="reset">重置 ↺</button></div>
+ <div id="shelves" role="group" aria-label="军械库分栏" hidden></div>
  <div class="tools">
   <div class="tabs" role="group" id="status" aria-label="记录状态"></div>
   <div class="tabs" role="group" id="tiers" aria-label="品质"></div>
@@ -289,12 +306,12 @@ const season='symbiosis',key='uesc.schema.trial.v2.'+season,legacy='uesc.schema.
 const index=new Map(list.map(it=>[it.id,it])),aliases=new Map(),families=new Map(),sections=[];
 const colors={'标准':'#f7f7ff','强化':'#11ec97','豪华':'#30abff','卓越':'#ad78ff','尊享':'#ffaf35'};
 const words={'标准':'白','强化':'绿','豪华':'蓝','卓越':'紫','尊享':'金'};
-const filter={groups:'全部分类',tiers:'全部品质',status:'全部'},options={
- status:['全部','未解锁','已解锁'],groups:['全部分类',...new Set(list.map(x=>x.group))],tiers:['全部品质',...Object.keys(colors)]};
+const filter={groups:'全部分类',shelf:'',tiers:'全部品质',status:'全部'},options={
+ status:['全部','未解锁','已解锁'],groups:['全部分类',...new Set(list.map(x=>x.tab))],tiers:['全部品质',...Object.keys(colors)]};
 const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[\s·\-]/g,'');
 for(const it of list){
  for(const old of it.aliases||[])aliases.set(old,it.id);
- it.key=normalize([it.title,it.name,it.en,it.type,it.group,it.tier,it.target,it.targetEn,it.id,it.targetId,it.area,...(it.aliases||[])].join(' '));
+ it.key=normalize([it.title,it.name,it.en,it.type,it.group,it.tab,it.shelf,it.tier,it.target,it.targetEn,it.id,it.targetId,it.area,...(it.aliases||[])].join(' '));
  if(!families.has(it.family))families.set(it.family,[]);
  families.get(it.family).push(it)
 }
@@ -464,7 +481,9 @@ function showWeapons(members){
 function details(members){
  const it=members[0],commonEffect=members.every(x=>x.effect===it.effect);
  const commonTraits=members.every(x=>JSON.stringify(x.traits)===JSON.stringify(it.traits));
- modal(it.title,[it.group,it.type,it.area].filter(Boolean).join('　/　'));
+ const path=[it.tab,it.shelf!==it.tab&&it.shelf,it.type&&!it.shelf.includes(it.type)&&it.type,it.area].filter(Boolean);
+ modal(it.title,path.join('　/　'));
+ if(it.unlisted)appendTo($('note'),'span','sub','有兑换记录，当前军械库列表未列出。');
  $('modal').classList.add('reading');$('purchase').hidden=false;
  $('priceNote').textContent=members.some(x=>x.reference)?'按基础信用点价值估算':'不含免费领取';
  if(it.productTier||it.target!==it.title&&it.group!=='武器配件'){
@@ -494,19 +513,39 @@ function details(members){
   showStats(variation,x.stats)
  }
 }
-function reset(tab='全部'){
- $('query').value='';Object.assign(filter,{groups:'全部分类',tiers:'全部品质',status:tab});$('groups').scrollLeft=0;render();scrollTo(0,0)
+function reset(){
+ $('query').value='';Object.assign(filter,{groups:'全部分类',shelf:'',tiers:'全部品质',status:'全部'});
+ $('groups').scrollLeft=0;render();scrollTo(0,0)
 }
-$('clear').onclick=$('reset').onclick=()=>reset();
-for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>reset(filter.status===b.dataset.filter?'全部':b.dataset.filter);
+$('clear').onclick=$('reset').onclick=reset;
+function selectFilter(key,value){
+ filter[key]=filter[key]===value?options[key][0]:value;
+ if(key==='groups')filter.shelf='';
+ render();scrollTo(0,0)
+}
+for(const b of document.querySelectorAll('[data-filter]'))b.onclick=()=>selectFilter('status',b.dataset.filter);
 for(const [k,values]of Object.entries(options)){
  for(const v of values){
   const b=document.createElement('button');b.textContent=v;
   if(k==='tiers'&&colors[v])b.style.setProperty('--t',colors[v]);
-  b.onclick=()=>{filter[k]=filter[k]===v?values[0]:v;render();
-   if(k==='groups'){if(v==='全部分类'||filter[k]==='全部分类')$('groups').scrollLeft=0;else b.scrollIntoView({block:'nearest',inline:'nearest'})}
-  };$(k).append(b)
+  b.onclick=()=>selectFilter(k,v);$(k).append(b)
  }
+}
+function updateShelves(){
+ const bar=$('shelves');
+ if(bar.dataset.group!==filter.groups){
+  bar.dataset.group=filter.groups;bar.replaceChildren();
+  bar.hidden=filter.groups==='全部分类';
+  if(!bar.hidden){
+   const names=sections.filter(s=>s.group===filter.groups).map(s=>s.shelf);
+   for(const name of ['',...names]){
+    const button=appendTo(bar,'button',null,name||'全部分栏');
+    button.dataset.shelf=name;
+    button.onclick=()=>{filter.shelf=filter.shelf===name?'':name;render();scrollTo(0,0)}
+   }
+  }
+ }
+ for(const button of bar.children)button.setAttribute('aria-pressed',String(button.dataset.shelf===filter.shelf));
 }
 function icon(it){
  const img='<img loading="lazy" class="art" alt="" src="'+src(it)+'">';
@@ -514,23 +553,21 @@ function icon(it){
 }
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 
-const compare=new Intl.Collator('zh-CN',{numeric:true});
-const types=['头部','躯干','腿部','弹匣与电池','弹膛','枪管','瞄具','枪托','握把','护盾','发电机','阻尼器','芯片'];
-const order=it=>types.includes(it.type)?types.indexOf(it.type):types.length;
 function mount(){
- const bins=new Map();
+ // Families already follow the Armory display order, including rank order.
+ const bins=[];
  for(const stack of families.values()){
-  const group=stack[0].group;
-  if(!bins.has(group))bins.set(group,[]);
-  bins.get(group).push(stack)
+  const {tab:group,shelf}=stack[0],last=bins[bins.length-1];
+  if(!last||last.group!==group||last.shelf!==shelf)bins.push({group,shelf,stacks:[stack]});
+  else last.stacks.push(stack)
  }
  let pos=0;
- for(const [group,stacks] of bins){
+ for(const {group,shelf,stacks} of bins){
   const section=document.createElement('section');
-  section.className='category';section.dataset.group=group;
-  section.innerHTML='<div class="subhead"><span class="index">'+String(++pos).padStart(2,'0')+'</span><h2>'+esc(group)+'</h2><small></small></div><div class="grid"></div>';
+  section.className='category';section.dataset.group=group;section.dataset.shelf=shelf;
+  const scope=group===shelf?'':'<span class="scope">'+esc(group)+' / </span>';
+  section.innerHTML='<div class="subhead"><span class="index">'+String(++pos).padStart(2,'0')+'</span><h2>'+scope+esc(shelf)+'</h2><small></small></div><div class="grid"></div>';
   const cards=[],grid=section.lastElementChild;
-  stacks.sort(([a],[b])=>order(a)-order(b)||compare.compare(a.area||a.type,b.area||b.type)||compare.compare(a.title,b.title));
   for(const stack of stacks){
    const first=stack[0],card=document.createElement('article'),n=stack.length;
    card.className='item';card.dataset.family=first.family;
@@ -539,6 +576,7 @@ function mount(){
    inspect.title=[first.title,first.type,first.area,first.targetEn].filter(Boolean).join(' · ')+'　查看解锁物品';
    inspect.innerHTML=icon(first)+'<span class="name">'+esc(first.title)+'</span>'+
     (['植入物','核心','钥匙'].includes(first.group)?'<span class="type">'+esc(first.area||first.type)+'</span>':'');
+   if(first.unlisted)appendTo(inspect,'span','type unlisted','未列出');
    if(first.group==='武器配件')setLight(inspect.firstElementChild,first);
    inspect.onclick=()=>details(stack);
    const ranks=document.createElement('div');
@@ -553,21 +591,26 @@ function mount(){
    });
    card.append(inspect,ranks);grid.append(card);cards.push({card,chips,stack,inspect});
   }
-  sections.push({group,section,cards});$('rows').append(section)
+  const total=stacks.reduce((n,stack)=>n+stack.length,0);
+  const progress=section.querySelector('small');
+  progress.title='本栏已解锁数 / 本栏解锁项总数';
+  progress.innerHTML='已解锁 <b>0</b> / '+total;
+  sections.push({group,shelf,section,cards,total,progress:progress.firstElementChild});$('rows').append(section)
  }
 }
 const hint=document.createElement('span');hint.className='hint';
-hint.innerHTML='<i class="sample" aria-hidden="true"></i><b>点色块<span class="long">切换</span>解锁</b> / <span>点图看详情</span>';
+hint.innerHTML='<i class="sample" aria-hidden="true"></i><b>点色块<span class="long">切换</span>解锁</b><span class="detail"> / 点图看详情</span>';
 function draw(){
  const terms=$('query').value.trim().split(/\s+/).map(normalize);
  let count=0,results=0,head;
- for(const {group,section,cards} of sections){
-  const match=filter.groups==='全部分类'||group===filter.groups;
-  let shown=0;
+ for(const {group,shelf,section,cards,total,progress} of sections){
+  const match=(filter.groups==='全部分类'||group===filter.groups)&&(!filter.shelf||filter.shelf===shelf);
+  let shown=0,complete=0;
   for(const {card,chips,stack,inspect} of cards){
    let visible=0,changed=false;
    for(const chip of chips){
     const {it,b}=chip,on=unlocked.has(it.id);
+    if(on)complete++;
     const ok=match&&(filter.tiers==='全部品质'||filter.tiers===it.tier)&&
      (filter.status==='全部'||filter.status===state(it.id))&&terms.every(term=>it.key.includes(term));
     if(b.hidden===ok)b.hidden=!ok;
@@ -585,13 +628,15 @@ function draw(){
   section.hidden=!shown;
   if(shown){
    if(!head)head=section.firstElementChild;
-   section.querySelector('small').textContent=shown+' 格';count+=shown
+   progress.textContent=complete;
+   section.style.setProperty('--percent',(complete*100/total)+'%');count+=shown
   }
  }
  if(head&&hint.parentNode!==head)head.append(hint);
  $('found').textContent=count+' 格 / '+results+' 条';$('empty').hidden=!!count;
 }
 function render(){
+ updateShelves();
  for(const k in options)for(const [i,b]of [...$(k).children].entries())b.setAttribute('aria-pressed',String(options[k][i]===filter[k]));
  for(const b of document.querySelectorAll('[data-filter]'))b.setAttribute('aria-pressed',String(b.dataset.filter===filter.status));
  const n=list.filter(x=>unlocked.has(x.id)).length;

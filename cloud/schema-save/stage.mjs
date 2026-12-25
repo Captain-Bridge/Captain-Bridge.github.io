@@ -13,11 +13,34 @@ const preview = new URL('../../artifacts/schemas/', here);
 const site = new URL('../../artifacts/schema-dev/site/', here);
 const production = new URL('schemas/', site);
 
+// Item groups drive models, stats and compatibility. Keep those intact and
+// assign navigation separately from the game's ordered Armory display rows.
+export function armoryOrder(list, { shelves, unlisted }) {
+  const remaining = new Map(list.map(item => [item.id, item]));
+  const result = [], families = new Set();
+  for (const { tab, name, ids } of shelves) {
+    const extras = unlisted.filter(id => tab === name && remaining.get(id)?.group === tab);
+    let previous;
+    for (const id of [...ids, ...extras]) {
+      const item = remaining.get(id);
+      if (!item) throw Error('Missing or repeated Armory schema ' + id);
+      if (previous !== item.family && families.has(item.family)) throw Error('Split family ' + item.family);
+      previous = item.family;
+      families.add(previous);
+      remaining.delete(id);
+      result.push({ ...item, tab, shelf:name, unlisted:extras.includes(id) || undefined });
+    }
+  }
+  if (result.length !== list.length || remaining.size) throw Error('Incomplete Armory order');
+  return result;
+}
+
 export async function schemaPages() {
   const [catalog, pictures, factions, layout, panel, css, client, audit] = await Promise.all([
     text('catalog.json'), text('art.json'), text(source + 'factions/data.json'), read('layout.html'),
     read('panel.html'), read('cloud.css'), read('client.js'), read('audit.html')
   ]);
+  catalog.list = armoryOrder(catalog.list, await text('armory.json'));
   const webp = async path => {
     if (!/^[a-zA-Z0-9_/-]+\.webp$/.test(path)) throw Error('Bad asset path');
     const bytes = await readFile(new URL(source + path, here));
