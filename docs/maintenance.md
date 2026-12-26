@@ -34,6 +34,8 @@ npm run check:browser
 
 ## 中英文录音
 
+[疾行者语音离线索引](../tools/runner-voices/README.md)可在本地按角色、语音组和场景检索台词，按需生成试听文件。导出结果不进入站点构建。
+
 百科、合约和开局通讯共用 `tools/voice_audio.py`。从游戏离线副本解码到 48 kHz 立体声 PCM，每个原声片段首尾做 5 毫秒平滑淡入淡出，不增删采样。整段按综合响度调整增益，峰值余量不足时才用四倍过采样前瞻限幅。每次重试都从 PCM 编码，不对发布文件反复转码。成品解码后用 FFmpeg 的 `ebur128` 复测，要求综合响度为 −18 ± 0.1 LUFS、真峰值不高于 −1.3 dBTP。
 
 按[百科](../source/marathon-lore/README.md)、[合约](../source/contracts/README.md)、[开局通讯](../source/map/README.md)的说明准备同版快照。下列命令假设 FFmpeg 和 vgmstream-cli 在 PATH 中。合约的 `--audio-only` 接收对应语言的音源目录，逐段检查已有场景编号、时长、发言人和字幕起点，不改动视频和文案。
