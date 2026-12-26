@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; media-src 'self' file:">
+<title>疾行者语音导航</title>
+<style>
+* { box-sizing: border-box }
+body { margin: auto; max-width: 1450px; padding: 24px 3vw 130px; background: #0d0c1c; color: #f4f3ff; font: 15px/1.5 system-ui,sans-serif; color-scheme: dark }
+h1 { margin: 0; font-size: 26px }
+header, nav, section, footer { display: flex; align-items: center; gap: 10px; flex-wrap: wrap }
+header { border-top: 3px solid #c8ff00; padding-top: 16px; justify-content: space-between }
+nav, section { margin: 16px 0 }
+button, input { font: inherit; padding: 6px 10px; color: inherit; border: 1px solid #484664; background: #19172f; border-radius: 4px }
+button { cursor: pointer }
+button:disabled { opacity: .45; cursor: default }
+button:enabled:hover { border-color: #c8ff00 }
+button[aria-pressed=true] { background: #c8ff00; color: #08071a }
+small, p, summary { color: #bdbad8 }
+summary { cursor: pointer }
+#columns { display: flex; border: 1px solid #484664; overflow-x: auto }
+.column { flex: 1; min-width: 180px; background: #131126; border-right: 1px solid #343052 }
+h2 { font-size: 14px; margin: 0; padding: 10px; background: #242042 }
+.options { padding: 5px; height: clamp(180px, 34vh, 340px); overflow-y: auto }
+.options button { display: flex; justify-content: space-between; align-items: center; width: 100%; border-color: transparent; overflow-wrap: anywhere; margin-bottom: 2px; text-align: left; gap: 5px }
+.options span { font-size: 13px; font-variant-numeric: tabular-nums }
+#search { flex: 1; max-width: 460px; min-width: 130px }
+#prev { margin-left: auto }
+article { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 12px; border-top: 1px solid #383450 }
+article div { overflow-wrap: anywhere }
+article button { flex-shrink: 0 }
+footer { position: fixed; padding: 12px 3vw; inset: auto 0 0; background: #242042; border-top: 1px solid #59567d }
+audio { height: 40px; width: min(420px, 100%) }
+#current { flex: 1; min-width: 0; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+@media (max-width: 700px) {
+  body { padding-bottom: 165px }
+  .column { min-width: 50% }
+  #current { flex-basis: 100% }
+  audio { flex: 1; min-width: 140px }
+}
+</style>
+</head>
+<body>
+<header><h1>疾行者语音导航</h1><small id="status"></small></header>
+<nav aria-label="当前路径"></nav>
+<div id="columns"></div>
+<section>
+  <input type="search" id="search" aria-label="搜索当前分类" placeholder="搜索台词、角色、片段 ID">
+  <button id="all">全库搜索</button>
+  <b id="count" aria-live="polite"></b>
+  <button id="prev">上一页</button><span id="page"></span><button id="next">下一页</button>
+</section>
+<main></main>
+<footer hidden>
+  <span id="current">请选择语音</span>
+  <audio controls preload="none"></audio>
+  <button id="forward">下一条</button>
+  <label><input id="auto" type="checkbox"> 连播</label>
+</footer>
+<script>
+const lines = __CATALOG__;
+const get = selector => document.querySelector(selector);
+const audio = get('audio');
+const query = get('#search');
+const size = 40;
+const playable = lines.filter(line => line.playable).length;
+get('footer').style.display = playable ? 'flex' : 'none';
+get('footer').hidden = !playable;
+get('#status').textContent = playable
+  ? `本地可试听 ${playable} / ${lines.length} 条`
+  : '仅浏览字幕。生成本地试听请使用 --audio 参数。';
+
+let selection = [], results = [], page = 0, current;
+const label = part => part.replace(/^\d+_/, '').replace(/_(?:[a-f0-9]{8})$/, id =>
+  part.startsWith('皮肤名待确认') ? ' ' + id.slice(1) : '');
+
+function add(parent, tag, text = '') {
+  const el = document.createElement(tag);
+  el.textContent = text;
+  parent.append(el);
+  return el;
+}
+
+function button(parent, text, action) {
+  const el = add(parent, 'button', text);
+  el.onclick = action;
+  return el;
+}
+
+function browse(path, keepSearch = false) {
+  selection = path;
+  if (!keepSearch) query.value = '';
+  const nav = get('nav'), columns = get('#columns');
+  nav.replaceChildren();
+  columns.replaceChildren();
+  button(nav, '全部语音', () => browse([]));
+  path.forEach((part, i) => {
+    add(nav, 'span', '›');
+    button(nav, label(part), () => browse(path.slice(0, i + 1)));
+  });
+
+  let subset = lines;
+  const titles = ['角色', '语音组', '场景', '大类', '具体项目'];
+  if (path.length >= 3 && !['03_标记', '04_请求'].includes(path[2])) titles[3] = '子场景';
+  for (const [i, title] of titles.entries()) {
+    const groups = new Map();
+    for (const line of subset) {
+      const part = line.path[i];
+      if (part) groups.set(part, (groups.get(part) || 0) + 1);
+    }
+    if (!groups.size) break;
+    const column = add(columns, 'div');
+    column.className = 'column';
+    add(column, 'h2', title);
+    const options = add(column, 'div');
+    options.className = 'options';
+    for (const [part, count] of groups) {
+      const item = button(options, label(part), () => browse([...path.slice(0, i), part]));
+      item.title = part;
+      item.setAttribute('aria-pressed', String(part === path[i]));
+      add(item, 'span', count);
+      if (part === path[i]) options.scrollTop = item.offsetTop - options.offsetTop;
+    }
+    subset = subset.filter(line => line.path[i] === path[i]);
+  }
+  columns.scrollLeft = columns.scrollWidth;
+  filter();
+}
+
+function filter() {
+  const words = query.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  results = lines.filter(line => {
+    if (!selection.every((part, i) => part === line.path[i])) return false;
+    const text = [...line.path, line.zh, line.en, line.clip, ...line.events].join(' ').toLowerCase();
+    return words.every(word => text.includes(word));
+  });
+  if (!results.includes(current)) {
+    audio.pause();
+    audio.removeAttribute('src');
+    audio.load();
+    current = null;
+    get('#current').textContent = '请选择语音';
+  }
+  page = 0;
+  render();
+}
+
+function render() {
+  const pages = Math.ceil(results.length / size);
+  get('#count').textContent = results.length + ' 条';
+  get('#page').textContent = (pages ? page + 1 : 0) + ' / ' + pages;
+  get('#prev').disabled = page === 0;
+  get('#next').disabled = page + 1 >= pages;
+  get('#forward').disabled = !nextClip();
+  const list = get('main');
+  list.replaceChildren();
+  for (const line of results.slice(page * size, (page + 1) * size)) {
+    const row = add(list, 'article');
+    const info = add(row, 'div');
+    add(info, 'small', line.path.map(label).join(' › '));
+    add(info, 'div', line.zh);
+    const details = add(info, 'details');
+    add(details, 'summary', '英文与来源');
+    add(details, 'div', line.en);
+    add(details, 'small', `片段 ${line.clip} · 说话人 ${line.speaker} · 事件 ${line.events.join('/')} · 对话表 ${line.banks.join('/')}`);
+    if (line.playable) button(row, '试听', () => play(line));
+  }
+}
+
+function nextClip() {
+  if (current) return results.slice(results.indexOf(current) + 1).find(line => line.playable);
+}
+
+function play(line) {
+  if (!line) return;
+  current = line;
+  get('#current').textContent = line.zh;
+  audio.src = 'audio/' + line.clip + '.m4a';
+  audio.play().catch(() => {
+    if (current === line) get('#current').textContent = '无法播放，请检查音频文件和浏览器支持。';
+  });
+  const target = Math.floor(results.indexOf(line) / size);
+  if (target !== page) { page = target; render(); }
+  get('#forward').disabled = !nextClip();
+}
+
+query.oninput = filter;
+get('#all').onclick = () => browse([], true);
+get('#prev').onclick = () => { page--; render(); };
+get('#next').onclick = () => { page++; render(); };
+get('#forward').onclick = () => play(nextClip());
+audio.onended = () => { if (get('#auto').checked) play(nextClip()); };
+browse([]);
+</script>
+</body>
+</html>
