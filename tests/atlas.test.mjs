@@ -477,6 +477,27 @@ test('spatial culling preserves visible placements in both projections', () => {
   assert.deepEqual(visibleRuns(mesh, { ...view, region: {} }, 3), [0, 3]);
 });
 
+test('horizontal orbit drags move the grabbed side of the map with the pointer', async () => {
+  const { Camera, project, unproject } = await loadModule('camera.js');
+  const camera = new Camera();
+  const view = () => camera.view(940, 600, 4, 500);
+  for (const tilt of [0.1, 0.8, 2.2]) {
+    for (const offsetY of [-100, 100]) {
+      for (const dx of [-0.05, 0.05]) {
+        camera.orient(0.4, tilt);
+        const point = unproject(470, 300 + offsetY, 0, view());
+        camera.orbit(dx * camera.orbitDragSign(offsetY), 0);
+        const [x] = project(point, view());
+        assert.ok((x - 470) * dx > 0, JSON.stringify({ tilt, offsetY, dx, x }));
+      }
+    }
+  }
+  assert.equal(camera.orbitDragSign(0), 1);
+  camera.fly(125);
+  assert.equal(camera.orbitDragSign(-100), 1);
+  assert.equal(camera.orbitDragSign(100), 1);
+});
+
 test('an unrestricted orbit keeps labels, picking and flight in the same world frame', async () => {
   const { Camera, project, unproject } = await loadModule('camera.js');
   const camera = new Camera();

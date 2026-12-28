@@ -1531,6 +1531,7 @@ document.addEventListener('keydown', (e) => {
 });
 const pointers = new Map();
 let moved = false,
+  orbitSign = 1,
   start;
 function gesture() {
   const [a, b] = [...pointers.values()];
@@ -1544,6 +1545,14 @@ function gesture() {
     angle: Math.atan2(dy, dx),
   };
 }
+function startGesture() {
+  start = gesture();
+  if (pointers.size === 1) {
+    // Keep the grabbed side fixed even if the pointer crosses the middle during a drag.
+    const centerY = plane.getBoundingClientRect().top + h / 2;
+    orbitSign = camera.orbitDragSign(start.y - centerY);
+  }
+}
 plane.addEventListener('pointerdown', (e) => {
   if (!ready || pointers.size >= 2) return;
   if (planner.active) {
@@ -1554,7 +1563,7 @@ plane.addEventListener('pointerdown', (e) => {
   plane.focus({ preventScroll: true });
   pointers.set(e.pointerId, e);
   moved = pointers.size > 1;
-  start = gesture();
+  startGesture();
   if (!e.target.closest('button')) plane.setPointerCapture(e.pointerId);
 });
 plane.addEventListener('pointermove', (e) => {
@@ -1583,6 +1592,7 @@ plane.addEventListener('pointermove', (e) => {
   } else if (camera.top || (!walking && e.buttons & 6) || (e.shiftKey && !camera.distance)) pan(dx, dy);
   else {
     const sensitivity = ((camera.distance ? -1 : 1) * Math.PI) / Math.max(280, Math.min(w, h) * 0.84);
+    const yaw = dx * sensitivity * orbitSign;
     if (walking) {
       autoWalk(false);
       walking.yaw += dx * sensitivity;
@@ -1590,8 +1600,8 @@ plane.addEventListener('pointermove', (e) => {
       walkLook();
     } else if (simple) {
       const tilt = Math.acos(clamp(camera.eye[2], -1, 1));
-      camera.orbit(dx * sensitivity, tilt - clamp(tilt - dy * sensitivity, 0.04, Math.PI * 0.5));
-    } else camera.orbit(dx * sensitivity, dy * sensitivity);
+      camera.orbit(yaw, tilt - clamp(tilt - dy * sensitivity, 0.04, Math.PI * 0.5));
+    } else camera.orbit(yaw, dy * sensitivity);
   }
   start = next;
   requestFast();
@@ -1599,7 +1609,7 @@ plane.addEventListener('pointermove', (e) => {
 function endPointer(e) {
   if (e.type === 'lostpointercapture' && e.target !== plane) return;
   if (!pointers.delete(e.pointerId)) return;
-  if (pointers.size) start = gesture();
+  if (pointers.size) startGesture();
   else plane.classList.remove('drag');
 }
 for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])

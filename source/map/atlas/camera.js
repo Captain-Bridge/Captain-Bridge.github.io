@@ -27,6 +27,11 @@ export class Camera {
   get heading() {
     return Math.atan2(dot(this.right, this.north), -dot(this.down, this.north));
   }
+  orbitDragSign(offsetY) {
+    // World yaw moves opposite sides of the pivot in opposite screen directions.
+    // Looking up at the map from underneath reverses those directions.
+    return !this.distance && offsetY * this.eye[2] > 0 ? -1 : 1;
+  }
   orbit(dx, dy) {
     if (this.distance) {
       [this.right, this.eye] = turn(this.right, this.eye, dx);
