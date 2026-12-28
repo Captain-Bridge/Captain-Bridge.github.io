@@ -1554,9 +1554,6 @@ function startGesture() {
   if (pointers.size === 1 && !camera.distance && !camera.top && !(pointer.buttons & 6) && !pointer.shiftKey)
     dragOrbit = beginOrbit();
 }
-function orbitSensitivity() {
-  return Math.PI / Math.max(280, Math.min(w, h) * 0.84);
-}
 function beginOrbit() {
   const rect = plane.getBoundingClientRect();
   const x = start.x - rect.left, y = start.y - rect.top;
@@ -1564,7 +1561,7 @@ function beginOrbit() {
   const pin = start.target.closest('.pin');
   const anchor = pin && markers.find((marker) => marker.node === pin)?.anchor;
   const point = anchor || (lastDraw && !canvas.hidden && surface(x, y)?.point);
-  return camera.startOrbitDrag(y - h / 2, point, 1 / (scale * orbitSensitivity()));
+  return camera.startOrbitDrag(y - h / 2, point);
 }
 plane.addEventListener('pointerdown', (e) => {
   if (!ready || pointers.size >= 2) return;
@@ -1602,9 +1599,9 @@ plane.addEventListener('pointermove', (e) => {
       view();
       pan(next.x - cx, next.y - cy);
     } else pan(dx, dy);
-  } else if (camera.top || (!walking && e.buttons & 6) || (e.shiftKey && !camera.distance)) pan(dx, dy);
+  } else if ((camera.top && !dragOrbit) || (!walking && e.buttons & 6) || (e.shiftKey && !camera.distance)) pan(dx, dy);
   else {
-    const sensitivity = (camera.distance ? -1 : 1) * orbitSensitivity();
+    const sensitivity = ((camera.distance ? -1 : 1) * Math.PI) / Math.max(280, Math.min(w, h) * 0.84);
     const yaw = dx * sensitivity;
     if (walking) {
       autoWalk(false);

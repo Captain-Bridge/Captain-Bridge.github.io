@@ -487,7 +487,7 @@ test('side views follow near and far surfaces even on the same screen row', asyn
         for (const dx of [-0.25, 0.25]) {
           camera.orient(0.4, tilt * Math.PI / 180);
           const point = unproject(470, y, depth, view());
-          const drag = camera.startOrbitDrag(y - 300, point, 40);
+          const drag = camera.startOrbitDrag(y - 300, point);
           drag(dx, 0);
           const [x] = project(point, view());
           assert.ok((x - 470) * dx > 0, JSON.stringify({ tilt, y, depth, dx, x }));
@@ -497,28 +497,33 @@ test('side views follow near and far surfaces even on the same screen row', asyn
   }
 });
 
-test('a horizontal drag follows through a tangent and returns without drifting', async () => {
-  const { Camera, project, unproject } = await loadModule('camera.js');
+test('one orbit drag keeps its pivot and direction through multiple turns and retracing', async () => {
+  const { Camera, unproject } = await loadModule('camera.js');
   const camera = new Camera();
-  const view = () => camera.view(940, 600, 4, 500);
-  const sensitivity = Math.PI / (600 * 0.84);
+  const origin = [12, -34, 5];
   for (const roll of [0, Math.PI / 2]) {
-    for (const x of [230, 470, 710]) {
-      for (const dx of [-54, 54]) {
-        camera.orient(0, Math.PI / 2);
+    for (const row of [306, 386, 466]) {
+      for (const direction of [-1, 1]) {
+        camera.origin = origin.slice();
+        camera.orient(0, 88 * Math.PI / 180);
         camera.roll(roll);
-        const point = unproject(x, 300, 1, view());
-        const drag = camera.startOrbitDrag(0, point, 1 / (4 * sensitivity));
-        let previous = x;
-        for (let step = 0; step < 6; step++) {
-          drag(dx * sensitivity / 6, 0);
-          const next = project(point, view())[0];
-          assert.ok((next - previous) * dx > 0, JSON.stringify({ x, roll, dx, previous, next }));
-          previous = next;
+        // Off-centre foreground in the Outpost side view.
+        const point = unproject(204, row, -53.38, camera.view(1123, 772, 2.138, 500));
+        const drag = camera.startOrbitDrag(row - 386, point);
+        const initial = camera.eye.slice();
+        let sign;
+        for (const dx of [direction * Math.PI / 12, -direction * Math.PI / 12]) {
+          for (let step = 0; step < 53; step++) {
+            const [x, y] = camera.eye;
+            drag(dx, 0);
+            const [u, v] = camera.eye;
+            const yaw = Math.atan2(x * v - y * u, x * u + y * v);
+            sign ??= Math.sign(yaw / dx);
+            assert.ok(Math.abs(yaw - sign * dx) < 1e-10 && sign !== 0);
+            assert.deepEqual(camera.origin, origin);
+          }
         }
-        drag(-dx * sensitivity, 0);
-        assert.ok(Math.abs(project(point, view())[0] - x) < 1e-7);
-        assert.ok(Math.hypot(...camera.origin) < 1e-7);
+        assert.ok(camera.eye.every((n, i) => Math.abs(n - initial[i]) < 1e-10));
       }
     }
   }
@@ -534,7 +539,7 @@ test('empty space follows the pivot plane, or the near side when looking edge-on
       for (const dx of [-0.05, 0.05]) {
         camera.orient(0.4, tilt);
         const point = unproject(470, 300 + offsetY, edge ? -50 : 0, view());
-        const drag = camera.startOrbitDrag(offsetY, null, 40);
+        const drag = camera.startOrbitDrag(offsetY, null);
         drag(dx, 0);
         const [x] = project(point, view());
         assert.ok((x - 470) * dx > 0, JSON.stringify({ tilt, offsetY, dx, x }));
