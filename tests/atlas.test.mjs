@@ -477,6 +477,72 @@ test('spatial culling preserves visible placements in both projections', () => {
   assert.deepEqual(visibleRuns(mesh, { ...view, region: {} }, 3), [0, 3]);
 });
 
+test('side views follow near and far surfaces even on the same screen row', async () => {
+  const { Camera, project, unproject } = await loadModule('camera.js');
+  const camera = new Camera();
+  const view = () => camera.view(940, 600, 4, 500);
+  for (const tilt of [88, 90, 91]) {
+    for (const y of [200, 299, 300, 301, 400]) {
+      for (const depth of [-50, 50]) {
+        for (const dx of [-0.25, 0.25]) {
+          camera.orient(0.4, tilt * Math.PI / 180);
+          const point = unproject(470, y, depth, view());
+          const drag = camera.startOrbitDrag(y - 300, point, 40);
+          drag(dx, 0);
+          const [x] = project(point, view());
+          assert.ok((x - 470) * dx > 0, JSON.stringify({ tilt, y, depth, dx, x }));
+        }
+      }
+    }
+  }
+});
+
+test('a horizontal drag follows through a tangent and returns without drifting', async () => {
+  const { Camera, project, unproject } = await loadModule('camera.js');
+  const camera = new Camera();
+  const view = () => camera.view(940, 600, 4, 500);
+  const sensitivity = Math.PI / (600 * 0.84);
+  for (const roll of [0, Math.PI / 2]) {
+    for (const x of [230, 470, 710]) {
+      for (const dx of [-54, 54]) {
+        camera.orient(0, Math.PI / 2);
+        camera.roll(roll);
+        const point = unproject(x, 300, 1, view());
+        const drag = camera.startOrbitDrag(0, point, 1 / (4 * sensitivity));
+        let previous = x;
+        for (let step = 0; step < 6; step++) {
+          drag(dx * sensitivity / 6, 0);
+          const next = project(point, view())[0];
+          assert.ok((next - previous) * dx > 0, JSON.stringify({ x, roll, dx, previous, next }));
+          previous = next;
+        }
+        drag(-dx * sensitivity, 0);
+        assert.ok(Math.abs(project(point, view())[0] - x) < 1e-7);
+        assert.ok(Math.hypot(...camera.origin) < 1e-7);
+      }
+    }
+  }
+});
+
+test('empty space follows the pivot plane, or the near side when looking edge-on', async () => {
+  const { Camera, project, unproject } = await loadModule('camera.js');
+  const camera = new Camera();
+  const view = () => camera.view(940, 600, 4, 500);
+  for (const tilt of [0.1, 0.8, 88 * Math.PI / 180, Math.PI / 2, 1.59, 2.2]) {
+    const edge = Math.abs(tilt - Math.PI / 2) < 0.05;
+    for (const offsetY of edge ? [-100, 0, 100] : [-100, 100]) {
+      for (const dx of [-0.05, 0.05]) {
+        camera.orient(0.4, tilt);
+        const point = unproject(470, 300 + offsetY, edge ? -50 : 0, view());
+        const drag = camera.startOrbitDrag(offsetY, null, 40);
+        drag(dx, 0);
+        const [x] = project(point, view());
+        assert.ok((x - 470) * dx > 0, JSON.stringify({ tilt, offsetY, dx, x }));
+      }
+    }
+  }
+});
+
 test('an unrestricted orbit keeps labels, picking and flight in the same world frame', async () => {
   const { Camera, project, unproject } = await loadModule('camera.js');
   const camera = new Camera();

@@ -719,6 +719,7 @@ function drawPins(v) {
       node.hidden = true;
       continue;
     }
+    marker.anchor = xyz;
     placements.push({ marker, l: left, t: top, r: right, b: bottom });
   }
   for (const cluster of packPins(placements, simple ? 11 : 4)) {
@@ -1531,10 +1532,11 @@ document.addEventListener('keydown', (e) => {
 });
 const pointers = new Map();
 let moved = false,
+  dragOrbit,
   start;
 function gesture() {
   const [a, b] = [...pointers.values()];
-  if (!b) return { x: a.clientX, y: a.clientY };
+  if (!b) return { x: a.clientX, y: a.clientY, target: a.target };
   const dx = a.clientX - b.clientX,
     dy = a.clientY - b.clientY;
   return {
@@ -1543,6 +1545,26 @@ function gesture() {
     size: Math.hypot(dx, dy),
     angle: Math.atan2(dy, dx),
   };
+}
+function startGesture() {
+  start = gesture();
+  dragOrbit = null;
+  const [pointer] = pointers.values();
+  // Capture the visible surface before a pending redraw can replace the preview.
+  if (pointers.size === 1 && !camera.distance && !camera.top && !(pointer.buttons & 6) && !pointer.shiftKey)
+    dragOrbit = beginOrbit();
+}
+function orbitSensitivity() {
+  return Math.PI / Math.max(280, Math.min(w, h) * 0.84);
+}
+function beginOrbit() {
+  const rect = plane.getBoundingClientRect();
+  const x = start.x - rect.left, y = start.y - rect.top;
+  // A raised label can cover an unrelated surface further away.
+  const pin = start.target.closest('.pin');
+  const anchor = pin && markers.find((marker) => marker.node === pin)?.anchor;
+  const point = anchor || (lastDraw && !canvas.hidden && surface(x, y)?.point);
+  return camera.startOrbitDrag(y - h / 2, point, 1 / (scale * orbitSensitivity()));
 }
 plane.addEventListener('pointerdown', (e) => {
   if (!ready || pointers.size >= 2) return;
@@ -1554,7 +1576,7 @@ plane.addEventListener('pointerdown', (e) => {
   plane.focus({ preventScroll: true });
   pointers.set(e.pointerId, e);
   moved = pointers.size > 1;
-  start = gesture();
+  startGesture();
   if (!e.target.closest('button')) plane.setPointerCapture(e.pointerId);
 });
 plane.addEventListener('pointermove', (e) => {
@@ -1582,16 +1604,24 @@ plane.addEventListener('pointermove', (e) => {
     } else pan(dx, dy);
   } else if (camera.top || (!walking && e.buttons & 6) || (e.shiftKey && !camera.distance)) pan(dx, dy);
   else {
-    const sensitivity = ((camera.distance ? -1 : 1) * Math.PI) / Math.max(280, Math.min(w, h) * 0.84);
+    const sensitivity = (camera.distance ? -1 : 1) * orbitSensitivity();
+    const yaw = dx * sensitivity;
     if (walking) {
       autoWalk(false);
-      walking.yaw += dx * sensitivity;
+      walking.yaw += yaw;
       walking.tilt = clamp(walking.tilt + dy * sensitivity, 0.15, Math.PI - 0.15);
       walkLook();
-    } else if (simple) {
-      const tilt = Math.acos(clamp(camera.eye[2], -1, 1));
-      camera.orbit(dx * sensitivity, tilt - clamp(tilt - dy * sensitivity, 0.04, Math.PI * 0.5));
-    } else camera.orbit(dx * sensitivity, dy * sensitivity);
+    } else if (camera.distance) camera.orbit(yaw, dy * sensitivity);
+    else {
+      // A drag that started with Shift can switch from panning to orbiting.
+      dragOrbit ??= beginOrbit();
+      let pitch = dy * sensitivity;
+      if (simple) {
+        const tilt = Math.acos(clamp(camera.eye[2], -1, 1));
+        pitch = tilt - clamp(tilt - pitch, 0.04, Math.PI * 0.5);
+      }
+      dragOrbit(yaw, pitch);
+    }
   }
   start = next;
   requestFast();
@@ -1599,7 +1629,7 @@ plane.addEventListener('pointermove', (e) => {
 function endPointer(e) {
   if (e.type === 'lostpointercapture' && e.target !== plane) return;
   if (!pointers.delete(e.pointerId)) return;
-  if (pointers.size) start = gesture();
+  if (pointers.size) startGesture();
   else plane.classList.remove('drag');
 }
 for (const event of ['pointerup', 'pointercancel', 'lostpointercapture'])
