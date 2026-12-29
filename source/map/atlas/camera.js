@@ -27,31 +27,19 @@ export class Camera {
   get heading() {
     return Math.atan2(dot(this.right, this.north), -dot(this.down, this.north));
   }
-  startOrbitDrag(offsetY, point, unitsPerRadian) {
+  startOrbitDrag(offsetY, point) {
     // With no depth, use the pivot plane. Edge-on, grab the near side at any height.
     let sign = Math.abs(this.eye[2]) < 0.1
       ? (this.down[2] < -1e-8 ? -1 : 1)
       : (offsetY * this.eye[2] > 0 ? -1 : 1);
-    let assist = 0;
     if (point) {
-      // World yaw t displaces the point by motion*sin(t) + side*(cos(t)-1).
+      // Initial horizontal motion under positive world yaw: (Z × right) · (point − origin).
       const x = point[0] - this.origin[0], y = point[1] - this.origin[1];
       const motion = this.right[0] * y - this.right[1] * x;
-      const side = this.right[0] * x + this.right[1] * y;
       if (Math.abs(motion) > 1e-8) sign = Math.sign(motion);
-      // Near a turning point, yaw alone can stall or double back. Keep at least
-      // one pixel of response per four dragged and a 45-degree arc in either direction.
-      assist = Math.max(0, Math.max(unitsPerRadian / 4, Math.abs(side)) - Math.abs(motion));
     }
-    let angle = 0, shift = 0;
-    return (dx, dy) => {
-      // Apply the offset from the start of the drag, so retracing it restores the pivot.
-      if (shift) this.move(shift, 0);
-      this.orbit(dx * sign, dy);
-      angle += dx;
-      shift = assist * Math.sin(angle);
-      if (shift) this.move(-shift, 0);
-    };
+    // A point can turn back on screen. Keep the pivot and drag direction fixed.
+    return (dx, dy) => this.orbit(dx * sign, dy);
   }
   orbit(dx, dy) {
     if (this.distance) {
