@@ -17,7 +17,7 @@
     "serve:public": "python tools/serve-public.py"
   },
   "dependencies": {
-    "@fontsource/noto-sans-sc": "5.2.9"
+    "@fontsource/noto-sans-sc": "6.0.0"
   },
   "devDependencies": {
     "opencc-js": "1.4.2"
