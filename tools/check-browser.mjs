@@ -1095,7 +1095,17 @@ try {
             el('#model-below').click();
             if (startHeight!==reading()) return 'Did not restore the same horizontal slice';
             el('[data-model=outside]').click();
+            const compass = () => new DOMMatrix(getComputedStyle(el('.map-compass svg')).transform);
+            el('[data-look=top]').click();
+            el('[data-action=rotate]').click();
+            await tick();
+            if (Math.abs(compass().b - 0.5) > 1e-5 || compass().a < 0)
+              return 'Rotate should turn the overhead map 30 degrees clockwise';
             el('[data-look=side]').click();
+            el('[data-action=rotate]').click();
+            await tick();
+            // Viewed edge-on, north projects almost horizontally after a 30° yaw.
+            if (compass().b < 0.95) return 'Rotate should turn the side view around world Z, not roll the screen';
             el('#model-back').click();
             el('#model-reset').click();
             await tick();

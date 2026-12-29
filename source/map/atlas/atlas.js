@@ -1696,7 +1696,7 @@ function action(name) {
     show(null);
     reset();
   }
-  if (name === 'rotate') camera.roll(30 * degrees);
+  if (name === 'rotate') camera.yaw(30 * degrees);
   if (name === 'reset') request();
   else requestFast();
 }
