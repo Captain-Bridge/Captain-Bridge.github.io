@@ -41,19 +41,19 @@ export class Camera {
     // A point can turn back on screen. Keep the pivot and drag direction fixed.
     return (dx, dy) => this.orbit(dx * sign, dy);
   }
-  orbit(dx, dy) {
-    if (this.distance) {
-      [this.right, this.eye] = turn(this.right, this.eye, dx);
-    } else {
-      // Yaw in the world frame to keep the horizon steady while orbiting.
-      const c = Math.cos(dx),
-        s = Math.sin(dx);
-      for (const axis of [this.right, this.down, this.eye]) {
-        const [x, y] = axis;
-        axis[0] = x * c - y * s;
-        axis[1] = x * s + y * c;
-      }
+  // Turn around world Z without changing the tilt or roll, even in free flight.
+  yaw(rad) {
+    const c = Math.cos(rad),
+      s = Math.sin(rad);
+    for (const axis of [this.right, this.down, this.eye]) {
+      const [x, y] = axis;
+      axis[0] = x * c - y * s;
+      axis[1] = x * s + y * c;
     }
+  }
+  orbit(dx, dy) {
+    if (this.distance) [this.right, this.eye] = turn(this.right, this.eye, dx);
+    else this.yaw(dx);
     [this.down, this.eye] = turn(this.down, this.eye, dy);
   }
   roll(rad) {

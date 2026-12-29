@@ -548,6 +548,31 @@ test('empty space follows the pivot plane, or the near side when looking edge-on
   }
 });
 
+test('30 degree yaw steps preserve tilt, roll and position in orbit and free flight', async () => {
+  const { Camera } = await loadModule('camera.js');
+  const step = Math.PI / 6;
+  for (const tilt of [0, 48, 90, 130]) {
+    for (const distance of [0, 125]) {
+      const camera = new Camera();
+      camera.orient(0, tilt * Math.PI / 180);
+      camera.roll(Math.PI / 4);
+      camera.origin = [12, -34, 5];
+      if (distance) camera.fly(distance);
+      const origin = camera.origin.slice();
+      const expected = new Camera();
+      for (let i = 1; i <= 12; i++) {
+        camera.yaw(step);
+        expected.orient(i * step, tilt * Math.PI / 180);
+        expected.roll(Math.PI / 4);
+        assert.deepEqual(camera.origin, origin);
+        assert.equal(camera.distance, distance);
+        for (const axis of ['right', 'down', 'eye'])
+          assert.ok(camera[axis].every((n, j) => Math.abs(n - expected[axis][j]) < 1e-10));
+      }
+    }
+  }
+});
+
 test('an unrestricted orbit keeps labels, picking and flight in the same world frame', async () => {
   const { Camera, project, unproject } = await loadModule('camera.js');
   const camera = new Camera();

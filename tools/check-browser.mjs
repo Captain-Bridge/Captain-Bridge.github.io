@@ -1017,6 +1017,10 @@ try {
               if (!el('.route-note').offsetWidth) return 'Cannot expand route details';
               el('#route-expand').click();
             }
+            const spin = el('#route-rotate');
+            spin.click();
+            el('.map-plane').dispatchEvent(new KeyboardEvent('keydown', { key: 'q', code: 'KeyQ', bubbles: true }));
+            if (spin.checked) return 'Keyboard rotation should stop automatic rotation';
             pick('to', 6);
             await tick();
             if (read()!=='0-6' || !el('.trace-gap').getAttribute('d') || !el('#route-gap').offsetWidth ||
@@ -1095,12 +1099,36 @@ try {
             el('#model-below').click();
             if (startHeight!==reading()) return 'Did not restore the same horizontal slice';
             el('[data-model=outside]').click();
+            const compass = () => new DOMMatrix(getComputedStyle(el('.map-compass svg')).transform);
+            el('[data-look=top]').click();
+            el('[data-action=rotate]').click();
+            await tick();
+            if (Math.abs(compass().b - 0.5) > 1e-5 || compass().a < 0)
+              return 'Rotate should turn the overhead map 30 degrees clockwise';
             el('[data-look=side]').click();
+            el('[data-action=rotate]').click();
+            await tick();
+            // Viewed edge-on, north projects almost horizontally after a 30° yaw.
+            if (compass().b < 0.95) return 'Rotate should turn the side view around world Z, not roll the screen';
             el('#model-back').click();
             el('#model-reset').click();
             await tick();
             if (!el('.model-local').hidden || !el('.pin.named:not([hidden])') || location.search)
               return 'Did not return to building overview';
+            const turnKey = async key => {
+              const code = 'Key' + key.toUpperCase();
+              el('.map-plane').dispatchEvent(new KeyboardEvent('keydown', { key, code, bubbles: true }));
+              await tick();
+              return new DOMMatrix(getComputedStyle(el('.map-compass svg')).transform);
+            };
+            el('[data-look=top]').click();
+            if (Math.abs((await turnKey('q')).b - Math.sin(Math.PI / 12)) > 1e-5)
+              return 'Q should turn the near side left by 15 degrees';
+            if (Math.abs((await turnKey('e')).a - 1) > 1e-5) return 'E should undo Q';
+            el('[data-look=side]').click();
+            // Near edge-on, yaw projects north almost horizontally. Screen roll would only tilt it 15 degrees.
+            if ((await turnKey('e')).b > -0.95) return 'E should turn the near side right around world Z';
+            if (Math.abs((await turnKey('q')).a - 1) > 1e-5) return 'Q should undo E in side view';
             if (el('.map-plane canvas').getContext('webgl2')?.getError()) return 'WebGL error drawing buildings';
             return '';
           })()`);
