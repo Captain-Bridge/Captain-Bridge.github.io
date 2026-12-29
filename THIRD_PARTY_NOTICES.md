@@ -32,7 +32,7 @@ Marathon、Bungie 及相关名称、标志和游戏作品的权利归 Bungie 或
 
 ### Noto Sans SC
 
-[随站分发的三个字重](source/marathon-lore/assets/fonts/)来自 [@fontsource/noto-sans-sc](https://www.npmjs.com/package/@fontsource/noto-sans-sc)，适用 [SIL Open Font License 1.1](source/marathon-lore/assets/fonts/OFL.txt)。字体内的 Adobe 版权声明和保留字体名随许可文本一同保留。
+[随站分发的三个字重](source/marathon-lore/assets/fonts/)（400、500、700）来自 [@fontsource/noto-sans-sc 5.2.9](https://www.npmjs.com/package/@fontsource/noto-sans-sc/v/5.2.9)，适用 [SIL Open Font License 1.1](source/marathon-lore/assets/fonts/OFL.txt)。字体内的 Adobe 版权声明和保留字体名随许可文本一同保留。
 
 ## 其他来源
 

@@ -16,9 +16,6 @@
     "preview": "npm run sync:log-meta && npm run clean && npm run build && npm run check:pages-size && python tools/serve-public.py",
     "serve:public": "python tools/serve-public.py"
   },
-  "dependencies": {
-    "@fontsource/noto-sans-sc": "5.2.9"
-  },
   "devDependencies": {
     "opencc-js": "1.4.2"
   }
