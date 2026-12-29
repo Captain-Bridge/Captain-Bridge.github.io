@@ -1700,6 +1700,11 @@ function action(name) {
   if (name === 'reset') request();
   else requestFast();
 }
+function rotateByKey(angle) {
+  if (planner.active) planner.stop();
+  // Positive world yaw moves the near side of the map to the left.
+  camera.orbit(angle * degrees, 0);
+}
 plane.addEventListener('keydown', (e) => {
   if (!ready || e.ctrlKey || e.metaKey || e.altKey) return;
   if ((simple || planner.active) && ['PageUp', 'PageDown'].includes(e.key)) {
@@ -1717,8 +1722,8 @@ plane.addEventListener('keydown', (e) => {
     ArrowRight: () => pan(-45, 0),
     ArrowUp: () => pan(0, 45),
     ArrowDown: () => pan(0, -45),
-    q: () => camera.roll(-15 * degrees),
-    e: () => camera.roll(15 * degrees),
+    q: () => rotateByKey(15),
+    e: () => rotateByKey(-15),
     Home: () => action('reset'),
     PageUp: () => changeLevel(1),
     PageDown: () => changeLevel(-1),
