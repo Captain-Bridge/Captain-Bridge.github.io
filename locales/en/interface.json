@@ -505,7 +505,7 @@
   "拖动可绕中心任意旋转，双击表面可把该处设为旋转中心并拉近。滚轮缩放，右键、中键或": "Drag to orbit. Double-click a surface to center and zoom. Scroll to zoom. Use the right or middle mouse button or ",
   "加拖动可平移。俯视时直接拖动平移。触屏用双指平移、缩放或扭转。": " and drag to pan. In top view, drag directly. Use two fingers to pan, pinch or rotate.",
   "选中地图后可用方向键平移，加减键缩放，": "Focus the map and use arrows to pan, +/− to zoom and ",
-  "旋转画面。点指南针恢复朝向，按": " to rotate. The compass resets orientation. Press ",
+  "分别向左、向右旋转地图。点指南针恢复朝向，按": "to rotate the map left or right. The compass resets orientation. Press",
   "重置视角。": " to reset the view.",
   "选择": "Select ",
   "后，拖动环顾，滚轮前进或后退。用": ", then drag to look around and scroll to fly forward or backward. Use ",
